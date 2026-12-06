@@ -95,7 +95,15 @@ return out;
 }
 const words=[['MĂR','M',1],['RAȚĂ','R',2],['NASTURE','N',3],['TREN','T',1],['NOR','N',1],['MASĂ','M',2],['ELEFANT','E',3],['TORT','T',1],['MORCOV','M',2],['RACHETĂ','R',3],['TOBĂ','T',2],['OM','O',1]];
 const sent=[['Copilul citește o carte.','Copilul','citește'],['Pisica doarme pe fotoliu.','Pisica','doarme'],['Vântul mișcă frunzele.','Vântul','mișcă'],['Bunica pregătește ceaiul.','Bunica','pregătește'],['Elevul desenează un copac.','Elevul','desenează'],['Pasărea zboară peste lac.','Pasărea','zboară'],['Fetița udă florile.','Fetița','udă'],['Băiatul construiește un pod.','Băiatul','construiește']];const adj=[['o carte interesantă','interesantă'],['un pom înalt','înalt'],['un cer senin','senin'],['o floare galbenă','galbenă'],['un copil vesel','vesel'],['o pisică blândă','blândă'],['un drum lung','lung'],['o pădure deasă','deasă']];const punct=[['Unde pleci','?'],['Ce frumos este','!'],['Astăzi merg la școală','.'],['Cine a venit','?'],['Bravo, ai reușit','!'],['Mărul este roșu','.'],['Când începe ora','?'],['Am citit o poveste','.']];const ort1=[['Maria ___ trezit devreme.','s-a'],['Cartea ___ este nouă.','sa'],['El ___ dus la bunici.','s-a'],['Mama ___ citește.','sa'],['Copilul ___ bucurat.','s-a'],['Prietena ___ a venit.','sa'],['___ întors acasă.','S-a'],['Bicicleta ___ este verde.','sa']];const ort2=[['Copiii ___ jucat.','s-au'],['Vrei ceai ___ apă?','sau'],['Ei ___ întors.','s-au'],['Mergem pe jos ___ cu autobuzul?','sau'],['Florile ___ ofilit.','s-au'],['Alegi mere ___ pere?','sau'],['Păsările ___ adunat.','s-au'],['Citim ___ desenăm?','sau']];
-function baseItem(t,i){let a,b,c,d,w,x;switch(t){case 'Metoda grafică': {
+function baseItem(t,i){let a,b,c,d,w,x;switch(t){case 'Împărțirea prin distribuire': {
+    const children = R(2, 6), portions = R(2, 5), total = children * portions;
+    const statement = 'Sofia împarte în mod egal ' + total + (total >= 20 ? ' de bomboane la ' : ' bomboane la ') +
+        children + ' copii. Câte bomboane primește fiecare?';
+    return ['Desenează și rezolvă prin scăderi repetate, apoi scrie împărțirea.', statement,
+        total + ' : ' + children + ' = ' + portions + '; proba: ' +
+        children + ' × ' + portions + ' = ' + total + '.'];
+}
+case 'Metoda grafică': {
     const first = R(8, 24), difference = R(2, 9), second = first + difference;
     const statement = 'Ana are ' + first + ' abțibilduri. Matei are cu ' + difference +
         ' mai multe decât Ana. Câte abțibilduri au împreună?';
@@ -147,7 +155,7 @@ function refresh() {
     generate();
 }
 
-const models={'Metoda grafică':'Reprezintă prima mărime printr-un segment. Pentru a doua mărime, desenează un segment egal și adaugă diferența.','Înmulțirea ZU × ZU':'12 × 15 = 12 × (10 + 5) = 120 + 60 = 180.','Înmulțirea ZU × U':'24 × 3 = (20 + 4) × 3 = 60 + 12 = 72.','Ordinea operațiilor':'2 + 3 × 4 = 2 + 12 = 14. Mai întâi parantezele, apoi înmulțirile și împărțirile de la stânga la dreapta, apoi adunările și scăderile de la stânga la dreapta.','Perimetrul':'P = 2 × (L + l). Exemplu: 2 × (6 + 4) = 20 cm.','Fracții cu același numitor':'1/5 + 2/5 = 3/5. Adunăm numărătorii și păstrăm numitorul.','Adjectivul':'Adjectivul arată o însușire a unui substantiv. Exemplu: floare parfumată. Adjectivul este parfumată.'};
+const models={'Împărțirea prin distribuire':'Dăm câte o bomboană fiecăruia la fiecare rundă. 12 − 4 = 8, 8 − 4 = 4, 4 − 4 = 0. Trei runde înseamnă trei bomboane pentru fiecare copil: 12 : 4 = 3.','Metoda grafică':'Reprezintă prima mărime printr-un segment. Pentru a doua mărime, desenează un segment egal și adaugă diferența.','Înmulțirea ZU × ZU':'12 × 15 = 12 × (10 + 5) = 120 + 60 = 180.','Înmulțirea ZU × U':'24 × 3 = (20 + 4) × 3 = 60 + 12 = 72.','Ordinea operațiilor':'2 + 3 × 4 = 2 + 12 = 14. Mai întâi parantezele, apoi înmulțirile și împărțirile de la stânga la dreapta, apoi adunările și scăderile de la stânga la dreapta.','Perimetrul':'P = 2 × (L + l). Exemplu: 2 × (6 + 4) = 20 cm.','Fracții cu același numitor':'1/5 + 2/5 = 3/5. Adunăm numărătorii și păstrăm numitorul.','Adjectivul':'Adjectivul arată o însușire a unui substantiv. Exemplu: floare parfumată. Adjectivul este parfumată.'};
 function generate(){offset=R(0,7);const t=$('topic').value,n=+$('num').value,customMode=t===custom;
 const reading = t === readingTopic;
 const operation = arithmeticTopics.get(t);

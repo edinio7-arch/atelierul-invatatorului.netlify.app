@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joc de rol și reprezentare la tablă pentru împărțirea prin distribuire egală, clasa a II-a.">
+  <title>Bomboanele Sofiei · Atelierul Învățătorului</title>
+  <style>
+    :root{color-scheme:light;--text:#223653;--muted:#52647a;--blue:#245b8b;--green:#226553;--line:#cfe0eb}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8f6ee;color:var(--text);font:17px/1.5 system-ui,sans-serif}
+    main,nav{max-width:1080px;margin:auto;padding:16px clamp(14px,4vw,36px)}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+    a{color:var(--blue);text-underline-offset:.2em}
+    h1,h2,p{margin:0}
+    h1{font:700 clamp(38px,7vw,68px)/1.07 Georgia,serif;margin:6px 0 12px}
+    h2{font-size:clamp(22px,4vw,30px);margin-bottom:10px;line-height:1.2}
+    .meta{font-weight:750;color:var(--green)}
+    .story,.panel{padding:clamp(16px,4vw,28px);border:1px solid var(--line);border-radius:20px;margin-bottom:18px;background:white}
+    .story{background:#ffefd1;border-color:#ecd8ae}
+    .story p+p,.panel p+p{margin-top:8px}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+    .button{border:1px solid var(--blue);border-radius:9px;background:white;color:var(--blue);padding:9px 13px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+    .primary{color:white;background:var(--blue)}
+    button:disabled{opacity:.55;cursor:default}
+    :focus-visible{outline:3px solid #aa6816;outline-offset:3px}
+    .visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+    .child{padding:10px;background:#eef5fb;border:1px solid #cfe0ed;border-radius:12px;text-align:center}
+    .child strong{display:block;font-size:15px}
+    .portrait{font-size:31px;line-height:1.2}
+    .candies{display:flex;flex-wrap:wrap;gap:7px;align-content:center;justify-content:center;min-height:44px}
+    .stock{max-width:520px;justify-content:flex-start}
+    .candy{display:inline-grid;place-items:center;width:34px;height:26px;font-size:24px;line-height:1}
+    .child:nth-child(even){background:#f2ecfc;border-color:#e3d8f6}
+    .math{background:#edf6f1;border-radius:10px;padding:12px 14px;margin-top:12px}
+    .math ol{margin:5px 0;padding-left:28px}
+    #division p{font-size:clamp(22px,4vw,34px);font-weight:800}
+    form label{display:block;margin-top:10px}
+    input{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;width:110px}
+    #feedback{margin-top:12px;font-weight:700;color:var(--green)}
+    .print-only{display:none}
+    @media(max-width:540px){.visual{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @page{size:A4;margin:13mm}
+    @media print{body{background:white}nav,.actions,#board,#game{display:none!important}.print-only{display:block}.story,.panel{border:0;padding:0;break-inside:avoid}h1{font-size:36pt}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Navigare">
+    <a href="../">← Atelierul Învățătorului</a>
+    <a href="../?clasa=II&amp;materie=Matematic%C4%83&amp;lectie=impartirea-prin-distribuire#learningPath">Înapoi la lecție</a>
+  </nav>
+  <main>
+    <header class="story">
+      <p class="meta">Clasa a II-a · Matematică · Împărțirea prin distribuire</p>
+      <h1>Bomboanele Sofiei</h1>
+      <p id="storyText">La petrecerea Sofiei au venit patru copii. Sofia are 12 bomboane și le împarte copiilor în mod egal. Dă câte o bomboană fiecăruia, apoi o ia de la capăt până se termină toate.</p>
+      <p id="storyQuestion"><strong>Câte bomboane primește fiecare copil?</strong></p>
+    </header>
+
+    <section class="panel" id="roleplay" aria-labelledby="roluri">
+      <h2 id="roluri">Întâi, jucăm scena</h2>
+      <p>Cheamă patru copii în față, în rolul invitaților, și un al cincilea în rolul Sofiei. Sofia are 12 bomboane sau jetoane. La fiecare rundă, pune câte una în fața fiecărui invitat.</p>
+      <p>Oprește jocul după fiecare rundă și întreabă „Câte bomboane a dat Sofia acum? Câte i-au rămas?”. Când se termină, întreabă „Câte are fiecare?” și treceți la reprezentarea pe tablă.</p>
+      <div class="actions">
+        <a class="button primary" href="#board">Arată reprezentarea la tablă</a>
+        <button class="button" type="button" id="print">Tipărește ghidul</button>
+      </div>
+    </section>
+
+    <section class="panel" id="board" aria-labelledby="tabla">
+      <h2 id="tabla">Apoi, reprezentăm la tablă</h2>
+      <p id="remaining" role="status">Sofia mai are 12 bomboane.</p>
+      <div class="candies stock" id="stock" aria-hidden="true"></div>
+      <div class="visual" id="children"></div>
+      <div class="actions">
+        <button class="button primary" type="button" id="give">Dă câte o bomboană fiecărui copil</button>
+        <button class="button" type="button" id="reset">Reia de la început</button>
+      </div>
+      <div id="subtraction" class="math" hidden>
+        <h3>Scriem scăderile repetate</h3>
+        <ol>
+          <li>12 − 4 = 8</li>
+          <li>8 − 4 = 4</li>
+          <li>4 − 4 = 0</li>
+        </ol>
+        <p>Am scăzut de trei ori câte 4. La fiecare rundă, fiecare copil a primit o bomboană.</p>
+        <button class="button" type="button" id="showDivision">Scrie împărțirea</button>
+      </div>
+      <div id="division" class="math" hidden>
+        <h3>Scriem împărțirea și facem proba</h3>
+        <p>12 : 4 = 3</p>
+        <div>Fiecare copil a primit 3 bomboane. Proba este <strong>4 × 3 = 12</strong>: patru copii au câte trei bomboane.</div>
+      </div>
+    </section>
+
+    <section class="panel print-only">
+      <h2>De la distribuire la împărțire</h2>
+      <p><strong>Runda 1.</strong> Fiecare primește prima bomboană. Rămân 8. Scriem 12 − 4 = 8.</p>
+      <p><strong>Runda 2.</strong> Fiecare mai primește o bomboană. Rămân 4. Scriem 8 − 4 = 4.</p>
+      <p><strong>Runda 3.</strong> Fiecare mai primește o bomboană. Nu mai rămâne niciuna. Scriem 4 − 4 = 0.</p>
+      <p><strong>Împărțirea.</strong> 12 : 4 = 3. Fiecare copil are 3 bomboane. Verificăm cu 4 × 3 = 12.</p>
+    </section>
+
+    <section class="panel" id="game" aria-labelledby="joc" hidden>
+      <h2 id="joc">Împarte în mod egal</h2>
+      <p id="challenge"></p>
+      <form id="answerForm">
+        <label for="answer">Câte bomboane primește fiecare copil?</label>
+        <input id="answer" type="number" min="1" step="1" inputmode="numeric" required>
+        <div class="actions">
+          <button class="button primary" type="submit">Verifică răspunsul</button>
+          <button class="button" type="button" id="another">Altă provocare</button>
+        </div>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const get = id => document.getElementById(id);
+    const pupilMode = new URLSearchParams(location.search).get('mod') === 'elev';
+    const guests = 4;
+    const total = 12;
+    let rounds = 0;
+
+    function candyStrip(element, count) {
+      element.replaceChildren();
+      for (let candy = 0; candy < count; candy++) {
+        const image = document.createElement('span');
+        image.className = 'candy';
+        image.textContent = '🍬';
+        element.append(image);
+      }
+    }
+
+    function drawDistribution() {
+      const remaining = total - rounds * guests;
+      get('remaining').textContent = remaining
+        ? 'Sofia mai are ' + remaining + ' bomboane.'
+        : 'Sofia a împărțit toate bomboanele. Câte are fiecare copil?';
+      candyStrip(get('stock'), remaining);
+      get('children').replaceChildren();
+      for (const [index, portrait] of ['👧', '👦', '👧', '👦'].entries()) {
+        const child = document.createElement('div');
+        child.className = 'child';
+        const face = document.createElement('span');
+        face.className = 'portrait';
+        face.textContent = portrait;
+        face.setAttribute('aria-hidden', 'true');
+        const name = document.createElement('strong');
+        name.textContent = 'Copilul ' + (index + 1);
+        const plate = document.createElement('div');
+        plate.className = 'candies';
+        plate.setAttribute('role', 'img');
+        plate.setAttribute('aria-label', rounds === 1 ? 'O bomboană primită' : rounds + ' bomboane primite');
+        candyStrip(plate, rounds);
+        child.append(face, name, plate);
+        get('children').append(child);
+      }
+      get('give').disabled = remaining === 0;
+      get('subtraction').hidden = remaining !== 0;
+      if (remaining > 0) get('division').hidden = true;
+    }
+
+    if (pupilMode) {
+      get('storyText').hidden = true;
+      get('storyQuestion').hidden = true;
+      get('roleplay').hidden = true;
+      get('board').hidden = true;
+      get('game').hidden = false;
+      const puzzles = [[15, 5], [16, 4], [18, 3], [20, 5], [24, 4]];
+      let index = 0;
+
+      function drawPuzzle() {
+        const [candies, children] = puzzles[index];
+        const quantity = candies + (candies >= 20 ? ' de bomboane' : ' bomboane');
+        get('challenge').textContent = 'Sofia are ' + quantity + ' și le împarte în mod egal la ' + children + ' copii.';
+        get('answer').value = '';
+        get('feedback').textContent = '';
+      }
+
+      get('answerForm').onsubmit = event => {
+        event.preventDefault();
+        const [candies, children] = puzzles[index];
+        const answer = candies / children;
+        get('feedback').textContent = get('answer').valueAsNumber === answer
+          ? 'Corect. ' + candies + ' : ' + children + ' = ' + answer + '.'
+          : 'Mai încearcă. Verifică dacă toți copiii primesc la fel și dacă se împart toate bomboanele.';
+      };
+      get('another').onclick = () => {
+        index = (index + 1) % puzzles.length;
+        drawPuzzle();
+        get('answer').focus();
+      };
+      drawPuzzle();
+    } else {
+      get('give').onclick = () => {
+        rounds++;
+        drawDistribution();
+        if (rounds === total / guests) get('showDivision').focus({preventScroll: true});
+      };
+      get('reset').onclick = () => {
+        rounds = 0;
+        drawDistribution();
+        get('give').focus({preventScroll: true});
+      };
+      get('showDivision').onclick = () => {
+        get('division').hidden = false;
+        get('division').scrollIntoView({block: 'nearest'});
+      };
+      get('print').onclick = () => window.print();
+      drawDistribution();
+    }
+  </script>
+</body>
+</html>
