@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ce se colorează? · Atelierul Învățătorului</title>
+  <style>
+    :root{color-scheme:light;--text:#25384b;--muted:#526272;--blue:#245c84;--edge:#d1dce4;--mark:#ffd969}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f7ee;color:var(--text);font:17px/1.5 system-ui,sans-serif}
+    header,main{max-width:1060px;margin:auto;padding:16px clamp(14px,4vw,36px)}
+    header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+    a{color:var(--blue);text-underline-offset:.2em}
+    h1,h2,p{margin:0}
+    h1{font:700 clamp(38px,7vw,65px)/1.07 Georgia,serif;margin:4px 0 16px}
+    h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin-bottom:8px}
+    button,select,textarea{font:inherit}
+    button{padding:9px 13px;border:1px solid var(--blue);border-radius:9px;background:white;color:var(--blue);font-weight:700;cursor:pointer}
+    button:disabled{opacity:.55;cursor:default}
+    .primary{color:white;background:var(--blue)}
+    :focus-visible{outline:3px solid #aa631e;outline-offset:3px}
+    .panel,details{padding:clamp(17px,4vw,28px);border:1px solid var(--edge);background:white;border-radius:20px;margin-bottom:16px}
+    .projection{background:#fffcf1}
+    .reading{font: clamp(26px,4.7vw,48px)/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+    mark,.token[aria-pressed=true]{background:var(--mark);color:#322614;border-radius:4px}
+    mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:16px}
+    .stage{font-size:14px;color:var(--muted);margin:10px 0}
+    .box{margin-top:16px;padding:15px 17px;border-radius:12px;background:#edf4f8}
+    .question{font-weight:750;margin-top:8px}
+    details{padding-block:14px}
+    summary{color:var(--blue);font-weight:750;cursor:pointer}
+    label{display:block;font-weight:700;margin:13px 0 5px}
+    select,textarea{border:1px solid #adbfcf;border-radius:8px;padding:8px;color:var(--text);background:white}
+    textarea{width:100%;min-height:110px;resize:vertical}
+    .preview{font-size:19px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+    .token{padding:0 2px;color:inherit;border:0;border-bottom:1px dashed #6c8499;border-radius:2px;background:transparent;font-weight:400}
+    #message{margin-top:8px;color:var(--blue)}
+    [hidden]{display:none!important}
+    @media(max-width:520px){header,main{padding-inline:13px}.toolbar{align-items:stretch}.toolbar button{flex:1 1 124px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../">← Atelierul Învățătorului</a>
+    <a id="lessonLink" href="../?clasa=III&amp;materie=Rom%C3%A2n%C4%83#learningPath">Înapoi la lecțiile de română</a>
+  </header>
+  <main>
+    <details id="settings">
+      <summary>Pregătire pentru profesor</summary>
+      <label for="topic">Partea de vorbire a lecției</label>
+      <select id="topic">
+        <option value="substantiv">Substantivul</option>
+        <option value="adjectiv">Adjectivul</option>
+        <option value="pronume">Pronumele personal</option>
+        <option value="verb">Verbul</option>
+      </select>
+      <p class="stage">Alege exemplul pregătit sau lipește fragmentul tău. În previzualizare, apasă numai pe cuvintele pe care vrei să le dezvălui. Un al doilea clic scoate marcajul.</p>
+      <label for="sourceText">Fragmentul de citit</label>
+      <textarea id="sourceText" maxlength="2500"></textarea>
+      <div class="toolbar">
+        <button type="button" id="example">Încarcă exemplul lecției</button>
+        <button type="button" id="prepare">Pregătește fragmentul</button>
+      </div>
+      <div class="box preview" id="preview" aria-label="Selectează cuvintele din fragment"></div>
+      <label for="exitText">Propoziția nouă pentru final</label>
+      <textarea id="exitText" maxlength="400"></textarea>
+      <p id="message" role="status"></p>
+      <div class="toolbar">
+        <button type="button" class="primary" id="project">Proiectează textul simplu</button>
+      </div>
+    </details>
+
+    <section class="panel projection" aria-labelledby="heading">
+      <h1 id="heading">Ce se colorează?</h1>
+      <p class="reading" id="reading"></p>
+      <p class="stage" id="stage" role="status"></p>
+      <div class="toolbar">
+        <button type="button" class="primary" id="reveal">Arată primul indiciu</button>
+        <button type="button" id="previous" hidden>Pasul anterior</button>
+        <button type="button" id="name">Numește partea de vorbire</button>
+        <button type="button" id="exit">Propoziție nouă</button>
+        <button type="button" id="restart">Reia lectura</button>
+      </div>
+      <div class="box" id="ruleBox" hidden>
+        <h2 id="ruleTitle"></h2>
+        <p id="ruleText"></p>
+      </div>
+      <div class="box" id="exitBox" hidden>
+        <h2>Încearcă singur</h2>
+        <p class="reading" id="exitReading"></p>
+        <p class="question" id="exitQuestion"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const examples = {
+      substantiv: {
+        title: 'Substantivul',
+        text: 'Mara așază un caiet pe masă. Pe fereastră intră lumina.',
+        words: ['Mara', 'caiet', 'masă', 'fereastră', 'lumina'],
+        question: 'Ce denumește fiecare cuvânt colorat? Putem grupa cuvintele după ce denumesc?',
+        rule: 'Substantivul denumește ființe, lucruri, fenomene ale naturii și alte noțiuni, cum ar fi stările sau sentimentele.',
+        exitText: 'Un copil lasă ghiozdanul lângă ușă.',
+        exitQuestion: 'Arată substantivele. Ce denumește fiecare?'
+      },
+      adjectiv: {
+        title: 'Adjectivul',
+        text: 'Mara a pus o eșarfă roșie pe un scaun vechi. Apoi ea a deschis fereastra mică.',
+        words: ['roșie', 'vechi', 'mică'],
+        question: 'Ce au în comun cuvintele colorate? Despre ce ne spune ceva fiecare?',
+        rule: 'Adjectivul arată o însușire. Ca să-l descoperi, întreabă „Ce fel de?” și găsește substantivul a cărui însușire o arată.',
+        exitText: 'În curte a rămas o umbrelă albastră.',
+        exitQuestion: 'Arată adjectivul. Ce cuvânt descrie și ce însușire arată?'
+      },
+      pronume: {
+        title: 'Pronumele personal',
+        text: 'Mara deschide fereastra. Ea privește spre curte. Andrei aude un zgomot. El se apropie. Ei văd o pisică.',
+        words: ['Ea', 'El', 'Ei'],
+        question: 'La cine se referă fiecare cuvânt colorat? Cum ai citi propoziția folosind numele?',
+        rule: 'Pronumele personal poate ține locul unui substantiv. Caută în text persoana sau persoanele la care se referă.',
+        exitText: 'Ana și Ioana împart creioanele. Ele folosesc două cutii.',
+        exitQuestion: 'Arată pronumele personal. La cine se referă?'
+      },
+      verb: {
+        title: 'Verbul',
+        text: 'Mara deschide fereastra. Andrei privește curtea. O pisică sare pe gard și dispare.',
+        words: ['deschide', 'privește', 'sare', 'dispare'],
+        question: 'Ce aflăm că face fiecare? Ce au în comun cuvintele colorate?',
+        rule: 'Verbul exprimă acțiunea, starea sau existența. Verifică în text ce exprimă fiecare cuvânt colorat.',
+        exitText: 'Pisica urcă pe scară.',
+        exitQuestion: 'Arată verbul sau verbele. Spune ce exprimă fiecare.'
+      }
+    };
+    const get = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const grade = params.get('clasa') === 'IV' ? 'IV' : 'III';
+    const initial = params.get('lectie');
+    get('lessonLink').href = '../?' + new URLSearchParams({clasa:grade,materie:'Română'}) + '#learningPath';
+    get('topic').value = Object.hasOwn(examples, initial) ? initial : 'adjectiv';
+
+    const tokenPattern = /([\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*)/gu;
+    let prepared = {text:'', parts:[], marks:new Set()};
+    let projected;
+    let step = 0;
+    let named = false;
+    let testing = false;
+
+    function scan(text, words = []) {
+      const parts = text.normalize('NFC').split(tokenPattern);
+      const needles = new Set(words);
+      const marks = new Set(parts.flatMap((part, index) => index % 2 && needles.has(part) ? [index] : []));
+      return {text, parts, marks};
+    }
+
+    function drawPreview() {
+      const preview = get('preview');
+      preview.replaceChildren();
+      prepared.parts.forEach((part, index) => {
+        if (index % 2 === 0) {
+          preview.append(document.createTextNode(part));
+          return;
+        }
+        const token = document.createElement('button');
+        token.type = 'button';
+        token.className = 'token';
+        token.textContent = part;
+        token.setAttribute('aria-pressed', String(prepared.marks.has(index)));
+        token.onclick = () => {
+          if (prepared.marks.has(index)) prepared.marks.delete(index);
+          else prepared.marks.add(index);
+          token.setAttribute('aria-pressed', String(prepared.marks.has(index)));
+          get('message').textContent = prepared.marks.size + ' cuvinte marcate.';
+        };
+        preview.append(token);
+      });
+    }
+
+    function loadExample() {
+      const model = examples[get('topic').value];
+      get('sourceText').value = model.text;
+      get('exitText').value = model.exitText;
+      get('message').textContent = '';
+      prepared = scan(model.text, model.words);
+      drawPreview();
+    }
+
+    function drawProjection() {
+      const order = new Set(projected.order.slice(0, step));
+      const reading = get('reading');
+      reading.replaceChildren();
+      projected.parts.forEach((part, index) => {
+        if (order.has(index)) {
+          const mark = document.createElement('mark');
+          mark.textContent = part;
+          reading.append(mark);
+        } else {
+          reading.append(document.createTextNode(part));
+        }
+      });
+      const {model, order: all} = projected;
+      const complete = step === all.length;
+      get('reveal').disabled = complete;
+      get('reveal').textContent = step === 0 ? 'Arată primul indiciu' : complete ? 'Toate cuvintele sunt colorate' : 'Colorează următorul cuvânt';
+      reading.hidden = testing;
+      get('stage').hidden = testing;
+      get('reveal').hidden = testing;
+      get('name').hidden = testing;
+      get('exit').hidden = testing;
+      get('previous').hidden = testing || step === 0;
+      get('stage').textContent = step === 0
+        ? 'Citiți fragmentul o dată, apoi reluați lectura și dezvăluiți cuvintele pe rând.'
+        : model.question + (step >= 2 && !complete ? ' Care credeți că va fi următorul cuvânt colorat?' : '');
+      get('name').disabled = step === 0 || named;
+      get('ruleBox').hidden = !named || testing;
+      get('ruleTitle').textContent = model.title;
+      get('ruleText').textContent = model.rule;
+      get('exit').disabled = !named || testing;
+      get('exitBox').hidden = !testing;
+      get('exitReading').textContent = projected.exitText;
+      get('exitQuestion').textContent = model.exitQuestion;
+    }
+
+    function startProjection() {
+      const model = examples[get('topic').value];
+      projected = {
+        model, parts:prepared.parts, order:[...prepared.marks].sort((a,b) => a-b),
+        exitText:get('exitText').value.trim() || model.exitText
+      };
+      step = 0;
+      named = false;
+      testing = false;
+      get('settings').open = false;
+      drawProjection();
+    }
+
+    get('topic').onchange = loadExample;
+    get('example').onclick = loadExample;
+    get('prepare').onclick = () => {
+      const text = get('sourceText').value;
+      if (!text.trim()) {
+        get('message').textContent = 'Scrie sau lipește întâi fragmentul.';
+        return;
+      }
+      prepared = scan(text);
+      drawPreview();
+      get('message').textContent = 'Apasă pe cuvintele pe care vrei să le marchezi.';
+    };
+    get('project').onclick = () => {
+      if (get('sourceText').value !== prepared.text) {
+        get('message').textContent = 'Fragmentul s-a schimbat. Apasă „Pregătește fragmentul”, apoi marchează cuvintele.';
+        return;
+      }
+      if (!prepared.marks.size) {
+        get('message').textContent = 'Marchează cel puțin un cuvânt înainte de proiecție.';
+        return;
+      }
+      startProjection();
+      get('reveal').focus();
+    };
+    get('reveal').onclick = () => { step++; drawProjection(); };
+    get('previous').onclick = () => {
+      step--;
+      if (step === 0) named = testing = false;
+      drawProjection();
+    };
+    get('name').onclick = () => { named = true; drawProjection(); };
+    get('exit').onclick = () => {
+      testing = true;
+      drawProjection();
+      get('exitBox').scrollIntoView({block:'nearest'});
+    };
+    get('restart').onclick = () => {
+      step = 0;
+      named = false;
+      testing = false;
+      drawProjection();
+      get('reveal').focus();
+    };
+    loadExample();
+    startProjection();
+  </script>
+</body>
+</html>

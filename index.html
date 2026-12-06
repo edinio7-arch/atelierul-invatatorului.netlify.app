@@ -469,8 +469,16 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    const sharing = grade === "II" && subject === "Matematică" && lesson === sharingTitle;
    const perimeter = ["III", "IV"].includes(grade) && subject === "Matematică" && lesson === "Perimetrul";
    const perimeterUrl = "aplicatii/perimetrul-curtii.html?clasa=" + grade;
+   const grammarLessons = {substantivul:"substantiv", adjectivul:"adjectiv", pronumele:"pronume", verbul:"verb"};
+   const grammar = ["III", "IV"].includes(grade) && subject === "Română"
+     ? grammarLessons[normalized(lesson).split(/[^a-z]+/, 1)[0]]
+     : null;
    if (mode === "predare") {
-     if (sharing) {
+     if (grammar) {
+       action(actions, "Ce se colorează? – text pentru descoperire",
+         "aplicatii/descoperim-partile-de-vorbire.html?" +
+         new URLSearchParams({clasa:grade, lectie:grammar}));
+     } else if (sharing) {
        action(actions, "Bomboanele Sofiei – joc de rol și reprezentare", sharingUrl);
      } else if (perimeter) {
        action(actions, "Vulpea și curtea găinilor – desen la tablă", perimeterUrl);
