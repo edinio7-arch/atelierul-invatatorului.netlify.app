@@ -1,0 +1,8 @@
+.level-fireworks{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:100}
+.level-fireworks i{position:absolute;width:6px;height:6px;border-radius:50%;opacity:0;animation:level-spark 880ms ease-out both}
+@keyframes level-spark{
+  0%{opacity:0;transform:translate(0,0) scale(.45)}
+  14%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.65)}
+}
+@media(prefers-reduced-motion:reduce){.level-fireworks{display:none}}
