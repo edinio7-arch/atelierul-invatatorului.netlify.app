@@ -404,11 +404,58 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    return button;
  }
 
+ const classroomModels = [
+   {grades:["CP","I"], subject:"Matematică", title:"Formarea numărului 3",
+     aliases:["Formarea numerelor 0–10"], label:"Doi magneți și încă unul", scenario:"magneți"},
+   {grades:["I"], subject:"Matematică", title:"Adunarea cu trecere peste ordin (0–20)",
+     label:"Facem mai întâi zece", page:"aplicatii/adunare-trecere.html"},
+   {grades:["I"], subject:"Matematică", title:"Scăderea cu trecere peste ordin",
+     label:"57 − 8, cu bețișoare și săgeți", page:"aplicatii/scadere-trecere.html"},
+   {grades:["I"], subject:"Matematică", title:"Aflarea termenului necunoscut",
+     label:"Ce lipsește din balanță?", scenario:"balanță"},
+   {grades:["II"], subject:"Matematică", title:"Introducerea înmulțirii",
+     label:"Ziua Sofiei – trei buchete a câte patru", scenario:"trandafiri"},
+   {grades:["III"], subject:"Matematică", title:"Împărțirea cu rest",
+     label:"Merele lui Eduard – joc de rol și reprezentare", page:"aplicatii/impartirea-cu-rest.html"},
+   {grades:["III"], subject:"Matematică", title:"Rotunjirea numerelor naturale de la 0 la 10 000",
+     aliases:["Rotunjirea numerelor"], label:"Ne-a prins ploaia – povestea și axa", page:"aplicatii/rotunjirea-ploaia.html"},
+   {grades:["III"], subject:"Matematică", title:"Egalizarea a două cantități",
+     label:"Gluma cu banii", scenario:"banii"},
+   {grades:["III","IV"], subject:"Matematică", title:"Cercul",
+     label:"Vaca, țărușul și sfoara", scenario:"cerc"},
+   {grades:["III","IV"], subject:"Română", title:"Substantivul",
+     aliases:["Substantivul. Felul și numărul substantivelor. Dumbrava minunată"],
+     label:"Detectivii substantivului – testul atingerii", scenario:"substantiv"},
+   {grades:["CP","I","II"], subject:"Matematică", title:"Zăpada artificială",
+     label:"Putem face zăpadă în clasă?", scenario:"zăpadă"},
+   {grades:["III","IV"], subject:"Științe", title:"Zăpada artificială",
+     label:"Putem face zăpadă în clasă?", scenario:"zăpadă"},
+   {grades:["CP","I","II"], subject:"Matematică", title:"Podul de hârtie",
+     label:"Podul de hârtie – constructorii", scenario:"pod"},
+   {grades:["III","IV"], subject:"Științe", title:"Podul de hârtie",
+     label:"Podul de hârtie – constructorii", scenario:"pod"}
+ ];
+
+ function modelsForSubject() {
+   return classroomModels.filter(model => model.grades.includes(grade) && model.subject === subject);
+ }
+
+ function lessonNamesForSubject(pool) {
+   const units = (window.ATELIER_CD_PRESS_III?.units || []).filter(
+     unit => grade === "III" && unit.subject === subject
+   );
+   const knownTopics = [...worksheetTopics(), ...modelsForSubject().map(model => model.title)];
+   const titles = units.length ? [...units.flatMap(unit => unit.lessons.map(([title]) => title)), ...knownTopics]
+     : [...knownTopics, ...(gradeSpecificTopics[grade]?.[subject] || examples[subject] || []),
+        ...pool.flatMap(item => item.topics || [])];
+   if (isGraphLesson(graphTitle)) titles.push(graphTitle);
+   return titles;
+ }
+
  function subjectLessons(pool) {
    const units = (window.ATELIER_CD_PRESS_III?.units || []).filter(
      unit => grade === "III" && unit.subject === subject
    );
-   const knownTopics = worksheetTopics();
    if (isGraphLesson(graphTitle)) {
      const featured = create("div", null, "lp-lesson lp-featured-topic");
      featured.append(lessonButton(graphTitle, "Probleme prin reprezentare cu segmente"));
@@ -425,11 +472,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      root.append(grid);
    }
    const unitTitles = new Set(units.flatMap(unit => unit.lessons.map(([title]) => normalized(title))));
-   const extra = units.length ? knownTopics : [
-     ...knownTopics,
-     ...(gradeSpecificTopics[grade]?.[subject] || examples[subject] || []),
-     ...pool.flatMap(item => item.topics || [])
-   ];
+   const extra = lessonNamesForSubject(pool);
    const seen = new Set(unitTitles);
    if (isGraphLesson(graphTitle)) seen.add(normalized(graphTitle));
    const otherLessons = create("div", null, "lp-lesson");
@@ -477,7 +520,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      if (grammar) {
        action(actions, "Ce se colorează? – text pentru descoperire",
          "aplicatii/descoperim-partile-de-vorbire.html?" +
-         new URLSearchParams({clasa:grade, lectie:grammar}));
+         new URLSearchParams({clasa:grade, lectie:grammar, inapoi:lesson}));
      } else if (sharing) {
        action(actions, "Bomboanele Sofiei – joc de rol și reprezentare", sharingUrl);
      } else if (perimeter) {
@@ -487,6 +530,14 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        action(actions, "Construiesc segmentele la tablă", boardUrl);
      } else if (subject === "Matematică" && /probleme|rezolv|sumă și diferență/i.test(lesson)) {
        action(actions, "Atelierul problemelor", "aplicatii/atelierul-problemelor.html");
+     }
+   }
+   if (mode === "predare") {
+     for (const model of modelsForSubject()) {
+       if (![model.title, ...(model.aliases || [])].some(title => normalized(title) === normalized(lesson))) continue;
+       const href = model.page || "scenarii-de-predare.html?" +
+         new URLSearchParams({scenariu:model.scenario, clasa:grade, materie:subject, lectie:lesson});
+       action(actions, model.label, href);
      }
    }
    if (mode === "jocuri") {
@@ -584,6 +635,10 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  if (subject && route.get("lectie") === "metoda-grafica" && isGraphLesson(graphTitle)) lesson = graphTitle;
  if (grade === "II" && subject === "Matematică" && route.get("lectie") === "impartirea-prin-distribuire") lesson = sharingTitle;
  if (["III", "IV"].includes(grade) && subject === "Matematică" && route.get("lectie") === "perimetrul") lesson = "Perimetrul";
+ if (subject && !lesson && route.has("lectie")) {
+   const pool = resources().filter(item => gradeMatch(item) && subjectMatch(item));
+   lesson = lessonNamesForSubject(pool).find(title => title === route.get("lectie")) || null;
+ }
  draw();
 })();
 </script><script id="math-games-collection-v1">(function(){const items=[["Calcul","Întreceri de calcul","https://game.afifedu.com/","De verificat modul de echipe"],["Calcul","Arqon – joc matematic","https://edugames.uz/game/arqon/","Joc de explorat"],["Calcul","Galerie de adunări","https://www.digipuzzle.net/minigames/shootinggallery/shootinggallery_additions.htm?language=english&linkback=../../education/index.htm","Adunări"],["Calcul","Rotunjirea numerelor","https://www.topmarks.co.uk/maths-games/rocket-rounding","Rotunjiri"],["Numerație","Dragonul numerelor","https://www.topmarks.co.uk/ordering-and-sequencing/chinese-dragon-ordering","Ordonare"],["Numerație","Labirintul numărării","https://www.digipuzzle.net/minigames/mathmaze/mathmaze_count.htm?language=english&linkback=../../education/math-count/index.htm","Numărare"],["Numerație","Numere până la 1 000 000","https://wordwall.net/resource/22384647/numerele-naturale-0-1000000","Numerație"],["Fracții","Cercuri fracționare","https://polypad.amplify.com/p#fraction-circles","Manipulative"],["Fracții","Firepit Fractions","https://ictgames.com/mobilePage/firepitFractions/index.html","Fracții"],["Măsurare","Măsurarea în centimetri","https://www.topmarks.co.uk/maths-games/measuring-in-cm","Lungimi"],["Măsurare","Ceasul interactiv","https://ictgames.com/mobilePage/clock/index.html","Timp"],["Măsurare","Capacitatea vaselor","https://ictgames.com/mobilePage/capacity/index.html","Capacitate"],["Geometrie","Corpuri geometrice 3D","https://polypad.amplify.com/p#solids","Corpuri geometrice"],["Geometrie","Oglindirea figurilor","https://toytheater.com/mirror/","Simetrie"],["Geometrie","Construcții din cuburi","https://www.digipuzzle.net/minigames/build/build_patterns.htm?language=english&linkback=../../education/index.htm","Construcții"]];const filters=document.getElementById("mathGameFilters"),cards=document.getElementById("mathGameCards");if(!filters||!cards)return;let active="Toate";const types=["Toate",...new Set(items.map(x=>x[0]))];function draw(){filters.replaceChildren();cards.replaceChildren();types.forEach(type=>{const b=document.createElement("button");b.className="pill"+(active===type?" active":"");b.textContent=type;b.onclick=()=>{active=type;draw()};filters.append(b)});items.filter(x=>active==="Toate"||x[0]===active).forEach(([kind,name,url,detail])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.className="tile";a.style.minHeight="116px";const title=document.createElement("b");title.textContent=name;const note=document.createElement("small");note.textContent=kind+" · "+detail+" · Deschide ↗";a.append(title,note);cards.append(a)})}draw()})();</script><script id="organ-navigation-v2">

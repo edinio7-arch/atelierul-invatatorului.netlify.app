@@ -137,7 +137,12 @@
     const params = new URLSearchParams(location.search);
     const grade = params.get('clasa') === 'IV' ? 'IV' : 'III';
     const initial = params.get('lectie');
-    get('lessonLink').href = '../?' + new URLSearchParams({clasa:grade,materie:'Română'}) + '#learningPath';
+    const returnRoute = new URLSearchParams({clasa:grade,materie:'Română'});
+    if (params.get('inapoi')) {
+      returnRoute.set('lectie', params.get('inapoi'));
+      get('lessonLink').textContent = 'Înapoi la lecție';
+    }
+    get('lessonLink').href = '../?' + returnRoute + '#learningPath';
     get('topic').value = Object.hasOwn(examples, initial) ? initial : 'adjectiv';
 
     const tokenPattern = /([\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*)/gu;
