@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dictări · Literă, silabă, cuvânt, propoziție</title>
+  <link rel="stylesheet" href="../vendor/fonts.css">
+  <link rel="stylesheet" href="dictari.css">
+  <script src="dictari.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head>
+<body>
+<main class="app">
+  <a class="back" href="../index.html#jocuri">Înapoi la Alte materii</a>
+  <header>
+    <p class="eyebrow">CLASA I · COMUNICARE ÎN LIMBA ROMÂNĂ</p>
+    <h1>Ascultăm și scriem</h1>
+    <p class="lead">Profesorul dictează. Scriem în caiet.</p>
+    <p class="small">Literă · Silabă · Cuvânt · Propoziție</p>
+  </header>
+
+  <section id="teacher-config" class="card" aria-labelledby="config-title">
+    <h2 id="config-title">Pregătirea profesorului</h2>
+    <p>Alege treapta și exemplele potrivite clasei. Folosește lista ta pe hârtie sau noteaz-o înainte de a începe: modelul va fi ascuns în timpul scrierii.</p>
+    <div id="stage-selector" class="stages" role="group" aria-label="Treapta dictării">
+      <button type="button" data-stage="letter" aria-pressed="true">1. Literă</button>
+      <button type="button" data-stage="syllable" aria-pressed="false">2. Silabă</button>
+      <button type="button" data-stage="word" aria-pressed="false">3. Cuvânt</button>
+      <button type="button" data-stage="sentence" aria-pressed="false">4. Propoziție</button>
+    </div>
+    <label for="known-letters">Litere cunoscute</label>
+    <input id="known-letters" type="text" value="AMRETIU" maxlength="100" spellcheck="false" autocomplete="off" aria-describedby="known-note">
+    <p id="known-note" class="small">Exemplele care conțin alte litere sunt lăsate deoparte. Majusculele și minusculele corespund aceleiași litere; a, ă și â rămân litere distincte.</p>
+    <label for="teacher-list">Lista pentru dictare: câte un exemplu pe linie</label>
+    <textarea id="teacher-list" rows="7" maxlength="9000" spellcheck="false" aria-describedby="list-note"></textarea>
+    <p id="list-note" class="small">Cel mult 50 de exemple, fiecare de maximum 160 de caractere. Poți modifica toate listele.</p>
+    <div id="list-status" class="list-status" role="status" aria-live="polite"></div>
+    <details id="excluded-details" class="excluded" hidden><summary>Exemple lăsate deoparte</summary><ul id="excluded-list"></ul></details>
+    <div class="actions">
+      <button type="button" id="start-dictation">Începem dictarea</button>
+      <button type="button" id="restore-examples" class="secondary">Exemplele inițiale pentru această treaptă</button>
+    </div>
+    <div class="storage-tools">
+      <button type="button" id="save-lists" class="text-button">Păstrează listele pe acest dispozitiv</button>
+      <button type="button" id="clear-saved" class="text-button">Șterge listele salvate</button>
+      <p class="small">Salvarea este opțională și rămâne numai în acest browser.</p>
+      <p id="storage-feedback" class="feedback" role="status"></p>
+    </div>
+    <details id="teacher-guide" class="teacher-guide">
+      <summary>Întrebări care îl ajută pe copil să gândească</summary>
+      <ul>
+        <li><strong>Literă:</strong> „Ce sunet auzi? Ce literă îl notează?”</li>
+        <li><strong>Silabă:</strong> „Ce sunete auzi? În ce ordine?”</li>
+        <li><strong>Cuvânt:</strong> „Unde începe și unde se termină cuvântul?”</li>
+        <li><strong>Propoziție:</strong> „Cum scriem începutul propoziției? Unde lăsăm spațiu? Ce semn punem la sfârșit?”</li>
+      </ul>
+      <p>Dictează, lasă timp pentru scriere, apoi invită copilul să compare cu modelul și să explice o corectură. Întrebarea de ajutor se oferă la cerere, în această activitate de învățare.</p>
+      <p class="small">Aplicația nu citește scrisul din caiet și nu acordă punctaj. Exemplele de cuvinte și propoziții pornesc de la activitatea de citire existentă „Toboganul silabelor”.</p>
+    </details>
+  </section>
+
+  <section id="dictation-work" class="card work" aria-labelledby="work-title" hidden>
+    <div class="section-top"><p id="work-stage" class="tag"></p><p id="work-progress" class="tag"></p></div>
+    <h2 id="work-title" tabindex="-1">Ascultă și scrie.</h2>
+    <p id="work-instruction">Ascultă ce dictează profesorul și scrie în caiet. Ai timp să te gândești.</p>
+    <div id="model-panel" class="model-panel" hidden>
+      <h3>Model pentru verificare</h3>
+      <p id="model-text" class="model-text"></p>
+      <p>Compară cu ce ai scris. Ce este la fel? Ce ai vrea să corectezi și de ce?</p>
+    </div>
+    <div class="actions work-actions">
+      <button type="button" id="written">Am scris</button>
+      <button type="button" id="reveal-model" hidden>Arată modelul pentru verificare</button>
+      <button type="button" id="next-item" hidden>Următorul exemplu</button>
+    </div>
+    <button type="button" id="ask-help" class="text-button" aria-expanded="false">O întrebare de ajutor</button>
+    <p id="help-text" class="help" hidden></p>
+    <p class="small">Activitate de învățare · Ajutor la cerere</p>
+    <button type="button" id="back-to-config" class="secondary">Înapoi la pregătire</button>
+  </section>
+
+  <section id="dictation-end" class="card" aria-labelledby="end-title" hidden>
+    <h2 id="end-title" tabindex="-1">Am ajuns la capătul listei</h2>
+    <p>Privește ce ai scris în caiet. Alege un exemplu și povestește ce ai observat când l-ai comparat cu modelul.</p>
+    <p>Profesorul te poate ajuta să verifici scrierea și să alegi ce mai exersezi.</p>
+    <button type="button" id="prepare-again">Pregătim o altă dictare</button>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="realistic-images.css">
+<script src="realistic-images.js"></script>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head><body>
+<title>Detectivii Substantivului</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* Layout: o singură coloană lată (max 980px), cinci probe în file; cele trei genuri au culori proprii, folosite peste tot la fel. */
+:root{
+  --bg:#f6f1ff;
+  --bg2:#fff1d6;
+  --panel:#ffffff;
+  --ink:#32263d;
+  --muted:#6d5f7a;
+  --line:#e2d3ee;
+  --primary:#6b2fb8;
+  --primary-ink:#ffffff;
+  --primary-edge:#4a1f84;
+  --soft:#f1e6fb;
+  --cream:#fff7e3;
+  --cream-line:#e8c97a;
+  --good:#1f8a7b;
+  --good-bg:#d3f3ea;
+  --bad:#cf2f3f;
+  --bad-bg:#fcdcdf;
+  --m:#2d6fdb;  --m-bg:#dce9ff;
+  --f:#d6407a;  --f-bg:#ffdcea;
+  --n:#2f8f5b;  --n-bg:#d8f2e2;
+  --k1:#d9480f; --k1-bg:#ffe8d9; --k2:#1971c2; --k2-bg:#dbeafe; --k3:#0c8599; --k3-bg:#d5f5f6;
+  --k4:#c2255c; --k4-bg:#ffdeeb; --k5:#5f3dc4; --k5-bg:#e5dbff; --k6:#2b8a3e; --k6-bg:#d3f9d8;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1528; --bg2:#2a2036; --panel:#2a2038; --ink:#f2ebfa; --muted:#bcaed0; --line:#46385a;
+    --primary:#a77be6; --primary-ink:#1d1528; --primary-edge:#7d52c2; --soft:#3a2c52;
+    --cream:#352c3f; --cream-line:#7d6a3e;
+    --good:#58d1bd; --good-bg:#17463f; --bad:#ff8b95; --bad-bg:#52262c;
+    --m:#7ba8ff; --m-bg:#1f3359; --f:#ff8fb8; --f-bg:#55263d; --n:#7fd9a2; --n-bg:#1d4630;
+    --k1:#ffa94d; --k1-bg:#4a2a14; --k2:#74c0fc; --k2-bg:#1c3350; --k3:#66d9e8; --k3-bg:#123e42; --k4:#faa2c1; --k4-bg:#4f1f33; --k5:#b197fc; --k5-bg:#2f2556; --k6:#8ce99a; --k6-bg:#1b4024;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1528; --bg2:#2a2036; --panel:#2a2038; --ink:#f2ebfa; --muted:#bcaed0; --line:#46385a;
+  --primary:#a77be6; --primary-ink:#1d1528; --primary-edge:#7d52c2; --soft:#3a2c52;
+  --cream:#352c3f; --cream-line:#7d6a3e;
+  --good:#58d1bd; --good-bg:#17463f; --bad:#ff8b95; --bad-bg:#52262c;
+  --m:#7ba8ff; --m-bg:#1f3359; --f:#ff8fb8; --f-bg:#55263d; --n:#7fd9a2; --n-bg:#1d4630;
+  --k1:#ffa94d; --k1-bg:#4a2a14; --k2:#74c0fc; --k2-bg:#1c3350; --k3:#66d9e8; --k3-bg:#123e42; --k4:#faa2c1; --k4-bg:#4f1f33; --k5:#b197fc; --k5-bg:#2f2556; --k6:#8ce99a; --k6-bg:#1b4024;
+    color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:linear-gradient(135deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  padding-inline:16px;
+  padding-block:20px 40px;
+  min-height:100vh;
+}
+.wrap{max-width:980px;margin:0 auto}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2rem,6vw,3.1rem);
+  line-height:1.05;
+  text-align:center;
+  margin:6px 0 6px;
+  color:var(--primary);
+  text-wrap:balance;
+}
+.subtitle{text-align:center;margin:0 0 14px;color:var(--muted);font-weight:700;text-wrap:balance}
+.hint-line{
+  max-width:640px;margin:0 auto 14px;text-align:center;
+  background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700;
+}
+.hint-line b.m{color:var(--m)} .hint-line b.f{color:var(--f)} .hint-line b.n{color:var(--n)}
+.score-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.nav button{
+  font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--primary);
+  border-radius:12px;padding:9px 14px;cursor:pointer;
+}
+.nav button.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-edge)}
+.nav button.done::after{content:" ✓"}
+button:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.stage{display:none;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px}
+.stage.active{display:block}
+.stage h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,4vw,1.9rem);text-align:center;margin:0 0 10px;color:var(--primary);text-wrap:balance}
+.instructions{text-align:center;margin:0 auto 18px;max-width:640px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px 14px}
+.sentence-box{background:var(--cream);border:2px solid var(--cream-line);border-radius:16px;padding:16px;line-height:2;font-size:1.3rem;margin-bottom:16px}
+.word{display:inline-block;padding:3px 8px;border-radius:9px;margin:2px;cursor:pointer;user-select:none;border:2px solid transparent}
+.word:hover{background:var(--soft)}
+.word.selected{background:var(--soft);border-color:var(--primary)}
+.word.correct{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.word.incorrect{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.card{
+  font:inherit;font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ink);
+  min-width:120px;padding:14px 16px;text-align:center;border-radius:14px;background:var(--cream);border:3px solid var(--cream-line);cursor:pointer;
+}
+.card:hover{transform:translateY(-2px)}
+.card.selected{background:var(--soft);border-color:var(--primary)}
+.card.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default}
+.card.incorrect{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);cursor:default}
+.row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.action{
+  font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;
+  background:var(--primary);color:var(--primary-ink);box-shadow:0 4px 0 var(--primary-edge);
+}
+.action:active{transform:translateY(2px);box-shadow:0 2px 0 var(--primary-edge)}
+.action.secondary{background:var(--panel);color:var(--primary);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.action.m{background:var(--m);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--m) 60%,#000)}
+.action.f{background:var(--f);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--f) 60%,#000)}
+.action.n{background:var(--n);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--n) 60%,#000)}
+:root[data-theme="dark"] .action.m,:root[data-theme="dark"] .action.f,:root[data-theme="dark"] .action.n{color:#1d1528}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .action.m,:root:not([data-theme="light"]) .action.f,:root:not([data-theme="light"]) .action.n{color:#1d1528}}
+.feedback{min-height:44px;text-align:center;font-weight:800;font-size:1.08rem;margin-top:8px;text-wrap:balance}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;color:var(--ink)}
+.tag.m{background:var(--m-bg)} .tag.f{background:var(--f-bg)} .tag.n{background:var(--n-bg)}
+.pool{min-height:70px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.chip{
+  font:inherit;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--primary);
+  background:var(--panel);border:2px solid var(--primary);border-radius:12px;padding:8px 14px;cursor:grab;
+}
+.chip.selected{background:var(--soft);box-shadow:0 0 0 3px var(--primary)}
+.chip.ok{border-color:var(--good);color:var(--good);background:var(--good-bg)}
+.chip.no{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.zone{min-height:150px;padding:12px;border-radius:16px;border:3px dashed var(--line);background:var(--panel);text-align:center;cursor:pointer}
+.zone h3{margin:2px 0 8px;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.zone.m{border-color:var(--m)} .zone.m h3{color:var(--m)}
+.zone.f{border-color:var(--f)} .zone.f h3{color:var(--f)}
+.zone.n{border-color:var(--n)} .zone.n h3{color:var(--n)}
+.zone.over{background:var(--soft)}
+.zone .drop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.zone small{display:block;color:var(--muted);font-weight:700;margin-bottom:8px}
+.kzones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kzone{min-height:130px;padding:10px;border-radius:16px;border:3px dashed var(--line);background:var(--panel);text-align:center;cursor:pointer}
+.kzone h3{margin:2px 0 2px;font-family:var(--display);font-weight:600;font-size:1.08rem}
+.kzone small{display:block;color:var(--muted);font-weight:700;margin-bottom:8px;font-size:.88rem}
+.kzone .drop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kzone.over{background:var(--soft)}
+.k1{border-color:var(--k1)}.k1 h3{color:var(--k1)} .k2{border-color:var(--k2)}.k2 h3{color:var(--k2)} .k3{border-color:var(--k3)}.k3 h3{color:var(--k3)}
+.k4{border-color:var(--k4)}.k4 h3{color:var(--k4)} .k5{border-color:var(--k5)}.k5 h3{color:var(--k5)} .k6{border-color:var(--k6)}.k6 h3{color:var(--k6)}
+.cat-strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 14px;max-width:760px}
+.cat{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:.95rem;color:var(--ink)}
+.cat.k1{background:var(--k1-bg)}.cat.k2{background:var(--k2-bg)}.cat.k3{background:var(--k3-bg)}.cat.k4{background:var(--k4-bg)}.cat.k5{background:var(--k5-bg)}.cat.k6{background:var(--k6-bg)}
+.series{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,4.5vw,1.8rem);text-align:center;margin:10px 0;line-height:1.5}
+.series .lbl{display:block;font-size:.8em;margin-bottom:4px}
+.series .blank{min-width:5ch}
+.text-src{font-style:italic;color:var(--muted);font-size:.95rem;text-align:right;margin:-8px 0 12px}
+td.k1{background:var(--k1-bg)} td.k2{background:var(--k2-bg)} td.k3{background:var(--k3-bg)} td.k4{background:var(--k4-bg)} td.k5{background:var(--k5-bg)} td.k6{background:var(--k6-bg)}
+.bigword{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,6vw,2.5rem);text-align:center;color:var(--primary);margin:14px 0}
+.blank{display:inline-block;min-width:3.2ch;border-bottom:4px solid var(--primary);margin-right:.35em}
+.challenge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--cream);border:2px solid var(--cream-line);border-radius:14px;padding:14px;min-width:0}
+.panel h3{margin:0 0 8px;font-family:var(--display);font-weight:600;color:var(--primary);font-size:1.1rem}
+select{width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.memento{max-width:640px;margin:18px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.memento summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:2px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--soft)}
+td.m{background:var(--m-bg)} td.f{background:var(--f-bg)} td.n{background:var(--n-bg)}
+.note{color:var(--muted);font-weight:700;margin:10px 0 0;font-size:.95rem}
+.final-card{text-align:center;margin-top:16px;font-family:var(--display);font-size:1.5rem;color:var(--good);font-weight:600}
+@media(max-width:700px){
+  body{font-size:16px}
+  .stage{padding:16px}
+  .zones{grid-template-columns:1fr}
+  .kzones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .challenge{grid-template-columns:1fr}
+  .sentence-box{font-size:1.12rem}
+  .card{min-width:100px}
+}
+@media(max-width:420px){.kzones{grid-template-columns:1fr}}
+.cheer{max-width:680px;margin:0 auto 14px;text-align:center;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--primary);text-wrap:balance;min-height:1.6em}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+.feedback.good{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+button.pill{font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.encourage{display:none;align-items:center;gap:12px;background:#fff4e7;border:1px solid #edcba4;border-radius:14px;padding:12px 14px;margin:12px auto 0;max-width:660px;color:#694321;line-height:1.4}
+.encourage.visible{display:flex;animation:enc-pop .38s ease-out}
+.encourage .face{font-size:38px;flex:none;animation:face-wobble .65s ease-in-out 2}
+.encourage strong{display:block;font-size:16px;margin-bottom:2px}
+.encourage span.words{font-size:14px}
+:root[data-theme="dark"] .encourage{background:#3a2c1c;border-color:#7d6a3e;color:#f2dcc0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .encourage{background:#3a2c1c;border-color:#7d6a3e;color:#f2dcc0}}
+.sad-sticker{position:fixed;z-index:20;pointer-events:none;user-select:none;font-size:clamp(26px,4vw,42px);animation:sad-drift 1.9s ease-out forwards;filter:drop-shadow(0 3px 5px #0002)}
+@keyframes sad-drift{0%{opacity:0;transform:translateY(-12px) scale(.65) rotate(-8deg)}20%{opacity:1;transform:translateY(5px) scale(1.12) rotate(7deg)}65%{opacity:.9}100%{opacity:0;transform:translateY(95px) scale(.8) rotate(-10deg)}}
+@keyframes enc-pop{from{opacity:.3;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes face-wobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion: reduce){.card:hover{transform:none}.action:active{transform:none}.confetti{display:none}.feedback.good{animation:none}.encourage.visible,.encourage .face{animation:none}.sad-sticker{display:none}}
+</style>
+
+<div class="wrap">
+  <h1>🔍 Detectivii Substantivului</h1>
+  <p class="subtitle">🕵️ Misiune: găsește substantivele, descoperă ce denumesc și află felul, numărul și genul lor.</p>
+  <div class="cat-strip" aria-label="Ce denumește substantivul"><span class="cat k1">ființe</span><span class="cat k2">lucruri</span><span class="cat k3">fenomene ale naturii</span><span class="cat k4">stări sufletești</span><span class="cat k5">însușiri</span><span class="cat k6">acțiuni</span></div>
+  <p class="hint-line">Testul detectivului: <b class="m">un băiat – doi băieți</b> · <b class="f">o fată – două fete</b> · <b class="n">un scaun – două scaune</b></p>
+
+  <div class="score-bar">
+    <div class="pill">⭐ Puncte: <span id="score">0</span></div>
+    <div class="pill">🧩 Probe rezolvate: <span id="doneCount">0</span>/9</div>
+    <button type="button" class="pill" id="snd" title="Sunet">🔊 Sunet</button>
+  </div>
+
+  <p class="cheer" id="cheer" role="status"></p>
+
+  <div class="nav" id="nav">
+    <button class="active" data-s="0">🔎 1. Găsește</button>
+    <button data-s="7">🗂️ 2. Ce denumește?</button>
+    <button data-s="8">✏️ 3. Completează șirul</button>
+    <button data-s="1">🏷️ 4. Felul</button>
+    <button data-s="2">🔢 5. Numărul</button>
+    <button data-s="3">👫 6. Genul</button>
+    <button data-s="4">🧺 7. Coșurile</button>
+    <button data-s="5">🗣️ 8. Un, o, doi, două</button>
+    <button data-s="6">🏆 9. Misiunea finală</button>
+  </div>
+
+  <!-- PROBA 1 -->
+  <section class="stage active" id="stage0">
+    <h2>🔎 Proba 1: Vânează substantivele</h2>
+    <p class="instructions">Atinge toate cuvintele care sunt substantive. Ele denumesc <b>ființe, lucruri, fenomene ale naturii</b>, dar și <b>stări sufletești, însușiri și acțiuni</b>. Apoi apasă „Verifică”.</p>
+    <div class="sentence-box" id="nounSentence"></div>
+    <p class="text-src" id="nounSrc"></p>
+    <div class="row">
+      <button class="action" id="btnCheckNouns">✅ Verifică</button>
+      <button class="action secondary" id="btnNewNoun">🔄 Alt text</button>
+    </div>
+    <div class="feedback" id="nounFeedback" role="status"></div>
+  </section>
+
+  <!-- PROBA 2 (nouă): Ce denumește? -->
+  <section class="stage" id="stage7">
+    <h2>🗂️ Proba 2: Ce denumește substantivul?</h2>
+    <p class="instructions">Pune fiecare substantiv în coșul potrivit. Pe telefon sau tabletă: atinge cuvântul, apoi atinge coșul. Atinge un cuvânt din coș ca să-l scoți.</p>
+    <div class="pool" id="kpool"></div>
+    <div class="kzones">
+      <div class="kzone k1" data-k="fiinte"><h3>Ființe</h3><small>Cine? oameni, animale</small><div class="drop"></div></div>
+      <div class="kzone k2" data-k="lucruri"><h3>Lucruri</h3><small>Ce? obiecte</small><div class="drop"></div></div>
+      <div class="kzone k3" data-k="fenomene"><h3>Fenomene ale naturii</h3><small>Ce se întâmplă în natură?</small><div class="drop"></div></div>
+      <div class="kzone k4" data-k="stari"><h3>Stări sufletești</h3><small>Ce simt? sentimente, trăiri</small><div class="drop"></div></div>
+      <div class="kzone k5" data-k="insusiri"><h3>Însușiri</h3><small>Cum este cineva sau ceva?</small><div class="drop"></div></div>
+      <div class="kzone k6" data-k="actiuni"><h3>Acțiuni</h3><small>Ce face cineva?</small><div class="drop"></div></div>
+    </div>
+    <div class="row">
+      <button class="action" id="btnCheckKind">✅ Verifică</button>
+      <button class="action secondary" id="btnNewKind">🔄 Cuvinte noi</button>
+    </div>
+    <div class="feedback" id="kindFeedback" role="status"></div>
+  </section>
+
+  <!-- PROBA 3 (nouă): Completează șirul -->
+  <section class="stage" id="stage8">
+    <h2>✏️ Proba 3: Completează șirul cu un substantiv</h2>
+    <p class="instructions">Alege cuvântul care se potrivește în șir. Ai grijă: cuvântul trebuie să fie <b>substantiv</b>. „Frumusețea” este substantiv, dar „frumos” nu este!</p>
+    <div class="series" id="seriesBox"></div>
+    <div class="cards" id="seriesOptions"></div>
+    <div class="feedback" id="seriesFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewSeries">🔄 Alt șir</button></div>
+  </section>
+
+  <!-- PROBA 2 -->
+  <section class="stage" id="stage1">
+    <h2>🏷️ Proba 4: Propriu sau comun?</h2>
+    <p class="instructions">Alege un cuvânt, apoi spune dacă este <b>substantiv propriu</b> (un nume anume, cu literă mare) sau <b>substantiv comun</b> (numește ființe sau lucruri de același fel).</p>
+    <div class="cards" id="typeCards"></div>
+    <div class="row">
+      <button class="action" data-t="propriu">Propriu</button>
+      <button class="action" data-t="comun">Comun</button>
+    </div>
+    <div class="feedback" id="typeFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewType">🔄 Cuvinte noi</button></div>
+  </section>
+
+  <!-- PROBA 3 -->
+  <section class="stage" id="stage2">
+    <h2>🔢 Proba 5: Singular sau plural?</h2>
+    <p class="instructions" id="numInstr"></p>
+    <div class="bigword" id="numWord"></div>
+    <div class="cards" id="numOptions"></div>
+    <div class="feedback" id="numFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewNum">🔄 Altă provocare</button></div>
+  </section>
+
+  <!-- PROBA 4 -->
+  <section class="stage" id="stage3">
+    <h2>👫 Proba 6: Ce gen are?</h2>
+    <p class="instructions">Alege un cuvânt, apoi spune dacă este <b>masculin</b>, <b>feminin</b> sau <b>neutru</b>. Ajută-te de testul cu „un / o” și „doi / două”.</p>
+    <div class="cards" id="genderCards"></div>
+    <div class="row">
+      <button class="action m" data-g="m">Masculin</button>
+      <button class="action f" data-g="f">Feminin</button>
+      <button class="action n" data-g="n">Neutru</button>
+    </div>
+    <div class="feedback" id="genderFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewGender">🔄 Cuvinte noi</button></div>
+  </section>
+
+  <!-- PROBA 5 -->
+  <section class="stage" id="stage4">
+    <h2>🧺 Proba 7: Pune-le în coșul potrivit</h2>
+    <p class="instructions">Trage fiecare cuvânt în coșul lui. Pe telefon sau tabletă: atinge cuvântul, apoi atinge coșul. Atinge un cuvânt din coș ca să-l scoți.</p>
+    <div class="pool" id="pool"></div>
+    <div class="zones">
+      <div class="zone m" data-g="m"><h3>Masculin</h3><small>un … / doi …</small><div class="drop"></div></div>
+      <div class="zone f" data-g="f"><h3>Feminin</h3><small>o … / două …</small><div class="drop"></div></div>
+      <div class="zone n" data-g="n"><h3>Neutru</h3><small>un … / două …</small><div class="drop"></div></div>
+    </div>
+    <div class="row">
+      <button class="action" id="btnCheckSort">✅ Verifică</button>
+      <button class="action secondary" id="btnNewSort">🔄 Cuvinte noi</button>
+    </div>
+    <div class="feedback" id="sortFeedback" role="status"></div>
+  </section>
+
+  <!-- PROBA 6 -->
+  <section class="stage" id="stage5">
+    <h2>🗣️ Proba 8: Un, o, doi sau două?</h2>
+    <p class="instructions">Completează cu cuvântul potrivit. Așa își dă detectivul seama de gen.</p>
+    <div class="bigword" id="fillWord"></div>
+    <div class="cards" id="fillOptions"></div>
+    <div class="feedback" id="fillFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewFill">🔄 Altă provocare</button></div>
+  </section>
+
+  <!-- PROBA 7 -->
+  <section class="stage" id="stage6">
+    <h2>🏆 Misiunea finală</h2>
+    <p class="instructions">Pentru cuvântul afișat, alege <b>felul</b>, <b>numărul</b> și <b>genul</b>. Ai grijă la litera inițială!</p>
+    <div class="bigword" id="finalWord"></div>
+    <div class="challenge">
+      <div class="panel">
+        <h3>Felul</h3>
+        <label for="finalType" class="note">Alege:</label>
+        <select id="finalType">
+          <option value="">— selectează —</option>
+          <option value="propriu">Substantiv propriu</option>
+          <option value="comun">Substantiv comun</option>
+        </select>
+      </div>
+      <div class="panel">
+        <h3>Genul</h3>
+        <label for="finalGender" class="note">Alege:</label>
+        <select id="finalGender">
+          <option value="">— selectează —</option>
+          <option value="m">Masculin</option>
+          <option value="f">Feminin</option>
+          <option value="n">Neutru</option>
+        </select>
+      </div>
+      <div class="panel">
+        <h3>Numărul</h3>
+        <label for="finalNumber" class="note">Alege:</label>
+        <select id="finalNumber">
+          <option value="">— selectează —</option>
+          <option value="sg">Singular</option>
+          <option value="pl">Plural</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <button class="action" id="btnCheckFinal">✅ Verifică misiunea</button>
+      <button class="action secondary" id="btnNewFinal">🔄 Alt cuvânt</button>
+    </div>
+    <div class="feedback" id="finalFeedback" role="status"></div>
+    <div class="final-card" id="allDone" hidden>🏆 Diploma de Detectiv al Substantivului!<br>Toate cele 9 probe sunt rezolvate. Ești un detectiv adevărat! 🎉🕵️</div>
+  </section>
+
+  <details class="memento">
+    <summary>Memento: tot ce știu despre substantiv (Rețin!)</summary>
+    <p class="note" style="margin-top:10px"><b>Substantivul</b> este partea de vorbire care denumește ființe, lucruri, fenomene ale naturii, stări sufletești, însușiri și acțiuni.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Ce denumește</th><th>Exemple</th></tr>
+        <tr><td class="k1">ființe</td><td class="k1">bunic, motan, copil, albină</td></tr>
+        <tr><td class="k2">lucruri</td><td class="k2">furculiță, bilet, caiet, masă</td></tr>
+        <tr><td class="k3">fenomene ale naturii</td><td class="k3">ploaie, ninsoare, vânt, curcubeu</td></tr>
+        <tr><td class="k4">stări sufletești (sentimente, trăiri)</td><td class="k4">bucurie, dragoste, recunoștință, dor</td></tr>
+        <tr><td class="k5">însușiri</td><td class="k5">bunătate, frumusețe, curățenie, curaj</td></tr>
+        <tr><td class="k6">acțiuni</td><td class="k6">zbor, alergare, mieunat, plimbare</td></tr>
+      </table>
+    </div>
+    <p class="note">Atenție: <b>bucuros, frumos, a zbura</b> nu sunt substantive. Substantivele sunt <b>bucuria, frumusețea, zborul</b>.</p>
+    <p class="note"> <b>Felul:</b> propriu (Ana, Dunărea; literă mare) sau comun (fată, râu; literă mică). <b>Numărul:</b> singular (unul) sau plural (mai mulți). <b>Genul:</b> cu testul de mai jos.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Gen</th><th>Singular</th><th>Plural</th></tr>
+        <tr><td class="m">Masculin</td><td class="m">un băiat</td><td class="m">doi băieți</td></tr>
+        <tr><td class="f">Feminin</td><td class="f">o fată</td><td class="f">două fete</td></tr>
+        <tr><td class="n">Neutru</td><td class="n">un scaun</td><td class="n">două scaune</td></tr>
+      </table>
+    </div>
+    <p class="note">Neutrul se poartă ca masculinul la singular („un scaun”) și ca femininul la plural („două scaune”).</p>
+  </details>
+</div>
+
+<script>
+const WORDS = [
+  // masculin
+  ['băiat','băieți','m'],['elev','elevi','m'],['cățel','căței','m'],['copil','copii','m'],['prieten','prieteni','m'],['urs','urși','m'],
+  ['ursuleț','ursuleți','m'],['bunic','bunici','m'],['frate','frați','m'],['pește','pești','m'],['cal','cai','m'],['copac','copaci','m'],
+  ['nor','nori','m'],['mesteacăn','mesteceni','m'],['bătrânel','bătrânei','m'],['om','oameni','m'],['leu','lei','m'],['arici','arici','m'],['ochi','ochi','m'],['pui','pui','m'],
+  // feminin
+  ['fată','fete','f'],['pernă','perne','f'],['floare','flori','f'],['masă','mese','f'],['carte','cărți','f'],['copilă','copile','f'],
+  ['bătrânică','bătrânici','f'],['palmă','palme','f'],['casă','case','f'],['pădure','păduri','f'],['lumină','lumini','f'],['saltea','saltele','f'],
+  ['mână','mâini','f'],['pasăre','păsări','f'],['vulpe','vulpi','f'],['ușă','uși','f'],['stea','stele','f'],['ciupercă','ciuperci','f'],['albină','albine','f'],['pisică','pisici','f'],
+  // neutru
+  ['scaun','scaune','n'],['pat','paturi','n'],['pătuț','pătuțe','n'],['șirag','șiraguri','n'],['caiet','caiete','n'],['creion','creioane','n'],
+  ['ghiozdan','ghiozdane','n'],['tren','trenuri','n'],['drum','drumuri','n'],['ceas','ceasuri','n'],['tablou','tablouri','n'],['lac','lacuri','n'],
+  ['picior','picioare','n'],['deget','degete','n'],['cuvânt','cuvinte','n'],['covor','covoare','n'],['cadou','cadouri','n'],['balon','baloane','n'],
+  ['dulap','dulapuri','n'],['pix','pixuri','n'],['pahar','pahare','n'],['oraș','orașe','n'],['sat','sate','n'],['râu','râuri','n'],['cuțit','cuțite','n'],['birou','birouri','n']
+].map(([sg,pl,g])=>({sg,pl,g}));
+
+const PROPER = [
+  {w:'Ana',g:'f',n:'sg'},{w:'Mihai',g:'m',n:'sg'},{w:'Maria',g:'f',n:'sg'},{w:'Andrei',g:'m',n:'sg'},{w:'Sofia',g:'f',n:'sg'},
+  {w:'David',g:'m',n:'sg'},{w:'Dunărea',g:'f',n:'sg'},{w:'Carpații',g:'m',n:'pl'},{w:'Vâlcea',g:'f',n:'sg'},{w:'Olt',g:'m',n:'sg'},{w:'Milcoiu',g:'n',n:'sg'},{w:'Grivei',g:'m',n:'sg'}
+];
+const GEN_NAME = {m:'masculin', f:'feminin', n:'neutru'};
+const KINDS = {
+  fiinte:{name:'ființe',one:'o ființă',w:['bunic','bunica','motan','copil','pisică','cățel','fluture','albină','elev','vulpe','prieten','ursuleț']},
+  lucruri:{name:'lucruri',one:'un lucru',w:['furculiță','bilet','masă','carte','caiet','ghiozdan','creion','minge','scaun','ceas','mărțișor','pernă']},
+  fenomene:{name:'fenomene ale naturii',one:'un fenomen al naturii',w:['ploaie','ninsoare','vânt','ceață','fulger','tunet','curcubeu','grindină','brumă','rouă','viscol','omăt']},
+  stari:{name:'stări sufletești',one:'o stare sufletească (un sentiment, o trăire)',w:['bucurie','tristețe','dragoste','frică','recunoștință','dor','speranță','încredere','supărare','fericire','mirare','emoție']},
+  insusiri:{name:'însușiri',one:'o însușire',w:['bunătate','frumusețe','curățenie','curaj','hărnicie','răbdare','înțelepciune','blândețe','istețime','cinste','tinerețe','sinceritate']},
+  actiuni:{name:'acțiuni',one:'o acțiune',w:['zbor','alergare','mieunat','plimbare','săritură','citire','scriere','înot','lătrat','dans','joacă','cântat']}
+};
+/* cuvinte-capcană: nu sunt substantive, dar seamănă cu substantivul din dreapta */
+const TRAPS = {
+  stari:[['bucuros','bucurie'],['trist','tristețe'],['fericit','fericire'],['supărat','supărare'],['recunoscător','recunoștință'],['a iubi','dragoste'],['speriat','frică'],['mirat','mirare']],
+  insusiri:[['frumos','frumusețe'],['bun','bunătate'],['curat','curățenie'],['harnic','hărnicie'],['curajos','curaj'],['răbdător','răbdare'],['înțelept','înțelepciune'],['blând','blândețe']],
+  actiuni:[['a zbura','zbor'],['a alerga','alergare'],['a citi','citire'],['a sări','săritură'],['a înota','înot'],['a se plimba','plimbare'],['a scrie','scriere'],['a dansa','dans']],
+  fenomene:[['plouă','ploaie'],['ninge','ninsoare'],['fulgeră','fulger'],['tună','tunet'],['ploios','ploaie'],['cețos','ceață'],['bate vântul','vânt'],['viscolește','viscol']],
+  fiinte:[['a mieuna','motan'],['copilăros','copil'],['prietenos','prieten'],['vulpesc','vulpe']],
+  lucruri:[['a scrie','creion'],['a citi','carte'],['a se juca','minge'],['a dormi','pernă']]
+};
+const SENTENCES = [
+  {src:'după „Motanul bunicului”, de Ionel Teodoreanu', w:[['Furculița',1],['bunicului',1],['dă',0],['pește',1],['la',0],['doi:',0],['motanului',1],['și',0],['bunicului.',1]]},
+  {src:'după „Motanul bunicului”, de Ionel Teodoreanu', w:[['–',0],['Bunătate',1],['de',0],['pește,',1],['Alecule!',1],['oftează',0],['bunica.',1]]},
+  {w:[['Copiii',1],['aleargă',0],['cu',0],['bucurie',1],['prin',0],['ninsoare.',1]]},
+  {w:[['Zborul',1],['fluturelui',1],['ne',0],['umple',0],['de',0],['mirare.',1]]},
+  {w:[['Bunica',1],['vorbește',0],['cu',0],['blândețe',1],['și',0],['răbdare.',1]]},
+  {w:[['După',0],['ploaie,',1],['curcubeul',1],['aduce',0],['bucurie',1],['copiilor.',1]]},
+  {w:[['Elena',1],['simte',0],['recunoștință',1],['pentru',0],['ajutorul',1],['prietenei.',1]]},
+  {w:[['Plimbarea',1],['prin',0],['pădure',1],['ne',0],['aduce',0],['liniște.',1]]},
+  {w:[['Curajul',1],['băiatului',1],['a',0],['adus',0],['zâmbete',1],['pe',0],['fețe.',1]]},
+  {w:[['Vulpea',1],['a',0],['adus',0],['un',0],['coș',1],['cu',0],['mere',1],['în',0],['pădure.',1]]},
+  {w:[['Doi',0],['copii',1],['au',0],['găsit',0],['două',0],['ciuperci',1],['lângă',0],['un',0],['pom.',1]]},
+  {w:[['Pe',0],['masă',1],['stau',0],['o',0],['carte,',1],['un',0],['caiet',1],['și',0],['două',0],['creioane.',1]]},
+  {w:[['Ursulețul',1],['doarme',0],['într-un',0],['pătuț',1],['cald.',0]]},
+  {w:[['Fetița',1],['a',0],['desenat',0],['un',0],['nor,',1],['o',0],['stea',1],['și',0],['două',0],['case.',1]]}
+];
+
+let score = 0;
+const completed = new Set();
+const NUM_NAME = {sg:'singular', pl:'plural'};
+const $ = (id)=>document.getElementById(id);
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickN(list,n){return shuffle(list).slice(0,n);}
+function ofGender(g){return WORDS.filter(w=>w.g===g);}
+function clean(w){return w.replace(/[.,!?]/g,'');}
+
+function testLines(w){
+  const sg = (w.g==='f' ? 'o ' : 'un ') + w.sg;
+  const pl = (w.g==='m' ? 'doi ' : 'două ') + w.pl;
+  return sg + ' – ' + pl;
+}
+function explain(w){
+  let s = testLines(w) + ' → ' + GEN_NAME[w.g];
+  if(w.g==='n') s += ' (ca masculinul la singular și ca femininul la plural)';
+  return s;
+}
+function tagHTML(g){return '<span class="tag '+g+'">'+GEN_NAME[g]+'</span>';}
+
+function updateScore(){
+  $('score').textContent = score;
+  $('doneCount').textContent = completed.size;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('done',completed.has(+b.dataset.s)));
+  $('allDone').hidden = completed.size < 9;
+  $('cheer').textContent=CHEER[Math.min(completed.size,9)];
+}
+function addPoint(stage,amount){const was=completed.size;score+=amount;completed.add(stage);updateScore();if(completed.size>was)globalThis.EPS_levelFireworks?.();}
+function showStage(i){
+  clearSad();
+  document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',s.id==='stage'+i));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',+b.dataset.s===i));
+}
+function pick(l){return l[Math.floor(Math.random()*l.length)];}
+const PRAISE=['Ești grozav! 🌟','Bravo, detectivule! 🕵️','Continuă tot așa! 🚀','Ce minte isteață! 🧠','Superb! 🎉','Ai ochi de detectiv! 👀','Foarte bine! 👏'];
+let on=true,AC,encIdx=0;
+function tone(f,d,t,st){if(!on)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+(st||0);o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.18,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.start(T);o.stop(T+d)}catch(e){}}
+const okSound=()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',i*.09));
+const badSound=()=>tone(170,.3,'sawtooth');
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n,emojis,dur){
+  if(reduced()) return;
+  for(let i=0;i<n;i++){
+    const c=document.createElement('span'); c.className='confetti'; c.textContent=emojis[i%emojis.length];
+    c.style.left=Math.random()*95+'vw'; c.style.animationDuration=(dur+Math.random()*1.5)+'s'; c.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),(dur+3)*1000);
+  }
+}
+const confetti=()=>burst(36,['🎉','⭐','🌟','🎊','🏆','🔍','💛','✨'],2.5);
+const smallConfetti=()=>burst(14,['🔍','🕵️','⭐','🌟','✨'],2.2);
+const ENCOURAGE=[
+ ['Nu-i nimic, învățăm!','Citește încă o dată cu atenție. Fiecare încercare te face un detectiv mai bun.'],
+ ['Curaj, mergem mai departe!','O greșeală nu te face mai puțin isteț. Caută indiciul și gândește pas cu pas.'],
+ ['Mai exersăm puțin!','Respiră, uită-te din nou la cuvânt și încearcă testul detectivului.'],
+ ['Încă un pas spre reușită!','Acum știi ce mai trebuie să exersezi. Mai încearcă, o să reușești!'],
+ ['Nu renunța, detectivule!','Detectivii buni mai încearcă o dată. Ești pe drumul cel bun!']
+];
+function clearSad(){document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());document.querySelectorAll('.encourage.visible').forEach(n=>n.classList.remove('visible'));}
+function encBox(){
+  const st=document.querySelector('.stage.active'); let box=st.querySelector('.encourage');
+  if(!box){box=document.createElement('div');box.className='encourage';box.setAttribute('role','status');box.setAttribute('aria-live','polite');st.querySelector('.feedback').insertAdjacentElement('afterend',box);}
+  return box;
+}
+function wrongFeedback(){
+  const box=encBox(), m=ENCOURAGE[encIdx++%ENCOURAGE.length];
+  box.innerHTML='<span class="face" aria-hidden="true">😢</span><div><strong>'+m[0]+'</strong><span class="words">'+m[1]+'</span></div>';
+  box.classList.remove('visible'); void box.offsetWidth; box.classList.add('visible');
+  document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());
+  for(let i=0;i<6;i++){const f=document.createElement('span');f.className='sad-sticker';f.setAttribute('aria-hidden','true');f.textContent=['😢','🥺','😥','💧','😔','💧'][i];f.style.left=(i%2?91:3)+'%';f.style.top=(22+Math.floor(i/2)*19)+'%';f.style.animationDelay=(i*.045)+'s';document.body.append(f);setTimeout(()=>f.remove(),2400);}
+}
+const CHEER=['Hai la treabă, detectivule! 🔎 Prima probă te așteaptă.','Bun început! 🌱 Ai rezolvat prima probă.','Excelent! 🚀 Ai deja 2 probe rezolvate.','Ești pe drumul cel bun! 🌟 3 probe rezolvate.','Foarte bine! 💪 Ai 4 probe rezolvate.','Jumătate de drum! 🎯 5 probe rezolvate.','Ești grozav! 🌈 6 probe rezolvate.','Aproape ai ajuns! 🏁 Mai ai doar 2 probe.','Mai ai o singură probă! 🎯 Poți să o faci!','Misiune îndeplinită! 🏆 Ești un adevărat detectiv al substantivului!'];
+function setFeedback(id,text,cls,html){
+  const el=$(id);
+  if(!text){ clearSad(); }
+  else if(cls==='good'){ clearSad(); text='✅ '+text+' '+pick(PRAISE); okSound(); smallConfetti(); }
+  else if(cls==='bad'){
+    if(/^(Alege|Mai sunt)/.test(text)) text='👉 '+text;
+    else { text='🤔 '+text; badSound(); wrongFeedback(); }
+  }
+  if(html) el.innerHTML=text; else el.textContent=text;
+  el.className='feedback'+(cls?' '+cls:'');
+}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showStage(+b.dataset.s)));
+$('snd').addEventListener('click',()=>{on=!on;$('snd').textContent=on?'🔊 Sunet':'🔇 Fără sunet';});
+
+/* ---------- PROBA 1 ---------- */
+let lastSentence = -1;
+function newNounRound(){
+  $('btnCheckNouns').disabled=false;
+  let k; do{k=Math.floor(Math.random()*SENTENCES.length);}while(k===lastSentence && SENTENCES.length>1);
+  lastSentence=k;
+  const box=$('nounSentence'); box.innerHTML='';
+  $('nounSrc').textContent=SENTENCES[k].src?('Text '+SENTENCES[k].src):'';
+  SENTENCES[k].w.forEach(([word,isNoun])=>{
+    const span=document.createElement('span');
+    span.className='word'; span.textContent=word; span.dataset.noun=isNoun?'1':'0';
+    span.addEventListener('click',()=>span.classList.toggle('selected'));
+    box.appendChild(span); box.appendChild(document.createTextNode(' '));
+  });
+  setFeedback('nounFeedback','');
+}
+function checkNouns(){
+  if($('btnCheckNouns').disabled)return;
+  const words=document.querySelectorAll('#nounSentence .word');
+  let ok=0;
+  words.forEach(el=>{
+    const should=el.dataset.noun==='1', sel=el.classList.contains('selected');
+    el.classList.remove('correct','incorrect');
+    if(should===sel){ok++; if(should) el.classList.add('correct');}
+    else el.classList.add('incorrect');
+  });
+  if(ok===words.length){setFeedback('nounFeedback','Excelent! Ai găsit toate substantivele.'+kindsNote(words),'good'); $('btnCheckNouns').disabled=true;addPoint(0,2);}
+  else setFeedback('nounFeedback','Ai '+ok+' din '+words.length+' alegeri corecte. Cuvintele marcate cu roșu trebuie schimbate.','bad');
+}
+$('btnCheckNouns').addEventListener('click',checkNouns);
+$('btnNewNoun').addEventListener('click',newNounRound);
+
+/* ---------- PROBA 2 ---------- */
+let genderSel=null;
+function newGenderRound(){
+  genderSel=null;
+  const items=shuffle([...pickN(ofGender('m'),2),...pickN(ofGender('f'),2),...pickN(ofGender('n'),2)]);
+  const wrap=$('genderCards'); wrap.innerHTML='';
+  items.forEach(w=>{
+    const b=document.createElement('button'); b.className='card'; b.innerHTML=EPSPhotos.forWord(w.sg); b.appendChild(document.createTextNode(w.sg)); b.type='button';
+    b.addEventListener('click',()=>{
+      if(b.classList.contains('correct')||b.classList.contains('incorrect')) return;
+      wrap.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));
+      b.classList.add('selected'); genderSel={w,el:b};
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('genderFeedback','');
+}
+function answerGender(g){
+  if(!genderSel){setFeedback('genderFeedback','Alege mai întâi un cuvânt.','bad');return;}
+  const {w,el}=genderSel;
+  el.classList.remove('selected');
+  if(w.g===g){
+    el.classList.add('correct');
+    setFeedback('genderFeedback','Corect! '+explain(w),'good');
+    addPoint(3,2);
+  }else{
+    el.classList.add('incorrect');
+    setFeedback('genderFeedback','Nu chiar. '+explain(w),'bad');
+  }
+  genderSel=null;
+}
+document.querySelectorAll('#stage3 .action[data-g]').forEach(b=>b.addEventListener('click',()=>answerGender(b.dataset.g)));
+$('btnNewGender').addEventListener('click',newGenderRound);
+
+/* ---------- PROBA 3 ---------- */
+let sortItems=[], chipSel=null, dragged=null;
+function newSortRound(){
+  $('btnCheckSort').disabled=false;
+  sortItems=shuffle([...pickN(ofGender('m').filter(w=>w.sg!==w.pl),2),...pickN(ofGender('f'),2),...pickN(ofGender('n'),2)]);
+  chipSel=null;
+  const pool=$('pool'); pool.innerHTML='';
+  document.querySelectorAll('.zone .drop').forEach(d=>d.innerHTML='');
+  sortItems.forEach((w,i)=>{
+    const c=document.createElement('button'); c.type='button'; c.className='chip'; c.innerHTML=EPSPhotos.forWord(w.sg); c.appendChild(document.createTextNode(w.sg));
+    c.draggable=true; c.dataset.i=i;
+    c.addEventListener('dragstart',e=>{dragged=c; e.dataTransfer.setData('text/plain',String(i));});
+    c.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(c.parentElement.id!=='pool'){pool.appendChild(c); c.classList.remove('ok','no','selected'); return;}
+      const was=c.classList.contains('selected');
+      pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+      chipSel = was ? null : c; if(!was) c.classList.add('selected');
+    });
+    pool.appendChild(c);
+  });
+  setFeedback('sortFeedback','');
+}
+function placeChip(c,zone){
+  zone.querySelector('.drop').appendChild(c);
+  c.classList.remove('selected','ok','no');
+  chipSel=null;
+}
+document.querySelectorAll('.zone').forEach(z=>{
+  z.addEventListener('click',()=>{if(chipSel) placeChip(chipSel,z);});
+  z.addEventListener('dragover',e=>{e.preventDefault(); z.classList.add('over');});
+  z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault(); z.classList.remove('over'); if(dragged){placeChip(dragged,z); dragged=null;}});
+});
+function checkSort(){
+  if($('btnCheckSort').disabled)return;
+  let ok=0, placed=0;
+  document.querySelectorAll('.zone').forEach(z=>{
+    z.querySelectorAll('.chip').forEach(c=>{
+      placed++;
+      const w=sortItems[+c.dataset.i];
+      if(w.g===z.dataset.g){c.classList.add('ok');c.classList.remove('no');ok++;}
+      else{c.classList.add('no');c.classList.remove('ok');}
+    });
+  });
+  if(placed<sortItems.length){setFeedback('sortFeedback','Mai sunt cuvinte necoșate. Pune-le pe toate, apoi verifică.','bad');return;}
+  if(ok===sortItems.length){setFeedback('sortFeedback','Perfect! Toate cuvintele sunt în coșul potrivit.','good'); $('btnCheckSort').disabled=true;addPoint(4,2);}
+  else{
+    const wrong=sortItems.filter((w,i)=>{const c=document.querySelector('.chip[data-i="'+i+'"]'); return c && c.classList.contains('no');});
+    setFeedback('sortFeedback','Ai '+ok+' din '+sortItems.length+' corecte. Verifică: '+wrong.map(w=>testLines(w)+' ('+GEN_NAME[w.g]+')').join(' · '),'bad');
+  }
+}
+$('btnCheckSort').addEventListener('click',checkSort);
+$('btnNewSort').addEventListener('click',newSortRound);
+
+/* ---------- PROBA 4 ---------- */
+let fillCur=null;
+function newFillRound(){
+  const pool=WORDS.filter(w=>w.sg!==w.pl);
+  const w=pool[Math.floor(Math.random()*pool.length)];
+  const mode=Math.random()<0.5?'sg':'pl';
+  const answer = mode==='sg' ? (w.g==='f'?'o':'un') : (w.g==='m'?'doi':'două');
+  const options = mode==='sg' ? ['un','o'] : ['doi','două'];
+  fillCur={w,mode,answer};
+  $('fillWord').innerHTML=EPSPhotos.forWord(mode==='sg'?w.sg:w.pl)+'<span class="blank"></span>'+(mode==='sg'?w.sg:w.pl);
+  const wrap=$('fillOptions'); wrap.innerHTML='';
+  options.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=o;
+    b.addEventListener('click',()=>{
+      if(wrap.querySelector('.correct')) return;
+      if(o===answer){
+        b.classList.add('correct');
+        setFeedback('fillFeedback','Corect! '+explain(w),'good'); addPoint(5,2);
+      }else{
+        b.classList.add('incorrect');
+        setFeedback('fillFeedback','Mai încearcă. Forma bună este „'+answer+' '+(mode==='sg'?w.sg:w.pl)+'”.','bad');
+      }
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('fillFeedback','');
+}
+$('btnNewFill').addEventListener('click',newFillRound);
+
+/* ---------- PROBA 7 ---------- */
+let finalCur=null;
+function newFinalRound(){
+  $('btnCheckFinal').disabled=false;
+  let item;
+  if(Math.random()<0.35){
+    const p=PROPER[Math.floor(Math.random()*PROPER.length)];
+    item={shown:p.w,type:'propriu',g:p.g,num:p.n,exp:'„'+p.w+'” este substantiv propriu: se scrie cu literă mare.'};
+  }else{
+    const pool=WORDS.filter(w=>w.sg!==w.pl);
+    const w=pool[Math.floor(Math.random()*pool.length)];
+    const num=Math.random()<0.5?'sg':'pl';
+    item={shown:(num==='sg'?w.sg:w.pl),type:'comun',g:w.g,num,exp:explain(w)};
+  }
+  finalCur=item;
+  $('finalWord').textContent='„'+item.shown+'”';
+  $('finalType').value=''; $('finalGender').value=''; $('finalNumber').value='';
+  setFeedback('finalFeedback','');
+}
+function checkFinal(){
+  if($('btnCheckFinal').disabled)return;
+  const t=$('finalType').value, g=$('finalGender').value, n=$('finalNumber').value;
+  if(!t||!g||!n){setFeedback('finalFeedback','Alege felul, genul și numărul.','bad');return;}
+  const c=finalCur;
+  if(t===c.type && g===c.g && n===c.num){
+    setFeedback('finalFeedback','Misiune rezolvată! '+c.exp,'good'); $('btnCheckFinal').disabled=true;addPoint(6,3);
+  }else{
+    setFeedback('finalFeedback','Nu chiar. Răspunsul corect: substantiv '+c.type+', '+GEN_NAME[c.g]+', '+NUM_NAME[c.num]+'. '+c.exp,'bad');
+  }
+}
+$('btnCheckFinal').addEventListener('click',checkFinal);
+$('btnNewFinal').addEventListener('click',newFinalRound);
+
+/* ---------- PROBA 2: felul ---------- */
+let typeSel=null;
+function newTypeRound(){
+  typeSel=null;
+  const commons=pickN(WORDS,3).map(w=>({w:w.sg,type:'comun'}));
+  const propers=pickN(PROPER,3).map(p=>({w:p.w,type:'propriu'}));
+  const wrap=$('typeCards'); wrap.innerHTML='';
+  shuffle([...commons,...propers]).forEach(it=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=it.w;
+    b.addEventListener('click',()=>{
+      if(b.classList.contains('correct')||b.classList.contains('incorrect')) return;
+      wrap.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));
+      b.classList.add('selected'); typeSel={it,el:b};
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('typeFeedback','');
+}
+function answerType(t){
+  if(!typeSel){setFeedback('typeFeedback','Alege mai întâi un cuvânt.','bad');return;}
+  const {it,el}=typeSel; el.classList.remove('selected');
+  const why = it.type==='propriu' ? 'substantiv propriu: numește o ființă sau un loc anume și se scrie cu literă mare.' : 'substantiv comun: numește ființe sau lucruri de același fel și se scrie cu literă mică.';
+  if(it.type===t){el.classList.add('correct'); setFeedback('typeFeedback','Corect! „'+it.w+'” este '+why,'good'); addPoint(1,2);}
+  else{el.classList.add('incorrect'); setFeedback('typeFeedback','Nu chiar. „'+it.w+'” este '+why,'bad');}
+  typeSel=null;
+}
+document.querySelectorAll('#stage1 .action[data-t]').forEach(b=>b.addEventListener('click',()=>answerType(b.dataset.t)));
+$('btnNewType').addEventListener('click',newTypeRound);
+
+/* ---------- PROBA 3: numărul ---------- */
+let numCur=null;
+function wrongPlurals(w){
+  const cand=[w.sg+'uri',w.sg+'i',w.sg+'e',w.sg+'le',w.sg+'uri'.replace('u','ă')];
+  return pickN([...new Set(cand)].filter(x=>x!==w.pl && x!==w.sg),3);
+}
+function newNumRound(){
+  const pool=WORDS.filter(w=>w.sg!==w.pl);
+  const w=pool[Math.floor(Math.random()*pool.length)];
+  const mode=Math.random()<0.5?'id':'pl';
+  numCur={w,mode};
+  const wrap=$('numOptions'); wrap.innerHTML='';
+  const mk=(label,ok,msg)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=label;
+    b.addEventListener('click',()=>{
+      if(wrap.querySelector('.correct')) return;
+      if(ok){b.classList.add('correct'); setFeedback('numFeedback','Corect! '+msg,'good'); addPoint(2,2);}
+      else{b.classList.add('incorrect'); setFeedback('numFeedback','Mai încearcă. '+msg,'bad');}
+    });
+    wrap.appendChild(b);
+  };
+  if(mode==='id'){
+    const showPl=Math.random()<0.5; const shown=showPl?w.pl:w.sg;
+    $('numInstr').innerHTML='Spune dacă substantivul numește <b>un singur</b> lucru (singular) sau <b>mai multe</b> (plural).';
+    $('numWord').textContent='„'+shown+'”';
+    mk('Singular',!showPl,'„'+shown+'” este la numărul '+(showPl?'plural':'singular')+'.');
+    mk('Plural',showPl,'„'+shown+'” este la numărul '+(showPl?'plural':'singular')+'.');
+  }else{
+    $('numInstr').innerHTML='Alege forma corectă de <b>plural</b> pentru substantivul dat.';
+    $('numWord').textContent='„'+w.sg+'” → plural';
+    shuffle([w.pl,...wrongPlurals(w)]).forEach(o=>mk(o,o===w.pl,'Pluralul lui „'+w.sg+'” este „'+w.pl+'”.'));
+  }
+  setFeedback('numFeedback','');
+}
+$('btnNewNum').addEventListener('click',newNumRound);
+
+/* ---------- PROBA 2 (nouă): Ce denumește? ---------- */
+const KIND_OF={};Object.entries(KINDS).forEach(([k,v])=>v.w.forEach(w=>KIND_OF[w]=k));
+function kindsNote(words){
+  const found=[...words].filter(el=>el.dataset.noun==='1').map(el=>clean(el.textContent).toLowerCase());
+  const abstract=found.filter(w=>Object.keys(KIND_OF).some(b=>w.startsWith(b.slice(0,Math.max(4,b.length-2))) && ['stari','insusiri','actiuni'].includes(KIND_OF[b])));
+  return abstract.length?' Ai văzut? „'+abstract.join('”, „')+'” sunt și ele substantive.':'';
+}
+let kItems=[],kSel=null,kDrag=null;
+function newKindRound(){
+  $('btnCheckKind').disabled=false;
+  const keys=Object.keys(KINDS);
+  const extra=pickN(keys,2);
+  kItems=shuffle([...keys,...extra].map((k,i,arr)=>({w:null,k}))) ;
+  const used=new Set();
+  kItems.forEach(it=>{let w;do{w=KINDS[it.k].w[Math.floor(Math.random()*KINDS[it.k].w.length)]}while(used.has(w));used.add(w);it.w=w;});
+  kSel=null;const pool=$('kpool');pool.innerHTML='';
+  document.querySelectorAll('.kzone .drop').forEach(d=>d.innerHTML='');
+  kItems.forEach((it,i)=>{
+    const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=it.w;c.draggable=true;c.dataset.i=i;
+    c.addEventListener('dragstart',e=>{kDrag=c;e.dataTransfer.setData('text/plain',String(i));});
+    c.addEventListener('click',e=>{e.stopPropagation();
+      if(c.parentElement.id!=='kpool'){pool.appendChild(c);c.classList.remove('ok','no','selected');return;}
+      const was=c.classList.contains('selected');pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+      kSel=was?null:c;if(!was)c.classList.add('selected');});
+    pool.appendChild(c);
+  });
+  setFeedback('kindFeedback','');
+}
+function kPlace(c,z){z.querySelector('.drop').appendChild(c);c.classList.remove('selected','ok','no');kSel=null;}
+document.querySelectorAll('.kzone').forEach(z=>{
+  z.addEventListener('click',()=>{if(kSel)kPlace(kSel,z);});
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+  z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(kDrag){kPlace(kDrag,z);kDrag=null;}});
+});
+function checkKind(){
+  if($('btnCheckKind').disabled)return;
+  let ok=0,placed=0;const wrong=[];
+  document.querySelectorAll('.kzone').forEach(z=>z.querySelectorAll('.chip').forEach(c=>{
+    placed++;const it=kItems[+c.dataset.i];
+    if(it.k===z.dataset.k){c.classList.add('ok');c.classList.remove('no');ok++;}
+    else{c.classList.add('no');c.classList.remove('ok');wrong.push(it);}
+  }));
+  if(placed<kItems.length){setFeedback('kindFeedback','Mai sunt cuvinte în afara coșurilor. Pune-le pe toate, apoi verifică.','bad');return;}
+  if(ok===kItems.length){setFeedback('kindFeedback','Perfect! Ai înțeles ce denumește fiecare substantiv.','good');$('btnCheckKind').disabled=true;addPoint(7,2);}
+  else setFeedback('kindFeedback','Ai '+ok+' din '+kItems.length+' corecte. Verifică: '+wrong.map(it=>'„'+it.w+'” denumește '+KINDS[it.k].one).join(' · '),'bad');
+}
+$('btnCheckKind').addEventListener('click',checkKind);
+$('btnNewKind').addEventListener('click',newKindRound);
+
+/* ---------- PROBA 3 (nouă): Completează șirul ---------- */
+let lastSeries=null;
+function newSeriesRound(){
+  const order=['stari','insusiri','actiuni','stari','insusiri','actiuni','fenomene','fiinte','lucruri'];
+  let k;do{k=order[Math.floor(Math.random()*order.length)];}while(k===lastSeries);lastSeries=k;
+  const words=pickN(KINDS[k].w,3);const shown=words.slice(0,2),answer=words[2];
+  const trapPair=TRAPS[k][Math.floor(Math.random()*TRAPS[k].length)];
+  const otherK=pickN(Object.keys(KINDS).filter(x=>x!==k),1)[0];
+  const other=KINDS[otherK].w[Math.floor(Math.random()*KINDS[otherK].w.length)];
+  const trap2=pickN(Object.values(TRAPS).flat().filter(p=>p[0]!==trapPair[0]),1)[0];
+  const box=$('seriesBox');box.innerHTML='';
+  const lbl=document.createElement('span');lbl.className='lbl cat '+catClass(k);lbl.textContent=KINDS[k].name+':';box.appendChild(lbl);
+  box.append(shown.join(', ')+', ');const bl=document.createElement('span');bl.className='blank';box.appendChild(bl);
+  const opts=shuffle([{w:answer,t:'ok'},{w:trapPair[0],t:'trap',noun:trapPair[1]},{w:other,t:'other',k:otherK},{w:trap2[0],t:'trap',noun:trap2[1]}]);
+  const wrap=$('seriesOptions');wrap.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.type='button';b.className='card';b.textContent=o.w;
+    b.addEventListener('click',()=>{
+      if(wrap.querySelector('.correct'))return;
+      if(o.t==='ok'){b.classList.add('correct');bl.textContent=o.w;bl.style.borderBottomColor='var(--good)';
+        setFeedback('seriesFeedback','Corect! „'+o.w+'” este substantiv și denumește '+KINDS[k].one+'.','good');addPoint(8,2);}
+      else{b.classList.add('incorrect');b.disabled=true;
+        setFeedback('seriesFeedback',o.t==='trap'?'„'+o.w+'” nu este substantiv. Substantivul ar fi „'+o.noun+'”. Mai încearcă!':'„'+o.w+'” este substantiv, dar denumește '+KINDS[o.k].one+'. Mai încearcă!','bad');}
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('seriesFeedback','');
+}
+function catClass(k){return {fiinte:'k1',lucruri:'k2',fenomene:'k3',stari:'k4',insusiri:'k5',actiuni:'k6'}[k];}
+$('btnNewSeries').addEventListener('click',newSeriesRound);
+
+newNounRound(); newKindRound(); newSeriesRound(); newTypeRound(); newNumRound(); newGenderRound(); newSortRound(); newFillRound(); newFinalRound(); updateScore();
+</script>
+
+
+<script src="sne-data.js"></script><script src="sne.js"></script>
+<script>
+SNE.init({app:'substantiv',set:'llr3',titlu:'Detectivii Substantivului',disciplina:'Limba și literatura română',clasa:'clasa a III-a',
+acts:[
+ {id:'stage0',nume:'1. Găsește substantivele',std:['1.1b'],lvl:'baza',ce:'Extrage substantivele din text, cu reperele date (ființe, lucruri, fenomene).'},
+ {id:'stage7',nume:'2. Ce denumește?',std:['1.1b'],lvl:'cons',ce:'Grupează substantivele după ce denumesc, folosind singur reperele.'},
+ {id:'stage8',nume:'3. Completează șirul',std:['3.5'],lvl:'baza',ce:'Observă regularitatea unui șir de substantive.'},
+ {id:'stage1',nume:'4. Felul (comun / propriu)',std:['3.5'],lvl:'cons',ce:'Identifică fără erori o marcă a substantivului: felul.'},
+ {id:'stage2',nume:'5. Numărul',std:['3.5'],lvl:'cons',ce:'Identifică numărul substantivului.'},
+ {id:'stage3',nume:'6. Genul',std:['3.5'],lvl:'cons',ce:'Identifică genul substantivului.'},
+ {id:'stage4',nume:'7. Coșurile',std:['1.1b'],lvl:'cons',ce:'Sortează independent substantivele după repere morfologice.'},
+ {id:'stage5',nume:'8. Un, o, doi, două',std:['3.5'],lvl:'av',ce:'Justifică genul cu proba „un–doi / o–două”.'},
+ {id:'stage6',nume:'9. Misiunea finală',std:['1.1b','3.5'],lvl:'av',ce:'Extrage substantivul și îi stabilește toate mărcile, justificând.'}],
+obs:[],ctx(){const st=document.querySelector('.stage.active');return st?{act:st.id}:null;}});
+</script>
+</body></html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facem mai întâi zece · Adunarea în concentrul 0–20</title>
+  <link rel="stylesheet" href="adunare-trecere.css">
+  <script src="adunare-trecere.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+<style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#294c40;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5a7765;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#32785d;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style></head>
+<body>
+<main class="app"><div class="atelier19-cover no-print"><img src="../img/atelier/math.svg" alt=""><div><small>Atelierul Învățătorului</small><strong>Înțelegem matematica pas cu pas</strong><a href="../index.html">← Toate resursele</a></div></div>
+  <a class="back" href="../index.html#jocuri">Înapoi la activități</a>
+  <header class="hero">
+    <p class="eyebrow">CLASA I · MATEMATICĂ · CONCENTRUL 0–20</p>
+    <h1 id="page-title">Facem mai întâi <span>zece</span></h1>
+    <p id="page-intro">Mutăm obiectele, completăm primul cadru și descoperim suma.</p>
+    <p class="credit">După planșele folosite de Eduard Plăvițu.</p>
+  </header>
+  <nav class="modes" aria-label="Modul activității">
+    <button type="button" data-mode="discover" aria-pressed="true">Descoperim</button>
+    <button type="button" data-mode="practice" aria-pressed="false">Exersez</button>
+    <button type="button" data-mode="evaluation" aria-pressed="false">Evaluare</button>
+  </nav>
+
+  <section id="learn-panel" class="card" aria-labelledby="learn-title">
+    <div class="section-top"><h2 id="learn-title">Descoperim împreună</h2><p id="progress" class="tag">Un obiect în fiecare căsuță</p></div>
+    <div id="example-controls" class="example-controls">
+      <label for="example-select">Alege o adunare</label>
+      <select id="example-select" aria-label="Exemplul de adunare"></select>
+      <button type="button" id="load-example" class="secondary">Încarcă</button>
+    </div>
+    <p id="expression" class="expression" aria-live="polite"></p>
+    <p id="instruction" class="instruction"></p>
+    <div class="frames">
+      <section class="frame-section" aria-labelledby="first-label">
+        <div class="frame-label"><h3 id="first-label">Primul cadru</h3><span id="first-count"></span></div>
+        <div id="first-frame" class="ten-frame" role="group" aria-label="Primul cadru de zece"></div>
+      </section>
+      <section class="frame-section" aria-labelledby="second-label">
+        <div class="frame-label"><h3 id="second-label">Al doilea cadru</h3><span id="second-count"></span></div>
+        <div id="second-frame" class="ten-frame" role="group" aria-label="Al doilea cadru de zece"></div>
+      </section>
+    </div>
+    <p class="object-note">Fiecare bob de fasole și fiecare pastă reprezintă un obiect. Le mutăm; nu adăugăm și nu pierdem obiecte.</p>
+    <div id="decomposition" class="decomposition" aria-live="polite"></div>
+    <div id="discovery-actions" class="actions">
+      <button type="button" id="demo-step" class="secondary">Demonstrație: mută o pastă</button>
+      <button type="button" id="show-result" class="secondary" hidden>Arată calculul</button>
+    </div>
+    <section id="answer-section" class="answer-section" hidden>
+      <h3>Câte obiecte sunt în total?</h3>
+      <div id="answer-options" class="answer-options" role="group" aria-label="Alege suma"></div>
+    </section>
+    <p id="learn-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="reset-example" class="secondary">Reiau adunarea</button>
+      <button type="button" id="next-example" hidden>Următoarea adunare</button>
+    </div>
+
+    <details class="teacher-guide"><summary>Cum ai gândit?</summary><p>Ce ai observat înainte să muți prima pastă? De ce ai ales să muți acel număr de obiecte? Dacă le muți în altă ordine, se schimbă totalul? Explică unui coleg sau arată-i cu obiectele.</p></details>
+    <details id="teacher-guide" class="teacher-guide">
+      <summary>Pentru profesor: cinci etape și exemplu propriu</summary>
+      <ol class="phases">
+        <li><strong>Observăm (Sensing).</strong> Copilul numără obiectele fiecărei echipe și arată căsuțele libere din primul cadru.</li>
+        <li><strong>Facem legături (Integrating).</strong> Întrebăm: „Câte obiecte lipsesc până la zece?” Predicția poate fi spusă, fără să blocheze explorarea.</li>
+        <li><strong>Acționăm (Acting).</strong> Copilul apasă pe câte o pastă din al doilea cadru. Numărăm fiecare obiect o singură dată.</li>
+        <li><strong>Fixăm (Embedding).</strong> Citim descompunerea celui de-al doilea termen și calculul „zece și încă…”. Repetăm cu alte numere.</li>
+        <li><strong>Bilet de ieșire (Exit Ticket).</strong> Copilul explică oral ce a mutat și rezolvă o adunare nouă. Pentru o verificare fără sprijin folosim modul Evaluare.</li>
+      </ol>
+      <form id="custom-example" class="custom-example">
+        <label>Primul termen <input id="term-a" type="number" min="1" max="9" step="1" value="7" required></label>
+        <label>Al doilea termen <input id="term-b" type="number" min="1" max="9" step="1" value="6" required></label>
+        <button type="submit">Folosește exemplul</button>
+      </form>
+      <p class="small">Fiecare termen este între 1 și 9, iar suma depășește 10. Activitatea lucrează în concentrul 0–20.</p>
+      <p id="custom-feedback" class="feedback" role="status"></p>
+      <button type="button" id="print-sheet" class="secondary">Tipărește planșa goală</button>
+      <section class="class-sheets" aria-labelledby="class-sheets-title">
+        <h3 id="class-sheets-title">Planșele pentru clasă</h3>
+        <p class="small">Deschide fotografiile folosite în exemplul 7 + 6 sau planșa goală pentru lucrul cu obiecte pe bancă.</p>
+        <ul>
+          <li><a href="materiale/adunare-pasul-1.jpg" target="_blank" rel="noopener">Pasul 1: 7 boabe și 6 paste</a></li>
+          <li><a href="materiale/adunare-pasul-2.jpg" target="_blank" rel="noopener">Pasul 2: completăm zecele</a></li>
+          <li><a href="materiale/adunare-plansa-goala.jpg" target="_blank" rel="noopener">Planșa originală goală</a></li>
+        </ul>
+      </section>
+    </details>
+  </section>
+
+  <section id="evaluation-panel" class="card" aria-labelledby="evaluation-title" hidden>
+    <h2 id="evaluation-title">Evaluare: cinci adunări</h2>
+    <div id="evaluation-setup">
+      <p>Scrie rezultatul fiecărei adunări. Vei vedea punctajul și explicațiile după cele cinci răspunsuri.</p>
+      <label class="code-label" for="pupil-code">Codul elevului <span>(opțional)</span></label>
+      <input id="pupil-code" type="text" maxlength="24" autocomplete="off" placeholder="De exemplu: E07">
+      <p class="small">Rezultatele se păstrează numai în acest browser. Poți folosi un cod, fără nume.</p>
+      <button type="button" id="start-evaluation">Încep evaluarea</button>
+      <details class="saved-results"><summary>Rezultate păstrate în acest browser</summary><div id="saved-results"></div></details>
+    </div>
+    <div id="evaluation-work" hidden>
+      <p id="evaluation-progress" class="tag"></p>
+      <p id="evaluation-expression" class="expression"></p>
+      <form id="evaluation-answer">
+        <label for="evaluation-input">Rezultatul meu</label>
+        <input id="evaluation-input" type="number" min="0" max="20" step="1" inputmode="numeric" required autocomplete="off">
+        <button type="submit" id="record-answer">Înregistrez răspunsul</button>
+      </form>
+      <p id="evaluation-feedback" class="feedback" role="status"></p>
+      <div class="actions"><button type="button" id="evaluation-next" hidden>Următoarea adunare</button><button type="button" id="cancel-evaluation" class="secondary">Renunț la evaluare</button></div>
+    </div>
+    <div id="evaluation-result" hidden></div>
+  </section>
+</main>
+<section id="print-page" aria-hidden="true">
+  <h1>Adunarea cu trecere peste ordin · 0–20</h1>
+  <p>Nume / cod: ____________________ &nbsp; Data: ______________</p>
+  <p class="print-equation">_____ + _____</p>
+  <div class="print-frame"></div><div class="print-frame"></div>
+  <p class="print-equation">_____ + _____ = _____</p>
+  <p>Descompun al doilea termen: _____ = _____ + _____</p>
+  <p>Completez primul cadru: _____ + _____ = 10</p>
+  <p>Calculez: 10 + _____ = _____</p>
+  <p class="credit">După planșele folosite de Eduard Plăvițu.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Înmulțirea cu Chessy · Clasa a III-a</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+:root{--g:#1f6b3a;--g2:#e8f4ec;--o:#e3a92b;--r:#c0543a;--ink:#1b2b22}
+*{box-sizing:border-box}body{margin:0;font-family:Andika,system-ui,sans-serif;color:var(--ink);background:#f3f8f4}
+main{max-width:980px;margin:0 auto;padding:16px 16px 60px}
+a#back{color:var(--g);font-weight:700;text-decoration:none}
+.eyebrow{color:#9a6b07;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin:10px 0 2px}
+h1{font-family:'Baloo 2',system-ui,sans-serif;color:var(--g);margin:0 0 6px;font-size:34px}
+.lead{margin:0 0 14px;max-width:70ch}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.levels button,.modes button{border:2px solid #b9d9c3;background:#fff;color:var(--g);border-radius:999px;padding:8px 14px;font:700 15px Andika,system-ui;cursor:pointer}
+.levels button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.modes{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.card{background:#fff;border-radius:20px;box-shadow:0 4px 18px rgba(20,60,35,.08);padding:18px 20px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chessies{display:flex;gap:3px;align-items:center;min-height:34px}
+.chessies img{width:30px;height:30px;opacity:.18;transition:.3s}.chessies img.on{opacity:1;transform:scale(1.08)}
+.task{font-size:30px;font-weight:800;margin:6px 0}
+.work{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+@media(max-width:700px){.work{grid-template-columns:1fr}}
+.col{font:700 34px/1.15 'Courier New',monospace;background:var(--g2);border-radius:16px;padding:14px 18px;min-width:210px}
+.col .row{display:flex;justify-content:flex-end;gap:0}
+.col .c{width:36px;flex:0 0 36px;text-align:center}
+.col .carry{font-size:20px;color:var(--r);height:24px}
+.col .line{border-top:3px solid var(--ink);margin:4px 0}
+.col .p1{color:#b07d10}.col .p2{color:#2a6fb0}.col .fin{color:var(--g)}
+.col .lab{font:600 12px Andika,system-ui;color:#5b6b61;text-align:right;margin-top:-2px}
+.lines{font-size:24px;line-height:1.7}
+.lines .l{white-space:nowrap;overflow-x:auto}
+.ask{margin-top:12px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ask input{font:800 26px Andika,system-ui;width:5.2em;padding:6px 10px;border:3px solid var(--o);border-radius:12px;text-align:center}
+.ask button,.next{font:800 18px Andika,system-ui;border:0;border-radius:12px;padding:10px 18px;background:var(--g);color:#fff;cursor:pointer}
+.fb{min-height:28px;margin-top:10px;font-size:18px}.fb.ok{color:var(--g)}.fb.no{color:var(--r)}
+.pad{display:grid;grid-template-columns:repeat(6,48px);gap:6px;margin-top:12px}
+.pad button{height:46px;border-radius:10px;border:2px solid #cfe3d5;background:#fff;font:800 20px Andika,system-ui;cursor:pointer}
+.chessy{display:flex;gap:12px;align-items:center;margin-top:10px}.chessy img{width:64px;height:64px}
+.bubble{background:#fff8e6;border:2px solid #f0d58c;border-radius:14px;padding:8px 12px;font-size:17px}
+details.teacher{background:#fff;border-radius:16px;padding:12px 16px;margin-top:16px}
+details.teacher summary{font-weight:800;color:var(--g);cursor:pointer}
+.done{text-align:center}.done img{width:120px}
+.hide{display:none!important}
+</style><style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#294c40;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5a7765;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#32785d;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style></head><body><main><div class="atelier19-cover no-print"><img src="../img/atelier/math.svg" alt=""><div><small>Atelierul Învățătorului</small><strong>Înțelegem matematica pas cu pas</strong><a href="../index.html">← Toate resursele</a></div></div>
+<a id="back" href="../index.html#jocuri">← Alte materii</a>
+<p class="eyebrow">Clasa a III-a · Matematică · Înmulțirea numerelor naturale 0–10 000</p>
+<h1>Înmulțirea cu Chessy</h1>
+<p class="lead">Alege un nivel. La „Pas cu pas”, Chessy te întreabă pe rând fiecare calcul mic, exact cum lucrăm în caiet. La „Singur” scrii direct rezultatul. Pentru fiecare exercițiu rezolvat fără greșeală îl aduni pe Chessy.</p>
+<div class="levels" id="levels"></div>
+<div class="modes"><button type="button" data-m="pas" aria-pressed="true">🪜 Pas cu pas</button><button type="button" data-m="singur" aria-pressed="false">✍️ Singur</button></div>
+<section class="card" id="game">
+ <div class="top"><div><span id="nr" class="eyebrow"></span><div class="task" id="task"></div></div><div class="chessies" id="chessies"></div></div>
+ <div class="work"><div class="col" id="col"></div><div><div class="lines" id="lines"></div>
+  <div class="ask" id="ask"><span id="q"></span><input id="inp" inputmode="numeric" autocomplete="off" aria-label="Răspunsul tău"><button type="button" id="ok">Verifică</button></div>
+  <div class="pad" id="pad"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bubble" id="say">Hai să începem!</div></div>
+  <button type="button" class="next hide" id="next">Mai departe ➡</button></div></div>
+</section>
+<section class="card done hide" id="done"><img src="../img/chessy.png" alt=""><h2 id="doneT"></h2><p id="doneP"></p><button type="button" class="next" id="again">Încă o tură</button></section>
+<details class="teacher"><summary>Ghid pentru profesor: modul de lucru</summary>
+<ol>
+<li><b>Desfacem numărul (proprietatea de distributivitate).</b> 43 × 4 = (40 + 3) × 4 = 40 × 4 + 3 × 4 = 160 + 12 = 172. La fel: 5 × (2 + 3) = 5 × 2 + 5 × 3 = 10 + 15 = 25.</li>
+<li><b>Înmulțirea cu 10 și 100.</b> Înmulțind cu 10, adăugăm la dreapta numărului un zero; înmulțind cu 100, adăugăm două zerouri.</li>
+<li><b>Număr de două cifre × număr de o cifră, în coloană.</b> Se înmulțesc întâi unitățile, apoi zecile. Dacă produsul unităților are două cifre, scriem unitățile și reținem zecile, pe care le adunăm la produsul zecilor (47 × 5: 7 × 5 = 35, scriu 5, rețin 3; 4 × 5 = 20, 20 + 3 = 23; rezultat 235).</li>
+<li><b>Număr de trei cifre × număr de o cifră.</b> Se înmulțesc întâi unitățile, apoi zecile și sutele cu același număr (3 × 115 = 3 × (100 + 10 + 5) = 300 + 30 + 15 = 345).</li>
+<li><b>Două numere formate din zeci și unități.</b> Se înmulțește fiecare cifră a înmulțitorului cu fiecare cifră a deînmulțitului. Se obțin două <b>produse parțiale</b>; al doilea se scrie mutat cu o poziție spre stânga. Suma lor este <b>produsul final</b> (62 × 34: 62 × 4 = 248; 62 × 3 = 186; 248 + 1860 = 2108).</li>
+</ol>
+<p><b>Termeni:</b> deînmulțit (numărul care se înmulțește), înmulțitor (numărul cu care se înmulțește), factori, produs, produs parțial, produs final.</p>
+<p><b>Cum folosiți jocul:</b> începeți la tablă cu „Pas cu pas”, cerând elevilor să spună cu voce tare fiecare pas („scriu 5, rețin 3”). Apoi lăsați-i să lucreze „Singur”. După două greșeli la același pas, Chessy arată răspunsul și explică.</p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const LV=[
+ {id:'dist',n:'1. Desfacem numărul'},
+ {id:'z10',n:'2. × 10 și × 100'},
+ {id:'zu',n:'3. ZU × U fără trecere'},
+ {id:'zut',n:'4. ZU × U cu trecere'},
+ {id:'szu',n:'5. SZU × U'},
+ {id:'zz',n:'6. ZU × ZU'}];
+let lv='dist',mode='pas',ex=[],ei=0,steps=[],si=0,tries=0,clean=true,score=0,st={};
+LV.forEach(l=>{const b=document.createElement('button');b.type='button';b.textContent=l.n;b.dataset.l=l.id;b.setAttribute('aria-pressed',l.id===lv);b.onclick=()=>{lv=l.id;document.querySelectorAll('#levels button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lv));start();};$('levels').appendChild(b);});
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));start();});
+['1','2','3','4','5','6','7','8','9','0','⌫','✓'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{const i=$('inp');if(k==='⌫')i.value=i.value.slice(0,-1);else if(k==='✓')check();else i.value+=k;i.focus();};$('pad').appendChild(b);});
+$('ok').onclick=check;$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+$('next').onclick=()=>{ei++;ei<ex.length?load():finish();};$('again').onclick=start;
+function gen(){const o=[],seen=new Set();let g=0;
+ while(o.length<10&&g++<500){let e;
+  if(lv==='dist'){if(o.length%2===0){const a=R(12,49),b=R(2,9);e={t:'distA',a,b};}else{const c=R(2,9),x=R(1,9),y=R(1,9);e={t:'distB',c,x,y:Math.random()<.5?y:10};}}
+  else if(lv==='z10'){const a=R(2,99),m=Math.random()<.5?10:100;e={t:'z10',a,b:m};}
+  else if(lv==='zu'){const b=R(2,4),t=R(1,Math.floor(9/b)),u=R(1,Math.floor(9/b));e={t:'col',a:t*10+u,b};}
+  else if(lv==='zut'){let a,b;do{a=R(12,98);b=R(2,9);}while((a%10)*b<10);e={t:'col',a,b};}
+  else if(lv==='szu'){let a,b;do{a=R(101,999);b=R(2,9);}while(a*b>9999);e={t:'col',a,b};}
+  else{let a,b;do{a=R(11,99);b=R(11,99);}while(a*b>9999||b%10===0);e={t:'zz',a,b};}
+  const k=JSON.stringify(e);if(!seen.has(k)){seen.add(k);o.push(e);}}
+ return o;}
+function start(){ex=gen();ei=0;score=0;$('done').classList.add('hide');$('game').classList.remove('hide');
+ $('chessies').innerHTML=ex.map(()=>'<img src="../img/chessy.png" alt="">').join('');load();}
+function digits(n){return String(n).split('');}
+/* construiește pașii pentru un exercițiu */
+function build(e){const S=[];st={lines:[],carry:{},res:'',p1:'',p2:'',fin:''};
+ if(e.t==='distA'){const z=Math.floor(e.a/10)*10,u=e.a%10;
+  $('task').textContent=`${e.a} × ${e.b} = ?`;
+  S.push({q:`Desfacem ${e.a} în zeci și unități: ${e.a} = ? + ${u}`,a:z,do:()=>st.lines=[`${e.a} × ${e.b} = (${z} + ${u}) × ${e.b}`],after:`${e.a} are ${z/10} zeci și ${u} unități.`});
+  S.push({q:`${z} × ${e.b} = ?`,a:z*e.b,do:()=>st.lines.push(`= ${z} × ${e.b} + ${u} × ${e.b}`),say:'Înmulțim fiecare termen cu '+e.b+'.'});
+  S.push({q:`${u} × ${e.b} = ?`,a:u*e.b,do:()=>st.lines.push(`= ${z*e.b} + ${u*e.b}`)});
+  S.push({q:`${z*e.b} + ${u*e.b} = ?`,a:e.a*e.b,do:()=>st.lines.push(`= ${e.a*e.b}`),say:'Adunăm rezultatele parțiale.'});
+  if(mode==='singur')return[{q:`${e.a} × ${e.b} = ?`,a:e.a*e.b,do:()=>st.lines=[`${e.a} × ${e.b} = (${z} + ${u}) × ${e.b} = ${z} × ${e.b} + ${u} × ${e.b} = ${z*e.b} + ${u*e.b} = ${e.a*e.b}`]}];
+  return S;}
+ if(e.t==='distB'){const s=e.x+e.y;$('task').textContent=`${e.c} × (${e.x} + ${e.y}) = ?`;
+  st.lines=[`${e.c} × (${e.x} + ${e.y})`];
+  S.push({q:`${e.c} × ${e.x} = ?`,a:e.c*e.x,do:()=>st.lines=[`${e.c} × (${e.x} + ${e.y}) = ${e.c} × ${e.x} + ${e.c} × ${e.y}`],say:`Înmulțim ${e.c} cu fiecare termen al sumei.`});
+  S.push({q:`${e.c} × ${e.y} = ?`,a:e.c*e.y,do:()=>st.lines.push(`= ${e.c*e.x} + ${e.c*e.y}`)});
+  S.push({q:`${e.c*e.x} + ${e.c*e.y} = ?`,a:e.c*s,do:()=>st.lines.push(`= ${e.c*s}`),after:`Verificare: ${e.c} × ${s} = ${e.c*s}.`});
+  if(mode==='singur')return[{q:`${e.c} × (${e.x} + ${e.y}) = ?`,a:e.c*s,do:()=>st.lines=[`${e.c} × (${e.x} + ${e.y}) = ${e.c} × ${e.x} + ${e.c} × ${e.y} = ${e.c*e.x} + ${e.c*e.y} = ${e.c*s}`]}];
+  return S;}
+ if(e.t==='z10'){$('task').textContent=`${e.a} × ${e.b} = ?`;
+  return[{q:`${e.a} × ${e.b} = ?`,a:e.a*e.b,do:()=>st.lines=[`${e.a} × ${e.b} = ${e.a*e.b}`],say:e.b===10?'Adăugăm un zero la dreapta numărului.':'Adăugăm două zerouri la dreapta numărului.'}];}
+ if(e.t==='col'){$('task').textContent=`${e.a} × ${e.b} = ?`;st.col=e;
+  if(mode==='singur')return[{q:`${e.a} × ${e.b} = ?`,a:e.a*e.b,do:()=>{st.res=String(e.a*e.b);}}];
+  return colSteps(e.a,e.b,'res',0);}
+ if(e.t==='zz'){$('task').textContent=`${e.a} × ${e.b} = ?`;st.col=e;const bu=e.b%10,bz=Math.floor(e.b/10);
+  if(mode==='singur')return[
+   {q:`Primul produs parțial: ${e.a} × ${bu} = ?`,a:e.a*bu,do:()=>st.p1=String(e.a*bu)},
+   {q:`Al doilea produs parțial: ${e.a} × ${bz} = ? (îl scriem mutat o poziție la stânga)`,a:e.a*bz,do:()=>st.p2=String(e.a*bz)},
+   {q:`Produsul final: ${e.a*bu} + ${e.a*bz*10} = ?`,a:e.a*e.b,do:()=>st.fin=String(e.a*e.b)}];
+  const A=colSteps(e.a,bu,'p1',0);A[0].say='Înmulțim întâi cu cifra unităților înmulțitorului ('+bu+').';
+  const B=colSteps(e.a,bz,'p2',1);B[0].say='Acum înmulțim cu cifra zecilor ('+bz+'). Rezultatul îl scriem mutat o poziție la stânga.';
+  return A.concat(B,[{q:`Adunăm produsele parțiale: ${e.a*bu} + ${e.a*bz*10} = ?`,a:e.a*e.b,do:()=>st.fin=String(e.a*e.b),say:'Suma produselor parțiale este produsul final.'}]);}
+}
+/* pașii în coloană: unități, apoi zeci, sute; scriu și rețin */
+function colSteps(a,b,key,shift){const D=digits(a).reverse(),S=[],N=['unitățile','zecile','sutele'];let c=0,out='';
+ D.forEach((d,i)=>{const p=d*b,last=i===D.length-1;const cin=c;
+  S.push({q:`${N[i][0].toUpperCase()+N[i].slice(1)}: ${d} × ${b} = ?`,a:p,do:()=>{}});
+  if(cin)S.push({q:`${p} + ${cin} (reținut) = ?`,a:p+cin,do:()=>{}});
+  const v=p+cin;
+  if(last){const w=String(v)+out;S[S.length-1].do=()=>{st[key]=w;st.carry[key]={};};S[S.length-1].after=v>9?`Fiind ultima cifră, scriem tot: ${v}.`:`Scriem ${v}.`;}
+  else{const wr=v%10,cr=Math.floor(v/10),w=String(wr)+out,pos=i+1+shift,k=key;
+   S[S.length-1].do=()=>{st[k]=w;st.carry[k]=st.carry[k]||{};if(cr)st.carry[k][pos]=cr;};
+   S[S.length-1].after=cr?`Scriu ${wr} și rețin ${cr}.`:`Scriu ${wr}.`;out=w;c=cr;return;}
+  out=String(v)+out;});
+ return S;}
+function cells(str,w,cls='',off=0){const s=String(str);let h='';for(let i=0;i<w;i++){const j=i-(w-off-s.length);h+=`<span class="c ${cls}">${j>=0&&j<s.length?s[j]:''}</span>`;}return `<div class="row">${h}</div>`;}
+function draw(){const e=ex[ei];$('lines').innerHTML=st.lines.map(l=>`<div class="l">${l}</div>`).join('');
+ const col=$('col');if(!st.col){col.classList.add('hide');return;}col.classList.remove('hide');
+ const w=Math.max(String(e.a).length,String(e.b).length,String(e.a*e.b).length)+1;const X='<span class="c">×</span>',E0='<span class="c"></span>';const rowX=(html,x)=>html.replace(/<\/div>$/,(x?X:E0)+'</div>');
+ const carryRow=k=>{const c=st.carry[k]||{};let h='';for(let i=0;i<w;i++){const pos=w-1-i;h+=`<span class="c">${c[pos]||''}</span>`;}return `<div class="row carry">${h}</div>`;};
+ let h='';
+ if(e.t==='col'){h+=rowX(carryRow('res'))+rowX(cells(e.a,w),1)+rowX(cells(e.b,w))+'<div class="line"></div>'+rowX(cells(st.res,w,'fin'));}
+ else{const k=st.p2&&!st.fin?'p2':'p1';h+=rowX(carryRow(k))+rowX(cells(e.a,w),1)+rowX(cells(e.b,w))+'<div class="line"></div>'+rowX(cells(st.p1,w,'p1'))+(st.p1?'<div class="lab">produs parțial</div>':'')+rowX(cells(st.p2,w,'p2',1))+(st.p2?'<div class="lab">produs parțial (mutat o poziție)</div>':'')+(st.fin?'<div class="line"></div>'+rowX(cells(st.fin,w,'fin'))+'<div class="lab">produs final</div>':'');}
+ col.innerHTML=h;}
+function load(){const e=ex[ei];st={lines:[],carry:{},res:'',p1:'',p2:'',fin:''};steps=build(e);si=0;clean=true;$('nr').textContent=`Exercițiul ${ei+1} din ${ex.length}`;
+ $('next').classList.add('hide');$('ask').classList.remove('hide');$('pad').classList.remove('hide');$('fb').textContent='';$('fb').className='fb';
+ $('say').textContent=steps[0].say||(mode==='pas'?'Răspunde pe rând la întrebări.':'Scrie rezultatul.');askStep();}
+function askStep(){tries=0;$('q').textContent=steps[si].q.replace(/ = \?$/,' =');$('inp').value='';draw();setTimeout(()=>$('inp').focus(),50);}
+function check(){const s=steps[si];if(!s)return;const raw=$('inp').value.trim();if(!/^\d+$/.test(raw)){ $('fb').textContent='Scrie un număr natural întreg.';return; }const v=Number(raw);
+ if(v===s.a){s.do();$('fb').textContent='✔ Corect!';$('fb').className='fb ok';si++;
+  const msg=[s.after,si<steps.length?steps[si].say:''].filter(Boolean).join(' ');if(msg)$('say').textContent=msg;
+  if(si<steps.length)askStep();else{draw();finishEx();}}
+ else{tries++;clean=false;$('fb').className='fb no';
+  if(tries>=4){$('fb').textContent=`Răspunsul corect este ${s.a}. Scrie-l și mergem mai departe.`;$('say').textContent=hint(s);}
+  else{$('fb').textContent=tries===3?'Încă o încercare. Folosește indiciul de mai sus.':'Mai încearcă. Uite un pas care te ajută:';$('say').textContent='💡 '+stepHint(s,tries);}}}
+function stepHint(s,t){const q=s.q;let m;
+ if(m=q.match(/Desfacem (\d+) în zeci și unități: \d+ = \? \+ (\d+)/)){const a=+m[1],u=+m[2];return t===1?`Câte zeci are ${a}? Zecile se scriu cu zero la sfârșit.`:`Scade unitățile: ${a} − ${u} = ?`;}
+ if(m=q.match(/(\d+) \+ (\d+) \(reținut\)/)){const p=+m[1],c=+m[2];return t===1?`Adaugă cifra reținută, ${c}, la ${p}.`:`Pornește de la ${p} și numără înainte ${c}.`;}
+ if(m=q.match(/(\d+) × \((\d+) \+ (\d+)\)/)){const c=+m[1],x=+m[2],y=+m[3];return t===1?`Înmulțește ${c} cu fiecare termen din paranteză, apoi adună.`:`Calculează ${c} × ${x}, apoi ${c} × ${y}, apoi adună rezultatele.`;}
+ if(m=q.match(/(\d+) × (\d+)/)){const a=+m[1],b=+m[2];
+  const z=a%10===0&&a>=10?[a,b]:b%10===0&&b>=10?[b,a]:null;
+  if(z&&z[0]===10)return t===1?`Când înmulțim cu 10, numărul primește un zero la sfârșit.`:`Scrie ${z[1]}, apoi adaugă un 0 la dreapta.`;
+  if(a===1||b===1)return `Orice număr înmulțit cu 1 rămâne același.`;
+  if(z){const Z=z[0]/10,o=z[1];return t===1?`${z[0]} înseamnă ${Z} ${Z===1?'zece':'zeci'}. Calculează ${Z} × ${o}, apoi pune un zero la sfârșit.`:`${Z} × ${o} este în tabla înmulțirii cu ${o}. Rezultatul îl înmulțești cu 10: adaugi un zero.`;}
+  if(a<=10&&b<=10){return t===1?`${a} × ${b} înseamnă ${b} adunat de ${a} ori.`:(a>1?`Știi că ${a-1} × ${b} = ${(a-1)*b}. Adaugă încă ${b}.`:`Orice număr înmulțit cu 1 rămâne același.`);}
+  const big=Math.max(a,b),sm=Math.min(a,b),zt=Math.floor(big/10)*10,u=big%10;
+  return t===1?`Desface ${big} în ${zt} + ${u}.`:`Calculează ${zt} × ${sm} și ${u} × ${sm}, apoi adună rezultatele.`;}
+ if(m=q.match(/(\d+) \+ (\d+)/)){const x=+m[1],y=+m[2],yz=Math.floor(y/10)*10,yu=y%10;
+  return t===1?'Adună întâi zecile, apoi unitățile.':(yz&&yu?`${x} + ${yz} = ${x+yz}. Acum adaugă ${yu}.`:`Pornește de la ${Math.max(x,y)} și adaugă ${Math.min(x,y)}.`);}
+ return t===1?'Citește încă o dată întrebarea și calculează încet.':'Folosește tabla înmulțirii.';}
+function hint(s){return s.q.includes('reținut')?'Nu uita să aduni cifra reținută.':s.q.includes('Desfacem')?'Zecile se scriu cu zero la sfârșit: 4 zeci = 40.':'Folosește tabla înmulțirii.';}
+function finishEx(){$('ask').classList.add('hide');$('pad').classList.add('hide');const e=ex[ei];
+ if(clean){score++;$('chessies').children[ei].classList.add('on');$('fb').textContent='🎉 L-ai adunat pe Chessy!';}
+ else $('fb').textContent='Bine! Data viitoare încearcă fără greșeală.';
+ $('next').classList.remove('hide');$('next').focus();}
+function finish(){$('game').classList.add('hide');$('done').classList.remove('hide');
+ $('doneT').textContent=`Ai adunat ${score} din ${ex.length} Chessy!`;
+ $('doneP').textContent=score>=9?'Excelent! Poți trece la nivelul următor.':score>=6?'Foarte bine! Mai exersează o tură.':'Mai lucrează „Pas cu pas”, cu atenție la fiecare calcul mic.';}
+start();
+</script>
+</body></html>

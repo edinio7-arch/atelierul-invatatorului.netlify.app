@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aventura numerelor cu Chessy – Matematică și explorarea mediului</title>
+<style>
+:root{--b:#1c7ed6;--bd:#1864ab;--bl:#d0ebff;--y:#fcc419;--o:#e8590c;--ink:#1f2f45;--good:#2b8a3e;--bad:#d62839;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Comic Sans MS','Segoe UI',Verdana,sans-serif;background:linear-gradient(160deg,#e7f5ff,#fff4e6);color:var(--ink);min-height:100vh;padding:14px 10px 40px}
+h1{text-align:center;margin:0 0 2px;font-size:clamp(1.5em,5.5vw,2.3em);color:var(--bd);text-shadow:2px 2px 0 #fff}
+.sub0{text-align:center;margin:0 0 10px;font-size:1.05em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px auto;max-width:1000px}
+select{font:inherit;font-size:1.05em;padding:6px 10px;border-radius:12px;border:3px solid var(--b);background:#fff;max-width:92vw}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;max-width:1000px;margin:4px auto 8px;font-size:.95em}
+.info u{text-decoration:none;background:var(--y);border-radius:6px;padding:0 5px}
+.stage{font:inherit;font-weight:bold;font-size:1.02em;padding:8px 14px;border-radius:16px;border:3px solid var(--b);background:#fff;color:var(--bd);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.stage small{font-weight:normal;font-size:.72em;color:#555}
+.stage.on{background:var(--b);color:#fff}.stage.on small{color:#e7f5ff}
+.chip{font:inherit;font-weight:bold;padding:8px 14px;border-radius:999px;border:3px solid var(--b);background:#fff;color:var(--bd);cursor:pointer;font-size:1em}
+.chip.on{background:var(--b);color:#fff}.chip.sm{padding:4px 12px}
+.chip.good{border-color:var(--good);color:var(--good)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.lvl{font-weight:bold;margin-left:6px}
+.wrap{max-width:1000px;margin:0 auto;background:#fff;border-radius:26px;padding:14px;box-shadow:0 8px 22px rgba(0,0,0,.12);position:relative}
+.top{display:flex;align-items:flex-end;gap:10px;min-height:96px}
+#buddy{width:82px;cursor:pointer;filter:drop-shadow(0 5px 5px rgba(0,0,0,.25));flex:none}
+#buddy.jump{animation:jump .7s}#buddy.think{animation:tilt .6s}
+@keyframes jump{30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes tilt{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
+.bubble{position:relative;background:#fff8e1;border:3px solid var(--o);color:#a63f05;font-weight:bold;padding:8px 14px;border-radius:18px;font-size:1.05em;flex:1;margin-bottom:22px;min-height:2.4em}
+.bubble::before{content:'';position:absolute;left:-14px;bottom:10px;border:8px solid transparent;border-right-color:var(--o)}
+.bubble.yay{background:#ebfbee;border-color:var(--good);color:var(--good)}
+.stars{display:flex;gap:2px;font-size:1.3em;color:#dee2e6;align-self:flex-start}.stars i{font-style:normal}.stars i.on{color:var(--y);text-shadow:0 0 4px #f59f00}
+.task{text-align:center;font-size:1.25em;background:#f1f8ff;border:3px dashed var(--b);border-radius:16px;padding:10px;margin:6px 0 10px;min-height:2.6em}
+.task .em.inl{width:1.4em;height:1.4em;vertical-align:middle}
+.board{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:60px;margin-bottom:10px}
+.board:empty{min-height:0}
+.sm-scene{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.sm-row{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.sm-o{position:relative;display:inline-block}
+.sm-come{animation:smCome 1.2s ease-out both}
+@keyframes smCome{from{transform:translateX(160px);opacity:0}to{transform:none;opacity:1}}
+.sm-plus{font-size:2.2em;font-weight:bold;color:#e8590c}
+.sm-bask{display:inline-flex;flex-direction:column;align-items:center;border:4px dashed #c08552;border-radius:0 0 30px 30px;padding:8px 10px;background:#fff4e6}
+.sm-lbl{font-size:.9em;font-weight:bold;color:#a0522d}
+.sm-carry{display:inline-flex;align-items:center;gap:6px}
+.sm-string{display:flex;align-items:center;gap:2px;padding:14px 18px;position:relative}
+.sm-string:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#495057;border-radius:2px}
+.sm-bead{width:40px;height:40px;border-radius:50%;position:relative;box-shadow:inset -5px -6px 0 rgba(0,0,0,.18);border:2px solid #333}
+.sm-grp{display:inline-flex;gap:4px;padding:8px;border:3px solid #ced4da;border-radius:14px}
+.sm-box{display:inline-flex;flex-direction:column;align-items:center;font-size:3em;line-height:1}.sm-box b{font-size:.6em;color:#1864ab;background:#fff;border:3px solid #1864ab;border-radius:12px;padding:2px 12px;margin-top:-8px}
+.sm-nr{position:absolute;top:-10px;right:-8px;font-style:normal;background:#e8590c;color:#fff;border-radius:50%;min-width:24px;height:24px;font-size:14px;font-weight:bold;display:grid;place-items:center}
+.sm-axis{max-width:940px}.sm-hop{stroke-dasharray:200;stroke-dashoffset:200;animation:smHop .5s ease-out forwards}
+@keyframes smHop{to{stroke-dashoffset:0}}
+.sm-eq{font-size:3.4em;font-weight:bold;color:#1864ab}.sm-q{color:#e8590c}
+.sm-two{display:flex;gap:16px;justify-content:center;width:100%;flex-wrap:wrap}
+.sm-field{position:relative;width:min(44%,380px);min-width:240px;height:190px;border:4px solid #ced4da;border-radius:18px;background:#fff}
+.sm-abs{position:absolute;transform:translate(-50%,0);display:inline-block}
+.sm-nr[hidden]{display:none}
+
+.em{width:48px;height:48px;object-fit:contain;display:inline-block;vertical-align:middle}
+.em.t{font-size:40px;line-height:48px;text-align:center;width:auto}
+.grp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:96vw;padding:8px 10px;border:3px solid #ced4da;border-radius:20px;background:#fff}
+.r10{display:flex;gap:4px;align-items:center}.grp .gap{width:14px;flex:none}
+.grp.teen .em{width:40px;height:40px}
+@media(max-width:620px){.grp .em{width:30px;height:30px}.grp .gap{width:8px}}
+.grp.empty{align-items:center;opacity:.85}.grp .lbl{font-size:.9em;color:#666}
+.grp.scatter{position:relative;width:min(92vw,calc(var(--c)*66px));height:calc(var(--r)*66px);display:block}
+.grp.scatter .ob{position:absolute;transform:translate(-50%,-50%)}
+.ob{position:relative;cursor:pointer;border-radius:12px;transition:transform .15s;display:inline-flex}
+.ob.k::after{content:attr(data-k);position:absolute;right:-6px;top:-8px;background:var(--o);color:#fff;font-weight:bold;font-size:15px;border-radius:999px;min-width:22px;height:22px;line-height:22px;text-align:center}
+.ob.x{opacity:.45}.ob.x::before{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:5px;background:var(--bad);transform:rotate(-35deg);border-radius:3px;z-index:2}
+.ob.new,[data-hl] .ob{background:#fff3bf;box-shadow:0 0 0 3px #fcc419}
+.dice{display:grid;grid-template-columns:repeat(3,26px);grid-template-rows:repeat(3,26px);gap:6px;padding:10px;background:#fff;border:4px solid #333;border-radius:16px}
+.dice i{border-radius:50%}.dice i.d{background:#d62839}
+.dice.big{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:10px;padding:16px}
+.tfs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tfs.col{flex-direction:column;align-items:flex-start;gap:6px}
+.tf.strip{grid-template-columns:repeat(10,32px);grid-template-rows:32px}.tf.strip i:nth-child(6){border-left:4px solid #333}
+.tf{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(2,34px);border:3px solid #333;background:#fff}
+.tf i{border:1.5px solid #888;position:relative}.tf i.d::after{content:'';position:absolute;inset:4px;border-radius:50%;background:#d62839}
+.tf i.d.b::after{background:#1c7ed6}.tf i.x::before{content:'';position:absolute;left:0;right:0;top:46%;height:4px;background:#111;transform:rotate(-40deg);z-index:2}.tf i.d.x::after{opacity:.35}
+.rods{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;justify-content:center}
+.rods .bund{width:58px;height:116px}.rods .stick{width:13px;height:116px}
+.rods.sm .bund{width:38px;height:76px}.rods.sm .stick{width:9px;height:76px}
+.dig{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:72px;padding:0 10px;border-radius:16px;background:#fff;border:4px solid var(--b);font-weight:bold;font-size:2.4em;color:var(--bd)}
+.dig.huge{min-width:120px;height:130px;font-size:5em}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.opts.col{flex-direction:column;align-items:center}
+.opt{font:inherit;min-width:110px;min-height:84px;padding:10px 14px;border-radius:20px;border:4px solid #adb5bd;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 #adb5bd;transition:transform .1s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #adb5bd}
+.opt .dig.o{border:none;background:none;height:auto}
+.opt .ol{font-weight:bold;font-size:1.15em}.opt .ol.big{font-size:1.6em}
+.opt .oi .em{width:60px;height:60px}
+.opt.good{border-color:var(--good);background:#d3f9d8;box-shadow:0 5px 0 var(--good)}
+.opt.no,.no{animation:shake .4s;border-color:var(--bad)!important;background:#ffe3e3}
+.opt:disabled{opacity:.35}
+.opt.hint{outline:5px solid var(--y);outline-offset:4px;animation:pulse 1s infinite alternate}
+.opt.pickd{border-color:var(--b);background:var(--bl)}
+.opts.four .opt{min-width:130px}
+.opts.wide .opt{min-width:180px}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulse{to{outline-color:#ffec99}}
+.rep{display:flex;justify-content:center;transform:scale(.8)}
+.rep .grp{max-width:260px}.rep .em{width:34px;height:34px}
+.pairs{display:flex;flex-direction:column;gap:22px;padding:10px}
+.prow{display:flex;gap:10px}.pc{width:58px;display:flex;justify-content:center;position:relative;border-radius:12px}
+.pairs.on .prow:first-child .pc.pr::after{content:'';position:absolute;left:50%;top:100%;width:4px;height:28px;background:var(--good);transform:translateX(-50%)}
+.pc.xt{background:#ffe3e3;box-shadow:0 0 0 3px var(--bad)}
+.bonddots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:520px}
+.bonddots i{width:42px;height:42px;border-radius:50%;border:3px solid #333}.bonddots i.r{background:#ff6b6b}.bonddots i.bl{background:#4dabf7}
+.opline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.sg{font-size:2.6em;color:var(--o)}
+.arrow{display:flex;flex-direction:column;align-items:center;font-size:2.2em}.arrow small{font-size:.4em;font-weight:bold}
+.expr{font-size:2.2em;font-weight:bold;color:var(--bd);letter-spacing:.05em}
+.story{font-size:1.25em;text-align:center}
+.house{display:flex;flex-direction:column;align-items:center}
+.roofs{width:240px;display:block;margin-bottom:-4px}
+.hb{display:flex;gap:18px;background:#ffe8cc;border:4px solid #d9480f;border-top:none;padding:14px 22px;width:220px;justify-content:center}
+.win{width:72px;height:72px;background:#fff;border:4px solid #1c7ed6;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2.2em;font-weight:bold}
+.win.q,.wag.q,.nh.q{background:#fff3bf;color:var(--o)}
+.hsup{margin-top:10px}
+.train{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;justify-content:center}
+.loco .em{width:84px;height:84px;transform:scaleX(-1)}
+.wag{min-width:70px;height:70px;background:#ffd8a8;border:4px solid #d9480f;border-radius:10px 10px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2em;font-weight:bold;position:relative}
+.wag::after{content:'';position:absolute;bottom:-12px;left:10px;right:10px;height:12px;background:radial-gradient(circle,#333 6px,transparent 7px) 0 0/25px 12px repeat-x}
+.wag.slot{background:#f8f9fa;border-style:dashed}.wag.ok{background:#d3f9d8;border-color:var(--good)}
+.wag .mini .dice{transform:scale(.45);transform-origin:top;margin-bottom:-60px}
+.pile{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pile .pc{cursor:pointer;width:auto;font:inherit;font-weight:bold;font-size:2.2em}
+.nb{display:flex;gap:10px}
+.nh{width:90px;height:90px;border:4px solid var(--b);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.4em;font-weight:bold;background:#fff}
+.nh.me{background:var(--bl)}
+.two{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;align-items:center}
+.bigpic .em{width:130px;height:130px}.bigpic{position:relative;display:inline-flex}
+.tag{position:absolute;right:-30px;top:6px;background:#fff3bf;border:3px solid #f08c00;border-radius:10px;padding:2px 8px;font-weight:bold;font-size:1.2em;transform:rotate(8deg)}
+.wallet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px;padding:8px;border:3px dashed #adb5bd;border-radius:16px;max-width:760px}
+.bill{width:110px;height:56px}
+.counter{min-height:90px;width:min(760px,94%);border:4px solid #b08968;background:#f3e1c7;border-radius:14px;padding:6px;text-align:center}
+.counter .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:60px}
+.go{font:inherit;font-weight:bold;font-size:1.2em;padding:10px 26px;border-radius:999px;border:none;background:var(--good);color:#fff;cursor:pointer;box-shadow:0 5px 0 #1b5e20}
+.dr{touch-action:none;cursor:grab;user-select:none}.dr.sel{outline:4px solid var(--o);outline-offset:2px;border-radius:12px}.dr.dragging{z-index:50;position:relative;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.shelf,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px;padding:10px;border:3px dashed #adb5bd;border-radius:18px;width:min(760px,96%)}
+.basket{display:flex;align-items:center;gap:10px;min-height:96px;width:min(760px,96%);border:4px solid #b08968;background:#fff4e6;border-radius:22px;padding:8px}
+.basket .bk .em{width:70px;height:70px}.basket .in{display:grid;grid-template-columns:repeat(10,max-content);gap:4px;flex:1;min-height:56px}.basket .in>:nth-child(10n+6){margin-left:12px}
+.plates{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%}
+.plate{width:min(46%,360px);min-height:150px;border-radius:50%;background:radial-gradient(circle,#fff 55%,#e9ecef 56%,#fff 70%,#dee2e6 71%);border:4px solid #adb5bd;display:flex;align-items:center;justify-content:center;padding:28px}
+.plate .in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.found{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.fd{background:#d3f9d8;border:3px solid var(--good);border-radius:12px;padding:4px 12px;font-weight:bold;font-size:1.2em}
+.pbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.bins{display:grid;gap:10px;width:100%}.bins.b2{grid-template-columns:1fr 1fr}.bins.b3{grid-template-columns:repeat(3,1fr)}.bins.b4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.bins.b4,.bins.b3{grid-template-columns:1fr 1fr}}
+.bin{border:4px solid var(--b);border-radius:18px;background:#f8fbff;min-height:150px;padding:6px}
+.bh{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.1em;border-bottom:3px dashed #a5d8ff;padding-bottom:4px;flex-wrap:wrap}
+.bh .em{width:40px;height:40px}.bh .sol{width:44px;height:44px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:6px}
+.it{display:inline-flex;padding:4px;border-radius:12px;background:#fff}.it.ok{background:#d3f9d8}
+.sol{width:70px;height:70px}
+.shapes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px}
+.shb{background:#fff;border:3px solid #dee2e6;border-radius:16px;padding:6px;cursor:pointer}.shb.ok{border-color:var(--good);background:#d3f9d8}
+.pic{width:min(330px,90vw)}.pic .hl{stroke:#e8590c;stroke-width:6}
+.canvas{position:relative;width:100%;height:340px;border:3px dashed #a5d8ff;border-radius:18px;background:repeating-linear-gradient(0deg,#f8fbff 0 24px,#eef6ff 24px 25px),#fff;overflow:hidden;touch-action:none}
+.bs{position:absolute;cursor:grab;touch-action:none}
+.meas{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px}
+.cubes{display:flex;min-height:34px}.cubes i{width:34px;height:34px;background:#74c0fc;border:2px solid #1864ab}
+.cubes i:nth-child(odd){background:#ffd43b;border-color:#e67700}
+.orient{display:grid;grid-template-columns:repeat(3,100px);grid-template-rows:repeat(3,100px);gap:6px}
+.obox{display:flex;align-items:center;justify-content:center}.obox .em{width:96px;height:96px}
+.slotp{display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:2em;font-weight:bold}
+button.slotp{font:inherit;border:4px dashed #adb5bd;background:#f8f9fa;cursor:pointer;font-size:2em;color:#adb5bd}button.slotp.ok{border-color:var(--good);background:#d3f9d8}
+.slotp .em{width:70px;height:70px}
+.plant{width:min(260px,70vw);cursor:pointer}.plant [data-part]:hover{filter:brightness(1.1)}.plant .ok{filter:drop-shadow(0 0 8px #2b8a3e)}
+.tgt{font-size:1.4em;font-weight:bold;display:flex;align-items:center;gap:10px}
+.shopit{display:flex;justify-content:center}
+.explain{position:absolute;inset:0;background:rgba(255,255,255,.88);border-radius:26px;display:flex;align-items:center;justify-content:center;z-index:30}
+.explain[hidden]{display:none}
+.exin{background:#fff;border:4px solid var(--o);border-radius:22px;padding:18px;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:1.25em;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.exin .em{width:80px;height:80px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.bigstars{font-size:4em;color:#dee2e6}.bigstars i{font-style:normal}.bigstars i.on{color:var(--y);text-shadow:0 0 8px #f59f00}
+.res{border-collapse:collapse;font-size:.95em;max-width:100%}.res th,.res td{border:1px solid #ced4da;padding:4px 8px;text-align:left}.res tr.ko{background:#fff5f5}.res tr.ok{background:#f4fce3}
+.foot{margin-top:14px}
+
+.pseq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pt{width:66px;height:66px;border:3px solid #ced4da;border-radius:14px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:2em;font-weight:bold;color:var(--o);cursor:default}
+button.pt{cursor:pointer;font:inherit}.pt.q{border-style:dashed;background:#fff9db}.pt.fix{background:#f1f3f5}.pt.x{background:#ffe3e3;border-color:var(--bad)}
+.pal{margin-top:6px;padding:8px;border:3px dashed #a5d8ff;border-radius:16px}
+.pond{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;justify-content:center;background:linear-gradient(#e7f5ff,#a5d8ff);padding:16px 18px;border-radius:24px}
+.stone{width:76px;height:52px;border-radius:50%;background:#adb5bd;border:3px solid #495057;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:bold;color:#fff}.stone.q{background:#fff3bf;color:var(--o)}
+.frog .em{width:60px;height:60px}
+.bal{width:min(380px,90vw)}
+.dayc{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:3px solid #ced4da;border-radius:16px;background:#fff;cursor:pointer;width:130px}.dayc small{font-size:.85em}
+.wag.day{min-width:90px;height:90px}.wag.day .em{width:60px;height:60px}
+.kid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.balbig{width:min(620px,98%);touch-action:manipulation}
+.balctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,98%)}
+.bside{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bside .chip{font-size:1.15em;padding:10px 16px}
+.match{display:flex;gap:30px;justify-content:center;align-items:stretch;flex-wrap:wrap}.mcol{display:flex;flex-direction:column;gap:10px}
+.mcol.mdigs{justify-content:space-around}
+.md.dig.o{border:4px solid #ced4da;background:#fff;height:auto;min-height:64px;font-size:2.4em;font-weight:bold;color:var(--bd)}
+.mg,.md{font:inherit;cursor:pointer;border:4px solid #ced4da;border-radius:18px;background:#fff;padding:6px}.mg.sel{border-color:var(--o);box-shadow:0 0 0 4px #ffe8cc}.mg.done,.md.done{border-color:var(--good)}
+.md.dig{min-width:80px}.mg .grp{border:none;padding:2px}
+.pairgrid{display:flex;gap:6px;padding:8px;border:3px solid #ced4da;border-radius:18px;background:#fff}.pcl{display:flex;flex-direction:column;gap:6px}.ob.lone.xt{box-shadow:0 0 0 4px var(--bad);background:#ffe3e3}
+.wr{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wrc{position:relative;width:min(440px,88vw);aspect-ratio:1;border:4px solid var(--b);border-radius:20px;overflow:hidden;background:#fff}
+.wrc canvas{position:absolute;inset:0;width:100%;height:100%}#cvD{touch-action:none;cursor:crosshair}
+.wrs{display:flex;flex-direction:column;align-items:center;gap:8px}.lbl2{font-size:1.6em;font-weight:bold;color:var(--o)}
+.wheel{width:min(360px,85vw)}.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.legend span{padding:3px 10px;border-radius:999px;font-weight:bold}
+.trbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin-bottom:6px}.trbar span{padding:4px 10px;border-radius:999px;background:#f1f3f5;font-weight:bold;font-size:.9em}.trbar span.now{background:var(--b);color:#fff}.trbar span.done{background:#d3f9d8;color:var(--good)}
+#stages2 .stage{border-color:var(--o);color:#c2410c}#stages2 .stage.on{background:var(--o);color:#fff}
+details.help{max-width:1000px;margin:12px auto;background:#fff;border-radius:16px;padding:10px 16px;border:2px solid #a5d8ff}
+details.help summary{cursor:pointer;font-weight:bold;color:var(--bd)}
+details.help li{margin:4px 0}
+
+.navb{justify-content:center;gap:12px;margin-top:6px}.navb[hidden]{display:none}.navb .chip[disabled]{opacity:.35;cursor:default}
+</style>
+<link rel="stylesheet" href="realistic-images.css">
+<link rel="stylesheet" href="monster-math.css">
+<script src="realistic-images.js"></script>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head>
+<body data-audio-game="numere">
+<h1>🔢 Aventura numerelor cu Chessy</h1>
+<p class="sub0">Micii exploratori · Matematică și explorarea mediului · clasa pregătitoare</p>
+<div class="bar"><label>📚 Am ajuns la: <select id="uSel"></select></label></div>
+<div class="info" id="info"></div>
+<div class="bar" id="stages"></div>
+<div class="bar" id="stages2"></div>
+<div class="bar" id="sub"></div>
+<div class="wrap">
+  <div class="top"><img id="buddy" alt="Chessy" src="img/59ce7df2de84.webp"><div id="bubble" class="bubble"></div><div class="stars" id="stars"></div></div>
+  <div class="task" id="task"></div>
+  <div class="board" id="board"></div>
+  <div class="opts" id="opts"></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="ctl navb" id="navb"><button class="chip" id="navPrev">⬅ Înapoi</button><button class="chip" id="navNext">Înainte ➡</button></div>
+  <div class="explain" id="explain" hidden></div>
+</div>
+<div class="bar foot"><button class="chip" id="voiceBtn">🔊 Citește cerința cu voce: NU</button></div>
+<details class="help"><summary>📘 Ghid pentru învățător</summary>
+<ul>
+<li><b>Am ajuns la:</b> alegeți unitatea la care ați ajuns. Jocul folosește doar numerele și conținuturile învățate până atunci, iar ce e nou apare mai des. Ordinea unităților urmează planșele EDU.</li>
+<li><b>1. Descoperă</b> – explorare liberă, fără răspuns greșit. Copilul împarte obiecte pe farfurii (descompunere), spune povești cu obiecte care vin sau pleacă, leagă bețișoare în mănunchiuri de câte 10, sortează, construiește și măsoară.</li>
+<li><b>2. Înțelege</b> – leagă obiectele, imaginile, bulinele (rama de 10, zarul) și cifrele. Face perechi ca să compare și potrivește povestea din imagine cu operația.</li>
+<li><b>3. Exersează</b> – nivelul se adaptează singur: 🟢 ușor (cu imagini), 🟡 mediu, 🔴 greu (doar cifre). Urcă după 3 răspunsuri corecte la rând și coboară când copilul greșește de mai multe ori.</li>
+<li><b>4. Aplică</b> – situații din viață: coșul, petrecerea, probleme cu imagini, magazinul, ce facem când…</li>
+<li><b>5. Verifică</b> – 10 întrebări fără indicii și fără reacție la răspuns. La final apar stelele și un tabel pentru învățător.</li>
+<li><b>⚖️ Balanța</b> – balanța se înclină de-adevăratelea: partea mai grea coboară. Are 6 jocuri: explorare liberă; „Fă echilibru” (tot atâtea); „Ghicește încotro se înclină” (copilul prezice, apoi scoate lacătul și verifică); „Câte mai trebuie?” (ex.: 4 cuburi într-o parte, 2 în cealaltă – copilul spune întâi câte mai trebuie, apoi verifică punând cuburile); „Două grupe = un număr” (descompunere cu cuburi roșii și albastre); „Ce număr lipsește?” (metoda balanței: a + ? = c).</li>
+<li><b>✍️ Scriem cifra</b> – copilul scrie cu degetul pe modelul punctat, pornind de la punctul verde, sau fără model. Jocul verifică dacă a acoperit cifra și n-a ieșit din contur.</li>
+<li><b>🎡 Roata norocului</b> – 6 întrebări-surpriză din ce ați învățat, ca la modelele „Numărul și cifra”.</li>
+<li><b>🪜 Gândim pas cu pas</b> – după programul SMART (Infinit Edu). <b>Scara adunării</b> urcă singură, în 7 trepte, de la concret la abstract: ființe care vin → cineva aduce obiecte → mărgele pe ață → desen simplu → un număr „ascuns” (copilul numără mai departe, nu de la 1) → axa numerelor → doar cifre. Urcă după 2 răspunsuri corecte și coboară dacă apar greșeli; puteți alege și o treaptă anume. <b>Ghicește, apoi numără</b> – conservarea numărului: un grup e răsfirat, celălalt strâns; copilul estimează, apoi verifică numărând. <b>ȘI / NU cu figuri</b> – „Alege figura care este cerc ȘI NU este roșie”; cereți-i copilului să spună „Am ales… pentru că…”.</li>
+<li><b>🗺️ Lecția pas cu pas</b> – parcurge, în ordine, Descoperă → Înțelege → Exersează → Balanța → Aplică → Verifică. La final apare tabelul pentru învățător.</li>
+<li><b>Numerele 11–31</b> sunt așezate zecimal: câte 10 pe un rând, iar restul pe rândul de dedesubt (12 = 10 și 2).</li>
+<li><b>Chessy</b> ajută treptat: întâi o întrebare care îl face pe copil să gândească, apoi un sprijin vizual (numere pe obiecte, buline, perechi) și abia la final arată răspunsul. Din când în când îi cere copilului să <b>explice cum a gândit</b>. Copilul vorbește, iar dumneavoastră ascultați și apăsați „Mai departe”.</li>
+<li>Copilul poate număra atingând obiectele: fiecare primește un număr. Dacă atinge din nou un obiect, numerele se șterg.</li>
+<li>Din programa școlară: șiruri cu regulă și intrusul, numărare din 2 în 2 (broscuța), metoda balanței, asocieri, „ȘI”/„NU”, ordinea evenimentelor dintr-o zi, adunări repetate (câte 2), probleme inventate de copii, „Ce s-ar întâmpla dacă…?”.</li>
+<li>Jocul nu folosește sunete. Butonul 🔊 citește cerința doar dacă îl porniți.</li>
+</ul></details>
+<script>const EMO={"🍎":"img/44bf7a2d9dd2.webp","🎈":"img/6abdde6faca3.webp","🐞":"img/cfef0d4b48a5.webp","🧸":"img/6cf6ede6c888.webp","🐄":"img/06386185d3dd.webp","🐑":"img/38074b52880b.webp","🐥":"img/7081961c44bd.webp","🍂":"img/20ba0cd4b5ce.webp","🐇":"img/41dbd4c3c97c.webp","🐻":"img/0db7cac88464.webp","🦊":"img/111cd7169bc5.webp","🐿":"img/a71afa74e070.webp","🦆":"img/f8b66be418c9.webp","🐟":"img/81a22f8cdb88.webp","🐸":"img/b0312114a63c.webp","🐒":"img/211da3384225.webp","🐘":"img/8f2dd2390f2c.webp","🦁":"img/306960d97ed4.webp","🧦":"img/01e0d00b5e6d.webp","🧤":"img/3329182fdcb8.webp","🧣":"img/24136f093732.webp","🥁":"img/b6cf59cc7e42.webp","🔔":"img/195636a0bc09.webp","🥚":"img/e8a661fa407c.webp","🥕":"img/7fdc116e6441.webp","🍐":"img/639feb22403c.webp","🐈":"img/5c170624bae9.webp","🐕":"img/0f52e36f8335.webp","🐹":"img/fca914c1ff22.webp","🎁":"img/568c25486534.webp","⚽":"img/c8cdf2e82c7a.webp","⛄":"img/abea20655f5f.webp","💧":"img/ee7bca627fa3.webp","❄":"img/280061257cf0.webp","🛷":"img/7776bd48c0f5.webp","🍦":"img/94891adfbd7c.webp","☕":"img/ba67c214818c.webp","🌸":"img/90aa8c6fda01.webp","🌰":"img/cba437e06565.webp","🍌":"img/66a9fca57f70.webp","🐝":"img/e7054b403862.webp","🐠":"img/7128df6fa0bf.webp","🦀":"img/2b8817495219.webp","🌷":"img/e256c4568c09.webp","🐣":"img/cc394e68d1d0.webp","🦋":"img/bace1d051772.webp","🌱":"img/6572c8d247fe.webp","🍄":"img/a7bb9f751c3f.webp","🍒":"img/ada770dbf914.webp","💡":"img/5a2cfc00b469.webp","🔋":"img/53db27a2419f.webp","⭐":"img/b3d19abe0815.webp","🚗":"img/5f3b5624e672.webp","🌙":"img/c4dea2bc42ab.webp","🚀":"img/409a3003694c.webp","🎲":"img/67c1188d667a.webp","📦":"img/8b3529f60518.webp","🍉":"img/c570ce2b0127.webp","☀":"img/66f200573abc.webp","🏖":"img/0c1cfd160cd1.webp","👁":"img/5624866acced.webp","👂":"img/2e403d6a8f6f.webp","🌈":"img/795566dbd12f.webp","🎨":"img/cff2da919c6a.webp","🎺":"img/a01add8d387a.webp","🎵":"img/0ad2555eca05.webp","📻":"img/1ace40bbb59d.webp","👃":"img/d8e3e8b39289.webp","👅":"img/80e1617b860a.webp","✋":"img/eefabb47ca90.webp","🌹":"img/440dce66fa4c.webp","🦶":"img/d805e24b86ff.webp","🍋":"img/afb49a8b7846.webp","🧊":"img/46eec56093cc.webp","🍞":"img/440769358d16.webp","🦷":"img/d944b9070312.webp","👄":"img/e9fa6843d57c.webp","🧼":"img/72b572d09135.webp","📺":"img/a5b9fa75f92a.webp","🍭":"img/e4a9638e8140.webp","🪥":"img/f93b0ffb0a97.webp","🍬":"img/a462b2f0f1d0.webp","🍇":"img/6b547b17bd8b.webp","🍁":"img/9971f3d7c4fa.webp","🌨":"img/5eae653a9719.webp","🍓":"img/0db670ce1ffa.webp","🦔":"img/3a3e77df4d80.webp","🌧":"img/f8029113d3ec.webp","☂":"img/fc5a979a2184.webp","🩳":"img/53dab2066245.webp","🏡":"img/79ebe15716bb.webp","🌲":"img/6cae6e2123d4.webp","🐖":"img/11b8156ff009.webp","🐐":"img/4809a26323cf.webp","🐓":"img/e10f306a0ade.webp","🐎":"img/0de3fe133415.webp","🐺":"img/f6bfd623e636.webp","🦌":"img/7b64fd2822d6.webp","🐗":"img/4661215d958a.webp","🌊":"img/1d1add726faf.webp","🐔":"img/5ab74e435e32.webp","🧶":"img/240bfcfe34f4.webp","🍯":"img/4884e39497e8.webp","🌿":"img/57f8daf4ec13.webp","🍟":"img/0f66eafed746.webp","🚶":"img/b9dc98802708.webp","🦜":"img/8ab0c823746d.webp","🦢":"img/13ce75281477.webp","🦉":"img/eca4053d6f29.webp","🐦":"img/1d5ee70479c9.webp","🐾":"img/7fd8cbea970d.webp","🦴":"img/faae13f756f4.webp","🪨":"img/befa2520a6ed.webp","🏃":"img/81343ad3ede8.webp","🌍":"img/bda7a4adc1a0.webp","🦒":"img/c3027fb8224b.webp","🦓":"img/0f5d5956926f.webp","🐊":"img/0280b4b0328d.webp","🐧":"img/ea72e65cdf35.webp","🐫":"img/4f82715e3eb4.webp","🧀":"img/0c68dfd08139.webp","🙂":"img/b7f33d993e1e.webp","🧥":"img/ce84806c5e7d.webp","👗":"img/cd003e222541.webp","🧢":"img/040c7b6bde79.webp","👕":"img/52756423c88a.webp","🧺":"img/0430eeedd460.webp","🛏":"img/fe81088cdb56.webp","🪑":"img/2557d0a771b9.webp","🤫":"img/46c66c2da29e.webp","🎸":"img/249c53a158ff.webp","🎻":"img/fcd26353e6a7.webp","🎹":"img/dcd1f219f1ad.webp","📚":"img/d5e2d979af68.webp","🧱":"img/1b3045532802.webp","🥄":"img/39a84d007bda.webp","😴":"img/4a32042e747d.webp","🥦":"img/3ac4f44af1c0.webp","🥛":"img/8b131905db72.webp","🍩":"img/34c68a28a64c.webp","🥤":"img/070f020f6e04.webp","🍔":"img/9e0559818ad0.webp","💪":"img/92eee988df01.webp","🗑":"img/2953d7a1d73c.webp","🏠":"img/31593e94141d.webp","🐢":"img/28107db2c795.webp","🧹":"img/2e1a968874ed.webp","🧽":"img/99a8898ef90b.webp","🪣":"img/9c3b37fe227a.webp","🪀":"img/234acc3740f4.webp","🪁":"img/d3328beed80a.webp","🪟":"img/976690749d46.webp","🔥":"img/b0b1e9491bcd.webp","🏜":"img/9b69b136a586.webp","🚰":"img/1f8dd5c80249.webp","🏊":"img/7ef3df915685.webp","🛒":"img/370cdba3a9ac.webp","🥂":"img/ebc857ddca78.webp","🚪":"img/1f0eabe0a459.webp","🍲":"img/b4f008eddb71.webp","💨":"img/92d17c8fef76.webp","🌾":"img/32b29571bfca.webp","🐛":"img/db1a63392c3f.webp","🥧":"img/955f8ba1bcdc.webp","🐬":"img/3785017aeabe.webp","🐙":"img/fd6d5c77d944.webp","🐳":"img/372452bad57a.webp","🌻":"img/24bb0b58901c.webp","🌑":"img/ab7bb934a1b6.webp","✂":"img/306e415963aa.webp","🏙":"img/6cbb3621a53d.webp","🚕":"img/1c951182aabf.webp","🏪":"img/4ab6713334e6.webp","🚦":"img/ef4ea6b3d2af.webp","🚌":"img/da6c389772d6.webp","🚫":"img/b2010bd8647c.webp","🌳":"img/35a8044dee09.webp","🍑":"img/8d35eb131211.webp","🥔":"img/d0bce7eeb1dc.webp","🥒":"img/59c071dc0a39.webp","🧅":"img/2795d29dcb37.webp","🍅":"img/2a70a3447d54.webp","🔌":"img/a9178c9da088.webp","💻":"img/b57b7277428a.webp","📱":"img/36d93ada43e3.webp","✏":"img/3bf23f1ada23.webp","👍":"img/a9c7b1b3aa97.webp","🤷":"img/36e8fb98041e.webp","🌅":"img/42b3420a9539.webp","☁":"img/ef5cb548ee11.webp","🧴":"img/d21568158059.webp","📰":"img/bd67d53beaaa.webp","✉":"img/32109308801d.webp","🛍":"img/be4c36838cca.webp","♻":"img/65cdcd8f60db.webp","⚡":"img/d784189f4a66.webp","🌽":"img/9288492ad9f3.webp","🍆":"img/15da3ba716d5.webp","🍍":"img/4aaf1f0114ed.webp","🥗":"img/86ea58d9ad32.webp","🍽":"img/cc1510bad16d.webp","🧃":"img/e72ba3e2d215.webp","⬆":"img/723649ad8460.webp","⬇":"img/d9496b3f5395.webp","⬅":"img/606c47e1cae9.webp","➡":"img/488e688c8be5.webp","🚂":"img/53732c47a47e.webp","👎":"img/aeecd81b0c78.webp","📅":"img/2760ea3f54ae.webp","🧒":"img/8324c70caeb3.webp","🧁":"img/4c3fcf16bcc5.webp","💰":"img/08f31350a5d4.webp","🐱":"img/9797c3bb9e85.webp","🐶":"img/05ccac131265.webp","🍊":"img/f076fae8bc12.webp","🗣":"img/d510e58e788f.webp","🔍":"img/21a16499d130.webp","✍":"img/927ec946aeb8.webp","🎡":"img/438dda76fd8d.webp","🗺":"img/47ab839293ed.webp","🎉":"img/ab96911400fa.webp","🪵":"img/34c269958d4b.webp","🎯":"img/6f44f02f504e.webp","🖼":"img/e9ee48d46d4d.webp","🔊":"img/04a99833cf49.webp"};</script>
+<script>
+// ===== Unități (ordinea din planșele EDU și planificarea anuală) =====
+const ORDER=[1,2,3,4,5,0,6,7,8,9,10];
+const UNITS=[
+ {t:'Început de an – Evaluare inițială',m:['simturi','corp'],f:['count','orient'],o:['🍎','🎈','🐞']},
+ {t:'Numărul și cifra 1',m:['corp','zile'],f:['count','rep'],o:['🍎','🧸','🐞']},
+ {t:'Numărul și cifra 2',m:['domestice'],f:['count','rep','bond'],o:['🐄','🐑','🐥']},
+ {t:'Numărul și cifra 3',m:['toamna'],f:['count','rep','bond'],o:['🍎','🍂','🐇']},
+ {t:'Numărul și cifra 4',m:['salbatice'],f:['count','bond','cmp'],o:['🐻','🦊','🐿']},
+ {t:'Numărul și cifra 5',m:['prieteni'],f:['count','bond','cmp'],o:['🦆','🐟','🐸']},
+ {t:'Numărul și cifra 0',m:['exotice'],f:['count','rep','cmp'],o:['🐒','🐘','🦁']},
+ {t:'Numărul și cifra 6',m:['imbracaminte','zile'],f:['count','bond','seq'],o:['🧦','🧤','🧣']},
+ {t:'Numărul și cifra 7',m:['sunete'],f:['count','bond','seq'],o:['🥁','🔔','🎈']},
+ {t:'Numărul și cifra 8',m:['alimentatie'],f:['count','bond','seq'],o:['🥚','🥕','🍐']},
+ {t:'Numărul și cifra 9',m:['companie'],f:['count','bond','cmp'],o:['🐈','🐕','🐹']},
+ {t:'Numărul 10',m:['locuinta'],f:['count','bond','seq'],o:['🧸','🎁','⚽']},
+ {t:'Recapitulare: numerele 0–10',m:'ALL',f:['count','bond','cmp','seq'],o:['⛄','🎁','🧸']},
+ {t:'Adunarea cu o unitate',m:['apa'],f:['add'],o:['💧','❄','🐟']},
+ {t:'Scăderea cu o unitate',m:['iarna'],f:['sub'],o:['⛄','🧤','❄']},
+ {t:'Adunarea și scăderea cu o unitate',m:['forte'],f:['add','sub'],o:['⚽','🛷','🎈']},
+ {t:'Adunarea cu două unități',m:['caldrece'],f:['add'],o:['🍦','☕','🌸']},
+ {t:'Scăderea cu două unități',m:['hrana'],f:['sub'],o:['🥕','🌰','🍌']},
+ {t:'Adunarea cu 1–5 unități',m:['foloase'],f:['add','bond'],o:['🥚','🐑','🐝']},
+ {t:'Scăderea cu 1–5 unități',m:['ape'],f:['sub','bond'],o:['🐟','🐠','🦀']},
+ {t:'Numerele naturale 0–20',m:['primavara'],f:['count','tens','seq'],o:['🌷','🐣','🦋']},
+ {t:'Numerele 0–20: vecini și ordine',m:['planta'],f:['neigh','seq','tens'],o:['🌸','🌱','🍄']},
+ {t:'Adunarea în concentrul 0–20',m:['padure'],f:['add'],o:['🍄','🌰','🐿']},
+ {t:'Scăderea în concentrul 0–20',m:['livada'],f:['sub'],o:['🍎','🍒','🍐']},
+ {t:'Recapitulare: numerele 0–20',m:'ALL',f:['add','sub','neigh','tens'],o:['🐣','🥚','🌷']},
+ {t:'Numerele naturale 0–31',m:['electricitate'],f:['tens','seq','count'],o:['💡','🔋','⭐']},
+ {t:'Adunarea și scăderea 0–31',m:'ALL',f:['add','sub'],o:['🚗','🎈','⭐']},
+ {t:'Figuri geometrice plane',m:['univers'],f:['geo'],o:['⭐','🌙','🚀']},
+ {t:'Corpuri geometrice',m:['pamant'],f:['solid'],o:['⚽','🎲','📦']},
+ {t:'Măsurăm lungimi. Orientare în spațiu',m:['vara'],f:['len','orient'],o:['🍉','🐞','🦋']},
+ {t:'Măsurăm timpul: zile, anotimpuri',m:['vara','zile'],f:['time'],o:['🍉','☀','🌷']},
+ {t:'Banii: leul',m:['fructe'],f:['money'],o:['🍎','🥕','🍌']},
+ {t:'Recapitulare finală',m:'ALL',f:['add','sub','tens','geo','money','time'],o:['☀','🏖','🍉']}
+];
+
+// ===== Explorarea mediului: teme =====
+// sort: [[icon,eticheta],[icon,eticheta]], items [[emoji,indexCos]]
+// q: [întrebare, imagine, [[emoji,eticheta]...], indexCorect]
+const MEM={
+simturi:{n:'Simțurile',
+ sort:[[['👁','Le vedem'],['👂','Le auzim']],[['🌈',0],['⭐',0],['🎨',0],['🌙',0],['🦋',0],['🔔',1],['🥁',1],['🎺',1],['🎵',1],['📻',1]]],
+ q:[['Cu ce vedem culorile curcubeului?','🌈',[['👁','ochii'],['👂','urechile'],['👃','nasul']],0],
+    ['Cu ce auzim clopoțelul?','🔔',[['👅','limba'],['👂','urechile'],['✋','mâna']],1],
+    ['Cu ce simțim mirosul florii?','🌹',[['👃','nasul'],['👁','ochii'],['🦶','piciorul']],0],
+    ['Cu ce simțim gustul lămâii?','🍋',[['👂','urechile'],['✋','mâna'],['👅','limba']],2],
+    ['Cu ce simțim că gheața e rece?','🧊',[['✋','pielea mâinii'],['👂','urechile'],['👃','nasul']],0],
+    ['Cu ce auzim toba?','🥁',[['👁','ochii'],['👂','urechile'],['👅','limba']],1],
+    ['Cu ce simțim mirosul pâinii calde?','🍞',[['👃','nasul'],['✋','mâna'],['👂','urechile']],0]],
+ ap:[['Vrei să afli dacă ceaiul e prea fierbinte. Ce faci?','☕',[['👁','Mă uit dacă iese abur'],['👅','Îl beau repede'],['👂','Ascult cana']],0]]},
+corp:{n:'Corpul omenesc',
+ q:[['Cu ce mergem?','',[['🦶','picioarele'],['👂','urechile'],['👃','nasul']],0],
+    ['Cu ce mestecăm mâncarea?','',[['🦷','dinții'],['👁','ochii'],['✋','mâinile']],0],
+    ['Cu ce ținem creionul?','',[['🦶','piciorul'],['✋','mâna'],['👄','gura']],1],
+    ['Arată ochiul.','',[['👂',''],['👁',''],['👃',''],['👄','']],1],
+    ['Arată urechea.','',[['👁',''],['👃',''],['👂',''],['🦷','']],2],
+    ['Arată nasul.','',[['👄',''],['👃',''],['👁',''],['✋','']],1]],
+ ap:[['Ce se întâmplă dacă nu ne spălăm pe dinți?','🦷',[['','ne dor dinții'],['','cresc mai albi'],['','nimic']],0],['Ne așezăm la masă. Ce facem înainte să mâncăm?','',[['🧼','Ne spălăm pe mâini'],['📺','Pornim televizorul'],['🍭','Mâncăm o acadea']],0],
+     ['Seara, înainte de culcare, ce facem?','🌙',[['🪥','Ne spălăm pe dinți'],['🍬','Mâncăm bomboane'],['⚽','Jucăm fotbal']],0]]},
+zile:{n:'Zilele săptămânii'},
+toamna:{n:'Toamna',season:'toamna',
+ sort:[[['🍂','Toamna'],['⛄','Iarna']],[['🍂',0],['🍇',0],['🍁',0],['🌰',0],['🍄',0],['⛄',1],['🛷',1],['🌨',1],['🧤',1],['❄',1]]],
+ q:[['Ce cade din copaci toamna?','',[['🍂','frunzele'],['🌸','florile'],['❄','fulgii']],0],
+    ['Ce fructe culegem toamna?','',[['🍇','strugurii'],['🍉','pepenele'],['🍓','căpșunile']],0],
+    ['Ce face ariciul toamna?','🦔',[['🍂','își face culcuș de frunze'],['🏖','merge la mare'],['🛷','se dă cu sania']],0]],
+ ap:[['Afară plouă și bate vântul. Ce iei cu tine?','🌧',[['☂','umbrela'],['🩳','pantalonii scurți'],['🍦','o înghețată']],0]]},
+domestice:{n:'Animalele domestice',
+ sort:[[['🏡','Domestice'],['🌲','Sălbatice']],[['🐄',0],['🐖',0],['🐑',0],['🐐',0],['🐓',0],['🐎',0],['🦆',0],['🐻',1],['🦊',1],['🐺',1],['🦌',1],['🐗',1]]],
+ q:[['Care animal trăiește lângă casa omului?','',[['🐄','vaca'],['🐺','lupul'],['🦊','vulpea']],0],
+    ['Unde trăiește vaca?','🐄',[['🏡','la gospodăria omului'],['🌲','în pădure'],['🌊','în mare']],0],
+    ['Ce ne dă găina?','🐔',[['🥚','ouă'],['🧶','lână'],['🍯','miere']],0],
+    ['Cum se numește puiul găinii?','🐔',[['🐥','puișor'],['🐑','miel'],['🐎','mânz']],0]],
+ ap:[['Bunicul are o vacă. Ce trebuie să-i dea?','🐄',[['🌿','iarbă și apă'],['🍭','bomboane'],['🍟','cartofi prăjiți']],0]]},
+salbatice:{n:'Animalele sălbatice',
+ sort:[[['🏡','Domestice'],['🌲','Sălbatice']],[['🐄',0],['🐑',0],['🐓',0],['🐐',0],['🐖',0],['🐻',1],['🦊',1],['🐺',1],['🦌',1],['🐿',1],['🦔',1],['🐗',1]]],
+ q:[['Unde trăiește ursul?','🐻',[['🌲','în pădure'],['🏡','în curte'],['🌊','în mare']],0],
+    ['Care animal este sălbatic?','',[['🦊','vulpea'],['🐄','vaca'],['🐑','oaia']],0],
+    ['Ce animal are țepi?','',[['🦔','ariciul'],['🐿','veverița'],['🦌','căprioara']],0],
+    ['Care animal are coarne mari, ramificate?','',[['🦌','cerbul'],['🐺','lupul'],['🐻','ursul']],0]],
+ ap:[['În pădure vezi un pui de urs. Ce faci?','🐻',[['🚶','Mă îndepărtez și anunț un adult'],['✋','Îl mângâi'],['🍯','Îi dau de mâncare']],0]]},
+prieteni:{n:'Prieteni necuvântători',
+ sort:[[['🐓','Au pene'],['🐻','Au blană']],[['🐓',0],['🦆',0],['🦜',0],['🦢',0],['🦉',0],['🐦',0],['🐻',1],['🐕',1],['🐈',1],['🦊',1],['🐑',1],['🐇',1]]],
+ q:[['Câte picioare are găina?','🐔',[['','2'],['','4'],['','6']],0],
+    ['Câte picioare are câinele?','🐕',[['','2'],['','4'],['','1']],1],
+    ['Ce are pasărea și nu are câinele?','🐦',[['🦋','aripi și pene'],['🐾','blană'],['🐟','solzi']],0],
+    ['Corpul peștelui este acoperit cu…','🐟',[['','solzi'],['','pene'],['','blană']],0]],
+ ap:[['Un cățel de pe stradă e flămând. Cum îl ajuți?','🐕',[['🦴','Rog un adult să-i dea mâncare'],['🪨','Arunc cu pietre'],['🏃','Îl sperii']],0]]},
+exotice:{n:'Animale din alte zone ale lumii',
+ sort:[[['🌲','Trăiesc la noi'],['🌍','Trăiesc departe']],[['🐄',0],['🐻',0],['🦊',0],['🐿',0],['🐑',0],['🦌',0],['🦁',1],['🐘',1],['🦒',1],['🦓',1],['🐒',1],['🐊',1],['🐧',1],['🐫',1]]],
+ q:[['Care animal trăiește unde e foarte frig, pe gheață?','',[['🐧','pinguinul'],['🦁','leul'],['🐫','cămila']],0],
+    ['Care animal trăiește în deșert?','',[['🐫','cămila'],['🐧','pinguinul'],['🐸','broasca']],0],
+    ['Care animal are gâtul foarte lung?','',[['🦒','girafa'],['🐘','elefantul'],['🦓','zebra']],0],
+    ['Care animal are trompă?','',[['🐘','elefantul'],['🐊','crocodilul'],['🐒','maimuța']],0],
+    ['Ce mănâncă maimuța?','🐒',[['🍌','banane'],['🦴','oase'],['🧀','brânză']],0]],
+ ap:[['Mergem la grădina zoologică. Cum ne purtăm?','🦁',[['🙂','Privim și nu hrănim animalele'],['🍭','Le dăm bomboane'],['🪨','Batem în geam']],0]]},
+imbracaminte:{n:'Igiena îmbrăcămintei',
+ sort:[[['⛄','Iarna'],['☀','Vara']],[['🧣',0],['🧤',0],['🧥',0],['🧦',0],['🩳',1],['👗',1],['🧢',1],['👕',1]]],
+ q:[['Ce purtăm pe mâini când e frig?','',[['🧤','mănuși'],['🧦','șosete'],['🧢','șapcă']],0],
+    ['Ce punem pe cap vara, la soare?','☀',[['🧢','o șapcă'],['🧣','un fular'],['🧤','mănuși']],0],
+    ['Unde punem hainele murdare?','',[['🧺','în coșul de rufe'],['🛏','sub pat'],['🪑','pe scaun']],0]],
+ ap:[['Ți-ai murdărit tricoul la joacă. Ce faci?','👕',[['🧺','Îl pun la spălat'],['🛏','Îl ascund'],['👕','Îl port și mâine']],0],
+     ['Afară ninge. Cu ce te îmbraci?','🌨',[['🧥','geacă, fular și mănuși'],['🩳','pantaloni scurți'],['👗','rochiță de vară']],0]]},
+sunete:{n:'Producerea sunetelor',
+ sort:[[['🎵','Scot sunete'],['🤫','Nu scot sunete singure']],[['🥁',0],['🔔',0],['🎺',0],['🎸',0],['🎻',0],['🎹',0],['📻',0],['📚',1],['🪑',1],['🧱',1],['🧦',1],['🥄',1]]],
+ q:[['Ce instrument se bate cu bețe?','',[['🥁','toba'],['🎻','vioara'],['🎺','trompeta']],0],
+    ['La ce instrument suflăm?','',[['🎺','trompeta'],['🥁','toba'],['🎹','pianul']],0],
+    ['La ce instrument apăsăm clape?','',[['🎹','pianul'],['🎸','chitara'],['🔔','clopoțelul']],0],
+    ['Care animal face „mu”?','',[['🐄','vaca'],['🐑','oaia'],['🐕','câinele']],0]],
+ ap:[['Colegul tău doarme. Cum vorbești?','😴',[['🤫','în șoaptă'],['🥁','tare, cu toba'],['📻','dau muzica tare']],0]]},
+alimentatie:{n:'Alimentația sănătoasă',
+ sort:[[['🍎','Sănătoase'],['🍭','Doar din când în când']],[['🍎',0],['🥕',0],['🥦',0],['🥛',0],['🐟',0],['🍐',0],['🧀',0],['🍞',0],['🍭',1],['🍩',1],['🍟',1],['🥤',1],['🍬',1],['🍔',1]]],
+ q:[['Care aliment ne ajută să creștem sănătoși?','',[['🥦','broccoli'],['🍭','acadeaua'],['🍟','cartofii prăjiți']],0],
+    ['Ce bem când ne este sete?','',[['💧','apă'],['🥤','suc acidulat'],['☕','cafea']],0],
+    ['Ce ne dă vaca pentru micul dejun?','🐄',[['🥛','lapte'],['🥚','ouă'],['🍯','miere']],0]],
+ ap:[['Ce s-ar întâmpla dacă am mânca doar dulciuri?','🍭',[['🦷','ne-ar durea dinții'],['💪','am fi mai puternici'],['🌈','nimic']],0],['Îți pregătești pachețelul pentru școală. Ce pui?','',[['🍎','un măr și un sandviș'],['🍬','bomboane'],['🍩','gogoși']],0],
+     ['Ai venit de afară. Vrei să mănânci un măr. Ce faci întâi?','🍎',[['💧','Îl spăl'],['🍎','Îl mănânc așa'],['🗑','Îl arunc']],0]]},
+companie:{n:'Animalele de companie',
+ sort:[[['🏠','De companie'],['🌲','Sălbatice']],[['🐕',0],['🐈',0],['🐹',0],['🦜',0],['🐠',0],['🐢',0],['🐇',0],['🐻',1],['🐺',1],['🦊',1],['🦁',1],['🐗',1]]],
+ q:[['Ce mănâncă iepurașul?','🐇',[['🥕','morcovi'],['🦴','oase'],['🍭','acadele']],0],
+    ['Ce îi place câinelui să roadă?','🐕',[['🦴','un os'],['🍋','o lămâie'],['🧦','o șosetă']],0],
+    ['Unde trăiește peștișorul de companie?','🐠',[['💧','în acvariu, în apă'],['🛏','în pat'],['🌲','în copac']],0]],
+ ap:[['Ai o pisică. Cum ai grijă de ea?','🐈',[['🥛','Îi dau mâncare și apă'],['🧸','O uit afară'],['🥁','O sperii cu toba']],0]]},
+locuinta:{n:'Igiena locuinței',
+ sort:[[['🧹','Pentru curățenie'],['🧸','Pentru joacă']],[['🧹',0],['🧽',0],['🧼',0],['🗑',0],['🪣',0],['🧸',1],['🎈',1],['🪀',1],['🪁',1],['⚽',1],['🎲',1]]],
+ q:[['Cu ce măturăm podeaua?','',[['🧹','cu mătura'],['🧸','cu ursulețul'],['🥄','cu lingura']],0],
+    ['Unde aruncăm gunoiul?','',[['🗑','la coșul de gunoi'],['🪟','pe fereastră'],['🛏','sub pat']],0],
+    ['Cu ce spălăm vasele?','',[['🧽','cu buretele'],['🧦','cu șoseta'],['📚','cu cartea']],0]],
+ ap:[['Ai terminat joaca. Ce faci cu jucăriile?','🧸',[['🧺','Le strâng la locul lor'],['🛏','Le las pe jos'],['🗑','Le arunc']],0],
+     ['În cameră e aer greu. Ce faci?','🏠',[['🪟','Deschid fereastra'],['🛏','Mă culc'],['📺','Pornesc televizorul']],0]]},
+apa:{n:'Apa în natură',
+ sort:[[['🌧','Vara (ploaie)'],['🌨','Iarna (ninsoare)']],[['🌧',0],['☂',0],['🌈',0],['🏖',0],['🌨',1],['❄',1],['⛄',1],['🛷',1],['🧊',1]]],
+ q:[['Ce cade din nori vara?','',[['🌧','ploaia'],['🌨','ninsoarea'],['🍂','frunzele']],0],
+    ['Ce cade din nori iarna?','',[['❄','fulgii de zăpadă'],['🌸','florile'],['🍎','merele']],0],
+    ['Ce se întâmplă cu gheața la soare?','🧊',[['💧','se topește, devine apă'],['🔥','arde'],['🪨','se face piatră']],0],
+    ['Unde găsim multă apă?','',[['🌊','în mare'],['🏜','în deșert'],['🪨','pe piatră']],0]],
+ ap:[['Ce s-ar întâmpla dacă lași robinetul deschis toată ziua?','🚰',[['','se risipește apa'],['','se face curcubeu'],['','nimic']],0],['Te speli pe dinți. Ce faci cu robinetul?','🚰',[['💧','Îl închid cât mă spăl'],['🌊','Îl las să curgă'],['🪣','Umplu o găleată']],0]]},
+iarna:{n:'Iarna. Animalele iarna',season:'iarna',
+ sort:[[['⛄','Iarna'],['☀','Vara']],[['⛄',0],['❄',0],['🧣',0],['🧤',0],['🛷',0],['🌨',0],['☀',1],['🍉',1],['🩳',1],['🏖',1],['🍦',1]]],
+ q:[['Care animal doarme toată iarna?','',[['🐻','ursul'],['🦊','vulpea'],['🐇','iepurele']],0],
+    ['Ce poți face iarna afară?','',[['🛷','mă dau cu sania'],['🏊','înot în lac'],['🍉','culeg pepeni']],0],
+    ['Ce facem pentru păsărele iarna?','🐦',[['🌰','le punem semințe'],['🧊','le dăm gheață'],['🏠','le închidem']],0]],
+ ap:[['Ce se întâmplă cu apa din găleată afară, când e ger?','🪣',[['🧊','îngheață'],['🔥','fierbe'],['🌱','crește iarbă']],0],['Afară e ger. Ce pui pe mâini?','❄',[['🧤','mănuși'],['🧦','șosete'],['🧢','o șapcă']],0]]},
+forte:{n:'Forțe și mișcare',
+ sort:[[['🧸','Moale (se deformează)'],['🪨','Tare (nu se îndoaie)']],[['🧸',0],['🧶',0],['🧽',0],['🎈',0],['🧦',0],['🪨',1],['🧱',1],['🪑',1],['🥄',1],['🎲',1]]],
+ q:[['Cum miști sania pe zăpadă?','🛷',[['','O trag de sfoară'],['','O împing cu nasul'],['','O ridic în aer']],0],
+    ['Cum miști căruciorul la magazin?','🛒',[['','Îl împing'],['','Îl trag cu dinții'],['','Îl arunc']],0],
+    ['Ce faci ca mingea să se miște?','⚽',[['','O lovesc cu piciorul'],['','Mă uit la ea'],['','O cânt']],0],
+    ['Ce se întâmplă cu balonul dacă îl strângi prea tare?','🎈',[['','se sparge'],['','se face mai mare'],['','zboară la Lună']],0]],
+ ap:[['Ce s-ar întâmpla dacă scapi pe jos un pahar de sticlă?','🥂',[['','se sparge'],['','sare ca mingea'],['','zboară']],0],['Ce se întâmplă cu plastilina dacă o apeși?','',[['','își schimbă forma'],['','se face apă'],['','dispare']],0],['Ușa clasei se deschide spre afară. Ce faci?','🚪',[['','O împing'],['','O trag'],['','O lovesc']],0]]},
+caldrece:{n:'Simțurile. Cald – rece',
+ sort:[[['🔥','Cald'],['🧊','Rece']],[['☀',0],['🔥',0],['☕',0],['🍲',0],['🧊',1],['⛄',1],['🍦',1],['❄',1]]],
+ q:[['Ce este fierbinte?','',[['☕','ceaiul cald'],['🍦','înghețata'],['🧊','gheața']],0],
+    ['Ce este rece?','',[['🍦','înghețata'],['🔥','focul'],['☀','soarele']],0],
+    ['Cu ce simțim cald sau rece?','',[['✋','cu pielea'],['👂','cu urechile'],['👁','cu ochii']],0]],
+ ap:[['Supa e foarte fierbinte. Ce faci?','🍲',[['💨','Aștept să se răcească'],['👅','O beau repede'],['✋','Bag degetul']],0]]},
+hrana:{n:'Cu ce se hrănesc animalele?',
+ q:[['Ce mănâncă iepurele?','🐇',[['🥕','morcovi'],['🦴','oase'],['🐟','pește']],0],
+    ['Ce mănâncă veverița?','🐿',[['🌰','alune și nuci'],['🍔','burgeri'],['🧀','brânză']],0],
+    ['Ce mănâncă maimuța?','🐒',[['🍌','banane'],['🌰','ghinde'],['🦴','oase']],0],
+    ['Ce îi place ursului?','🐻',[['🍯','mierea'],['🥕','morcovii'],['🧊','gheața']],0],
+    ['Ce mănâncă vaca?','🐄',[['🌿','iarbă'],['🐟','pește'],['🍬','bomboane']],0],
+    ['Ce mănâncă găina?','🐔',[['🌾','grăunțe'],['🍌','banane'],['🍯','miere']],0],
+    ['Ce mănâncă păsărelele?','🐦',[['🐛','râme și semințe'],['🍔','burgeri'],['🧀','cașcaval']],0]]},
+foloase:{n:'Animalele și foloasele lor',
+ q:[['Ce ne dă vaca?','🐄',[['🥛','lapte'],['🥚','ouă'],['🧶','lână']],0],
+    ['Ce ne dă oaia?','🐑',[['🧶','lână'],['🍯','miere'],['🥚','ouă']],0],
+    ['Ce ne dă albina?','🐝',[['🍯','miere'],['🥛','lapte'],['🧶','lână']],0],
+    ['Ce ne dă găina?','🐔',[['🥚','ouă'],['🧀','brânză'],['🍯','miere']],0],
+    ['Din lapte se face…','🥛',[['🧀','brânza'],['🍞','pâinea'],['🍯','mierea']],0]],
+ ap:[['Bunica face o plăcintă. Ce îi trebuie de la găină?','🥧',[['🥚','ouă'],['🧶','lână'],['🍯','miere']],0]]},
+ape:{n:'Viețuitoarele apelor. Habitate',
+ sort2:[[['🌊','Apă'],['🌲','Pădure'],['🏡','Curte']],[['🐟',0],['🐬',0],['🦀',0],['🐙',0],['🐻',1],['🦊',1],['🦉',1],['🐿',1],['🐄',2],['🐓',2],['🐖',2],['🐑',2]]],
+ sort:[[['🌊','Trăiesc în apă'],['🌲','Trăiesc pe uscat']],[['🐟',0],['🐠',0],['🐬',0],['🐙',0],['🐳',0],['🦀',0],['🐄',1],['🦊',1],['🐻',1],['🐇',1],['🐿',1],['🐎',1]]],
+ q:[['Cu ce înoată peștele?','🐟',[['','cu înotătoarele'],['','cu picioarele'],['','cu aripile']],0],
+    ['Care animal trăiește în mare?','',[['🐬','delfinul'],['🐄','vaca'],['🐿','veverița']],0],
+    ['Care animal trăiește și în apă, și pe uscat?','',[['🐸','broasca'],['🐟','peștele'],['🐻','ursul']],0]],
+ ap:[['La râu vezi gunoaie în apă. Ce faci?','🌊',[['🗑','Le strâng cu un adult'],['🪨','Mai arunc și eu'],['🏃','Plec']],0]]},
+primavara:{n:'Primăvara',season:'primavara',
+ sort:[[['🌷','Primăvara'],['🍂','Toamna']],[['🌷',0],['🐣',0],['🌸',0],['🌱',0],['🦋',0],['🍂',1],['🍇',1],['🍁',1],['🌰',1],['🍄',1]]],
+ q:[['Ce apare primăvara în grădină?','',[['🌷','florile'],['⛄','omul de zăpadă'],['🍂','frunzele uscate']],0],
+    ['Ce iese din ou primăvara?','🥚',[['🐣','puișorul'],['🐟','peștele'],['🐻','ursul']],0]],
+ ap:[['Plantezi o floare. De ce are nevoie ca să crească?','🌱',[['💧','apă, lumină și pământ'],['🍬','bomboane'],['🧊','gheață']],0]]},
+planta:{n:'Părțile plantei',plant:true,
+ q:[['Prin ce ia planta apa din pământ?','🌱',[['','rădăcina'],['','floarea'],['','frunza']],0],
+    ['Ce parte a plantei ține floarea sus?','🌻',[['','tulpina'],['','rădăcina'],['','sămânța']],0],
+    ['Din ce crește o plantă nouă?','🌱',[['','din sămânță'],['','din piatră'],['','din apă']],0]],
+ ap:[['Ce s-ar întâmpla dacă nu udăm floarea mult timp?','🌻',[['','se ofilește'],['','crește mai repede'],['','face mere']],0],['Ce s-ar întâmpla dacă ținem planta mereu la întuneric?','🌱',[['','se îngălbenește'],['','înflorește mai frumos'],['','se face piatră']],0],['Floarea din clasă s-a ofilit. Ce faci?','🌻',[['💧','O ud'],['🌑','O pun la întuneric'],['✂','O tai']],0]]},
+padure:{n:'Pădurea',
+ sort:[[['🌲','În pădure'],['🏙','În oraș']],[['🌲',0],['🍄',0],['🦉',0],['🦊',0],['🐿',0],['🦌',0],['🚗',1],['🚕',1],['🏪',1],['🚦',1],['🚌',1]]],
+ q:[['Ce găsim în pădure?','',[['🍄','ciuperci'],['🚗','mașini'],['🏪','magazine']],0],
+    ['Ce pasăre vede noaptea în pădure?','🌙',[['🦉','bufnița'],['🐔','găina'],['🦆','rața']],0]],
+ ap:[['Ești la picnic în pădure. Ce faci cu gunoiul?','🌲',[['🗑','Îl iau cu mine'],['🌲','Îl las sub copac'],['🔥','Îi dau foc']],0],
+     ['Găsești o ciupercă în pădure. Ce faci?','🍄',[['🚫','Nu o mănânc, întreb un adult'],['👅','O gust'],['🍲','O pun în supă']],0]]},
+livada:{n:'Livada',
+ sort:[[['🌳','Cresc în livadă (pomi)'],['🌱','Cresc în grădină (legume)']],[['🍎',0],['🍐',0],['🍒',0],['🍑',0],['🥕',1],['🥔',1],['🥒',1],['🧅',1],['🍅',1]]],
+ q:[['Ce crește în livadă?','',[['🍎','merele'],['🥕','morcovii'],['🌰','ghindele']],0],
+    ['Ce apare pe pom înainte de fruct?','🌳',[['🌸','floarea'],['🍂','frunza uscată'],['❄','fulgul']],0]],
+ ap:[['Culegi cireșe. Ce faci înainte să le mănânci?','🍒',[['💧','Le spăl'],['🍒','Le mănânc așa'],['🗑','Le arunc']],0]]},
+electricitate:{n:'Electricitatea',
+ sort:[[['🔌','Merg cu electricitate'],['✋','Fără electricitate']],[['💡',0],['📺',0],['💻',0],['📱',0],['📻',0],['🔋',0],['✏',1],['📚',1],['🧸',1],['🥄',1],['🪑',1],['🧺',1]]],
+ q:[['Ce aparat ne dă lumină?','🌙',[['💡','becul'],['🥄','lingura'],['📚','cartea']],0],
+    ['Ce aparat merge cu electricitate?','',[['📺','televizorul'],['✏','creionul'],['🧸','ursulețul']],0]],
+ ap:[['Ai mâinile ude. Ai voie să atingi priza?','🔌',[['🚫','NU, niciodată!'],['👍','Da'],['🤷','Doar puțin']],0],
+     ['Pleci din cameră. Ce faci cu lumina?','💡',[['💡','O sting'],['📺','Pornesc și televizorul'],['🤷','O las aprinsă']],0]]},
+univers:{n:'Universul: Soarele, Luna, Pământul. Ziua și noaptea',
+ sort:[[['☀','Ziua'],['🌙','Noaptea']],[['☀',0],['🌅',0],['🐓',0],['🦋',0],['🌈',0],['🌙',1],['⭐',1],['🦉',1],['🛏',1],['😴',1]]],
+ q:[['Care este Soarele?','',[['☀',''],['🌙',''],['🌍','']],0],
+    ['Care este Luna?','',[['🌍',''],['🌙',''],['☀','']],1],
+    ['Pe ce planetă trăim?','',[['🌍','Pământul'],['🌙','Luna'],['☀','Soarele']],0],
+    ['Ce ne dă lumină și căldură ziua?','',[['☀','Soarele'],['🌙','Luna'],['⭐','stelele']],0],
+    ['Ce vedem pe cer noaptea?','',[['🌙','Luna și stelele'],['☀','Soarele'],['🌈','curcubeul']],0],
+    ['De ce avem zi și noapte?','🌍',[['🌍','Pământul se învârte'],['🌙','Luna se stinge'],['☁','vin norii']],0],
+    ['Ce pasăre zboară noaptea?','🌙',[['🦉','bufnița'],['🐓','cocoșul'],['🦆','rața']],0]],
+ ap:[['E vară și Soarele arde tare. Ce faci?','☀',[['🧢','Port șapcă și beau apă'],['🧥','Mă îmbrac gros'],['☀','Stau mult la soare']],0]]},
+pamant:{n:'Pământul, planeta noastră. Protejăm mediul',
+ sort:[[['📦','Hârtie și carton'],['🧴','Plastic']],[['📦',0],['📚',0],['📰',0],['✉',0],['🥤',1],['🧴',1],['🪣',1],['🛍',1]]],
+ q:[['Ce formă are Pământul?','🌍',[['⚽','ca o minge'],['🎲','ca un zar'],['📦','ca o cutie']],0],
+    ['Ce culoare are apa pe glob?','🌍',[['','albastru'],['','roșu'],['','galben']],0],
+    ['Ce facem pentru Pământ?','🌍',[['🗑','Nu aruncăm gunoaie'],['🔥','Dăm foc la frunze'],['💧','Risipim apa']],0],
+    ['Ce înseamnă acest semn?','♻',[['♻','reciclăm'],['🚫','interzis'],['💧','apă']],0]],
+ ap:[['Ai băut sucul. Unde pui sticla de plastic?','🧴',[['♻','la coșul pentru plastic'],['🌲','în pădure'],['🗑','oriunde']],0],
+     ['Ai o cutie de carton goală. Ce faci cu ea?','📦',[['♻','o duc la hârtie și carton'],['🔥','îi dau foc'],['🌊','o arunc în râu']],0]]},
+vara:{n:'Vara. Fenomene ale naturii',season:'vara',
+ sort:[[['☀','Vara'],['⛄','Iarna']],[['☀',0],['🍉',0],['🩳',0],['🏖',0],['🍦',0],['⛄',1],['🧣',1],['🛷',1],['❄',1],['🧤',1]]],
+ q:[['Ce apare pe cer după ploaie, când iese soarele?','',[['🌈','curcubeul'],['⛄','omul de zăpadă'],['🍂','frunzele']],0],
+    ['Ce vedem pe cer în timpul furtunii?','',[['⚡','fulgerul'],['🌈','curcubeul'],['⭐','stelele']],0],
+    ['Ce fruct mâncăm vara?','',[['🍉','pepenele'],['🌰','castanele'],['🍂','frunzele']],0]],
+ ap:[['Afară tună și fulgeră. Unde stai?','⚡',[['🏠','în casă'],['🌳','sub un copac înalt'],['🌊','în apă']],0]]},
+fructe:{n:'Fructe și legume',
+ sort:[[['🍎','Fructe'],['🥕','Legume']],[['🍎',0],['🍐',0],['🍇',0],['🍒',0],['🍓',0],['🍑',0],['🍌',0],['🥕',1],['🥔',1],['🥒',1],['🧅',1],['🥦',1],['🌽',1],['🍆',1]]],
+ q:[['Care este o legumă?','',[['🥕','morcovul'],['🍎','mărul'],['🍌','banana']],0],
+    ['Care este un fruct?','',[['🍐','para'],['🥔','cartoful'],['🧅','ceapa']],0],
+    ['Care fruct crește în livezile din țara noastră?','',[['🍎','mărul'],['🍌','banana'],['🍍','ananasul']],0]],
+ ap:[['Faci o salată de legume. Ce pui?','🥗',[['🍅','roșii și castraveți'],['🍓','căpșuni'],['🍬','bomboane']],0]]}
+};
+const SEASONS={toamna:['🍂','🍁','🍇'],iarna:['⛄','🌨','🛷'],primavara:['🌷','🐣','🌸'],vara:['🏖','🍉','☀']};
+const SNAME={toamna:'toamna',iarna:'iarna',primavara:'primăvara',vara:'vara'};
+const ZILE=['luni','marți','miercuri','joi','vineri','sâmbătă','duminică'];
+
+// ===================== utilitare =====================
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function E(e,cls=''){const k=(e||'').replace(/️/g,'');if(!k)return '';const photo=EPSPhotos.keyForEmoji(e);if(photo)return EPSPhotos.html(photo,'em '+cls,EPSPhotos.names[photo],typeof EMO!=='undefined'?EMO[k]:'');if(typeof EMO!=='undefined'&&EMO[k])return `<img class="em ${cls}" src="${EMO[k]}" alt="" draggable="false">`;return `<span class="em t ${cls}">${e}</span>`}
+
+// ===================== starea jocului =====================
+let U=Math.min(UNITS.length-1,+LS.get('mat_u',0)||0);
+let ST='desc', SRC=LS.get('mat_src','mix'), LVL=1, streak=0, okCount=0, stars=0, cur=null, tries=0, lock=false, VOICE=false;
+let DMODE=null;
+
+function nums(u=U){ if(u<=11) return (u==0?[1,2,3]:ORDER.slice(0,u)).slice().sort((a,b)=>a-b); if(u<20) return range(0,10); if(u<25) return range(0,20); return range(0,31); }
+function maxN(){return Math.max(...nums())}
+function newN(){return U>=1&&U<=11?ORDER[U-1]:null}
+function tgt(min=0,max=99){const ns=nums().filter(n=>n>=min&&n<=max);const nn=newN();if(nn!=null&&nn>=min&&nn<=max&&Math.random()<.5)return nn;return pick(ns.length?ns:[min])}
+function dist(n,k=2,lo,hi){if(lo==null)lo=Math.min(n,U>=6?0:1);const pool=new Set(nums());[1,2,3].forEach(x=>pool.add(x));if(hi==null)hi=Math.max(...pool,n+1);
+  let c=[n-1,n+1,n-2,n+2,n-3,n+3,n+4,n-4].filter(x=>x>=lo&&x<=hi&&x!=n&&(pool.has(x)||x<=hi));
+  const near=shuf(c.slice(0,4)).concat(c.slice(4));const out=[];for(const x of near){if(!out.includes(x))out.push(x);if(out.length>=k)break}
+  let z=n+1;while(out.length<k){if(z!=n&&!out.includes(z))out.push(z);z++}return out}
+function objs(){return UNITS[U].o}
+function focus(){return UNITS[U].f}
+function memKeys(u=U){const m=UNITS[u].m;if(m==='ALL'){const s=[];for(let i=0;i<u;i++){const mm=UNITS[i].m;if(mm!=='ALL')mm.forEach(k=>{if(!s.includes(k))s.push(k)})}return s}return m}
+function memAll(){const s=[];for(let i=0;i<=U;i++){memKeys(i).forEach(k=>{if(!s.includes(k))s.push(k)})}return s}
+function memPick(cond){const curK=memKeys().filter(k=>cond(MEM[k]));const all=memAll().filter(k=>cond(MEM[k]));if(curK.length&&(Math.random()<.65||!all.length))return pick(curK);return all.length?pick(all):null}
+
+// ===================== reprezentări =====================
+function rows10(n,cell){let h='';for(let r=0;r<Math.ceil(n/10);r++){h+='<div class="r10">';for(let i=r*10;i<Math.min(n,r*10+10);i++){if(i%10==5)h+='<i class="gap"></i>';h+=cell(i)}h+='</div>'}return h}
+function grp(n,e,lay='frame',extra=''){
+  if(n==0) return `<div class="grp empty"><span class="plate">${E('🍽')}</span><span class="lbl">nimic</span></div>`;
+  if(lay==='scatter'&&n<=10){const cols=Math.ceil(Math.sqrt(n*1.6)),rows=Math.ceil(n/cols);const cells=shuf(range(0,cols*rows-1)).slice(0,n);
+    let h=`<div class="grp scatter cnt" style="--c:${cols};--r:${rows}" ${extra}>`;cells.forEach(c=>{const x=(c%cols+.5+(Math.random()-.5)*.5)/cols*100,y=(Math.floor(c/cols)+.5+(Math.random()-.5)*.4)/rows*100;h+=`<span class="ob" style="left:${x}%;top:${y}%">${E(e)}</span>`});return h+'</div>'}
+  return `<div class="grp frame cnt${n>10?' teen':''}" ${extra}>${rows10(n,()=>`<span class="ob">${E(e)}</span>`)}</div>`}
+const DICE={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dice(n,c=''){if(n>6)return tf(n,c);let h=`<div class="dice ${c}">`;for(let i=0;i<9;i++)h+=`<i class="${DICE[n].includes(i)?'d':''}"></i>`;return h+'</div>'}
+function tf(n,c='',red=null){const dot=k=>`<i class="${k<n?(red!=null&&k>=red?'d b':'d'):''}"></i>`;
+  if(n<=10&&!c.includes('strip')){let h=`<div class="tfs"><div class="tf ${c}">`;for(let k=0;k<10;k++)h+=dot(k);return h+'</div></div>'}
+  // peste 10: câte un rând de 10 (sistem zecimal), restul pe rândul următor
+  let h='<div class="tfs col">';for(let r=0;r<Math.max(1,Math.ceil(n/10));r++){h+=`<div class="tf strip ${c}">`;for(let i=0;i<10;i++)h+=dot(r*10+i);h+='</div>'}return h+'</div>'}
+function rods(n,small=false){const t=Math.floor(n/10),u=n%10;let h=`<div class="rods ${small?'sm':''}">`;
+  for(let i=0;i<t;i++){h+='<svg class="bund" viewBox="0 0 60 120">';for(let j=0;j<10;j++)h+=`<rect x="${4+j*5.2}" y="6" width="4" height="108" rx="2" fill="#e8a33d" stroke="#9a5b12" stroke-width=".8"/>`;h+='<rect x="0" y="52" width="60" height="14" rx="4" fill="#d62839"/></svg>'}
+  for(let i=0;i<u;i++)h+='<svg class="stick" viewBox="0 0 12 120"><rect x="3" y="6" width="6" height="108" rx="3" fill="#e8a33d" stroke="#9a5b12" stroke-width="1"/></svg>';
+  return h+'</div>'}
+function card(n,c=''){return `<span class="dig ${c}">${n}</span>`}
+function bill(v){const col={1:'#8fd18a',5:'#c6a3e6',10:'#f39a9a'}[v];return `<svg class="bill" viewBox="0 0 120 60"><rect x="2" y="2" width="116" height="56" rx="6" fill="${col}" stroke="#444" stroke-width="2"/><circle cx="26" cy="30" r="15" fill="#fff" opacity=".55"/><text x="26" y="36" text-anchor="middle" font-size="17" font-weight="bold" fill="#333">${v}</text><text x="76" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">${v} ${v==1?'LEU':'LEI'}</text></svg>`}
+function shapeSVG(t,col,sz=70,rot=0){const s=sz;let inner='';
+  if(t==='circ')inner=`<circle cx="50" cy="50" r="40" fill="${col}" stroke="#333" stroke-width="3"/>`;
+  if(t==='sq')inner=`<rect x="12" y="12" width="76" height="76" fill="${col}" stroke="#333" stroke-width="3"/>`;
+  if(t==='rect')inner=`<rect x="4" y="28" width="92" height="44" fill="${col}" stroke="#333" stroke-width="3"/>`;
+  if(t==='tri')inner=`<polygon points="50,8 94,88 6,88" fill="${col}" stroke="#333" stroke-width="3"/>`;
+  return `<svg class="shp" width="${s}" height="${s}" viewBox="0 0 100 100" style="transform:rotate(${rot}deg)">${inner}</svg>`}
+const SH={sq:['pătrat','pătratele','pătratul'],rect:['dreptunghi','dreptunghiurile','dreptunghiul'],tri:['triunghi','triunghiurile','triunghiul'],circ:['cerc','cercurile','cercul']};
+const SHPL={sq:'pătrate',rect:'dreptunghiuri',tri:'triunghiuri',circ:'cercuri'};
+const COLS=['#ff8a8a','#7cc6ff','#ffd43b','#8ce99a','#d0a2ff','#ffa94d'];
+function solidSVG(t){if(t==='sfera')return `<svg class="sol" viewBox="0 0 100 100"><defs><radialGradient id="gs" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#4dabf7"/></radialGradient></defs><circle cx="50" cy="50" r="40" fill="url(#gs)" stroke="#1c4f7a" stroke-width="2"/><ellipse cx="50" cy="50" rx="40" ry="11" fill="none" stroke="#1c4f7a" stroke-dasharray="4 4"/></svg>`;
+  if(t==='cub')return `<svg class="sol" viewBox="0 0 100 100"><polygon points="20,35 60,35 60,85 20,85" fill="#ffd43b" stroke="#333" stroke-width="2"/><polygon points="20,35 40,18 80,18 60,35" fill="#ffe066" stroke="#333" stroke-width="2"/><polygon points="60,35 80,18 80,68 60,85" fill="#f0b400" stroke="#333" stroke-width="2"/></svg>`;
+  return `<svg class="sol" viewBox="0 0 100 100"><polygon points="8,45 72,45 72,82 8,82" fill="#8ce99a" stroke="#333" stroke-width="2"/><polygon points="8,45 24,30 88,30 72,45" fill="#b2f2bb" stroke="#333" stroke-width="2"/><polygon points="72,45 88,30 88,67 72,82" fill="#51cf66" stroke="#333" stroke-width="2"/></svg>`}
+const SOLN={sfera:'sferă',cub:'cub',cuboid:'cuboid'};
+const SOLOBJ=[['⚽','sfera'],['🌍','sfera'],['🎈','sfera'],['🎲','cub'],['🧊','cub'],['🎁','cub'],['📦','cuboid'],['🧱','cuboid'],['📚','cuboid'],['🧃','cuboid']];
+
+// ===================== Chessy =====================
+const PRAISE=['Bravo!','Super!','Excelent!','Ai gândit foarte bine!','Minunat!','Ce isteț ești!','Foarte bine!','Așa da!'];
+function say(t,cls=''){const b=$('#bubble');b.innerHTML=t;b.className='bubble on '+cls}
+function jump(t){say(t,'yay');const c=$('#buddy');c.classList.remove('jump');void c.offsetWidth;c.classList.add('jump')}
+function speak(t){if(!VOICE||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,' '));u.lang='ro-RO';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+// ===================== tragere / atingere =====================
+function dnd(root,onDrop,onTap){let sel=null,drag=null,sx=0,sy=0,moved=false,pid=null;
+  root.onpointerdown=e=>{if(sel){const z0=e.target.closest('.zone');if(z0&&!z0.contains(sel)&&root.contains(z0)){const s=sel;sel.classList.remove('sel');sel=null;onDrop(s,z0);return}}const t=e.target.closest('.dr');if(!t){const z=e.target.closest('.zone');if(z&&sel){const s=sel;sel.classList.remove('sel');sel=null;onDrop(s,z)}return}
+    drag=t;sx=e.clientX;sy=e.clientY;moved=false;pid=e.pointerId;try{t.setPointerCapture(pid)}catch(_){}};
+  root.onpointermove=e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)>10){moved=true;drag.classList.add('dragging')}if(moved)drag.style.transform=`translate(${dx}px,${dy}px)`};
+  root.onpointerup=root.onpointercancel=e=>{if(!drag)return;const t=drag;drag=null;t.classList.remove('dragging');
+    if(moved){t.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);t.style.pointerEvents='';t.style.transform='';const z=el&&el.closest('.zone');if(z&&root.contains(z))onDrop(t,z);if(sel){sel.classList.remove('sel');sel=null}}
+    else{if(onTap&&onTap(t))return;if(sel===t){t.classList.remove('sel');sel=null}else{if(sel)sel.classList.remove('sel');sel=t;t.classList.add('sel')}}}}
+
+// numărare prin atingere: fiecare obiect atins primește un număr
+document.addEventListener('click',e=>{const o=e.target.closest('.cnt .ob');if(!o||o.closest('.dr'))return;const g=o.closest('.cnt');
+  if(o.dataset.k){g.querySelectorAll('.ob').forEach(x=>{delete x.dataset.k;x.classList.remove('k')});return}
+  const k=g.querySelectorAll('.ob.k').length+1;o.dataset.k=k;o.classList.add('k')});
+function numberAll(g){let k=1;g.querySelectorAll('.ob').forEach(o=>{if(o.classList.contains('x'))return;o.dataset.k=k++;o.classList.add('k')})}
+
+// ===================== generatoare de sarcini =====================
+const O=(h,ok,lab)=>({h,ok:!!ok,lab:lab==null?String(h).replace(/<[^>]+>/g,''):lab});
+const numOpts=(n,ds)=>shuf([n,...ds]).map(x=>O(card(x,'o'),x===n,String(x)));
+const eo=(e,l)=>`<span class="oi">${E(e)}</span>${l?`<span class="ol">${l}</span>`:''}`;
+const fmtZ=t=>t==1?'1 zece':`${t} zeci`, fmtU=u=>u==1?'1 unitate':`${u} unități`;
+const fmtE=s=>s.replace(/-/g,'−');
+
+function opCfg(){ // limitele operațiilor pentru unitatea curentă
+  let maxS=10,maxB=1;
+  if(U>=16)maxB=2; if(U>=18)maxB=5; if(U>=22)maxS=20; if(U>=25)maxS=31;
+  return {maxS,maxB,add:U>=13,sub:U>=14}}
+function opPair(isAdd){const c=opCfg();const b=R(1,c.maxB);
+  if(isAdd){let a=R(1,c.maxS-b);if(c.maxS>10&&Math.random()<.6)a=R(10,c.maxS-b);return [a,b,a+b]}
+  let a=R(b+1,Math.max(b+1,c.maxS));if(c.maxS>10&&Math.random()<.6)a=R(Math.max(11,b+1),c.maxS);return [a,b,a-b]}
+function addOrSub(){const f=focus();const c=opCfg();if(!c.sub)return true;if(f.includes('add')&&!f.includes('sub'))return Math.random()<.75;if(f.includes('sub')&&!f.includes('add'))return Math.random()<.25;return Math.random()<.5}
+function picsOp(a,b,isAdd,e,lvl){ // reprezentare cu sprijin care se retrage
+  if(lvl>=3)return '';
+  if(isAdd){ if(a+b<=10&&lvl==1)return `<div class="opline">${grp(a,e)}<b class="sg">+</b>${grp(b,e,'frame','data-hl=1')}</div>`;
+    if(lvl==1)return tf(a+b,'',a);
+    return `<div class="opline">${card(a)}<b class="sg">+</b>${grp(b,e)}</div>`}
+  if(a<=10&&lvl==1){let h=grp(a,e);h=h.replace(/<span class="ob">/g,(m,i)=>m);return `<div class="opline subx" data-b="${b}">${h}</div>`}
+  if(lvl==1)return `<div class="subx tfx" data-b="${b}">${tf(a)}</div>`;
+  return `<div class="opline">${card(a)}<b class="sg">−</b>${grp(b,e)}</div>`}
+function crossLast(board){board.querySelectorAll('.subx').forEach(s=>{const b=+s.dataset.b;const it=[...s.querySelectorAll('.ob, .tf i.d')];it.slice(-b).forEach(x=>x.classList.add('x'))})}
+
+const G={
+count(l){const n=tgt(U>=6?0:1);const e=pick(objs());let lay=l==1?'frame':l==2?'scatter':'dice';let board,task='Câte sunt? Atinge fiecare și numără.';
+  if(n>10){board=l==1?grp(n,e,'frame'):l==2?tf(n):rods(n);task=l==3?'Câte bețișoare sunt? Numără întâi mănunchiurile de câte 10.':'Câte sunt? Numără întâi câte 10.'}
+  else if(lay==='dice'){board=n<=6?dice(n,'big'):tf(n);task='Câte buline vezi? Încearcă să le vezi dintr-o privire!'}
+  else board=grp(n,e,lay);
+  return {task,board,opts:numOpts(n,dist(n)),hints:['Atinge fiecare obiect o singură dată și numără cu voce tare.','Uite, le-am numărat împreună. Care este ultimul număr spus?'],
+    help:b=>b.querySelectorAll('.cnt').forEach(numberAll),explain:'Cum ai numărat? Ce număr ai spus la ultimul obiect?',ans:n}},
+rep(l){const n=tgt(U>=6?0:1);const e=pick(objs());const T=n<=6?['dice','tf','grp']:n<=10?['tf','grp','tf']:['tf','rods','grp'];
+  const R1=(t,x)=>t==='dice'?dice(x):t==='tf'?tf(x):t==='rods'?rods(x,true):grp(x,e,'frame');
+  if(Math.random()<.55){const vals=shuf([n,...dist(n)]);const ts=shuf(T);
+    return {task:`Găsește imaginea care arată numărul <b>${n}</b>.`,board:card(n,'huge'),opts:vals.map((v,i)=>O(`<div class="rep">${R1(ts[i],v)}</div>`,v===n,`(${v})`)),optCls:'wide',
+      hints:['Numără ce vezi în fiecare imagine.','Bulinele așezate în ramă se numără ușor: un rând are 5.'],explain:'Cum ai recunoscut numărul? L-ai văzut dintr-o privire sau ai numărat?',ans:n}}
+  const t=pick(T);return {task:'Ce număr arată imaginea?',board:R1(t,n),opts:numOpts(n,dist(n)),hints:['Numără încet, cu degetul.','Un rând întreg din ramă are 5.'],explain:'Spune cum ai numărat.',ans:n}},
+pair(l){const top=Math.min(maxN(),10);const a=R(Math.min(1,top),top);const b=Math.random()<.25?a:Math.max(0,Math.min(10,dist(a,1,0,10)[0]));
+  const ask=Math.random()<.5?'mai multe':'mai puține';const [e1,e2]=shuf(objs()).slice(0,2);
+  const row=(n,e)=>`<div class="prow">${range(1,n).map(()=>`<span class="pc">${E(e)}</span>`).join('')}</div>`;
+  const ans=a==b?2:(ask==='mai multe'?(a>b?0:1):(a<b?0:1));
+  const show=bd=>{const r=bd.querySelectorAll('.prow');const m=Math.min(a,b);[0,1].forEach(i=>[...r[i].children].forEach((c,j)=>c.classList.add(j<m?'pr':'xt')));bd.querySelector('.pairs').classList.add('on')};
+  return {task:`Unde sunt <b>${ask}</b>?`,board:`<div class="pairs">${row(a,e1)}${row(b,e2)}</div>`,
+   opts:[O(eo('⬆','Sus'),ans==0),O(eo('⬇','Jos'),ans==1),O('<span class="ol">🟰 Tot atâtea</span>',ans==2,'Tot atâtea')],
+   hints:['Fă perechi: unul de sus cu unul de jos.','Uite perechile! Care au rămas fără pereche?'],help:show,after:show,explain:'Cum ai aflat? Ce s-a întâmplat când ai făcut perechi?',ans:['Sus','Jos','Tot atâtea'][ans]}},
+bondvis(l){const n=tgt(2,10);const a=R(1,n-1),b=n-a;const ds=[[a+1,b-1],[a-1,b+1],[a,b+1],[a+1,b]].filter(([x,y])=>x>=0&&y>=0&&!(x==a&&y==b));const ch=shuf(ds).slice(0,2);
+  let dots='';for(let i=0;i<n;i++)dots+=`<i class="${i<a?'r':'bl'}"></i>`;
+  return {task:'Câte buline roșii? Câte albastre? Alege ce vezi.',board:`<div class="bonddots">${dots}</div>`,opts:shuf([[a,b],...ch]).map(([x,y])=>O(`<span class="ol big">${x} și ${y}</span>`,x==a&&y==b)),
+    hints:['Numără întâi bulinele roșii, apoi pe cele albastre.','Acoperă cu mâna bulinele albastre și numără-le pe cele roșii.'],afterTxt:`${a} și ${b} fac împreună ${n}!`,explain:`Cum mai poți face ${n} din două grupe?`,ans:`${a} și ${b}`}},
+story2expr(l){const add=addOrSub();const c=opCfg();let [a,b,r]=opPair(add);if(a>10){a=R(2,10);b=Math.min(b,add?10-a:a-1)||1;r=add?a+b:a-b}
+  const e=pick(objs());const board=add?`<div class="opline">${grp(a,e)}<span class="arrow">➕<small>mai vin</small></span>${grp(b,e,'frame','data-hl=1')}</div>`:`<div class="opline subx" data-b="${b}">${grp(a,e)}<span class="arrow">➖<small>pleacă</small></span></div>`;
+  const right=add?`${a} + ${b}`:`${a} − ${b}`;const wr=add?[`${a} − ${b}`,`${a} + ${b+1}`]:[`${a} + ${b}`,b+1<=a?`${a} − ${b+1}`:`${a+1} − ${b}`].filter(x=>x!==right).slice(0,2);
+  return {task:'Ce operație se potrivește cu imaginea?',board,mountAfter:crossLast,opts:shuf([right,...wr]).map(x=>O(`<span class="ol big">${x}</span>`,x===right)),
+    hints:[add?'Se adaugă sau se iau? Uite săgeata: mai vin!':'Se adaugă sau se iau? Unele pleacă!','Câte erau la început? Acel număr este primul.'],explain:'Spune povestea din imagine: câte erau și ce s-a întâmplat?',ans:right}},
+tens(l){const n=R(10,maxN());const t=Math.floor(n/10),u=n%10;
+  if(Math.random()<.5)return {task:'Ce număr am format cu bețișoarele?',board:rods(n),opts:numOpts(n,dist(n,2,10)),hints:['Un mănunchi are 10 bețișoare. Numără: 10, 20, …','Apoi numără bețișoarele singure, mai departe.'],explain:'Cum ai numărat? Întâi mănunchiurile, apoi bețișoarele?',ans:n};
+  const right=`${fmtZ(t)} și ${fmtU(u)}`;const ws=[[u,t],[t+1,u],[t,u+1],[t-1,u]].filter(([x,y])=>x>=0&&y<=9&&(x!=t||y!=u)&&x*10+y<=31&&x>=1);const ch=shuf(ws).slice(0,2).map(([x,y])=>`${fmtZ(x)} și ${fmtU(y)}`).filter(x=>x!==right);
+  return {task:`Câte zeci și câte unități are numărul <b>${n}</b>?`,board:card(n,'huge'),opts:shuf([right,...ch]).map(x=>O(`<span class="ol">${x}</span>`,x===right)),hints:['Prima cifră arată zecile, a doua arată unitățile.','Uite-l făcut cu bețișoare!'],help:b=>b.insertAdjacentHTML('beforeend',rods(n,true)),explain:'Ce arată fiecare cifră?',ans:right}},
+cmp(l){const top=maxN();let a=tgt(0,top),b=pick(nums().filter(x=>x!=a));if(b==null)b=a+1;
+  if(l==1&&a<=10&&b<=10){const [e1,e2]=shuf(objs()).slice(0,2);const ask=Math.random()<.5?'mai multe':'mai puține';const ans=ask==='mai multe'?(a>b?0:1):(a<b?0:1);
+    return {task:`Unde sunt <b>${ask}</b>?`,board:`<div class="two">${grp(a,e1)}${grp(b,e2)}</div>`,opts:[O(eo('⬅','În stânga'),ans==0),O(eo('➡','În dreapta'),ans==1)],hints:['Numără fiecare grupă.','Fă perechi între cele două grupe.'],explain:'Cum ai știut?',ans:['stânga','dreapta'][ans]}}
+  const ask=Math.random()<.5?'mai mare':'mai mic';const right=ask==='mai mare'?Math.max(a,b):Math.min(a,b);
+  const sup=l==2&&a<=10&&b<=10?`<div class="two">${tf(a)}${tf(b)}</div>`:'';
+  return {task:`Care număr este <b>${ask}</b>?`,board:sup,opts:[a,b].map(x=>O(card(x,'o'),x===right,String(x))),hints:['Gândește-te: care vine mai târziu când numărăm?','Uite bulinele pentru fiecare număr.'],help:bd=>{if(!sup)bd.innerHTML=`<div class="two">${tf(a)}${tf(b)}</div>`},explain:'Cum ai știut care este mai mare?',ans:right}},
+house(l){const n=tgt(2,10);const a=R(Math.min(1,n),n-1)||0;const b=n-a;
+  const roof=l==1?tf(n,'',a):l==2?tf(n):'';
+  return {task:`Casa numărului <b>${n}</b>: ${a} și cât fac ${n}?`,board:`<div class="house"><svg class="roofs" viewBox="0 0 240 100"><polygon points="120,6 234,96 6,96" fill="#ff8787" stroke="#c92a2a" stroke-width="5"/><text x="120" y="84" text-anchor="middle" font-size="48" font-weight="bold" fill="#fff">${n}</text></svg><div class="hb"><span class="win">${a}</span><span class="win q">?</span></div>${roof?`<div class="hsup">${roof}</div>`:''}</div>`,
+    opts:numOpts(b,dist(b,2,0,10)),hints:[`Pornește de la ${a} și numără pe degete până la ${n}.`,`Uite ${n} buline. Câte nu sunt colorate?`],help:bd=>{const h=bd.querySelector('.hsup');const x=tf(n,'',a);if(h)h.innerHTML=x;else bd.querySelector('.house').insertAdjacentHTML('beforeend',`<div class="hsup">${x}</div>`)},
+    afterTxt:`${a} și ${b} fac ${n}!`,explain:`Cum ai aflat? Poți face ${n} și altfel?`,ans:b}},
+seq(l){const ns=nums();const len=Math.min(5,ns.length);const st=R(0,ns.length-len);let w=ns.slice(st,st+len);const desc=l>=2&&Math.random()<.4;if(desc)w=w.reverse();const mi=R(0,len-1);const n=w[mi];
+  const wag=w.map((x,i)=>`<span class="wag${i==mi?' q':''}">${i==mi?'?':x}</span>`).join('');
+  return {task:'Ce număr lipsește din trenuleț?'+(desc?' <b>Numerele merg înapoi!</b>':''),board:`<div class="train"><span class="loco">${E('🚂')}</span>${wag}</div>`,
+    opts:numOpts(n,dist(n,2,0)),hints:['Citește numerele pe rând, de la locomotivă.',desc?'Numărăm înapoi: fiecare vagon are cu 1 mai puțin.':'Fiecare vagon are cu 1 mai mult decât cel dinainte.'],
+    help:bd=>{if(maxN()<=10)bd.querySelectorAll('.wag').forEach((x,i)=>{if(i!=mi)x.insertAdjacentHTML('beforeend',`<div class="mini">${dice(w[i])}</div>`)})},explain:'Ce număr vine înainte și ce număr vine după?',ans:n}},
+neigh(l){const ns=nums();const n=pick(ns.slice(1,-1));const before=Math.random()<.5;const ans=before?n-1:n+1;
+  return {task:`Care este vecinul ${before?'<b>dinainte</b>':'<b>de după</b>'} al numărului ${n}?`,board:`<div class="nb"><span class="nh${before?' q':''}">${before?'?':n-1}</span><span class="nh me">${n}</span><span class="nh${before?'':' q'}">${before?n+1:'?'}</span></div>`,
+    opts:numOpts(ans,dist(ans,2,0)),hints:[before?'Vecinul dinainte este cu 1 mai mic.':'Vecinul de după este cu 1 mai mare.','Numără de la 0 și oprește-te la '+n+'.'],explain:`Care sunt amândoi vecinii lui ${n}?`,ans}},
+order(l){const k=l==1?3:l==2?4:5;const desc=l==3&&Math.random()<.5;const vs=shuf(nums()).slice(0,Math.min(k,nums().length));const want=vs.slice().sort((a,b)=>desc?b-a:a-b);
+  return {task:`Pune numerele în ordine <b>${desc?'descrescătoare (de la mare la mic)':'crescătoare (de la mic la mare)'}</b>.`,board:`<div class="pile">${vs.map(v=>`<button class="dig o pc" data-v="${v}">${v}</button>`).join('')}</div><div class="train"><span class="loco">${E('🚂')}</span>${want.map(()=>'<span class="wag slot"></span>').join('')}</div>`,
+    hints:[desc?'Caută cel mai mare număr.':'Caută cel mai mic număr.','Gândește-te care vine primul când numeri.'],explain:'Cum ai ales primul număr?',
+    mount(bd,api){let i=0;bd.querySelectorAll('.pile .pc').forEach(b=>b.onclick=()=>{if(+b.dataset.v===want[i]){const s=bd.querySelectorAll('.slot')[i];s.textContent=b.dataset.v;s.classList.add('ok');b.remove();i++;if(i==want.length)api.ok()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);api.bad()}})}}},
+add(l){const [a,b,r]=opPair(true);const e=pick(objs());if(l==3&&U>=16&&Math.random()<.3){return {task:`Ce număr lipsește? <b>${a} + ? = ${r}</b>`,board:'',opts:numOpts(b,dist(b,2,0)),hints:[`Pornește de la ${a} și numără până la ${r}.`,'Câți pași ai făcut?'],help:bd=>bd.innerHTML=tf(r,'',a),explain:'Cum ai aflat numărul care lipsea?',ans:b}}
+  return {task:`Câte sunt în total? <b>${a} + ${b} = ?</b>`,board:picsOp(a,b,true,e,l),opts:numOpts(r,dist(r,2,0)),hints:[`Pornește de la ${a} și numără mai departe încă ${b}.`,'Uite bulinele. Numără-le pe toate.'],help:bd=>{bd.innerHTML=r<=10&&a<=10?`<div class="opline">${grp(a,e)}<b class="sg">+</b>${grp(b,e,'frame','data-hl=1')}</div>`:tf(r,'',a)},explain:'Cum ai socotit? Ai pornit de la numărul mai mare și ai numărat mai departe?',ans:r}},
+sub(l){const [a,b,r]=opPair(false);const e=pick(objs());
+  return {task:`Câte au rămas? <b>${a} − ${b} = ?</b>`,board:picsOp(a,b,false,e,l),mountAfter:crossLast,opts:numOpts(r,dist(r,2,0)),hints:[`Pornește de la ${a} și numără înapoi de ${b} ori.`,'Uite, le-am tăiat pe cele care pleacă. Numără ce a rămas.'],help:bd=>{bd.innerHTML=`<div class="subx tfx" data-b="${b}">${a<=10?grp(a,e):tf(a)}</div>`;crossLast(bd)},explain:'Cum ai aflat câte au rămas?',ans:r}},
+tfq(l){const add=addOrSub();let [a,b,r]=opPair(add);const ok=Math.random()<.5;const shown=ok?r:r+pick([-1,1]);const s=`${a} ${add?'+':'−'} ${b} = ${Math.max(0,shown)}`;const truth=Math.max(0,shown)===r;
+  return {task:`Este adevărat? <b>${s}</b>`,board:'',opts:[O(eo('👍','Adevărat'),truth),O(eo('👎','Fals'),!truth)],hints:['Socotește tu întâi, apoi compară.','Folosește degetele sau bulinele.'],help:bd=>bd.innerHTML=add?tf(r,'',a):`<div class="subx tfx" data-b="${b}">${tf(a)}</div>`,mountAfter:crossLast,explain:truth?'Cum ai verificat?':`Care este rezultatul corect?`,ans:truth?'Adevărat':'Fals'}},
+geoname(l){const t=pick(Object.keys(SH));if(Math.random()<.3&&t!=='circ'){const c=t==='tri'?3:4;return {task:`Câte colțuri are ${SH[t][2]}?`,board:shapeSVG(t,pick(COLS),150),opts:numOpts(c,[c==3?4:3,c==3?2:5]),hints:['Atinge fiecare colț cu degetul și numără.','Colțul este locul unde se întâlnesc două laturi.'],explain:'Cum ai numărat colțurile?',ans:c}}
+  const ch=shuf(Object.keys(SH).filter(x=>x!==t)).slice(0,2);return {task:'Ce figură geometrică este aceasta?',board:shapeSVG(t,pick(COLS),150,t==='tri'?pick([0,0,180]):0),opts:shuf([t,...ch]).map(x=>O(`<span class="ol big">${SH[x][0]}</span>`,x===t)),hints:['Are colțuri? Câte laturi are?','Pătratul are toate laturile la fel; dreptunghiul are 2 lungi și 2 scurte.'],explain:'Cum ai recunoscut figura?',ans:SH[t][0]}},
+geoCount(l){const P=pick(PICS);const ts=Object.keys(SH).filter(k=>P.s.some(s=>s[0]===k));const t=pick(ts);const n=P.s.filter(s=>s[0]===t).length;
+  return {task:`Câte <b>${SHPL[t]}</b> are desenul?`,board:picSVG(P),opts:numOpts(n,dist(n,2,0)),hints:['Atinge fiecare '+SH[t][0]+' cu degetul.','Le-am colorat pe cele potrivite. Numără-le!'],help:bd=>bd.querySelectorAll(`[data-t="${t}"]`).forEach(x=>x.classList.add('hl')),explain:'Cum te-ai asigurat că nu ai uitat niciunul?',ans:n}},
+geoTap(l){const t=pick(Object.keys(SH));const k=R(2,4);const others=shuf(Object.keys(SH).filter(x=>x!==t));let items=range(1,k).map(()=>t).concat(range(1,R(4,6)).map(()=>pick(others)));items=shuf(items);
+  const msg={circ:'Cercul este rotund și nu are colțuri.',tri:'Triunghiul are 3 laturi și 3 colțuri.',sq:'Pătratul are 4 laturi la fel de lungi.',rect:'Dreptunghiul are 2 laturi lungi și 2 scurte.'}[t];
+  return {task:`Atinge toate <b>${SH[t][1]}</b>.`,board:`<div class="shapes">${items.map(s=>`<button class="shb" data-t="${s}">${shapeSVG(s,pick(COLS),74,s==='tri'?pick([0,0,180]):s==='rect'?pick([0,90]):0)}</button>`).join('')}</div>`,hints:[msg,msg],explain:'Cum le-ai recunoscut?',
+    mount(bd,api){let f=0;bd.querySelectorAll('.shb').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(b.dataset.t===t){b.classList.add('ok');f++;if(f==k)api.ok()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);api.bad(msg)}})}}},
+solid(l){const [e,t]=pick(SOLOBJ);return {task:'Cu ce corp geometric seamănă?',board:`<div class="bigpic">${E(e)}</div>`,opts:['sfera','cub','cuboid'].map(x=>O(`${solidSVG(x)}<span class="ol">${SOLN[x]}</span>`,x===t,SOLN[x])),
+  hints:['Se rostogolește? Atunci e rotund ca o minge.','Cubul are toate fețele pătrate. Cuboidul este mai lung.'],explain:'Cum ai recunoscut corpul?',ans:SOLN[t]}},
+len(l){const L=shuf([R(3,4),R(6,7),R(9,10)]);const ask=Math.random()<.5?'cel mai lung':'cel mai scurt';const right=ask==='cel mai lung'?Math.max(...L):Math.min(...L);const cs=shuf(['#ff8a8a','#7cc6ff','#ffd43b']);
+  return {task:`Care creion este <b>${ask}</b>?`,board:'',optCls:'col',opts:L.map((x,i)=>O(pencil(x,cs[i]),x===right,`creionul de ${x}`)),hints:['Uită-te unde se termină fiecare creion. Toate pornesc din același loc.','Pune degetul la vârful fiecărui creion.'],explain:'Cum ai comparat creioanele?',ans:`${right}`}},
+measure(l){const L=R(2,Math.min(9,maxN()));return {task:'Câte cuburi lung este creionul?',board:`<div class="meas">${pencil(L,pick(COLS))}<div class="cubes">${range(1,L).map(()=>'<i></i>').join('')}</div></div>`,opts:numOpts(L,dist(L,2,1)),hints:['Numără cuburile de sub creion.','Atinge fiecare cub și numără.'],explain:'Cum ai măsurat? Ce s-ar întâmpla dacă am folosi palma?',ans:L}},
+orient(l){const pos=pick(['deasupra','dedesubt','în stânga','în dreapta']);const e=pick(['🐈','🧸','⚽','🐞']);
+  return {task:'Unde este '+E(e,'inl')+' față de cutie?',board:orientScene(pos,e),opts:shuf(['deasupra','dedesubt','în stânga','în dreapta']).slice(0,4).map(x=>O(`<span class="ol">${x}</span>`,x===pos)),optCls:'four',
+    hints:['Stânga este partea mâinii cu care nu scrii (de obicei). Ridică mâna dreaptă!','Uită-te dacă este sus, jos sau într-o parte.'],explain:'Cum ai știut?',ans:pos}},
+money(l){let bills=[];let tot=0;const k=R(2,4);for(let i=0;i<k;i++){const v=pick(tot+10<=maxN()?[1,5,10]:tot+5<=maxN()?[1,5]:[1]);bills.push(v);tot+=v}
+  return {task:'Câți lei sunt?',board:`<div class="wallet">${bills.sort((a,b)=>b-a).map(bill).join('')}</div>`,opts:numOpts(tot,dist(tot,2,1)),hints:['Începe cu bancnota cea mai mare și adaugă.','10 lei, apoi numără mai departe.'],explain:'Cum ai socotit banii?',ans:tot}},
+enough(l){const p=R(3,20);let bills=[];let tot=0;const k=R(2,4);for(let i=0;i<k;i++){const v=pick([1,5,10]);bills.push(v);tot+=v}const e=pick(['🧸','🎈','⚽','📚','🪁','🍎']);const ok=tot>=p;
+  return {task:'Ajung banii pentru a cumpăra jucăria?',board:`<div class="shopit"><div class="bigpic">${E(e)}<span class="tag">${p} lei</span></div><div class="wallet">${bills.sort((a,b)=>b-a).map(bill).join('')}</div></div>`,opts:[O(eo('👍','Da, ajung'),ok),O(eo('👎','Nu ajung'),!ok)],hints:['Socotește întâi câți lei ai.','Compară cu prețul: e mai mult sau mai puțin?'],explain:'Câți lei ai avut? Cum ai comparat cu prețul?',ans:ok?'Da':'Nu'}},
+time(l){const T=[];const d=R(0,5);T.push(()=>({q:`Ce zi vine după <b>${ZILE[d]}</b>?`,r:ZILE[d+1],w:shuf(ZILE.filter((z,i)=>i!=d+1&&i!=d)).slice(0,2)}));
+  T.push(()=>({q:'În ce zile nu mergem la școală?',r:'sâmbăta și duminica',w:['luni și marți','joi și vineri']}));
+  if(U>=7){const x=R(1,5);T.push(()=>({q:`Azi este <b>${ZILE[x]}</b>. Mâine va fi…`,r:ZILE[x+1],w:[ZILE[x-1],ZILE[(x+3)%7]]}));T.push(()=>({q:`Azi este <b>${ZILE[x]}</b>. Ieri a fost…`,r:ZILE[x-1],w:[ZILE[x+1],ZILE[(x+3)%7]]}));T.push(()=>({q:'Câte zile are o săptămână?',r:'7',w:['5','10']}))}
+  if(U>=14){const S=['toamna','iarna','primăvara','vara'];const i=R(0,3);T.push(()=>({q:`Ce anotimp vine după <b>${S[i]}</b>?`,r:S[(i+1)%4],w:shuf(S.filter((s,j)=>j!=(i+1)%4&&j!=i)).slice(0,2)}))}
+  if(U>=29){T.push(()=>({q:'Când răsare Soarele?',r:'dimineața',w:['seara','la miezul nopții']}));T.push(()=>({q:'Când dormim?',r:'noaptea',w:['la prânz','dimineața, la școală']}));T.push(()=>({q:'Câte luni are un an?',r:'12',w:['7','31']}));T.push(()=>({q:'Câte anotimpuri are un an?',r:'4',w:['2','7']}))}
+  const x=pick(T)();return {w:'w',task:x.q,board:`<div class="bigpic">${E(pick(['📅','📅','☀']))}</div>`,opts:shuf([x.r,...x.w]).map(s=>O(`<span class="ol">${s}</span>`,s===x.r)),hints:['Spune zilele în ordine: luni, marți, miercuri…','Mai încearcă, gândește-te la ordine.'],explain:'Spune în ordine zilele săptămânii!',ans:x.r}},
+memq(l){const k=memPick(m=>m.q&&m.q.length);if(!k)return null;const [q,pic,os,ai]=pick(MEM[k].q);const ord=shuf(os.map((o,i)=>[o,i]));
+  return {w:'w',task:q,board:pic?`<div class="bigpic">${E(pic)}</div>`:'',opts:ord.map(([o,i])=>O(eo(o[0],o[1]),i===ai,o[1]||o[0])),optCls:ord.length>3?'four':'',hints:['Gândește-te la ce ai văzut în natură.','Amintește-ți ce am vorbit la ora despre „'+MEM[k].n+'”.'],explain:'De unde știi? Spune cu cuvintele tale.',ans:os[ai][1]||os[ai][0],tag:MEM[k].n}},
+season(l){const k=memPick(m=>!!m.season);if(!k)return null;const keys=memAll().filter(x=>MEM[x].season).map(x=>MEM[x].season);const s=Math.random()<.6?MEM[k].season:pick(keys);const e=pick(SEASONS[s]);
+  const all=['toamna','iarna','primavara','vara'];return {w:'w',task:'Ce anotimp arată imaginea?',board:`<div class="bigpic">${E(e)}</div>`,opts:all.map(x=>O(`<span class="ol">${SNAME[x]}</span>`,x===s)),optCls:'four',hints:['Gândește-te ce vezi afară în fiecare anotimp.','Este frig sau cald? Sunt flori, frunze sau zăpadă?'],explain:'Ce te-a ajutat să recunoști anotimpul?',ans:SNAME[s]}},
+plant(l){const parts=[['radacina','rădăcina'],['tulpina','tulpina'],['frunza','o frunză'],['floarea','floarea']];const [p,nm]=pick(parts);
+  return {w:'w',task:`Atinge <b>${nm}</b> plantei.`,board:PLANT,hints:['Rădăcina este în pământ, floarea este sus.','Tulpina ține planta dreaptă, frunzele sunt verzi și late.'],explain:`La ce îi folosește plantei ${nm.replace('o ','')}?`,
+    mount(bd,api){bd.querySelectorAll('[data-part]').forEach(g=>g.addEventListener('click',()=>{if(g.dataset.part===p){g.classList.add('ok');api.ok()}else api.bad()}))}}},
+memap(l){const k=memPick(m=>m.ap&&m.ap.length);if(!k)return null;const [q,pic,os,ai]=pick(MEM[k].ap);const ord=shuf(os.map((o,i)=>[o,i]));
+  return {w:'w',task:q,board:pic?`<div class="bigpic">${E(pic)}</div>`:'',opts:ord.map(([o,i])=>O(eo(o[0],o[1]),i===ai,o[1])),hints:['Gândește-te ce este sănătos și sigur.','Ce ar face un copil grijuliu?'],explain:'De ce ai ales așa? Ce s-ar întâmpla altfel?',ans:os[ai][1]}},
+basket(l){const top=Math.min(maxN(),20);const n=tgt(1,top);const e=pick(objs());const extra=R(2,Math.min(6,24-n));
+  return {task:`Pune în coș exact <b>${n}</b>. Apoi apasă „Gata”.`,board:`<div class="shelf zone" data-z="s">${range(1,n+extra).map(()=>`<span class="ob dr">${E(e)}</span>`).join('')}</div><div class="basket zone" data-z="b"><span class="bk">${E('🧺')}</span><div class="in"></div></div><button class="go">✔ Gata</button>`,
+    hints:['Numără cu voce tare de fiecare dată când pui unul în coș.','Scoate-le pe toate și pune-le din nou, încet, numărând.'],explain:'Cum te-ai asigurat că ai pus exact '+n+'?',
+    mount(bd,api){const sh=bd.querySelector('.shelf'),bin=bd.querySelector('.basket .in');const mv=t=>{if(t.parentElement===sh)bin.appendChild(t);else sh.appendChild(t);return true};
+      dnd(bd,(t,z)=>{if(z.dataset.z==='b'&&t.parentElement===sh)bin.appendChild(t);if(z.dataset.z==='s'&&t.parentElement===bin)sh.appendChild(t)},mv);
+      bd.querySelector('.go').onclick=()=>{const c=bin.children.length;if(c===n)api.ok();else api.bad(c<n?'Mai numără o dată ce ai în coș. Sunt prea puține.':'Ai pus prea multe. Numără ce ai în coș.')}}}},
+party(l){const a=tgt(2,10);let b=Math.random()<.35?a:Math.max(1,dist(a,1,1,10)[0]);
+  const row=(n,e)=>`<div class="prow">${range(1,n).map(()=>`<span class="pc">${E(e)}</span>`).join('')}</div>`;const board=`<div class="pairs">${row(a,'🧒')}${row(b,'🍽')}</div>`;
+  const show=bd=>{const r=bd.querySelectorAll('.prow');const m=Math.min(a,b);[0,1].forEach(i=>[...r[i].children].forEach((c,j)=>c.classList.add(j<m?'pr':'xt')));bd.querySelector('.pairs').classList.add('on')};
+  if(U>=13&&b<a)return {task:`La petrecerea lui Chessy vin ${a} copii. Pe masă sunt ${b} farfurii. <b>Câte farfurii mai trebuie?</b>`,board,opts:numOpts(a-b,dist(a-b,2,0)),hints:['Dă fiecărui copil câte o farfurie.','Uite perechile. Câți copii au rămas fără farfurie?'],help:show,after:show,explain:'Cum ai aflat câte mai trebuie?',ans:a-b};
+  const ok=b>=a;return {task:`La petrecerea lui Chessy vin ${a} copii. Sunt ${b} farfurii. <b>Ajung farfuriile pentru toți copiii?</b>`,board,opts:[O(eo('👍','Da, ajung'),ok),O(eo('👎','Nu ajung'),!ok)],hints:['Dă fiecărui copil câte o farfurie.','Uite perechile. A rămas vreun copil fără farfurie?'],help:show,after:show,explain:'Cum ai aflat?',ans:ok?'Da':'Nu'}},
+problem(l){const add=addOrSub();const [a,b,r]=opPair(add);const A=[['🦆','Pe lac înoată {a} rățuște. Mai vin {b}. Câte rățuște sunt acum?'],['🍎','În coș sunt {a} mere. Mama mai pune {b}. Câte mere sunt în coș?'],['🧒','În autobuz sunt {a} copii. Mai urcă {b}. Câți copii sunt acum?'],['🌸','În vază sunt {a} flori. Ana mai pune {b}. Câte flori sunt?']];
+  const S=[['🐦','Pe o cracă stau {a} păsărele. Zboară {b}. Câte păsărele au rămas?'],['🎈','Dan are {a} baloane. Se sparg {b}. Câte baloane îi rămân?'],['🧁','Pe farfurie sunt {a} brioșe. Copiii mănâncă {b}. Câte brioșe au rămas?'],['🐟','În acvariu sunt {a} peștișori. Mama îi dă vecinei {b}. Câți peștișori rămân?']];
+  const [e,tx]=pick(add?A:S);const board=l>=3?'':(add?(r<=10?`<div class="opline">${grp(a,e)}<b class="sg">+</b>${grp(b,e,'frame','data-hl=1')}</div>`:`<div class="opline">${card(a)}<b class="sg">+</b>${grp(b,e)}</div>`):(a<=10?`<div class="opline subx" data-b="${b}">${grp(a,e)}</div>`:`<div class="opline">${card(a)}<b class="sg">−</b>${grp(b,e)}</div>`));
+  return {task:tx.replace('{a}',a).replace('{b}',b),board,mountAfter:crossLast,opts:numOpts(r,dist(r,2,0)),hints:[add?'Se adaugă sau se iau? Socotește!':'Unele pleacă. Socotește câte rămân.','Uite, ți-am desenat problema.'],help:bd=>{bd.innerHTML=add?tf(r,'',a):`<div class="subx tfx" data-b="${b}">${tf(a)}</div>`;crossLast(bd)},explain:'Spune cu cuvintele tale ce ai făcut. Ce operație ai folosit?',ans:r}},
+shop(l){const it=pick([['🧸',R(6,15)],['🎈',R(2,6)],['⚽',R(8,20)],['📚',R(10,20)],['🪁',R(5,12)],['🍎',R(1,4)]]);const [e,p]=it;const W=[10,10,5,5,1,1,1,1,1];
+  return {task:`Cumpără ${E(e,'inl')}. Costă <b>${p} lei</b>. Pune pe tejghea exact banii necesari și apasă „Plătesc”.`,board:`<div class="shopit"><div class="bigpic">${E(e)}<span class="tag">${p} lei</span></div></div><div class="counter zone" data-z="c"><b>Tejghea</b><div class="in"></div></div><div class="wallet zone" data-z="w">${W.map(v=>`<span class="dr bl" data-v="${v}">${bill(v)}</span>`).join('')}</div><button class="go">💰 Plătesc</button>`,
+    hints:['Pune întâi bancnota cea mai mare care încape în preț.','Numără banii de pe tejghea: 10, apoi mai departe.'],explain:'Ce bancnote ai dat? Se putea plăti și altfel?',
+    mount(bd,api){const w=bd.querySelector('.wallet'),c=bd.querySelector('.counter .in');const mv=t=>{if(t.parentElement===w)c.appendChild(t);else w.appendChild(t);return true};
+      dnd(bd,(t,z)=>{if(z.dataset.z==='c'&&t.parentElement===w)c.appendChild(t);if(z.dataset.z==='w'&&t.parentElement===c)w.appendChild(t)},mv);
+      bd.querySelector('.go').onclick=()=>{const s=[...c.children].reduce((x,y)=>x+ +y.dataset.v,0);if(s===p)api.ok();else api.bad(s<p?'Nu ajung banii de pe tejghea. Mai adaugă.':'Ai pus prea mulți bani. Ia înapoi o bancnotă.')}}}},
+orientPlace(l){const pos=pick(['deasupra','dedesubt','în stânga','în dreapta']);const e=pick(['⚽','🧸','🐈','🎈']);
+  return {task:`Pune ${E(e,'inl')} <b>${pos}</b> cutiei. Atinge locul potrivit.`,board:orientScene(null,e),hints:['Arată cu mâna: sus, jos, stânga, dreapta.','Dreapta este mâna cu care ții creionul (la cei mai mulți copii).'],explain:'Cum ai știut unde este '+pos+'?',
+    mount(bd,api){bd.querySelectorAll('.slotp').forEach(s=>s.onclick=()=>{if(s.dataset.p===pos){s.innerHTML=E(e);s.classList.add('ok');api.ok()}else{s.classList.add('no');setTimeout(()=>s.classList.remove('no'),400);api.bad()}})}}}
+};
+
+function pencil(L,col){const w=L*34+30;return `<svg class="pen" width="${w}" height="34" viewBox="0 0 ${w} 34"><rect x="0" y="5" width="${w-30}" height="24" rx="3" fill="${col}" stroke="#333" stroke-width="2"/><rect x="0" y="5" width="12" height="24" fill="#f8a5c2" stroke="#333" stroke-width="2"/><polygon points="${w-30},5 ${w-2},17 ${w-30},29" fill="#f3d9a4" stroke="#333" stroke-width="2"/><polygon points="${w-10},13 ${w-2},17 ${w-10},21" fill="#333"/></svg>`}
+function orientScene(pos,e){const box=`<div class="obox">${E('📦')}</div>`;const sl=p=>pos===null?`<button class="slotp" data-p="${p}">?</button>`:`<span class="slotp show">${pos===p?E(e):''}</span>`;
+  return `<div class="orient"><div></div>${sl('deasupra')}<div></div>${sl('în stânga')}${box}${sl('în dreapta')}<div></div>${sl('dedesubt')}<div></div></div>`}
+const PICS=[{n:'casa',s:[['sq',50,70,90,90],['tri',40,10,110,62],['rect',82,115,26,45],['sq',58,82,22,22],['sq',112,82,22,22],['circ',165,8,30,30]]},
+ {n:'robot',s:[['tri',75,0,40,26],['sq',65,26,60,50],['circ',74,36,14,14],['circ',102,36,14,14],['rect',80,62,30,8],['rect',55,80,80,70],['rect',25,85,28,14],['rect',137,85,28,14],['rect',68,150,18,30],['rect',104,150,18,30],['circ',87,100,16,16],['circ',87,122,16,16]]},
+ {n:'tren',s:[['rect',10,70,70,50],['rect',85,80,60,40],['sq',20,45,25,25],['tri',120,48,22,28],['circ',18,120,22,22],['circ',50,120,22,22],['circ',95,120,22,22],['circ',122,120,22,22],['sq',28,80,20,20]]}];
+function picSVG(P){let h='<svg class="pic" viewBox="0 0 200 190">';P.s.forEach(([t,x,y,w,hh],i)=>{const c=COLS[i%COLS.length];
+  if(t==='circ')h+=`<circle data-t="circ" cx="${x+w/2}" cy="${y+hh/2}" r="${w/2}" fill="${c}" stroke="#333" stroke-width="2"/>`;
+  else if(t==='tri')h+=`<polygon data-t="tri" points="${x+w/2},${y} ${x+w},${y+hh} ${x},${y+hh}" fill="${c}" stroke="#333" stroke-width="2"/>`;
+  else h+=`<rect data-t="${t}" x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}" stroke="#333" stroke-width="2"/>`});return h+'</svg>'}
+const PLANT=`<svg class="plant" viewBox="0 0 240 300">
+<rect x="0" y="200" width="240" height="100" fill="#b5835a"/>
+<g data-part="radacina"><path d="M120,205 L120,250 M120,225 L95,255 M120,230 L150,262 M120,245 L105,280 M120,245 L135,285 M100,250 L85,262" stroke="#f2e2c4" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="80" y="205" width="80" height="85" fill="transparent"/></g>
+<g data-part="tulpina"><rect x="114" y="80" width="12" height="125" rx="6" fill="#2f9e44"/><rect x="104" y="80" width="32" height="125" fill="transparent"/></g>
+<g data-part="frunza"><path d="M118,160 C80,130 55,150 50,165 C75,175 100,172 118,160Z" fill="#69db7c" stroke="#2b8a3e" stroke-width="3"/><path d="M122,130 C160,100 185,118 190,132 C165,145 140,142 122,130Z" fill="#69db7c" stroke="#2b8a3e" stroke-width="3"/></g>
+<g data-part="floarea"><circle cx="120" cy="40" r="17" fill="#ffd43b"/><g fill="#ff8787" stroke="#c92a2a" stroke-width="2"><ellipse cx="120" cy="12" rx="13" ry="16"/><ellipse cx="120" cy="68" rx="13" ry="16"/><ellipse cx="92" cy="40" rx="16" ry="13"/><ellipse cx="148" cy="40" rx="16" ry="13"/><ellipse cx="100" cy="20" rx="12" ry="12"/><ellipse cx="140" cy="20" rx="12" ry="12"/><ellipse cx="100" cy="60" rx="12" ry="12"/><ellipse cx="140" cy="60" rx="12" ry="12"/></g><circle cx="120" cy="40" r="15" fill="#ffd43b"/></g>
+</svg>`;
+
+// registrul sarcinilor: [cheie, abilitate, etape, condiție]
+const REG=[
+ ['count','count','ex ver',()=>true],['rep','rep','int ver',()=>true],['pair','cmp','int ver',()=>U>=2],['bondvis','bond','int',()=>U>=2],
+ ['story2expr','add sub','int ver',()=>U>=13],['tens','tens','int ex ver',()=>U>=20],['geoname','geo','int ver',()=>U>=27],['solid','solid','int ex ver',()=>U>=28],
+ ['len','len','int ex ver',()=>U>=29],['orient','orient','int ex ver',()=>U==0||U>=29],['cmp','cmp','ex ver',()=>U>=2],['house','bond','ex ver',()=>U>=2],
+ ['seq','seq','ex ver',()=>U>=3],['neigh','neigh','ex ver',()=>U>=4],['order','seq','ex',()=>U>=7],['add','add','ex ver',()=>U>=13],['sub','sub','ex ver',()=>U>=14],
+ ['tfq','add sub','ex ver',()=>U>=13],['geoTap','geo','ex',()=>U>=27],['geoCount','geo','ex ap ver',()=>U>=27],['measure','len','ex ap ver',()=>U>=29],
+ ['money','money','ex ver',()=>U>=31],['enough','money','ap ver',()=>U>=31],['shop','money','ap',()=>U>=31],['basket','count','ap',()=>true],
+ ['party','cmp','ap ver',()=>U>=2],['problem','add sub','ap ver',()=>U>=13],['orientPlace','orient','ap',()=>U==0||U>=29],
+ ['time','time','ex ap ver',()=>memAll().includes('zile'),'w'],['memq','mem','int ex ver',()=>true,'w'],['season','mem','int ex ver',()=>memAll().some(k=>MEM[k].season),'w'],
+ ['plant','mem','int ex',()=>memAll().includes('planta'),'w'],['memap','mem','ap ver',()=>true,'w']];
+let lastK=[];
+function nextGen(stage,src){
+  const av=REG.filter(r=>r[2].split(' ').includes(stage)&&r[3]());
+  let m=av.filter(r=>r[4]!=='w'),w=av.filter(r=>r[4]==='w');
+  let poolSet=src==='m'?m:src==='w'?w:(w.length&&Math.random()<.3?w:m);if(!poolSet.length)poolSet=av;
+  const f=focus();for(let tries=0;tries<20;tries++){
+    const ws=poolSet.map(r=>(r[1].split(' ').some(s=>f.includes(s))||r[4]==='w'&&r[1]==='time'&&f.includes('time')?4:1)*(lastK.includes(r[0])?.25:1));
+    let t=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;while(t>ws[i]){t-=ws[i];i++}const r=poolSet[i];
+    const it=G[r[0]](stage==='ver'?2:LVL);if(it){it.k=r[0];it.w=it.w||r[4]||'m';lastK=[r[0],...lastK].slice(0,2);return it}}
+  return G.count(1)}
+
+// ===================== sarcini noi din programa CP =====================
+const PATS=[['🔴','🔵'],['🍎','🍐'],['🐝','🌸'],['⭐','🌙'],['🐞','🦋','🦋'],['🍓','🍓','🍋'],['🍓','🍓','🍋','🍋'],['🐱','🐶','🐰'],['⛄','❄','❄']];
+const PATIMG={'🐱':'🐈','🐶':'🐕','🐰':'🐇'};
+const pe=x=>E(PATIMG[x]||x);
+const ASSOC=[['🌧','☂','umbrela'],['❄','🧤','mănușile'],['🦶','🧦','șoseta'],['🐝','🌸','floarea'],['🐕','🦴','osul'],['🐟','💧','apa'],['🌙','🛏','patul'],['🐄','🥛','laptele'],['🐔','🥚','oul'],['☀','🧢','șapca'],['🍲','🥄','lingura'],['🔌','💡','becul'],['🐇','🥕','morcovul'],['🐿','🌰','aluna']];
+const ANI=[['🐻',4,'pădure','blană'],['🦊',4,'pădure','blană'],['🐺',4,'pădure','blană'],['🦌',4,'pădure','blană'],['🐿',4,'pădure','blană'],['🦉',2,'pădure','pene'],['🐄',4,'curte','blană'],['🐑',4,'curte','blană'],['🐖',4,'curte','piele'],['🐓',2,'curte','pene'],['🦆',2,'curte','pene'],['🐟',0,'apă','solzi'],['🐬',0,'apă','piele']];
+const FRU=[['🍎','roșu'],['🍓','roșu'],['🍒','roșu'],['🍐','verde'],['🍌','galben'],['🍋','galben'],['🍇','mov'],['🍊','portocaliu']];
+Object.assign(G,{
+pattern(l){const p=pick(PATS);const len=p.length*2+(p.length>2?1:2);const seq=range(0,len).map(i=>p[i%p.length]);const ans=seq[len];
+  if(l>=2&&Math.random()<.4){// intrusul
+    const show=seq.slice(0,len);const bad=R(2,len-1);const other=pick(PATS.flat().filter(x=>!p.includes(x)));show[bad]=other;
+    return {task:'Șirul are o regulă. <b>Atinge intrusul</b>, imaginea care strică regula!',board:`<div class="pseq">${show.map((x,i)=>`<button class="pt" data-i="${i}">${pe(x)}</button>`).join('')}</div>`,hints:['Spune șirul cu voce tare. Ce se repetă?','Uită-te la primele imagini: ele arată regula.'],explain:'Care este regula șirului? Cum ai găsit intrusul?',
+      mount(bd,api){bd.querySelectorAll('.pt').forEach(b=>b.onclick=()=>{if(+b.dataset.i===bad){b.classList.add('x');api.ok()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);api.bad()}})}}}
+  const opts=shuf([...new Set([ans,...p,pick(PATS.flat().filter(x=>!p.includes(x)))])]).slice(0,3);if(!opts.includes(ans))opts[0]=ans;
+  return {task:'Ce urmează în șir? Descoperă regula!',board:`<div class="pseq">${seq.slice(0,len).map(x=>`<span class="pt">${pe(x)}</span>`).join('')}<span class="pt q">?</span></div>`,opts:shuf(opts).map(x=>O(`<span class="oi">${pe(x)}</span>`,x===ans,x)),
+    hints:['Spune șirul cu voce tare și bate din palme la fiecare imagine.',`Regula se repetă din ${p.length} în ${p.length}. Încercuiește cu degetul primul grup.`],explain:'Care este regula? Poți să continui tu șirul cu voce tare?',ans}},
+skip(l){// numărare cu pas dat: broscuța sare din 2 în 2
+  const step=U>=25&&Math.random()<.3?3:2;const desc=l>=2&&Math.random()<.4;const top=Math.min(maxN(),20);let st=R(0,Math.max(0,top-step*4));let w=range(0,4).map(i=>st+i*step);if(desc)w=w.reverse();const mi=R(1,4);const ans=w[mi];
+  return {task:`Broscuța sare din <b>${step} în ${step}</b>${desc?' <b>înapoi</b>':''}. Pe ce piatră aterizează?`,board:`<div class="pond"><span class="frog">${E('🐸')}</span>${w.map((x,i)=>`<span class="stone${i==mi?' q':''}">${i==mi?'?':x}</span>`).join('')}</div>`,
+    opts:numOpts(ans,[ans+1,ans-1].filter(x=>x>=0)),hints:[`Pornește de la ${w[mi-1]} și numără ${step} pași ${desc?'înapoi':'înainte'}.`,`Sare peste un număr: ${w[0]}, (${w[0]+(desc?-1:1)}), ${w[1]}…`],explain:`Ce numere a sărit broscuța?`,ans}},
+balance(l){const [a,b,r]=opPair(true);
+  return {task:'Ce număr pune balanța în echilibru?',board:balSVG(`${a} + ?`,r)+`<div class="expr">${a} + ? = ${r}</div>`,opts:numOpts(b,dist(b,2,0)),hints:[`Pe un taler sunt ${r}. Pe celălalt sunt ${a} și mai trebuie ceva. Numără de la ${a} la ${r}.`,'Uite bulinele.'],help:bd=>bd.insertAdjacentHTML('beforeend',tf(r,'',a)),afterTxt:`${a} + ${b} = ${r}. Balanța e dreaptă!`,explain:'Cum ai aflat numărul care lipsea?',ans:b}},
+assoc(l){const [a,b,nm]=pick(ASSOC);const ws=shuf(ASSOC.filter(x=>x[1]!==b)).slice(0,2);
+  return {w:'w',task:'Ce se potrivește cu imaginea?',board:`<div class="bigpic">${E(a)}</div>`,opts:shuf([[b,nm],...ws.map(x=>[x[1],x[2]])]).map(([e,n])=>O(eo(e,n),e===b,n)),hints:['La ce folosește? Cu ce merge împreună?','Gândește-te la viața de zi cu zi.'],explain:'De ce se potrivesc? Spune o propoziție!',ans:nm}},
+logic(l){let set,cond,txt;for(let t=0;t<30;t++){
+    if(Math.random()<.6){set=shuf(ANI).slice(0,8);const c=pick([['habitat','pădure','trăiesc în pădure'],['habitat','curte','trăiesc la curtea omului'],['cover','pene','au pene'],['cover','blană','au blană'],['legs',4,'au 4 picioare'],['legs',2,'au 2 picioare']]);const d=pick([['cover','blană','au blană'],['legs',4,'au 4 picioare'],['habitat','pădure','trăiesc în pădure'],['cover','pene','au pene']].filter(x=>x[0]!==c[0]));
+      const f=(x,k)=>({legs:x[1],habitat:x[2],cover:x[3]})[k];const neg=Math.random()<.4;
+      if(neg){cond=x=>f(x,c[0])!==c[1];txt=`Atinge animalele care <b>NU</b> ${c[2]}.`}else{cond=x=>f(x,c[0])===c[1]&&f(x,d[0])===d[1];txt=`Atinge animalele care ${c[2]} <b>ȘI</b> ${d[2]}.`}}
+    else{set=shuf(FRU).slice(0,7);const col=pick(['roșu','galben']);cond=x=>x[1]!==col;txt=`Atinge fructele care <b>NU</b> sunt ${col==='roșu'?'roșii':'galbene'}.`}
+    const k=set.filter(cond).length;if(k>=1&&k<set.length)break}
+  const want=set.filter(cond).length;
+  return {w:'w',task:txt,board:`<div class="shapes">${set.map((x,i)=>`<button class="shb" data-ok="${cond(x)?1:0}">${E(x[0])}</button>`).join('')}</div>`,hints:['Citește încă o dată cerința. Verifică fiecare imagine.','„ȘI” înseamnă că trebuie să fie adevărate amândouă. „NU” înseamnă invers.'],explain:'Cum ai verificat fiecare imagine?',
+    mount(bd,api){let f=0;bd.querySelectorAll('.shb').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(b.dataset.ok==='1'){b.classList.add('ok');f++;if(f===want)api.ok()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);api.bad()}})}}},
+dayorder(l){const ev=[['🌅','Dimineața mă trezesc'],['🍲','La prânz mănânc'],['⚽','După-amiaza mă joc'],['🌙','Seara mă culc']];
+  return {w:'w',task:'Așază imaginile în ordinea în care se întâmplă într-o zi. Atinge-le pe rând!',board:`<div class="pile">${shuf(ev.map((e,i)=>[e,i])).map(([e,i])=>`<button class="dayc" data-i="${i}">${E(e[0])}<small>${e[1]}</small></button>`).join('')}</div><div class="train">${ev.map(()=>'<span class="wag slot day"></span>').join('')}</div>`,hints:['Ce faci prima dată, când te trezești?','Ultima este seara, când e întuneric.'],explain:'Povestește-ți ziua de ieri, în ordine!',
+    mount(bd,api){let i=0;bd.querySelectorAll('.dayc').forEach(b=>b.onclick=()=>{if(+b.dataset.i===i){const s=bd.querySelectorAll('.slot')[i];s.innerHTML=b.querySelector('img,span').outerHTML;s.classList.add('ok');b.remove();i++;if(i===4)api.ok()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);api.bad()}})}}},
+repeated(l){const g=pick([2,2,3,5]);const k=R(2,Math.min(5,Math.floor(Math.min(maxN(),20)/g)));const tot=g*k;const e=pick(['🎈','🍎','🍬','⭐']);
+  if(Math.random()<.5)return {task:`Ai ${tot} ${e==='🎈'?'baloane':e==='🍎'?'mere':e==='🍬'?'bomboane':'steluțe'}. Dai câte <b>${g}</b> fiecărui copil. Câți copii primesc?`,board:grp(tot,e,'frame'),opts:numOpts(k,dist(k,2,1)),hints:[`Fă grupe de câte ${g}. Atinge obiectele și numără grupele.`,'Uite grupele!'],help:bd=>{bd.innerHTML=`<div class="two">${range(1,k).map(()=>grp(g,e,'frame')).join('')}</div>`},explain:'Cum ai împărțit? Câte grupe ai făcut?',ans:k};
+  return {task:`${k} copii primesc fiecare câte <b>${g}</b> ${e==='🍎'?'mere':e==='🎈'?'baloane':e==='🍬'?'bomboane':'steluțe'}. Câte sunt în total?`,board:`<div class="two">${range(1,k).map(()=>`<div class="kid">${E('🧒')}${grp(g,e,'frame')}</div>`).join('')}</div>`,opts:numOpts(tot,dist(tot,2,1)),hints:[`Numără din ${g} în ${g}.`,'Atinge fiecare obiect și numără.'],explain:`Ai numărat din ${g} în ${g}? Spune numerele!`,ans:tot}},
+invent(l){const add=addOrSub();let [a,b]=opPair(add);if(a>10){a=R(3,9);b=R(1,Math.min(4,add?10-a:a-1))}const e=pick(objs());const ch=pick(add?['Inventează o problemă cu „au venit”, „a primit” sau „au urcat”.','Inventează o problemă de adunare. Apoi schimbă întrebarea!']:['Inventează o problemă cu „au plecat”, „a dat” sau „au zburat”.','Inventează o problemă de scădere. Apoi transform-o într-una de adunare!']);
+  const board=add?`<div class="opline">${grp(a,e)}<span class="arrow">➕<small>mai vin</small></span>${grp(b,e,'frame','data-hl=1')}</div>`:`<div class="opline subx" data-b="${b}">${grp(a,e)}<span class="arrow">➖<small>pleacă</small></span></div>`;
+  return {task:`🗣️ <b>Inventează tu o problemă</b> după imagine și spune-o domnului învățător. ${ch}`,board:board+'<button class="go">✔ Am spus problema</button>',mountAfter:crossLast,explain:'Cum se rezolvă problema ta? Ce operație folosești?',
+    mount(bd,api){bd.querySelector('.go').onclick=()=>api.ok()}}}
+});
+function balSVG(left,right){return `<svg class="bal" viewBox="0 0 300 150"><rect x="145" y="40" width="10" height="90" fill="#868e96"/><rect x="100" y="128" width="100" height="12" rx="6" fill="#495057"/><rect x="30" y="36" width="240" height="8" rx="4" fill="#495057"/><circle cx="150" cy="40" r="9" fill="#fcc419"/>
+<path d="M40,44 L20,90 M40,44 L60,90 M260,44 L240,90 M260,44 L280,90" stroke="#868e96" stroke-width="2"/><path d="M10,90 Q40,112 70,90Z" fill="#ffd8a8" stroke="#d9480f" stroke-width="2"/><path d="M230,90 Q260,112 290,90Z" fill="#ffd8a8" stroke="#d9480f" stroke-width="2"/>
+<text x="40" y="84" text-anchor="middle" font-size="22" font-weight="bold" fill="#1864ab">${left}</text><text x="260" y="84" text-anchor="middle" font-size="26" font-weight="bold" fill="#1864ab">${right}</text></svg>`}
+REG.push(['pattern','pattern','int ex ver',()=>true],['skip','seq','ex ver',()=>U>=20],['balance','add','ex ver',()=>U>=16],['assoc','mem','int ver',()=>true,'w'],['logic','mem','int ex',()=>U>=4,'w'],['dayorder','time','ap',()=>U>=7,'w'],['repeated','add','ap ver',()=>U>=18],['invent','add sub','ap',()=>U>=13]);
+UNITS[0].f.push('pattern');UNITS[1].f.push('pattern');
+
+// ===== potrivire grup–cifră, par/impar (din modelele „Numărul și cifra”) =====
+const MCOL=['#ffc9c9','#a5d8ff','#b2f2bb','#ffec99'];
+Object.assign(G,{
+match(l){const pool=nums().filter(x=>x>=(U>=6?0:1));const k=Math.min(4,pool.length);const vals=shuf(pool).slice(0,k);const e=pick(objs());
+  const rep=v=>v>10?(U>=20&&Math.random()<.5?rods(v,true):tf(v)):grp(v,e,'frame');
+  return {task:'Potrivește fiecare grup cu cifra lui. Atinge un grup, apoi cifra.',board:`<div class="match"><div class="mcol">${shuf(vals).map(v=>`<button class="mg" data-v="${v}">${rep(v)}</button>`).join('')}</div><div class="mcol mdigs">${shuf(vals).map(v=>`<button class="md dig o" data-v="${v}">${v}</button>`).join('')}</div></div>`,
+    hints:['Numără obiectele din grup, apoi caută cifra.','Atinge fiecare obiect: se numerotează singur.'],explain:'Ce grup ai potrivit primul? De ce?',
+    mount(bd,api){let sel=null,m=0;bd.querySelectorAll('.mg').forEach(g=>g.onclick=e=>{if(e.target.closest('.ob'))return;if(g.classList.contains('done'))return;bd.querySelectorAll('.mg').forEach(x=>x.classList.remove('sel'));sel=g;g.classList.add('sel')});
+      bd.querySelectorAll('.md').forEach(d=>d.onclick=()=>{if(!sel||d.classList.contains('done'))return;if(sel.dataset.v===d.dataset.v){const c=MCOL[m%4];[sel,d].forEach(x=>{x.classList.add('done');x.classList.remove('sel');x.style.background=c});sel=null;m++;if(m===k)api.ok()}else{d.classList.add('no');setTimeout(()=>d.classList.remove('no'),400);api.bad()}})}}},
+parity(l){const n=pick(nums().filter(x=>x>=1&&x<=20));const e=pick(objs());const ev=n%2===0;const cols=Math.ceil(n/2);
+  let h='<div class="pairgrid">';for(let c=0;c<cols;c++){h+='<div class="pcl">';for(let r=0;r<2;r++){const i=c*2+r;if(i<n)h+=`<span class="ob${!ev&&i===n-1?' lone':''}">${E(e)}</span>`}h+='</div>'}h+='</div>';
+  return {task:`Numărul <b>${n}</b> este par sau impar?`,board:l<=2?h:card(n,'huge'),opts:[O(eo('👫','par – fiecare are pereche'),ev,'par'),O(eo('🧍','impar – unul rămâne singur'),!ev,'impar')],
+    hints:['Fă perechi de câte doi. Rămâne cineva singur?','Uite-le așezate câte două!'],help:bd=>{if(l>2)bd.innerHTML=h;bd.querySelectorAll('.lone').forEach(x=>x.classList.add('xt'))},after:bd=>bd.querySelectorAll('.lone').forEach(x=>x.classList.add('xt')),
+    explain:'Cum ai aflat? A rămas cineva fără pereche?',ans:ev?'par':'impar'}}
+});
+REG.push(['match','rep','int',()=>U>=2],['parity','cmp','int ex ver',()=>U>=9]);
+
+// ===================== ⚖️ BALANȚA =====================
+// Talerele conțin piese: {v:1|10|n, k:'fix'|'kid'|'a'|'b'|'num'}
+const BM=[
+ ['liber','🔍 Explorăm liber',()=>true],
+ ['egal','🟰 Fă echilibru',()=>true],
+ ['prezice','🤔 Ghicește încotro se înclină',()=>U>=2],
+ ['cate','➕ Câte mai trebuie?',()=>U>=3],
+ ['compune','🧩 Două grupe = un număr',()=>U>=2],
+ ['lipsa','❓ Ce număr lipsește?',()=>U>=13]];
+let BMODE=null;
+const BAL={L:[],Rt:[],ang:0,target:0,lock:false,raf:0,onBal:null,show:false,held:false};
+const COLK={fix:'#4dabf7',kid:'#ff922b',a:'#ff6b6b',b:'#4dabf7',num:'#ffd43b'};
+function bsum(p){return p.reduce((s,x)=>s+x.v,0)}
+function balTarget(){const d=bsum(BAL.Rt)-bsum(BAL.L);return BAL.held?0:Math.max(-16,Math.min(16,d*(Math.abs(d)<=2?5:3)))}
+function panSVG(items,cx,by){// piesele stivuite în taler; by = linia talerului
+  let h='',x0=cx-62,row=0,col=0;const big=items.filter(i=>i.k==='num'||i.v>=10),small=items.filter(i=>!(i.k==='num'||i.v>=10));
+  let y=by-4;
+  big.forEach(it=>{const w=it.k==='num'?60:124,hh=it.k==='num'?44:22;y-=hh+2;const x=cx-w/2;
+    h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${it.k==='num'?10:4}" fill="${it.k==='num'?COLK.num:'#e8a33d'}" stroke="#333" stroke-width="2"/><text x="${cx}" y="${y+hh/2+ (it.k==='num'?11:7)}" text-anchor="middle" font-size="${it.k==='num'?30:18}" font-weight="bold" fill="#222">${it.k==='num'?(it.hide?'?':it.v):'10'}</text>`});
+  const many=small.length>10,per=many?10:5,sz=many?15:23,st=sz+(many?1:2),ox=cx-(per*st)/2;small.forEach((it,i)=>{const c=i%per,r=Math.floor(i/per);const x=ox+c*st+(many&&c>=5?2:0),yy=y-sz-1-r*st;h+=`<rect x="${x}" y="${yy}" width="${sz}" height="${sz}" rx="3" fill="${COLK[it.k]||COLK.fix}" stroke="#333" stroke-width="1.2"/>`});
+  return h}
+function balDraw(){const a=BAL.ang*Math.PI/180,cx=300,cy=70,L=200;const lx=cx-L*Math.cos(a),ly=cy-L*Math.sin(a),rx=cx+L*Math.cos(a),ry=cy+L*Math.sin(a);const drop=170;
+  const pan=(x,y,items)=>`<line x1="${x}" y1="${y}" x2="${x-75}" y2="${y+drop}" stroke="#868e96" stroke-width="2"/><line x1="${x}" y1="${y}" x2="${x+75}" y2="${y+drop}" stroke="#868e96" stroke-width="2"/>${panSVG(items,x,y+drop)}<path d="M${x-90},${y+drop} Q${x},${y+drop+34} ${x+90},${y+drop}Z" fill="#ffd8a8" stroke="#d9480f" stroke-width="3"/>`;
+  const sv=document.getElementById('balsvg');if(!sv)return;
+  sv.innerHTML=`<rect x="290" y="70" width="20" height="230" fill="#868e96"/><rect x="220" y="296" width="160" height="18" rx="9" fill="#495057"/>
+   <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#495057" stroke-width="12" stroke-linecap="round"/>
+   <polygon points="300,40 290,62 310,62" fill="#e8590c" transform="rotate(${BAL.ang} 300 70)"/>
+   <circle cx="300" cy="70" r="12" fill="#fcc419" stroke="#333" stroke-width="2"/>${BAL.held?'<text x="300" y="30" text-anchor="middle" font-size="26">🔒</text>':''}
+   ${pan(lx,ly,BAL.L)}${pan(rx,ry,BAL.Rt)}
+   ${BAL.show?`<text x="${lx}" y="${ly+drop+60}" text-anchor="middle" font-size="30" font-weight="bold" fill="#1864ab">${bsum(BAL.L)}</text><text x="${rx}" y="${ry+drop+60}" text-anchor="middle" font-size="30" font-weight="bold" fill="#1864ab">${bsum(BAL.Rt)}</text>`:''}`}
+function balAnim(){cancelAnimationFrame(BAL.raf);const step=()=>{const t=balTarget();BAL.ang+=(t-BAL.ang)*.15;if(Math.abs(t-BAL.ang)<.05)BAL.ang=t;balDraw();if(BAL.ang!==t)BAL.raf=requestAnimationFrame(step);else balSettled()};step()}
+function balSettled(){if(BAL.held)return;const d=bsum(BAL.Rt)-bsum(BAL.L);if(BAL.onBal)BAL.onBal(d)}
+function balBase(task){clearUI();BAL.L=[];BAL.Rt=[];BAL.ang=0;BAL.show=false;BAL.held=false;BAL.onBal=null;$('#task').innerHTML=task;
+  $('#board').innerHTML=`<svg id="balsvg" class="balbig" viewBox="0 0 600 340"></svg><div class="balctl"><div id="bcL" class="bside"></div><div id="bcR" class="bside"></div></div><div class="found" id="found"></div>`}
+function side(id,btns){const el=document.getElementById(id);el.innerHTML='';btns.forEach(([t,f,c])=>{const b=document.createElement('button');b.className='chip '+(c||'');b.innerHTML=t;b.onclick=()=>{f();balAnim()};el.appendChild(b)})}
+const add=(p,k,v=1)=>{if(bsum(p)+v<=40)p.push({v,k})};const rem=(p,k)=>{for(let i=p.length-1;i>=0;i--)if(!k||p[i].k===k){p.splice(i,1);return}};
+const balTop=()=>Math.min(maxN(),U>=20?31:10);
+const tiltWord=d=>d===0?'⚖️ Echilibru! Talerele sunt la fel de grele.':d>0?'Talerul din dreapta este mai greu.':'Talerul din stânga este mai greu.';
+const BALG={
+liber(){balBase('Pune cuburi pe talere. Ce se întâmplă cu balanța? Când este în echilibru?');const tens=U>=20;
+  side('bcL',[['➕ 1 cub',()=>add(BAL.L,'kid'),'good'],tens?['➕ 10',()=>add(BAL.L,'kid',10),'good']:null,['➖',()=>rem(BAL.L)]].filter(Boolean));
+  side('bcR',[['➕ 1 cub',()=>add(BAL.Rt,'fix'),'good'],tens?['➕ 10',()=>add(BAL.Rt,'fix',10),'good']:null,['➖',()=>rem(BAL.Rt)]].filter(Boolean));
+  BAL.onBal=d=>{if(!BAL.L.length&&!BAL.Rt.length)return;say(d===0?'⚖️ Echilibru! Câte cuburi sunt pe fiecare taler?':tiltWord(d)+' Ce poți face ca să fie echilibru?')};
+  say('Partea mai grea coboară. Partea mai ușoară urcă.');ctl([['❓ Câte sunt pe fiecare taler?',()=>{BAL.show=!BAL.show;balDraw()}],['🔄 Golește',()=>BALG.liber()]]);balAnim()},
+egal(){const n=tgt(1,balTop());const asNum=Math.random()<.4;balBase(asNum?`Pe talerul din stânga este numărul <b>${n}</b>. Pune cuburi în dreapta până la echilibru!`:'Pune cuburi pe talerul din dreapta până când balanța este în echilibru!');
+  if(asNum)BAL.L.push({v:n,k:'num'});else{if(n>=10&&U>=20){for(let i=0;i<Math.floor(n/10);i++)add(BAL.L,'fix',10);for(let i=0;i<n%10;i++)add(BAL.L,'fix')}else for(let i=0;i<n;i++)add(BAL.L,'fix')}
+  side('bcL',[]);side('bcR',[['➕ 1 cub',()=>add(BAL.Rt,'kid'),'good'],U>=20?['➕ 10',()=>add(BAL.Rt,'kid',10),'good']:null,['➖',()=>rem(BAL.Rt)]].filter(Boolean));let done=false;
+  BAL.onBal=d=>{if(!BAL.Rt.length||done)return;if(d===0){done=true;BAL.show=true;balDraw();addStar();jump(`⚖️ Echilibru! ${n} = ${n}. Ai pus tot atâtea!`);afterActivity(()=>explainCard(`Câte cuburi ai pus? De unde ai știut când să te oprești?`,()=>BALG.egal()),1200)}else say(d<0?'Stânga e încă mai grea. Mai pune!':'Acum dreapta e mai grea. Ia înapoi!')};
+  say('Uită-te la balanță: când e dreaptă, ai pus tot atâtea.');ctl([['🔄 Alt număr',()=>BALG.egal()]]);balAnim()},
+prezice(){const top=Math.min(balTop(),U>=20?20:10);const a=tgt(1,top);let b=Math.random()<.25?a:pick(nums().filter(x=>x>=1&&x<=top&&x!==a))||a+1;const asNum=Math.random()<.5;
+  balBase('<b>Ghicește!</b> Când scoatem lacătul, încotro se va înclina balanța?');BAL.held=true;
+  const put=(p,n)=>{if(asNum)p.push({v:n,k:'num'});else for(let i=0;i<n;i++)add(p,p===BAL.L?'a':'b')};put(BAL.L,a);put(BAL.Rt,b);side('bcL',[]);side('bcR',[]);
+  const right=a===b?2:a>b?0:1;const op=$('#opts');op.className='opts';op.innerHTML='';
+  [['⬅ Coboară stânga',0],['➡ Coboară dreapta',1],['⚖️ Rămâne dreaptă',2]].forEach(([t,i])=>{const bt=document.createElement('button');bt.className='opt';bt.innerHTML=`<span class="ol">${t}</span>`;bt.onclick=()=>{if(BAL.lock)return;
+    if(i===right){BAL.lock=true;bt.classList.add('good');BAL.held=false;BAL.show=true;balAnim();addStar();jump(a===b?`Ai ghicit! ${a} și ${b} sunt la fel.`:`Ai ghicit! ${Math.max(a,b)} este mai mare decât ${Math.min(a,b)}, deci acea parte e mai grea.`);afterActivity(()=>{BAL.lock=false;explainCard('Cum ai ghicit? Ce ai comparat?',()=>BALG.prezice())},1800)}
+    else{bt.classList.add('no');bt.disabled=true;say(asNum?'Care număr este mai mare? Partea mai grea coboară.':'Numără cuburile de pe fiecare taler. Partea cu mai multe coboară.')}};op.appendChild(bt)});
+  say('Gândește-te înainte! Apoi verificăm.');ctl([['🔄 Alt exemplu',()=>BALG.prezice()]]);balAnim()},
+compune(){const ns=nums().filter(x=>x>=2&&x<=10);const n=newN()>=2?newN():pick(ns);const zero=U>=6;const total=zero?n+1:n-1;const found=[];
+  balBase(`În dreapta este <b>${n}</b>. Pune în stânga cuburi <b style="color:#e03131">roșii</b> și <b style="color:#1971c2">albastre</b> ca să fie echilibru. Găsește toate felurile! (${total})`);
+  BAL.Rt.push({v:n,k:'num'});
+  side('bcL',[['➕ 🟥',()=>add(BAL.L,'a'),'bad'],['➖ 🟥',()=>rem(BAL.L,'a')],['➕ 🟦',()=>add(BAL.L,'b'),'good'],['➖ 🟦',()=>rem(BAL.L,'b')]]);side('bcR',[]);
+  BAL.onBal=d=>{if(!BAL.L.length)return;if(d!==0){say(d>0?`Mai pune! Încă nu ai ${n}.`:`Prea multe! Ia înapoi.`);return}
+    const r=BAL.L.filter(x=>x.k==='a').length,bl=BAL.L.filter(x=>x.k==='b').length;if(!zero&&(r===0||bl===0)){say('Folosește ambele culori!');return}
+    const k=r+'+'+bl;if(found.includes(k)){say(`${r} și ${bl} l-ai găsit deja. Încearcă altfel!`);return}found.push(k);addStar();
+    $('#found').insertAdjacentHTML('beforeend',`<span class="fd">${U>=13?`${r} + ${bl} = ${n}`:`${r} și ${bl} fac ${n}`}</span>`);
+    jump(found.length>=total?`Ai găsit toate cele ${total} feluri! Ce observi?`:`⚖️ ${r} și ${bl} fac ${n}! Schimbă culorile și găsește alt fel.`)};
+  say('Când balanța e dreaptă, ai făcut numărul '+n+'!');ctl([...ns.map(x=>[String(x),()=>{newNOver=x;BALG.compune2(x)},x===n?'on':'']),['🔄 Golește stânga',()=>{BAL.L=[];balAnim()}]]);balAnim()},
+lipsa(){const c=opCfg();let b=R(1,Math.min(c.maxB,5)),a=R(1,Math.min(c.maxS,20)-b);const r=a+b;
+  balBase(`Pe stânga sunt <b>${a}</b> și un loc gol <b>?</b>. Pe dreapta sunt <b>${r}</b>. Pune cuburi portocalii în stânga până la echilibru!`);
+  for(let i=0;i<a;i++)add(BAL.L,'fix');BAL.Rt.push({v:r,k:'num'});BAL.show=false;
+  side('bcL',[['➕ 1 cub',()=>add(BAL.L,'kid'),'good'],['➖',()=>rem(BAL.L,'kid')]]);side('bcR',[]);let done=false;
+  $('#found').innerHTML=`<span class="expr">${a} + ? = ${r}</span>`;
+  BAL.onBal=d=>{if(done)return;const k=BAL.L.filter(x=>x.k==='kid').length;if(!k)return;if(d===0){done=true;addStar();$('#found').innerHTML=`<span class="expr">${a} + <u>${k}</u> = ${r}</span>`;jump(`⚖️ Echilibru! ${a} + ${k} = ${r}. Numărul care lipsea este ${k}!`);afterActivity(()=>explainCard('Cum poți afla numărul care lipsește fără balanță?',()=>BALG.lipsa()),1300)}else say(d>0?'Dreapta e încă mai grea. Mai pune!':'Prea multe! Ia un cub înapoi.')};
+  say(`Numără mai departe de la ${a} cu fiecare cub pus!`);ctl([['🔄 Alt exercițiu',()=>BALG.lipsa()]]);balAnim()}
+};
+BALG.cate=function(){const top=Math.min(balTop(),U>=20?20:10);const ns=nums().filter(x=>x>=1&&x<=top);let big,small;
+  for(let t=0;t<40;t++){big=pick(ns);small=pick(ns.filter(x=>x<big&&big-x<=5));if(small)break}if(!small){big=3;small=1}
+  const leftHeavy=Math.random()<.5;const a=leftHeavy?big:small,b=leftHeavy?small:big,d=big-small;const asNum=U>=7&&Math.random()<.35;
+  const light=leftHeavy?'dreapta':'stânga';
+  balBase(`În stânga sunt <b>${a}</b> ${asNum?'':'cuburi'}, în dreapta sunt <b>${b}</b>. <b>Câte cuburi mai trebuie să pui în ${light}</b> ca să fie echilibru?`);
+  const put=(p,n,k)=>{if(asNum)p.push({v:n,k:'num'});else for(let i=0;i<n;i++)add(p,k)};put(BAL.L,a,'a');put(BAL.Rt,b,'b');side('bcL',[]);side('bcR',[]);
+  const lp=leftHeavy?BAL.Rt:BAL.L;let phase=0,tries=0;const op=$('#opts');op.className='opts';op.innerHTML='';
+  const ds=[d+1,d-1,d+2,big,small].filter(x=>x>=1&&x!==d);const opts=shuf([d,...shuf([...new Set(ds)]).slice(0,2)]);
+  opts.forEach(v=>{const bt=document.createElement('button');bt.className='opt';bt.innerHTML=card(v,'o');bt.onclick=()=>{if(phase)return;
+    if(v===d){phase=1;bt.classList.add('good');op.querySelectorAll('.opt').forEach(x=>x.disabled=x!==bt);jump(`Bravo! Acum verifică: pune ${d} ${d==1?'cub':'cuburi'} în ${light}!`);
+      side(leftHeavy?'bcR':'bcL',[['➕ 1 cub',()=>add(lp,'kid'),'good'],['➖',()=>rem(lp,'kid')]])}
+    else{tries++;bt.classList.add('no');bt.disabled=true;
+      if(tries==1)say(`Numără de la ${small} până la ${big}. Câți pași ai făcut?`);
+      else{say('Uite numerele pe talere. Fă perechi: câte cuburi rămân fără pereche?');BAL.show=true;balDraw()}}};op.appendChild(bt)});
+  let done=false;BAL.onBal=dd=>{if(!phase||done)return;const k=lp.filter(x=>x.k==='kid').length;if(!k)return;
+    if(dd===0){done=true;BAL.show=true;balDraw();addStar();const eq=U>=13?`${small} + ${d} = ${big}`:`${small} și încă ${d} fac ${big}`;$('#found').innerHTML=`<span class="expr">${eq}</span>`;jump(`⚖️ Echilibru! ${eq}. Ai avut dreptate!`);afterActivity(()=>explainCard(`Cum ai aflat că mai trebuie ${d}? Ai numărat mai departe sau ai făcut perechi?`,()=>BALG.cate()),1400)}
+    else say(k<d?'Încă nu e echilibru. Mai pune!':'Prea multe! Ia un cub înapoi.')};
+  say('Uită-te la balanță: care parte e mai ușoară? Gândește-te înainte să pui cuburi!');ctl([['🔄 Alt exercițiu',()=>BALG.cate()]]);balAnim()};
+let newNOver=null;
+BALG.compune2=function(x){const keep=newN;newN=()=>x;try{BALG.compune()}finally{newN=keep}};
+
+// ===================== ✍️ SCRIEM CIFRA =====================
+const NUMW=['zero','unu','doi','trei','patru','cinci','șase','șapte','opt','nouă','zece'];
+let SCR={n:null,free:false};
+function scrie(n,free){const ns=nums().filter(x=>x<=(U>=20?maxN():10));if(n==null)n=SCR.n!=null&&ns.includes(SCR.n)?SCR.n:(newN()!=null?newN():pick(ns));if(free==null)free=SCR.free;SCR={n,free};
+  clearUI();$('#task').innerHTML=free?`Scrie cifra <b>${n}</b> singur, fără model! Apoi apasă „Verifică”.`:`Scrie cifra <b>${n}</b> cu degetul, pe linia punctată. Pornește de la <b style="color:#2b8a3e">punctul verde</b>.`;
+  const e=pick(objs());
+  $('#board').innerHTML=`<div class="pbar">${ns.map(x=>`<button class="chip sm ${x===n?'on':''}" data-n="${x}">${x}</button>`).join('')}</div>
+   <div class="wr"><div class="wrc"><canvas id="cvG" width="440" height="440"></canvas><canvas id="cvD" width="440" height="440"></canvas></div>
+   <div class="wrs"><div class="dig huge">${n}</div><div class="lbl2">${n<=10?NUMW[n]:''}</div>${grp(n,e,'frame')}</div></div>`;
+  $('#board').querySelectorAll('.pbar .chip').forEach(b=>b.onclick=()=>scrie(+b.dataset.n,free));
+  const G1=$('#cvG').getContext('2d'),D1=$('#cvD').getContext('2d');const txt=String(n);const fs=txt.length>1?250:340;
+  const font=`bold ${fs}px "Comic Sans MS","Comic Neue","Segoe Print",Arial,sans-serif`;
+  // masca cifrei (nevăzută) pentru verificare
+  const M=document.createElement('canvas');M.width=M.height=440;const mc=M.getContext('2d');mc.font=font;mc.textAlign='center';mc.textBaseline='middle';mc.fillText(txt,220,235);
+  // ghid punctat
+  G1.clearRect(0,0,440,440);G1.fillStyle='#fff';G1.fillRect(0,0,440,440);G1.strokeStyle='#e9ecef';G1.lineWidth=2;for(let y=40;y<440;y+=80){G1.beginPath();G1.moveTo(0,y);G1.lineTo(440,y);G1.stroke()}
+  if(!free){G1.font=font;G1.textAlign='center';G1.textBaseline='middle';G1.fillStyle='#f1f3f5';G1.fillText(txt,220,235);G1.setLineDash([3,10]);G1.lineCap='round';G1.lineWidth=5;G1.strokeStyle='#868e96';G1.strokeText(txt,220,235);G1.setLineDash([]);
+    // punct de start: cel mai de sus pixel al cifrei
+    const d=mc.getImageData(0,0,440,440).data;let sx=null,sy=null;for(let y=0;y<440&&sx==null;y+=2)for(let x=0;x<440;x+=2)if(d[(y*440+x)*4+3]>128){sx=x;sy=y;break}
+    if(sx!=null){G1.fillStyle='#2b8a3e';G1.beginPath();G1.arc(sx+6,sy+8,11,0,7);G1.fill()}}
+  const cv=$('#cvD');let drawing=false,last=null;D1.lineCap='round';D1.lineJoin='round';D1.lineWidth=26;D1.strokeStyle='rgba(28,126,214,.85)';
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*440/r.width,(e.clientY-r.top)*440/r.height]};
+  cv.onpointerdown=e=>{drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}D1.beginPath();D1.arc(last[0],last[1],13,0,7);D1.fillStyle=D1.strokeStyle;D1.fill()};
+  cv.onpointermove=e=>{if(!drawing)return;const p=pos(e);D1.beginPath();D1.moveTo(last[0],last[1]);D1.lineTo(p[0],p[1]);D1.stroke();last=p};
+  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
+  const check=()=>{const m=mc.getImageData(0,0,440,440).data,d=D1.getImageData(0,0,440,440).data;let mt=0,cov=0,dt=0,out=0;
+    // ce e „aproape” de cifră: masca îngroșată
+    const near=document.createElement('canvas');near.width=near.height=440;const nc=near.getContext('2d');nc.font=font;nc.textAlign='center';nc.textBaseline='middle';nc.lineWidth=30;nc.strokeText(txt,220,235);nc.fillText(txt,220,235);const nd=nc.getImageData(0,0,440,440).data;
+    for(let i=3;i<m.length;i+=16){const inM=m[i]>128,inD=d[i]>40,inN=nd[i]>40;if(inM){mt++;if(inD)cov++}if(inD){dt++;if(!inN)out++}}
+    const c=mt?cov/mt:0,o=dt?out/dt:1;
+    if(dt<30)return say('Scrie cu degetul pe tablă!');
+    if(c>=.55&&o<=.3){addStar();jump(c>.75?'Excelent! Ai scris foarte frumos!':'Bravo! Ai scris cifra '+n+'!');afterActivity(()=>explainCard(`Cum ai scris cifra ${n}? De unde ai pornit și încotro ai mers?`,()=>scrie(n,free)),1100)}
+    else if(o>.3)say('Ai ieșit din contur. Șterge și scrie mai încet, pe linia punctată.');
+    else say('Mai ai de scris! Urmărește cifra până la capăt.')};
+  say(free?'Închide ochii și imaginează-ți cifra. Acum scrie-o!':'Scrie încet, fără să ridici degetul, dacă poți.');
+  ctl([['🧽 Șterge',()=>D1.clearRect(0,0,440,440)],['✔ Verifică',check,'good'],[free?'👀 Cu model punctat':'🙈 Fără model',()=>scrie(n,!free)]])}
+
+// ===================== 🎡 ROATA NOROCULUI =====================
+const ROT={sc:0,i:0,n:6,ang:0,cats:[]};
+const RCATS=[['🔢','Numărăm','count'],['🏠','Casa numărului','house'],['🚂','Trenulețul','seq'],['⚖️','Comparăm','cmp'],['👍','Adevărat sau fals','tfq'],['🌍','Lumea din jur','memq'],['➕','Adunăm','add'],['➖','Scădem','sub'],['🔁','Șiruri','pattern'],['🔷','Forme','geoname'],['🔟','Zeci și unități','tens'],['👫','Par sau impar','parity'],['💰','Bani','money'],['🧩','Ce văd?','bondvis'],['🗓️','Zile și anotimpuri','time']];
+function roataStart(){ROT.sc=0;ROT.i=0;const av=RCATS.filter(c=>{const r=REG.find(x=>x[0]===c[2]);return r&&r[3]()});const f=focus();
+  const pri=av.filter(c=>{const r=REG.find(x=>x[0]===c[2]);return r[1].split(' ').some(s=>f.includes(s))});ROT.cats=[...shuf(pri),...shuf(av.filter(c=>!pri.includes(c)))].slice(0,6);while(ROT.cats.length<6)ROT.cats.push(pick(av));stars=0;$('#stars').innerHTML='';roataWheel()}
+function roataWheel(){clearUI();if(ROT.i>=ROT.n){$('#task').innerHTML=`<b>Gata roata!</b> Ai răspuns corect la <b>${ROT.sc} din ${ROT.n}</b> întrebări.`;$('#board').innerHTML=`<div class="bigstars">${range(1,3).map(i=>`<i class="${i<=(ROT.sc>=6?3:ROT.sc>=4?2:ROT.sc>=2?1:0)?'on':''}">★</i>`).join('')}</div>`;jump(ROT.sc>=5?'Ești campion! 🏆':'Bravo! Mai învârtim o dată?');ctl([['🎡 Încă o rundă',roataStart,'on']]);return}
+  const C=ROT.cats,cols=['#ffc9c9','#ffec99','#b2f2bb','#a5d8ff','#d0bfff','#ffd8a8'];let s='<svg class="wheel" viewBox="-110 -110 220 220"><g id="wg" style="transform:rotate('+ROT.ang+'deg)">';
+  C.forEach((c,i)=>{const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,am=((i+.5)*60-90)*Math.PI/180;s+=`<path d="M0,0 L${100*Math.cos(a0)},${100*Math.sin(a0)} A100,100 0 0 1 ${100*Math.cos(a1)},${100*Math.sin(a1)} Z" fill="${cols[i]}" stroke="#fff" stroke-width="3"/><text x="${62*Math.cos(am)}" y="${62*Math.sin(am)+9}" text-anchor="middle" font-size="26">${c[0]}</text>`});
+  s+='</g><circle r="16" fill="#fcc419" stroke="#333" stroke-width="3"/><polygon points="-10,-112 10,-112 0,-90" fill="#d62839"/></svg>';
+  $('#task').innerHTML=`🎡 Învârte roata! Întrebarea <b>${ROT.i+1} din ${ROT.n}</b> · ⭐ ${ROT.sc}`;$('#board').innerHTML=s+`<div class="legend">${C.map((c,i)=>`<span style="background:${cols[i]}">${c[0]} ${c[1]}</span>`).join('')}</div>`;
+  say('Apasă „Învârte!” și vezi ce întrebare primești!');
+  ctl([['🎡 Învârte!',()=>{if(ROT.spin)return;ROT.spin=true;const k=R(0,5);const target=ROT.ang+1080+(360-(k*60+30))-(ROT.ang%360);ROT.ang=target;const g=$('#wg');g.style.transition='transform 2.6s cubic-bezier(.17,.67,.2,1)';g.style.transform=`rotate(${target}deg)`;
+    afterActivity(()=>{ROT.spin=false;const c=C[k];jump(`${c[0]} ${c[1]}!`);afterActivity(()=>{const it=G[c[2]](LVL);if(!it||!(it.opts||it.mount))return roataWheel();runItem(it)},900)},2700)},'good']])}
+
+// ===================== 🗺️ LECȚIA PAS CU PAS =====================
+const TR={steps:[],i:0,cur:null,left:0};
+function trStart(){const balM=U>=3?'cate':U>=2?'compune':'egal';
+  TR.steps=[['desc',1,'🔍 Descoperă'],['int',3,'💡 Înțelege'],['ex',4,'✏️ Exersează'],['bal',1,'⚖️ Balanța'],['ap',2,'🛒 Aplică'],['ver',4,'🏅 Verifică']];TR.balM=balM;TR.i=-1;stars=0;$('#stars').innerHTML='';trNext()}
+function trBar(){return `<div class="trbar">${TR.steps.map((s,i)=>`<span class="${i<TR.i?'done':i===TR.i?'now':''}">${s[2]}</span>`).join('<b>›</b>')}</div>`}
+function trNext(){TR.i++;if(TR.i>=TR.steps.length)return trEnd();const [st,n]=TR.steps[TR.i];TR.cur=st;TR.left=n;
+  if(st==='desc'){const m=defMode();D[m]();$('#board').insertAdjacentHTML('afterbegin',trBar());trCtl();return}
+  if(st==='bal'){BALG[TR.balM]();$('#board').insertAdjacentHTML('afterbegin',trBar());trCtl();return}
+  if(st==='ver'){VER={i:-1,n,res:[],onEnd:trEnd};nextVer();return}
+  trItem()}
+function trCtl(){const b=document.createElement('button');b.className='chip on';b.innerHTML='➜ Pasul următor';b.onclick=trNext;$('#ctl').appendChild(b)}
+function trItem(){if(TR.left<=0)return trNext();TR.left--;const it=nextGen(TR.cur,SRC);runItem(it)}
+function trEnd(){clearUI();const r=VER?VER.res:[];const ok=r.filter(x=>x.ok).length;
+  $('#task').innerHTML=`🎉 <b>Ai terminat lecția!</b> La verificare: <b>${ok} din ${r.length}</b>.`;
+  $('#board').innerHTML=trBar().replace(/class="(now|)"/g,'class="done"')+`<div class="bigstars">${range(1,3).map(i=>`<i class="${i<=(ok>=4?3:ok>=3?2:ok>=1?1:0)?'on':''}">★</i>`).join('')}</div>`+(r.length?`<table class="res"><tr><th>#</th><th>Sarcina</th><th>A ales</th><th>Corect</th></tr>${r.map((x,i)=>`<tr class="${x.ok?'ok':'ko'}"><td>${i+1}</td><td>${x.t}</td><td>${x.ok?'✅':'❌'} ${x.a}</td><td>${x.r}</td></tr>`).join('')}</table>`:'');
+  globalThis.EPS_levelFireworks?.();TR.cur=null;jump('Felicitări! Ai parcurs toată lecția: ai descoperit, ai înțeles, ai exersat, ai aplicat și ai verificat!');ctl([['🔄 Reia lecția',trStart,'on']])}
+
+// ===================== DESCOPERĂ: explorare liberă =====================
+const DM=[
+ ['plates','🍽️ Farfuriile (descompunem)',()=>U>=2],
+ ['story','🧮 Masa poveștilor (vin / pleacă)',()=>true],
+ ['rods','🪵 Mănunchiuri de câte 10',()=>U>=20],
+ ['sort','🗂️ Sortăm (lumea din jur)',()=>true],
+ ['build','🔷 Construim cu forme',()=>U>=27],
+ ['meas','📏 Măsurăm cu cuburi',()=>U>=29],
+ ['pat','🔁 Facem șiruri',()=>true]];
+function defMode(){const f=focus();if(f.includes('geo'))return 'build';if(f.includes('solid'))return 'sort';if(f.includes('len'))return 'meas';if(f.includes('tens'))return 'rods';if(f.includes('add')||f.includes('sub'))return 'story';if(f.includes('time'))return 'sort';return U>=2?'plates':'story'}
+let activityGeneration=0;
+function afterActivity(fn,ms){
+  const generation=activityGeneration;
+  return setTimeout(()=>{if(generation===activityGeneration)fn()},ms);
+}
+function clearUI(){activityGeneration++;cancelAnimationFrame(BAL.raf);BAL.onBal=null;BAL.lock=false;$('#opts').innerHTML='';$('#ctl').innerHTML='';$('#explain').hidden=true;$('#board').className='board'}
+function ctl(btns){$('#ctl').innerHTML='';btns.forEach(([t,f,c])=>{const b=document.createElement('button');b.className='chip '+(c||'');b.innerHTML=t;b.onclick=f;$('#ctl').appendChild(b)})}
+const D={
+plates(n){const ns=nums().filter(x=>x>=2&&x<=10);if(n==null)n=newN()>=2?newN():pick(ns);const e=pick(objs());const zero=U>=6;const total=zero?n+1:n-1;const found=[];
+  clearUI();$('#task').innerHTML=`Împarte cele <b>${n}</b> pe cele două farfurii. Găsește <b>toate felurile</b>! (${total} feluri)`;
+  $('#board').innerHTML=`<div class="pbar">${ns.map(x=>`<button class="chip sm ${x==n?'on':''}" data-n="${x}">${x}</button>`).join('')}</div>
+   <div class="basket zone" data-z="0"><span class="bk">${E('🧺')}</span><div class="in">${range(1,n).map(()=>`<span class="ob dr">${E(e)}</span>`).join('')}</div></div>
+   <div class="plates"><div class="plate zone" data-z="1"><div class="in"></div></div><div class="plate zone" data-z="2"><div class="in"></div></div></div><div class="found" id="found"></div>`;
+  $('#board').querySelectorAll('.pbar .chip').forEach(b=>b.onclick=()=>D.plates(+b.dataset.n));
+  say('Trage sau atinge un obiect, apoi atinge farfuria. Când coșul e gol, vedem ce ai descoperit!');
+  const bd=$('#board');const check=()=>{const left=bd.querySelector('[data-z="0"] .in').children.length;if(left)return;
+    const a=bd.querySelector('[data-z="1"] .in').children.length,b=bd.querySelector('[data-z="2"] .in').children.length;
+    if(!zero&&(a==0||b==0)){say('Pune pe fiecare farfurie măcar unul!');return}
+    const key=a+'+'+b;if(found.includes(key)){say(`Pe acesta (${a} și ${b}) l-ai găsit deja. Încearcă altfel!`);return}
+    found.push(key);$('#found').insertAdjacentHTML('beforeend',`<span class="fd">${U>=13?`${n} = ${a} + ${b}`:`${a} și ${b} fac ${n}`}</span>`);
+    if(found.length>=total){jump(`Ai găsit toate cele ${total} feluri! Ce observi? Când pe o farfurie crește, pe cealaltă…`);return}
+    jump(found.length==3?`Ai descoperit: ${a} și ${b} fac ${n}! Ce observi? Mută UNUL de pe o farfurie pe cealaltă!`:`Ai descoperit: ${a} și ${b} fac ${n}! Mai găsești un fel?`)};
+  dnd(bd,(t,z)=>{z.querySelector('.in').appendChild(t);check()});
+  ctl([['🔄 Le pun înapoi în coș',()=>{const bin=bd.querySelector('[data-z="0"] .in');bd.querySelectorAll('.plate .ob').forEach(o=>bin.appendChild(o));say('Hai să încercăm alt fel!')}]])},
+story(){const top=U>=20?20:10;let a=tgt(1,Math.min(top,maxN()<3?5:top));if(U<2)a=R(1,3);const e=pick(objs());let add=0,rem=0;const ops=[];
+  clearUI();const draw=(rev)=>{const tot=a+add;let h=`<div class="grp frame${tot>10?' teen':''}">`+rows10(tot,i=>`<span class="ob${i>=a?' new':''}${i>=tot-rem?' x':''}">${E(e)}</span>`)+'</div>';
+    let txt=`Erau <b>${a}</b>.`;ops.forEach(o=>txt+=o>0?` A mai venit 1.`:` A plecat 1.`);
+    const now=a+add-rem;let ex='';if(U>=13&&ops.length){ex=`${a}`;let p=0,m=0;const grpd=[];ops.forEach(o=>{const last=grpd[grpd.length-1];if(last&&last[0]===o)last[1]++;else grpd.push([o,1])});grpd.forEach(([o,c])=>ex+=` ${o>0?'+':'−'} ${c}`);ex+=` = ${rev?now:'?'}`}
+    $('#board').innerHTML=`${h}<div class="story">${txt} ${ops.length?`Acum sunt <b>${rev?now:'…'}</b>`:''}</div>${ex?`<div class="expr">${ex}</div>`:''}`};
+  $('#task').innerHTML='Masa poveștilor: adaugă sau ia obiecte. Spune povestea cu voce tare!';say('Câte sunt acum? Numără, apoi verifică!');draw(false);
+  ctl([['➕ Mai vine unul',()=>{if(a+add>=top)return say('Masa e plină!');add++;ops.push(1);draw(false);say('Câte sunt acum? Numără mai departe!')},'good'],
+       ['➖ Pleacă unul',()=>{if(a+add-rem<=0)return say('Nu mai e niciunul!');rem++;ops.push(-1);draw(false);say('Câte au rămas? Numără înapoi!')},'bad'],
+       ['❓ Câte sunt acum?',()=>{draw(true);jump(`Sunt ${a+add-rem}! Ai socotit la fel?`)}],
+       ['🔄 Începem din nou',()=>D.story()]])},
+rods(target){let n=0;clearUI();const top=Math.min(31,maxN());const draw=(rev)=>{$('#board').innerHTML=`${target!=null?`<div class="tgt">🎯 Formează numărul ${card(target)}</div>`:''}${rods(n)}<div class="story">${rev?`${card(n)} = ${fmtZ(Math.floor(n/10))} și ${fmtU(n%10)}`:'Ce număr ai format?'}</div>`};
+  $('#task').innerHTML='Formează numere cu mănunchiuri de câte 10 și bețișoare.';say('Un mănunchi are 10 bețișoare legate. Cu ele numărăm mai repede!');draw(false);
+  ctl([['➕ Mănunchi (10)',()=>{if(n+10<=top){n+=10;draw(false)}}],['➕ Bețișor (1)',()=>{if(n<top){n++;if(n%10==0)say('Ai 10 bețișoare? Le legăm într-un mănunchi!');draw(false)}}],['➖ Bețișor',()=>{if(n>0){n--;draw(false)}}],['➖ Mănunchi',()=>{if(n>=10){n-=10;draw(false)}}],
+    ['❓ Ce număr am format?',()=>{draw(true);jump(`Ai format ${n}!`)}],target!=null?['✔ Verific',()=>{if(n===target)jump(`Bravo! ${target} = ${fmtZ(Math.floor(target/10))} și ${fmtU(target%10)}.`);else say(n<target?'Mai adaugă. Câte zeci are numărul? Prima cifră!':'Ai pus prea multe. Uită-te la prima cifră: câte zeci?')},'good']:['🎯 Provocare',()=>D.rods(R(10,top))]])},
+sort(){const src=[];memAll().forEach(k=>{if(MEM[k].sort)src.push(['m',k,'sort']);if(MEM[k].sort2)src.push(['m',k,'sort2'])});if(U>=27)src.push(['g']);if(U>=28)src.push(['s']);
+  const curM=src.filter(x=>x[0]==='m'&&memKeys().includes(x[1]));let s;if(focus().includes('solid'))s=['s'];else if(focus().includes('geo')&&Math.random()<.6)s=['g'];else if(curM.length&&Math.random()<.7)s=pick(curM);else s=pick(src);
+  let bins,items,title;
+  if(s[0]==='m'){const S=MEM[s[1]][s[2]];bins=S[0].map(([e,l])=>`${E(e)}<b>${l}</b>`);items=shuf(S[1]).slice(0,10).map(([e,c])=>[E(e),c]);title=MEM[s[1]].n}
+  else if(s[0]==='g'){const ks=Object.keys(SH);bins=ks.map(k=>`<b>${SH[k][1]}</b>`);items=shuf(ks.concat(ks,ks.slice(0,2))).map(k=>[shapeSVG(k,pick(COLS),58,k==='tri'?pick([0,180]):k==='rect'?pick([0,90]):0),ks.indexOf(k)]);title='Figuri geometrice'}
+  else {const ks=['sfera','cub','cuboid'];bins=ks.map(k=>`${solidSVG(k)}<b>${SOLN[k]}</b>`);items=shuf(SOLOBJ).slice(0,9).map(([e,t])=>[E(e),ks.indexOf(t)]);title='Corpuri geometrice'}
+  clearUI();$('#task').innerHTML=`Sortăm: <b>${title}</b>. Trage fiecare imagine în casuța potrivită (sau atinge imaginea, apoi casuța).`;
+  $('#board').innerHTML=`<div class="pool zone" data-z="p">${items.map(([h,c])=>`<span class="dr it" data-c="${c}">${h}</span>`).join('')}</div><div class="bins b${bins.length}">${bins.map((h,i)=>`<div class="bin zone" data-z="${i}"><div class="bh">${h}</div><div class="in"></div></div>`).join('')}</div>`;
+  say('Gândește-te bine unde se potrivește fiecare. Apoi spune de ce!');let left=items.length;
+  dnd($('#board'),(t,z)=>{if(z.dataset.z==='p')return;if(t.closest('.bin'))return;if(+z.dataset.z===+t.dataset.c){z.querySelector('.in').appendChild(t);t.classList.remove('dr');t.classList.add('ok');left--;if(left==0)jump('Ai sortat tot! Spune-i domnului învățător după ce ai ales.');else say(pick(PRAISE))}else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),450);say('Mai gândește-te. Unde se potrivește mai bine?')}});
+  ctl([['🔄 Alt joc de sortare',()=>D.sort()]])},
+build(){clearUI();const ch=pick(['o casă','un robot','un tren','o rachetă','un copac','o mașină']);$('#task').innerHTML=`Construiește <b>${ch}</b> din figuri geometrice! Trage figurile cum vrei.`;
+  $('#board').innerHTML=`<div class="canvas" id="cv"></div><div class="story" id="bc">Ai folosit 0 figuri.</div>`;const cv=$('#cv');let z=1;
+  const count=(rev)=>{const c={sq:0,rect:0,tri:0,circ:0};cv.querySelectorAll('.bs').forEach(x=>c[x.dataset.t]++);$('#bc').innerHTML=rev?Object.keys(c).filter(k=>c[k]).map(k=>`${c[k]} ${c[k]==1?SH[k][0]:SHPL[k]}`).join(', ')||'Nicio figură încă.':'Câte figuri din fiecare fel ai folosit? Numără, apoi verifică!'};
+  const addS=t=>{const d=document.createElement('div');d.className='bs';d.dataset.t=t;d.innerHTML=shapeSVG(t,pick(COLS),t==='rect'?90:70,0);d.style.left=R(5,70)+'%';d.style.top=R(5,60)+'%';d.style.zIndex=z++;cv.appendChild(d);count(false)};
+  let dr=null,ox=0,oy=0;cv.onpointerdown=e=>{const t=e.target.closest('.bs');if(!t)return;dr=t;t.style.zIndex=z++;const r=t.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{t.setPointerCapture(e.pointerId)}catch(_){}};
+  cv.onpointermove=e=>{if(!dr)return;const c=cv.getBoundingClientRect();dr.style.left=((e.clientX-c.left-ox)/c.width*100)+'%';dr.style.top=((e.clientY-c.top-oy)/c.height*100)+'%'};
+  cv.onpointerup=()=>{dr=null};cv.ondblclick=e=>{const t=e.target.closest('.bs');if(t){t.remove();count(false)}};
+  say('Ce figuri folosești pentru acoperiș? Dar pentru roți?');
+  ctl([['➕ Pătrat',()=>addS('sq')],['➕ Dreptunghi',()=>addS('rect')],['➕ Triunghi',()=>addS('tri')],['➕ Cerc',()=>addS('circ')],['❓ Câte am folosit?',()=>{count(true);jump('Spune ce figuri ai folosit!')}],['🗑️ Șterge tot',()=>D.build()]])},
+pat(free){const p=pick(PATS);const pal=[...new Set([...p,pick(PATS.flat().filter(x=>!p.includes(x)))])];const start=free?[]:range(0,p.length*2-1).map(i=>p[i%p.length]);const N=free?8:start.length+p.length*2;let row=start.slice();
+  clearUI();$('#task').innerHTML=free?'Inventează <b>șirul tău</b>, cu o regulă care se repetă! Apoi spune regula.':'Continuă șirul lui Chessy! Atinge imaginile de jos.';
+  const draw=()=>{$('#board').innerHTML=`<div class="pseq">${range(0,N-1).map(i=>`<span class="pt${i<start.length?' fix':''}${i>=row.length?' q':''}">${i<row.length?pe(row[i]):''}</span>`).join('')}</div><div class="pseq pal">${pal.map(x=>`<button class="pt" data-e="${x}">${pe(x)}</button>`).join('')}</div>`;
+    $('#board').querySelectorAll('.pal .pt').forEach(b=>b.onclick=()=>{if(row.length<N){row.push(b.dataset.e);draw()}})};
+  draw();say(free?'Alege o regulă: de exemplu măr, pară, măr, pară…':'Spune șirul cu voce tare. Ce se repetă?');
+  ctl([['⌫ Șterge ultima',()=>{if(row.length>start.length){row.pop();draw()}}],['✔ Verifică',()=>{if(free){jump('Ce șir frumos! Spune-i domnului învățător care este regula ta.');return}const ok=row.length===N&&row.every((x,i)=>x===p[i%p.length]);if(ok)jump('Bravo! Ai descoperit regula și ai continuat șirul!');else if(row.length<N)say('Mai pune imagini până la capăt!');else say('Ceva nu se potrivește. Spune șirul cu voce tare și găsește greșeala.')},'good'],[free?'🔁 Continuă un șir':'🎨 Inventez eu un șir',()=>D.pat(!free)],['🔄 Alt șir',()=>D.pat(free)]])},
+meas(){const L=R(3,9);let c=0;clearUI();$('#task').innerHTML='Măsoară creionul cu cuburi! Pune cuburi unul lângă altul, de la un capăt la altul.';
+  const draw=()=>{$('#board').innerHTML=`<div class="meas">${pencil(L,pick(COLS))}<div class="cubes">${range(1,c).map(()=>'<i></i>').join('')}</div></div>`};draw();say('Cuburile trebuie puse fără spații între ele!');
+  ctl([['➕ Cub',()=>{if(c<12){c++;draw()}}],['➖ Cub',()=>{if(c>0){c--;draw()}}],['✔ Am măsurat',()=>{if(c===L){jump(`Creionul are ${L} cuburi lungime!`);explainCard('Dacă am măsura cu palma, ar fi mai multe sau mai puține palme decât cuburi? De ce?',()=>D.meas())}else say(c<L?'Creionul este mai lung. Mai pune cuburi!':'Cuburile trec de vârf. Ia unul!')},'good'],['🔄 Alt creion',()=>D.meas()]])}
+};
+
+// ===================== rulare sarcini (Înțelege / Exersează / Aplică / Verifică) =====================
+let VER=null;
+const isVer=()=>ST==='ver'||(ST==='traseu'&&TR.cur==='ver');
+const isEx=()=>ST==='ex'||(ST==='traseu'&&TR.cur==='ex');
+let HIST=[],HI=-1,NAVING=false;
+function navUpd(){const nb=$('#navb');if(!nb)return;nb.hidden=isVer();$('#navPrev').disabled=HI<=0;}
+function runItem(it){if(!NAVING){HIST=HIST.slice(0,HI+1);HIST.push(it);if(HIST.length>60)HIST.shift();HI=HIST.length-1;}NAVING=false;
+  cur=it;tries=0;lock=false;clearUI();setTimeout(navUpd,0);
+  $('#task').innerHTML=it.task;speak(it.task);const bd=$('#board');bd.innerHTML=it.board||'';
+  if(it.mountAfter)it.mountAfter(bd);if(it.mount)it.mount(bd,{ok:success,bad:fail});
+  const op=$('#opts');op.className='opts '+(it.optCls||'');(it.opts||[]).forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o.h;if(o.ok)b.dataset.ok=1;b.onclick=()=>choose(b,o);op.appendChild(b)});
+  if(isVer()){say(`Întrebarea ${VER.i+1} din ${VER.n}. Lucrează singur!`);return}
+  say(pick(['Uită-te cu atenție!','Gândește-te bine!','Hai să descoperim!','Poți s-o faci!']))}
+function choose(b,o){if(lock)return;
+  if(isVer()){lock=true;b.classList.add('pickd');window.SNE&&SNE.log(!!o.ok,false);VER.res.push({t:cur.task.replace(/<img[^>]*>/g,'🖼').replace(/<[^>]+>/g,''),ok:o.ok,a:o.lab,r:String(cur.ans)});afterActivity(nextVer,500);return}
+  if(o.ok){b.classList.add('good');success()}else{b.classList.add('no');b.disabled=true;fail()}}
+function fail(msg){tries++;streak=0;const h=cur.hints||[];const bd=$('#board');const c=$('#buddy');c.classList.remove('think');void c.offsetWidth;c.classList.add('think');
+  if(tries==1)say(msg||h[0]||'Mai încearcă! Uită-te încă o dată.');
+  else if(tries==2){say((msg?msg+' ':'')+(h[1]||'Hai să o facem împreună.'));if(cur.help){cur.help(bd);if(cur.mountAfter)cur.mountAfter(bd)}}
+  else{say('Te ajut eu: uite răspunsul. Spune-i domnului învățător de ce este așa!');const g=document.querySelector('.opt[data-ok]');if(g)g.classList.add('hint');if(cur.help&&tries==3){cur.help(bd);if(cur.mountAfter)cur.mountAfter(bd)}}}
+function success(){if(lock)return;lock=true;window.SNE&&SNE.log(true,tries>0);
+  if(ST==='roata'){ROT.i++;if(tries==0)ROT.sc++}
+  if(tries==0){streak++;if(isEx()&&streak>=3&&LVL<3){LVL++;streak=0;afterActivity(()=>say('Treci la un nivel mai greu! ⭐'),1300)}}else if(isEx()&&tries>=2&&LVL>1){LVL--;streak=0}
+  if(cur.after)cur.after($('#board'));okCount++;addStar();jump(pick(PRAISE)+(cur.afterTxt?' '+cur.afterTxt:''));updLvl();
+  const every=ST==='ex'?4:3;if(cur.explain&&okCount%every==0)afterActivity(()=>explainCard(cur.explain,nextItem),900);else afterActivity(nextItem,cur.after?2300:1500)}
+function explainCard(t,fn){const x=$('#explain');x.hidden=false;x.innerHTML=`<div class="exin">${E('🗣')}<div><b>Spune-i domnului învățător cum ai gândit!</b><br>${t}</div><button class="chip on" id="exGo">➜ Mai departe</button></div>`;$('#exGo').onclick=()=>{x.hidden=true;fn()}}
+function addStar(){stars++;const s=$('#stars');s.innerHTML=range(1,10).map(i=>`<i class="${i<=stars?'on':''}">★</i>`).join('');if(stars>=10){globalThis.EPS_levelFireworks?.();setTimeout(()=>{jump('🎉 Ai strâns 10 stele! Ești un adevărat explorator!');stars=0;setTimeout(()=>s.innerHTML=range(1,10).map(()=>'<i>★</i>').join(''),2500)},300)}}
+function navGo(d){if(isVer())return;if(d<0){if(HI>0){HI--;NAVING=true;runItem(HIST[HI]);}}else{if(HI<HIST.length-1){HI++;NAVING=true;runItem(HIST[HI]);}else nextItem();}}
+function nextItem(){if(ST==='desc')return;if(ST==='roata')return roataWheel();if(ST==='traseu')return trItem();if(ST==='smart')return smNext();runItem(nextGen(ST,SRC))}
+function updLvl(){const l=$('#lvl');if(l)l.textContent=ST==='ex'?['','🟢 ușor','🟡 mediu','🔴 greu'][LVL]:''}
+
+// ----- Verifică -----
+function startVer(){VER={i:-1,n:10,res:[]};stars=0;$('#stars').innerHTML='';nextVer()}
+function nextVer(){VER.i++;if(VER.i>=VER.n)return VER.onEnd?VER.onEnd():endVer();let it=null;for(let k=0;k<15&&!it;k++){const x=nextGen('ver',SRC);if(x&&x.opts&&x.opts.length)it=x}runItem(it||G.count(2))}
+function endVer(){clearUI();const ok=VER.res.filter(r=>r.ok).length;const st=ok>=9?3:ok>=6?2:ok>=3?1:0;
+  $('#task').innerHTML=`<b>Gata!</b> Ai răspuns corect la <b>${ok} din ${VER.n}</b> întrebări.`;
+  $('#board').innerHTML=`<div class="bigstars">${range(1,3).map(i=>`<i class="${i<=st?'on':''}">★</i>`).join('')}</div><table class="res"><tr><th>#</th><th>Sarcina</th><th>A ales</th><th>Corect</th></tr>${VER.res.map((r,i)=>`<tr class="${r.ok?'ok':'ko'}"><td>${i+1}</td><td>${r.t}</td><td>${r.ok?'✅':'❌'} ${r.a}</td><td>${r.r}</td></tr>`).join('')}</table>`;
+  jump(ok>=9?'Excelent! Știi foarte bine!':ok>=6?'Foarte bine! Mai exersăm puțin.':'Hai să mai exersăm împreună!');ctl([['🔄 Încă o verificare',startVer,'on']])}
+
+// ===================== 🪜 GÂNDIM PAS CU PAS (după programul SMART: progresii concret → abstract) =====================
+const SMM=[['scara','🪜 Scara adunării',()=>U>=2],['cons','👀 Ghicește, apoi numără',()=>U>=2],['sinu','🔷 ȘI / NU cu figuri',()=>true]];
+let SMODE=null;const SC={step:1,auto:true,ok:0,last:false};
+const SC_STEPS=['','🐦 Ființe care vin','🐶 Cineva aduce obiecte','📿 Mărgele pe ață','🔺 Desen simplu','📦 Un număr ascuns','📏 Axa numerelor','✏️ Doar cifre'];
+const LIV=[['🐦','păsărele','Pe creangă'],['🐰','iepurași','Pe pajiște'],['🐸','broscuțe','Pe frunză'],['🐞','buburuze','Pe floare'],['🐥','puișori','În curte']];
+const CAR=[['🦴','oase','🐶','Cățelul'],['🍎','mere','🦔','Ariciul'],['🌰','ghinde','🐿','Veverița'],['🥕','morcovi','🐰','Iepurașul']];
+function scAB(cap){const top=Math.max(3,Math.min(maxN(),cap));const s=pick(range(2,top));const b=pick(range(1,Math.min(3,s-1)));return [s-b,b,s]}
+function scItem(st){
+  const cap=st>=5&&U>=20?20:10;const [a,b,s]=scAB(cap);const op=numOpts(s,dist(s,2,Math.max(0,s-3),s+3));let task,board,hints,help,explain;
+  const row=(n,e,cls='')=>`<span class="sm-row ${cls}">${range(1,n).map(()=>`<span class="ob sm-o">${E(e)}</span>`).join('')}</span>`;
+  if(st===1){const [e,nm,loc]=pick(LIV);task=`${loc} sunt <b>${a}</b> ${nm}. Mai vin <b>${b}</b>. ${nm.endsWith('i')?'Câți':'Câte'} ${nm} sunt acum?`;
+    board=`<div class="sm-scene">${row(a,e)}<span class="sm-plus">+</span>${row(b,e,'sm-come')}</div>`;hints=['Numără-i pe toți: și pe cei care erau, și pe cei care au venit.','Atinge fiecare și numără: 1, 2, 3…'];explain=`Cum ai numărat? De la 1 sau de la ${a}?`}
+  if(st===2){const [e,nm,h,who]=pick(CAR);task=`În coș sunt <b>${a}</b> ${nm}. ${who} mai aduce <b>${b}</b>. Câte ${nm} sunt în coș acum?`;
+    board=`<div class="sm-scene"><span class="sm-bask">${row(a,e)}<span class="sm-lbl">🧺 coșul</span></span><span class="sm-come sm-carry">${E(h)}${row(b,e)}</span></div>`;explain='Ce s-a întâmplat în imagine? Spune povestea!'}
+  if(st===3){task='Câte mărgele sunt pe ață?';const bead=c=>`<span class="sm-bead" style="background:${c}"></span>`;
+    board=`<div class="sm-string">${range(1,a).map(()=>bead('#ff6b6b')).join('')}${range(1,b).map(()=>bead('#4dabf7')).join('')}</div>`;explain=`Câte sunt roșii? Câte albastre? Și împreună?`}
+  if(st===4){task='Câte triunghiuri sunt în total?';const tr=n=>`<span class="sm-grp">${range(1,n).map(()=>shapeSVG('tri','#ffd43b',38)).join('')}</span>`;
+    board=`<div class="sm-scene">${tr(a)}<span class="sm-plus">și</span>${tr(b)}</div>`;explain='Cum ai aflat? Poți să le numeri în alt fel?'}
+  if(st===5){const [e,nm]=pick(LIV);task=`În căsuță sunt <b>${a}</b> ${nm} (nu-i vedem, dar știm numărul). Mai vin <b>${b}</b>. ${nm.endsWith('i')?'Câți':'Câte'} sunt în total?`;
+    board=`<div class="sm-scene"><span class="sm-box">🏠<b>${a}</b></span><span class="sm-plus">+</span>${row(b,e,'sm-come')}</div>`;hints=[`Nu număra de la 1! Pornește de la ${a} și numără mai departe.`,`Spune ${a}, apoi atinge fiecare: ${range(a+1,s).join(', ')}.`];
+    help=bd=>{bd.querySelectorAll('.sm-come .sm-o').forEach((o,i)=>o.insertAdjacentHTML('beforeend',`<i class="sm-nr">${a+i+1}</i>`))};explain=`De ce am pornit de la ${a}, nu de la 1?`}
+  if(st===6){const top=Math.max(10,s<=10?10:20);const W=Math.min(940,top*46+40),x=k=>20+k*(W-40)/top;
+    let h=`<svg class="sm-axis" viewBox="0 0 ${W} 110" width="100%"><line x1="10" y1="80" x2="${W-10}" y2="80" stroke="#1864ab" stroke-width="4"/>`;
+    for(let k=0;k<=top;k++)h+=`<line x1="${x(k)}" y1="72" x2="${x(k)}" y2="88" stroke="#1864ab" stroke-width="3"/><text x="${x(k)}" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="${k===a?'#e8590c':'#1f2f45'}">${k}</text>`;
+    for(let k=0;k<b;k++){const x1=x(a+k),x2=x(a+k+1);h+=`<path d="M${x1},72 Q${(x1+x2)/2},${20} ${x2},72" fill="none" stroke="#e8590c" stroke-width="4" class="sm-hop" style="animation-delay:${k*.45}s"/>`}
+    h+=`<circle cx="${x(a)}" cy="80" r="9" fill="#e8590c"/></svg>`;
+    task=`Broscuța pornește de la <b>${a}</b> și face <b>${b}</b> ${b===1?'săritură':'sărituri'}. La ce număr ajunge?`;board=h;explain=`Cât am adunat? Spune: ${a} plus ${b} egal …`}
+  if(st===7){task=`Cât face?`;board=`<div class="sm-eq">${a} + ${b} = <span class="sm-q">?</span></div>`;hints=[`Pornește de la ${a} și numără încă ${b} pe degete.`,`Poți să-ți imaginezi ${a} obiecte și încă ${b}.`];explain='Ce poveste se potrivește cu acest calcul? Inventează una!'}
+  if(!hints)hints=['Numără cu atenție, atingând fiecare.','Hai să numărăm împreună, încet.'];
+  return {task,board,opts:op,hints,help,explain,ans:s}}
+function consItem(){const ns=nums().filter(x=>x>=2&&x<=10);if(ns.length<2)ns.push(2,3);const eq=Math.random()<.34;let n1=pick(ns),n2=eq?n1:pick(ns.filter(x=>x!==n1));const e=pick(objs());
+  const few=Math.min(n1,n2);const lay=(n,spread)=>{const W=spread?100:Math.max(30,n*9),cells=range(0,n-1);return `<div class="sm-field">${cells.map(i=>{const x=spread?(n<=1?50:12+i*(76/(n-1))):(50-W/2+((i%4)+.5)*W/4);const y=spread?(20+((i*37)%60)):(30+Math.floor(i/4)*24);return `<span class="sm-abs" style="left:${x}%;top:${y}%">${E(e)}<i class="sm-nr" hidden>${i+1}</i></span>`}).join('')}</div>`};
+  const sp1=eq?Math.random()<.5:n1===few,sp2=eq?!sp1:n2===few;
+  const ans=n1>n2?'stânga':n2>n1?'dreapta':'tot atâtea';
+  return {task:'Repede, fără să numeri: <b>unde sunt mai multe?</b> Apoi verifică numărând.',board:`<div class="sm-two">${lay(n1,sp1)}${lay(n2,sp2)}</div>`,
+    opts:[O(eo('⬅️','în stânga'),ans==='stânga','stânga'),O(eo('🟰','tot atâtea'),ans==='tot atâtea','tot atâtea'),O(eo('➡️','în dreapta'),ans==='dreapta','dreapta')],
+    hints:['Nu te lua după cât loc ocupă! Numără-le.','Uite numerele pe fiecare obiect.'],help:bd=>bd.querySelectorAll('.sm-nr').forEach(x=>x.hidden=false),after:bd=>bd.querySelectorAll('.sm-nr').forEach(x=>x.hidden=false),
+    afterTxt:`În stânga sunt ${n1}, în dreapta ${n2}.`,explain:'Te-ai luat după loc sau ai numărat? Contează cât de răsfirate sunt?',ans}}
+const SMC=[['roșie','#ff6b6b'],['albastră','#4dabf7'],['galbenă','#ffd43b'],['verde','#51cf66']];const SMS=[['circ','cerc'],['sq','pătrat'],['tri','triunghi']];
+function sinuItem(){const all=[];SMS.forEach(s=>SMC.forEach(c=>all.push([s,c])));const kind=pick(['si','si','nu','sinu']);let set,ok,task;
+  if(kind==='si'){const tg=pick(all);const rest=shuf(all.filter(x=>x!==tg&&(x[0]===tg[0]||x[1]===tg[1]))).slice(0,3);set=[tg,...rest];ok=x=>x===tg;task=`Alege figura care este <b>${tg[0][1]}</b> <u>ȘI</u> are culoarea <b>${tg[1][0]}</b>.`}
+  else if(kind==='nu'){const c=pick(SMC);const bad=shuf(all.filter(x=>x[1]===c)).slice(0,3);const good=pick(all.filter(x=>x[1]!==c));set=[...bad,good];ok=x=>x[1]!==c;task=`Alege figura care <u>NU</u> este <b>${c[0]}</b>.`}
+  else{const s=pick(SMS),c=pick(SMC);const good=pick(all.filter(x=>x[0]===s&&x[1]!==c));const bad=[[s,c],...shuf(all.filter(x=>x[0]!==s)).slice(0,2)];set=[good,...bad];ok=x=>x[0]===s&&x[1]!==c;task=`Alege figura care este <b>${s[1]}</b> <u>ȘI</u> <u>NU</u> este <b>${c[0]}</b>.`}
+  return {task,board:'',opts:shuf(set).map(x=>O(shapeSVG(x[0][0],x[1][1],74),ok(x),x[0][1]+' '+x[1][0])),hints:['Citește încă o dată: ce trebuie să aibă figura?','Uită-te întâi la formă, apoi la culoare.'],
+    explain:'Spune: „Am ales … pentru că este … și …”',ans:'figura potrivită'}}
+function smNext(){if(SMODE==='scara'){if(SC.last){if(tries===0){SC.ok++;if(SC.auto&&SC.ok>=2&&SC.step<7){SC.step++;SC.ok=0;afterActivity(()=>say('Urcăm o treaptă: '+SC_STEPS[SC.step]+' 🪜'),1200)}}else{SC.ok=0;if(SC.auto&&tries>=2&&SC.step>1)SC.step--}}SC.last=true;renderSub();return runItem(scItem(SC.step))}
+  if(SMODE==='cons')return runItem(consItem());return runItem(sinuItem())}
+function smStart(){if(!SMODE||!SMM.find(m=>m[0]===SMODE&&m[2]()))SMODE=SMM.find(m=>m[2]())[0];SC.last=false;renderSub();smNext()}
+
+// ===================== interfața =====================
+const STAGES2=[['bal','⚖️ Balanța','egal, mai greu, ce lipsește'],['scrie','✍️ Scriem cifra','cu degetul, pe model'],['roata','🎡 Roata norocului','6 întrebări-surpriză'],['smart','🪜 Gândim pas cu pas','de la poveste la calcul'],['traseu','🗺️ Lecția pas cu pas','toate etapele, în ordine']];
+const STAGES=[['desc','1. 🔍 Descoperă','observă, compară, manipulează'],['int','2. 💡 Înțelege','obiecte ↔ imagini ↔ cifre'],['ex','3. ✏️ Exersează','dificultate care crește'],['ap','4. 🛒 Aplică','situații din viața reală'],['ver','5. 🏅 Verifică','singur, fără indicii, cu punctaj']];
+function renderSub(){const s=$('#sub');s.innerHTML='';
+  if(ST==='smart'){SMM.filter(m=>m[2]()).forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===SMODE?' on':'');b.textContent=l;b.onclick=()=>{SMODE=k;SC.last=false;renderSub();smNext()};s.appendChild(b)});
+    if(SMODE==='scara'){const sel=document.createElement('select');sel.className='chip';sel.innerHTML='<option value="0">🪜 Urcă singur pe trepte</option>'+SC_STEPS.slice(1).map((x,i)=>`<option value="${i+1}">Treapta ${i+1}: ${x}</option>`).join('');sel.value=SC.auto?0:SC.step;
+      sel.onchange=()=>{const v=+sel.value;SC.auto=v===0;if(v)SC.step=v;SC.ok=0;SC.last=false;renderSub();smNext()};s.appendChild(sel);s.insertAdjacentHTML('beforeend',`<span class="lvl">Treapta ${SC.step} din 7</span>`)}
+    return}
+  if(ST==='scrie'||ST==='roata')return;
+  if(ST==='bal'){BM.filter(m=>m[2]()).forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===BMODE?' on':'');b.textContent=l;b.onclick=()=>{BMODE=k;renderSub();BALG[k]()};s.appendChild(b)});return}
+  if(ST==='desc'){DM.filter(m=>m[2]()).forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===DMODE?' on':'');b.textContent=l;b.onclick=()=>{DMODE=k;renderSub();D[k]()};s.appendChild(b)});return}
+  [['mix','🔀 Amestecat'],['m','🔢 Doar matematică'],['w','🌍 Doar lumea din jur']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===SRC?' on':'');b.textContent=l;b.onclick=()=>{SRC=k;LS.set('mat_src',k);renderSub();start()};s.appendChild(b)});
+  if(ST==='ex')s.insertAdjacentHTML('beforeend','<span id="lvl" class="lvl"></span>')}
+function start(){clearUI();stars=0;$('#stars').innerHTML=range(1,10).map(()=>'<i>★</i>').join('');
+  if(ST==='scrie'){renderSub();$('#stars').innerHTML='';return scrie()}
+  if(ST==='roata'){renderSub();return roataStart()}
+  if(ST==='traseu'){renderSub();return trStart()}
+  if(ST==='smart'){return smStart()}
+  if(ST==='bal'){if(!BMODE||!BM.find(m=>m[0]===BMODE&&m[2]()))BMODE=U>=3?'cate':U>=2?'compune':'egal';renderSub();BALG[BMODE]();return}
+  if(ST==='desc'){if(!DMODE||!DM.find(m=>m[0]===DMODE&&m[2]()))DMODE=defMode();renderSub();D[DMODE]();$('#stars').innerHTML='';return}
+  renderSub();if(ST==='ver'){$('#stars').innerHTML='';startVer()}else{LVL=ST==='ex'?LVL:1;nextItem();updLvl()}}
+function setUnit(u){BMODE=null;SCR.n=null;U=u;$('#uSel').value=u;LS.set('mat_u',u);DMODE=null;LVL=1;streak=0;const ns=nums();const nn=newN();
+  $('#info').innerHTML=`<span>🔢 Numere: <b>${ns.length>12?`${ns[0]}–${ns[ns.length-1]}`:ns.map(x=>x===nn?`<u>${x}</u>`:x).join(' ')}</b></span>${U>=13?`<span>➕➖ Operații: până la <b>${opCfg().maxS}</b>${opCfg().maxB<5?`, cu ${opCfg().maxB} unit${opCfg().maxB==1?'ate':'ăți'}`:', cu 1–5 unități'}</span>`:''}<span>🌍 Lumea din jur: <b>${memKeys().filter(k=>MEM[k]).map(k=>MEM[k].n).join(', ')||'recapitulare'}</b></span>`;
+  start()}
+function init(){const sel=$('#uSel');const MODS=[[0,6,'Modulul 1 · numerele 0–5'],[7,15,'Modulul 2 · numerele 6–10, adunare și scădere cu 1'],[16,24,'Modulul 3 · operații 1–5, numerele 0–20'],[25,32,'Modulul 4 · 0–31, geometrie, măsurări, bani']];MODS.forEach(([a,b,t])=>{const og=document.createElement('optgroup');og.label=t;for(let i=a;i<=b;i++){const o=document.createElement('option');o.value=i;o.textContent=`${i}. ${UNITS[i].t}`;og.appendChild(o)}sel.appendChild(og)});sel.value=U;sel.onchange=()=>setUnit(+sel.value);
+  const mk=(arr,host)=>arr.forEach(([k,l,d])=>{const b=document.createElement('button');b.className='stage'+(k===ST?' on':'');b.dataset.k=k;b.innerHTML=`${l}<small>${d}</small>`;b.onclick=()=>{ST=k;document.querySelectorAll('.stage').forEach(x=>x.classList.toggle('on',x===b));start()};host.appendChild(b)});
+  mk(STAGES,$('#stages'));mk(STAGES2,$('#stages2'));
+  $('#voiceBtn').onclick=()=>{VOICE=!VOICE;$('#voiceBtn').textContent='🔊 Citește cerința cu voce: '+(VOICE?'DA':'NU');$('#voiceBtn').classList.toggle('on',VOICE);if(VOICE)speak($('#task').textContent)};
+  $('#buddy').onclick=()=>{if(cur&&ST!=='ver'&&ST!=='desc'&&cur.hints)say(cur.hints[Math.min(tries,cur.hints.length-1)]||'Poți s-o faci!')};
+  setUnit(U)}
+init();
+
+</script>
+<script>document.getElementById('navPrev').onclick=()=>navGo(-1);document.getElementById('navNext').onclick=()=>navGo(1);</script>
+<script src="monster-math.js"></script>
+<script>window.EPSMonsterMath.init({getNumbers:()=>nums(),getUnit:()=>UNITS[U].t});</script>
+<script src="sne-data.js"></script><script src="sne.js"></script>
+<script>
+(function(){
+const TAG={count:'S.1.1.a',rep:'S.1.1.a',unu:'S.1.1.a',rods:'S.1.1.a',grp:'S.1.1.a',tens:'S.1.1.a',cub:'S.1.1.a',mem:'S.1.1.b',
+ cmp:'S.1.2',seq:'S.1.3',neigh:'S.1.3',add:'S.1.4',sub:'S.1.4',bond:'S.1.4',tf:'S.1.4',pene:'S.1.4',
+ orient:'S.2.1',geo:'S.2.2',solid:'S.2.2',triunghiurile:'S.2.2',dreptunghiurile:'S.2.2',cercurile:'S.2.2',
+ pattern:'S.3.1',si:'S.5.1',len:'S.6.1',time:'S.6.2',money:'S.6.3'};
+const ACT=[
+ ['S.1.1.a','Numărăm și formăm numere','Numără obiecte, formează numere cu obiecte, bețișoare, grupe.'],
+ ['S.1.1.b','Recunoaștem numerele (jocul memoriei)','Citește și recunoaște numere.'],
+ ['S.1.2','Comparăm numere','Compară cantități și numere, cu obiecte sau cu semnele <, >, =.'],
+ ['S.1.3','Șirul numerelor, vecini','Ordonează numere, găsește vecinii, completează șiruri.'],
+ ['S.1.4','Adunări și scăderi','Adună și scade cu obiecte, descompune numere.'],
+ ['S.5.2','Probleme cu povești','Rezolvă probleme cu o operație (adunare sau scădere).'],
+ ['S.2.1','Orientare în spațiu','Folosește în, pe, deasupra, dedesubt, în stânga, în dreapta.'],
+ ['S.2.2','Figuri și corpuri geometrice','Recunoaște figuri și corpuri în imagini și în jur.'],
+ ['S.3.1','Modele și regularități','Continuă un model, observă o regulă.'],
+ ['S.5.1','ȘI / NU cu figuri','Sortează după două criterii.'],
+ ['S.6.1','Măsurăm cu palma, pasul, creionul','Compară lungimi cu măsuri neconvenționale.'],
+ ['S.6.2','Timpul: zi, săptămână, anotimpuri','Ordonează momente și durate.'],
+ ['S.6.3','Banii','Face schimburi cu monede și bancnote.']];
+SNE.init({app:'numere',set:'mat1',manual:true,titlu:'Aventura numerelor cu Chessy',disciplina:'Matematică și explorarea mediului',clasa:'clasa I (țintă pentru finalul clasei pregătitoare)',
+ nota:'Pentru clasa pregătitoare nu există standarde naționale de evaluare (OM 4615/2026 începe cu clasa I). Aplicația folosește standardele de la clasa I ca țintă, în concentrul numeric al clasei pregătitoare (0–31). Nivelul jocului (1, 2, 3) corespunde nivelurilor De bază, Consolidat, Avansat.',
+ acts:ACT.map(([k,n,c])=>({id:k,nume:n,std:[k],lvls:['baza','cons','av'],ce:c})),
+ obs:['S.1.1.c','S.4.1','S.4.2','S.3.2'],
+ ctx(){
+   if(ST==='desc'||ST==='scrie')return null;if(ST==='bal')return {act:'S.1.2',lvl:'baza'};if(ST==='smart')return {act:'S.5.2',lvl:'cons'};
+   if(!cur)return null;let k=null;
+   if(cur.w==='w')k='S.5.2';
+   else{const r=REG.find(r=>r[0]===cur.k);if(r)for(const t of r[1].split(' '))if(TAG[t]){k=TAG[t];break;}}
+   if(!k)return null;const L=ST==='ver'?2:LVL;return {act:k,lvl:L>=3?'av':L===2?'cons':'baza'};}
+});})();
+</script>
+<script src="asculta-cerinta.js"></script></body>
+</html>

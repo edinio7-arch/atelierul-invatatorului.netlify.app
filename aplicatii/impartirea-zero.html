@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De ce nu împărțim la zero? · Educație prin Șah</title>
+  <link rel="stylesheet" href="../vendor/fonts.css">
+  <link rel="stylesheet" href="impartirea-zero.css">
+  <script src="impartirea-zero.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head>
+<body>
+<main class="app">
+  <a class="back" href="../index.html#jocuri">Înapoi la Alte materii</a>
+  <header>
+    <p class="eyebrow">CLASA A II-A · MATEMATICĂ</p>
+    <h1>De ce nu împărțim la zero?</h1>
+    <p class="lead">Ai 10 jetoane. Încearcă, observă și construiește o explicație.</p>
+  </header>
+
+  <section class="card experiment" aria-labelledby="experiment-title">
+    <div class="section-top"><h2 id="experiment-title">Un pas, apoi încă unul</h2><span class="tag">10 jetoane la început</span></div>
+    <p>Cu câte jetoane lucrezi la fiecare pas?</p>
+    <div class="selectors" role="group" aria-label="Alege numărul de jetoane luate la fiecare pas">
+      <button type="button" data-divisor="2" aria-pressed="true">Câte 2</button>
+      <button type="button" data-divisor="5" aria-pressed="false">Câte 5</button>
+      <button type="button" data-divisor="0" aria-pressed="false">Câte 0</button>
+    </div>
+    <fieldset class="prediction">
+      <legend>Ce crezi că se întâmplă cu numărul rămas după un pas?</legend>
+      <div class="prediction-options">
+        <label><input type="radio" name="prediction" value="less"> Scade</label>
+        <label><input type="radio" name="prediction" value="same"> Rămâne la fel</label>
+        <label><input type="radio" name="prediction" value="more"> Crește</label>
+      </div>
+      <p id="prediction-note" class="small">Poți spune ideea ta sau poți începe direct experimentul.</p>
+    </fieldset>
+
+    <p id="instruction" class="instruction">Ia câte 2 jetoane și urmărește ce rămâne.</p>
+    <div class="table-top">
+      <div class="tray-heading"><h3>Pe masă</h3><p id="remaining-count" class="count" aria-live="polite">10 jetoane</p></div>
+      <div id="token-tray" class="token-tray" role="img" aria-label="10 jetoane rămase"></div>
+      <p id="empty-tray" hidden>Nu a mai rămas niciun jeton pe masă.</p>
+    </div>
+    <div id="groups-section" class="groups-section" hidden>
+      <h3>Grupele luate de pe masă</h3>
+      <div id="groups" class="groups"></div>
+    </div>
+    <div class="calculation-box"><p id="calculation" class="calculation" aria-live="polite">10 = 10</p><p id="step-count" class="small">Pași de scădere: 0</p></div>
+    <div class="actions">
+      <button type="button" id="take-step">Scad câte 2</button>
+      <button type="button" id="restart" class="secondary">Reiau încercarea</button>
+      <button type="button" id="ask-hint" class="text-button">Un indiciu</button>
+    </div>
+    <p id="hint" class="hint" hidden>Compară numărul jetoanelor de pe masă înainte și după un pas. Ce s-a schimbat? Ce a rămas la fel?</p>
+    <p id="step-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <section id="observation" class="observation" hidden>
+      <h3>Ce ai observat?</h3>
+      <label for="my-observation">Ce s-a schimbat? Ce a rămas la fel?</label>
+      <textarea id="my-observation" rows="2" maxlength="240" placeholder="Poți scrie câteva cuvinte sau poți explica oral."></textarea>
+      <button type="button" id="compare-ideas">Comparăm explicațiile</button>
+    </section>
+    <section id="explanations" class="explanations" hidden aria-labelledby="explanations-title">
+      <h3 id="explanations-title">Care explicație se potrivește cu încercarea ta?</h3>
+      <div id="explanation-options" class="choices"></div>
+      <p id="explanation-feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="conclusion" class="conclusion" hidden></div>
+    </section>
+  </section>
+
+  <section class="card" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Păstrăm observațiile și comparăm</h2>
+    <p class="small">Încearcă fiecare variantă și verifică explicația. Concluziile tale vor apărea aici.</p>
+    <div class="comparison-grid">
+      <article><h3>10 : 2</h3><p id="compare-2">Încă de cercetat.</p></article>
+      <article><h3>10 : 5</h3><p id="compare-5">Încă de cercetat.</p></article>
+      <article><h3>10 : 0</h3><p id="compare-0">Încă de cercetat.</p></article>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Trei întrebări de gândire</h2>
+    <p>Folosește ce ai observat. Verifică și prin înmulțire.</p>
+    <p id="reflection-locked" class="small">Mai întâi cercetează cele trei variante și verifică explicațiile tale.</p>
+    <div id="reflection-questions" hidden></div>
+  </section>
+
+  <details class="card teacher-guide">
+    <summary>Pentru profesor: obiecte, întrebări și o extindere</summary>
+    <p>Recomandat pentru clasa a II-a; poate fi reluat în clasa a III-a pentru consolidare. Pregătiți 10 jetoane, capace sau cuburi.</p>
+    <ol>
+      <li>Cereți o predicție înainte de mișcare. Nu o confirmați imediat: „Cum ai putea verifica?”</li>
+      <li>Elevul ia câte 2 obiecte, apoi reia cu câte 5. Întrebați ce numără: obiectele unei grupe sau numărul grupelor?</li>
+      <li>Încercați „câte 0”. După fiecare pas, elevul numără din nou obiectele. Cele trei încercări sunt o limită a demonstrației, nu un cât.</li>
+      <li>Cereți o explicație sprijinită pe ce a observat: „Ce se schimbă? Ce rămâne la fel? Cum verifici prin înmulțire?” Indiciul din aplicație este disponibil numai la cerere.</li>
+    </ol>
+    <details class="extension">
+      <summary>După explorare: de ce nici 0 : 0 nu are un rezultat definit?</summary>
+      <p>Pentru un număr <strong>a diferit de 0</strong>, împărțirea a : 0 ar cere un număr q pentru care 0 × q = a. Dar 0 × q = 0 pentru orice număr q, deci nu există un asemenea rezultat.</p>
+      <p>La <strong>0 : 0</strong>, atât 0 × 1 = 0, cât și 0 × 2 = 0; de fapt, orice număr q verifică 0 × q = 0. Nu se determină un singur rezultat. De aceea și 0 : 0 este <strong>nedefinit</strong>.</p>
+      <p>Prin comparație, <strong>0 : 2 = 0</strong>, iar verificarea este 2 × 0 = 0. Din zero obiecte se formează zero grupe complete de câte două.</p>
+      <p>Nu atribuim „infinit” împărțirii la zero. În aritmetica studiată aici, operația nu are un rezultat definit.</p>
+    </details>
+    <p class="small">Demonstrație interactivă realizată pentru această activitate. Jetoanele sunt desenate în pagină.</p>
+  </details>
+</main>
+</body>
+</html>

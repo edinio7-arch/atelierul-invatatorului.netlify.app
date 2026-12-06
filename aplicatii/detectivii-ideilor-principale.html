@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Detectivii Ideilor Principale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ff; --bg2:#fff1d6; --panel:#ffffff; --ink:#26304d; --muted:#5d6785; --line:#d3dbf5;
+  --primary:#3b5bdb; --primary-ink:#ffffff; --primary-edge:#2b44a8; --soft:#e3e9ff;
+  --cream:#fff7e3; --cream-line:#e8c97a;
+  --good:#1f8a4b; --good-bg:#d6f3e0; --bad:#cf2f3f; --bad-bg:#fcdcdf;
+  --cine:#2d6fdb; --cine-bg:#dce9ff; --ce:#d9480f; --ce-bg:#ffe8d9;
+  --k1:#d9480f; --k1-bg:#ffe8d9; --k2:#1971c2; --k2-bg:#dbeafe; --k3:#0c8599; --k3-bg:#d5f5f6;
+  --k4:#c2255c; --k4-bg:#ffdeeb; --k5:#5f3dc4; --k5-bg:#e5dbff;
+  --enc-bg:#fff4e7; --enc-line:#edcba4; --enc-ink:#694321;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a30; --bg2:#262019; --panel:#1d2540; --ink:#e9eeff; --muted:#a9b4d6; --line:#37446e;
+    --primary:#8da2fb; --primary-ink:#10162b; --primary-edge:#5a73d6; --soft:#27315a;
+    --cream:#2e2a22; --cream-line:#7d6a3e;
+    --good:#6fdc9a; --good-bg:#17402a; --bad:#ff8b95; --bad-bg:#52262c;
+    --cine:#7ba8ff; --cine-bg:#1f3359; --ce:#ffa94d; --ce-bg:#4a2a14;
+    --k1:#ffa94d; --k1-bg:#4a2a14; --k2:#74c0fc; --k2-bg:#1c3350; --k3:#66d9e8; --k3-bg:#123e42; --k4:#faa2c1; --k4-bg:#4f1f33; --k5:#b197fc; --k5-bg:#2f2556;
+    --enc-bg:#3a2c1c; --enc-line:#7d6a3e; --enc-ink:#f2dcc0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a30; --bg2:#262019; --panel:#1d2540; --ink:#e9eeff; --muted:#a9b4d6; --line:#37446e;
+  --primary:#8da2fb; --primary-ink:#10162b; --primary-edge:#5a73d6; --soft:#27315a;
+  --cream:#2e2a22; --cream-line:#7d6a3e;
+  --good:#6fdc9a; --good-bg:#17402a; --bad:#ff8b95; --bad-bg:#52262c;
+  --cine:#7ba8ff; --cine-bg:#1f3359; --ce:#ffa94d; --ce-bg:#4a2a14;
+  --k1:#ffa94d; --k1-bg:#4a2a14; --k2:#74c0fc; --k2-bg:#1c3350; --k3:#66d9e8; --k3-bg:#123e42; --k4:#faa2c1; --k4-bg:#4f1f33; --k5:#b197fc; --k5-bg:#2f2556;
+  --enc-bg:#3a2c1c; --enc-line:#7d6a3e; --enc-ink:#f2dcc0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(135deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:17px;padding-inline:16px;padding-block:20px 40px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;text-align:center;margin:6px 0;color:var(--primary);text-wrap:balance}
+.subtitle{text-align:center;margin:0 auto 14px;max-width:720px;color:var(--muted);font-weight:700;text-wrap:balance}
+.hint-line{max-width:720px;margin:0 auto 14px;text-align:center;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+b.c,.tag.c{color:var(--cine)} b.a,.tag.a{color:var(--ce)}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800}
+.tag.c{background:var(--cine-bg)} .tag.a{background:var(--ce-bg)}
+.score-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800;font-variant-numeric:tabular-nums}
+button.pill{font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.cheer{max-width:680px;margin:0 auto 14px;text-align:center;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--primary);text-wrap:balance;min-height:1.6em}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.nav button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--primary);border-radius:12px;padding:9px 14px;cursor:pointer}
+.nav button.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-edge)}
+.nav button.done::after{content:" ✓"}
+button:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.stage{display:none;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px}
+.stage.active{display:block}
+.stage h2{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,4vw,1.85rem);text-align:center;margin:0 0 10px;color:var(--primary);text-wrap:balance}
+.instructions{text-align:center;margin:0 auto 18px;max-width:700px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px 14px}
+.sentence-box{background:var(--cream);border:2px solid var(--cream-line);border-radius:16px;padding:16px;line-height:1.9;font-size:1.2rem;margin-bottom:14px}
+.sentence-box .ttl{display:block;font-family:var(--display);font-weight:600;color:var(--primary);margin-bottom:4px;font-size:1.05rem}
+.words{background:var(--cream);border:2px solid var(--cream-line);border-radius:16px;padding:16px;line-height:2.1;font-size:1.45rem;margin-bottom:14px;text-align:center}
+.word{font:inherit;font-family:var(--display);font-weight:600;color:var(--ink);background:transparent;display:inline-block;padding:3px 10px;border-radius:10px;margin:2px;cursor:pointer;border:3px solid transparent}
+.word:hover{background:var(--soft)}
+.word.as-c{background:var(--cine-bg);border-color:var(--cine);color:var(--cine)}
+.word.as-a{background:var(--ce-bg);border-color:var(--ce);color:var(--ce)}
+.word.correct{box-shadow:0 0 0 3px var(--good)}
+.word.incorrect{box-shadow:0 0 0 3px var(--bad);background:var(--bad-bg)}
+.modes{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.mode{font:inherit;font-family:var(--display);font-weight:600;font-size:1.2rem;border-radius:14px;padding:10px 20px;cursor:pointer;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
+.mode.c{border-color:var(--cine);color:var(--cine)} .mode.a{border-color:var(--ce);color:var(--ce)}
+.mode.c[aria-pressed="true"]{background:var(--cine);color:#fff} .mode.a[aria-pressed="true"]{background:var(--ce);color:#fff}
+.opts{display:grid;gap:10px;max-width:720px;margin:0 auto 12px}
+.opt{font:inherit;font-weight:800;font-size:1.05rem;text-align:left;padding:14px 16px;border-radius:14px;border:3px solid var(--cream-line);background:var(--cream);color:var(--ink);cursor:pointer;line-height:1.35}
+.opt:hover:not(:disabled){transform:translateY(-1px)}
+.opt.selected{background:var(--soft);border-color:var(--primary)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default}
+.opt.incorrect{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);cursor:default}
+.qrow{max-width:720px;margin:0 auto 12px}
+.qrow h3{font-family:var(--display);font-weight:600;margin:6px 0 8px;font-size:1.15rem}
+.qrow.c h3{color:var(--cine)} .qrow.a h3{color:var(--ce)}
+.cards3{display:flex;flex-wrap:wrap;gap:10px}
+.cards3 .opt{flex:1 1 200px;text-align:center}
+.preview{max-width:720px;margin:6px auto 4px;text-align:center;font-family:var(--display);font-weight:600;font-size:1.25rem;min-height:2.2em}
+.row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.action{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--primary);color:var(--primary-ink);box-shadow:0 4px 0 var(--primary-edge)}
+.action:active{transform:translateY(2px);box-shadow:0 2px 0 var(--primary-edge)}
+.action.secondary{background:var(--panel);color:var(--primary);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.feedback{min-height:44px;text-align:center;font-weight:800;font-size:1.08rem;margin-top:8px;text-wrap:balance}
+.feedback.good{color:var(--good);animation:pop .35s ease-out} .feedback.bad{color:var(--bad)} .feedback.hint{color:var(--muted)}
+.pool{min-height:70px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px;display:grid;gap:8px;margin-bottom:14px}
+.chip{font:inherit;font-weight:700;font-size:1rem;text-align:left;line-height:1.35;color:var(--ink);background:var(--panel);border:2px solid var(--primary);border-radius:12px;padding:10px 12px;cursor:pointer}
+.chip.selected{background:var(--soft);box-shadow:0 0 0 3px var(--primary)}
+.chip.ok{border-color:var(--good);background:var(--good-bg)} .chip.no{border-color:var(--bad);background:var(--bad-bg)}
+.slots{display:grid;gap:10px}
+.slot{border:3px dashed var(--line);border-radius:16px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.slot-h{font-family:var(--display);font-weight:600;font-size:1.05rem}
+.slot-h small{font-family:var(--body);font-weight:700;color:var(--muted)}
+.slot .cues{display:block;font-family:var(--body);font-weight:700;font-size:.85rem;color:var(--muted)}
+.slot-drop{margin-top:6px;min-height:24px}
+.slot.k1{border-color:var(--k1)}.slot.k1 .slot-h{color:var(--k1)} .slot.k2{border-color:var(--k2)}.slot.k2 .slot-h{color:var(--k2)}
+.slot.k3{border-color:var(--k3)}.slot.k3 .slot-h{color:var(--k3)} .slot.k4{border-color:var(--k4)}.slot.k4 .slot-h{color:var(--k4)} .slot.k5{border-color:var(--k5)}.slot.k5 .slot-h{color:var(--k5)}
+.mlabel{display:inline-block;border-radius:999px;padding:3px 12px;font-family:var(--display);font-weight:600;color:var(--ink);margin-bottom:8px}
+.mlabel.k1{background:var(--k1-bg)}.mlabel.k2{background:var(--k2-bg)}.mlabel.k3{background:var(--k3-bg)}.mlabel.k4{background:var(--k4-bg)}.mlabel.k5{background:var(--k5-bg)}
+.inp{width:100%;font:inherit;font-weight:700;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.field{display:grid;gap:4px;margin-bottom:10px} .field label{font-family:var(--display);font-weight:600}
+.field.c label{color:var(--cine)} .field.a label{color:var(--ce)}
+.model{max-width:720px;margin:10px auto;background:var(--good-bg);border:2px solid var(--good);border-radius:14px;padding:10px 14px;font-weight:800}
+.mode[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-edge)}
+.oral{background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:12px 14px;margin:0 auto 12px;max-width:720px}
+.oral-t{margin:0 0 8px;font-weight:700}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.qchip{font:inherit;font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:999px;padding:8px 18px;border:3px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.qchip.c{border-color:var(--cine)}.qchip.a{border-color:var(--ce)}
+.qchip[aria-pressed="true"]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.qchip[aria-pressed="true"]::after{content:" ✓"}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;max-width:720px;margin:0 auto 12px}
+.prog i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.plan{max-width:720px;margin:12px auto;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{background:var(--cream);border:2px solid var(--cream-line);border-radius:12px;padding:8px 12px;font-weight:700}
+.plan li span.m{display:block;font-size:.85rem;color:var(--muted)}
+.challenge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--cream);border:2px solid var(--cream-line);border-radius:14px;padding:14px;min-width:0}
+.panel h3{margin:0 0 8px;font-family:var(--display);font-weight:600;color:var(--primary);font-size:1.1rem}
+select{width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.note{color:var(--muted);font-weight:700;margin:10px 0 0;font-size:.95rem}
+.memento{max-width:760px;margin:18px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.memento summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border:2px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--soft)}
+td.k1{background:var(--k1-bg)}td.k2{background:var(--k2-bg)}td.k3{background:var(--k3-bg)}td.k4{background:var(--k4-bg)}td.k5{background:var(--k5-bg)}
+.final-card{text-align:center;margin-top:16px;font-family:var(--display);font-size:1.5rem;color:var(--good);font-weight:600}
+.encourage{display:none;align-items:center;gap:12px;background:var(--enc-bg);border:1px solid var(--enc-line);border-radius:14px;padding:12px 14px;margin:12px auto 0;max-width:660px;color:var(--enc-ink);line-height:1.4}
+.encourage.visible{display:flex;animation:enc-pop .38s ease-out}
+.encourage .face{font-size:38px;flex:none;animation:face-wobble .65s ease-in-out 2}
+.encourage strong{display:block;font-size:16px;margin-bottom:2px}
+.encourage span.words2{font-size:14px}
+.sad-sticker{position:fixed;z-index:20;pointer-events:none;user-select:none;font-size:clamp(26px,4vw,42px);animation:sad-drift 1.9s ease-out forwards;filter:drop-shadow(0 3px 5px #0002)}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes sad-drift{0%{opacity:0;transform:translateY(-12px) scale(.65) rotate(-8deg)}20%{opacity:1;transform:translateY(5px) scale(1.12) rotate(7deg)}65%{opacity:.9}100%{opacity:0;transform:translateY(95px) scale(.8) rotate(-10deg)}}
+@keyframes enc-pop{from{opacity:.3;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes face-wobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
+@media(max-width:700px){body{font-size:16px}.stage{padding:16px}.challenge{grid-template-columns:1fr}.words{font-size:1.2rem}}
+@media (prefers-reduced-motion: reduce){.opt:hover{transform:none}.action:active{transform:none}.confetti,.sad-sticker{display:none}.feedback.good{animation:none}.encourage.visible,.encourage .face{animation:none}}
+</style>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔍 Detectivii Ideilor Principale</h1>
+  <p class="subtitle">🕵️ Misiune: pornește de la întrebările <b class="c">Cine?</b> și <b class="a">Ce face?</b>, descoperă ideea principală a fiecărui fragment și alcătuiește planul de idei.</p>
+  <p class="hint-line">Ideea principală = <b class="c">Cine?</b> + <b class="a">Ce face?</b> · de exemplu: <b class="c">Bruno</b> <b class="a">a pus puiul în cuib.</b></p>
+
+  <div class="score-bar">
+    <div class="pill">⭐ Puncte: <span id="score">0</span></div>
+    <div class="pill">🧩 Fragmente: <span id="doneCount">0</span></div>
+    <button type="button" class="pill" id="snd" title="Sunet">🔊 Sunet</button>
+  </div>
+  <p class="cheer" id="cheer" role="status"></p>
+
+  <section class="stage active" id="stage6">
+    <h2>🔦 Descoperă singur ideile principale</h2>
+    <p class="instructions">Alege povestea. Pentru fiecare fragment: <b>1.</b> citești cu atenție (sau asculți); <b>2.</b> <b>povestești oral</b> fragmentul, cu cuvintele tale, apoi răspunzi oral la întrebările <b class="c">Cine?</b> <b class="a">Ce face?</b> Unde? Când? De ce?; <b>3.</b> abia apoi <b>scrii în caiet ideea principală</b> și momentul subiectului; <b>4.</b> apeși <b>Verifică</b> și compari cu ideea din joc.</p>
+    <div class="modes" id="discPick" role="group" aria-label="Alege povestea"></div>
+    <div class="prog"><i id="discProg" style="width:0%"></i></div>
+    <div id="discBody"></div>
+    <div class="feedback" id="discFeedback" role="status"></div>
+    <div class="row">
+      <button class="action" id="btnDiscCheck">✅ Verifică</button>
+      <button class="action secondary" id="btnDiscShow" hidden>👀 Arată-mi răspunsul</button>
+      <button class="action" id="btnDiscNext" hidden>➡️ Fragmentul următor</button>
+      <button class="action secondary" id="btnDiscRestart" hidden>🔄 Din nou</button>
+    </div>
+    <ol class="plan" id="discList"></ol>
+    <div class="final-card" id="allDone" hidden>🏆 Diploma de Detectiv al Ideilor Principale!<br>Ai parcurs toată povestea. Ești un detectiv adevărat! 🎉🕵️</div>
+  </section>
+
+  <details class="memento">
+    <summary>Memento: tot ce știu despre ideea principală</summary>
+    <p class="note" style="margin-top:10px"><b>Ideea principală</b> este cea mai importantă informație dintr-un fragment. O găsesc punând întrebările <b class="c">Cine?</b> și <b class="a">Ce face?</b>. Detaliile (cum este, unde, când) se adaugă după aceea.</p>
+    <p class="note">Ideile principale, în ordinea din text, formează <b>planul de idei</b>. Exemplu din povestea „Ursulețul și felinarul”:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Momentul subiectului</th><th>Întrebări</th><th>Ideea principală</th></tr>
+        <tr><td class="k1">🌅 Introducere (expozițiunea)</td><td class="k1">Cine? Ce face? Unde? Când?</td><td class="k1">Ursulețul Bruno se plimba prin pădure.</td></tr>
+        <tr><td class="k2">⚡ Cauza acțiunii (intriga)</td><td class="k2">Cine? Ce face? Unde? Când? De ce?</td><td class="k2">Vântul a stins felinarul.</td></tr>
+        <tr><td class="k3">🧭 Desfășurarea acțiunii</td><td class="k3">Cine? Ce face? Unde? Când? De ce?</td><td class="k3">Ursulețul a mers mai departe și a auzit un ciripit.</td></tr>
+        <tr><td class="k4">🔥 Situația dificilă (punctul culminant)</td><td class="k4">Cine? Ce face? Unde? Când? De ce?</td><td class="k4">Un pui de pițigoi a căzut din cuib.</td></tr>
+        <tr><td class="k5">🏁 Situația finală (deznodământul)</td><td class="k5">Cine? Ce face? Unde? Când? De ce?</td><td class="k5">Bruno a pus puiul în cuib.</td></tr>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(l){return l[Math.floor(Math.random()*l.length)];}
+function pickN(l,n){return shuffle(l).slice(0,n);}
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* momentele subiectului */
+const MOM=[
+ {n:'Introducere',s:'(expoziția)',e:'🌅',c:'k1',q:'Cine? Ce face? Unde? Când?'},
+ {n:'Cauza acțiunii',s:'(intriga)',e:'⚡',c:'k2',q:'Cine? Ce face? Unde? Când? De ce?'},
+ {n:'Desfășurarea acțiunii',s:'',e:'🧭',c:'k3',q:'Cine? Ce face? Unde? Când? De ce?'},
+ {n:'Situația dificilă',s:'(punctul culminant)',e:'🔥',c:'k4',q:'Cine? Ce face? Unde? Când? De ce?'},
+ {n:'Situația finală',s:'(deznodământul)',e:'🏁',c:'k5',q:'Cine? Ce face? Unde? Când? De ce?'}
+];
+MOM[0].s='(expozițiunea)';
+const momName=i=>MOM[i].e+' '+MOM[i].n+(MOM[i].s?' '+MOM[i].s:'');
+
+/* povești originale, scrise pentru Educație prin Șah: fragmente = momentele subiectului */
+const idea=f=>up(f.cine)+' '+f.face+'.';
+const cf=f=>'<span class="tag c">Cine? '+f.cine+'</span> <span class="tag a">Ce face? '+f.face+'</span>';
+/* ---------- scor, sunet, încurajări ---------- */
+let score=0,on=true,AC,encIdx=0;
+const PRAISE=['Ești grozav! 🌟','Bravo, detectivule! 🕵️','Continuă tot așa! 🚀','Ce minte isteață! 🧠','Superb! 🎉','Ai ochi de detectiv! 👀','Foarte bine! 👏'];
+const ENCOURAGE=[
+ ['Nu-i nimic, învățăm!','Citește încă o dată cu atenție. Fiecare încercare te face un detectiv mai bun.'],
+ ['Curaj, mergem mai departe!','O greșeală nu te face mai puțin isteț. Pune întrebările: Cine? Ce face?'],
+ ['Mai exersăm puțin!','Respiră, citește din nou fragmentul și gândește pas cu pas.'],
+ ['Încă un pas spre reușită!','Acum știi ce mai trebuie să exersezi. Mai încearcă, o să reușești!'],
+ ['Nu renunța, detectivule!','Detectivii buni mai încearcă o dată. Ești pe drumul cel bun!']
+];
+const CHEER=['Hai la treabă, detectivule! 🔎 Citește primul fragment.','Bun început! 🌱 Ai descoperit prima idee.','Foarte bine! 🚀 Mergi mai departe.','Ești pe drum bun! 🌟 Continuă.','Jumătate de drum! 💪 Nu te opri.','Aproape ai ajuns! 🏁 Mai ai puțin.','Misiune îndeplinită! 🏆 Ai planul de idei al poveștii!'];
+function tone(f,d,t,st){if(!on)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+(st||0);o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.18,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.start(T);o.stop(T+d)}catch(e){}}
+const okSound=()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',i*.09));
+const badSound=()=>tone(170,.3,'sawtooth');
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n,em,dur){
+  if(reduced())return;
+  for(let i=0;i<n;i++){const c=document.createElement('span');c.className='confetti';c.textContent=em[i%em.length];
+    c.style.left=Math.random()*95+'vw';c.style.animationDuration=(dur+Math.random()*1.5)+'s';c.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),(dur+3)*1000);}
+}
+const confetti=()=>burst(36,['🎉','⭐','🌟','🎊','🏆','🔍','💛','✨'],2.5);
+const smallConfetti=()=>burst(14,['🔍','🕵️','⭐','🌟','✨'],2.2);
+function clearSad(){document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());document.querySelectorAll('.encourage.visible').forEach(n=>n.classList.remove('visible'));}
+function encBox(){
+  const st=document.querySelector('.stage.active');let box=st.querySelector('.encourage');
+  if(!box){box=document.createElement('div');box.className='encourage';box.setAttribute('role','status');box.setAttribute('aria-live','polite');st.querySelector('.feedback').insertAdjacentElement('afterend',box);}
+  return box;
+}
+function wrongFeedback(){
+  const box=encBox(),m=ENCOURAGE[encIdx++%ENCOURAGE.length];
+  box.innerHTML='<span class="face" aria-hidden="true">😢</span><div><strong>'+m[0]+'</strong><span class="words2">'+m[1]+'</span></div>';
+  box.classList.remove('visible');void box.offsetWidth;box.classList.add('visible');
+  document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());
+  for(let i=0;i<6;i++){const f=document.createElement('span');f.className='sad-sticker';f.setAttribute('aria-hidden','true');f.textContent=['😢','🥺','😥','💧','😔','💧'][i];f.style.left=(i%2?91:3)+'%';f.style.top=(22+Math.floor(i/2)*19)+'%';f.style.animationDelay=(i*.045)+'s';document.body.append(f);setTimeout(()=>f.remove(),2400);}
+}
+function setFeedback(id,html,cls){
+  const el=$(id);
+  if(!html){clearSad();}
+  else if(cls==='good'){clearSad();html='✅ '+html+' '+pick(PRAISE);okSound();smallConfetti();}
+  else if(cls==='bad'){html='🤔 '+html;badSound();wrongFeedback();}
+  else if(cls==='hint'){html='👉 '+html;}
+  el.innerHTML=html;el.className='feedback'+(cls?' '+cls:'');
+}
+function updateScore(){
+  $('score').textContent=score;
+  const N=DISC.frag.length,d=discI+(discDone?1:0);
+  $('doneCount').textContent=d+'/'+N;
+  $('cheer').textContent=CHEER[Math.min(6,Math.round(d/N*6))];
+}
+$('snd').addEventListener('click',()=>{on=!on;$('snd').textContent=on?'🔊 Sunet':'🔇 Fără sunet';});
+
+/* ---------- PROBA 1: descoperă singur (Prințul fermecat) ---------- */
+const DISC_STORIES=[
+{id:'A',title:'Chessy și pionul rătăcit',icon:'🐴',frag:[
+ {m:0,t:"În fiecare dimineață, pe raftul clasei a III-a B, cutia cu piese de șah se deschidea singură, încet, ca o ușă de castel. Primul ieșea Chessy, căluțul de lemn cu coama aurie. El avea o treabă importantă: număra piesele.<br>— Opt pioni albi, opt pioni negri, doi regi, două dame… murmura Chessy, mișcându-și urechile la fiecare număr.<br>Piesele îl ascultau cuminți, așezate în rânduri, ca elevii la careu.",cine:"Chessy",face:"numără în fiecare dimineață piesele de șah"},
+ {m:1,t:"Într-o zi însă, Chessy s-a oprit la jumătatea numărătorii.<br>— Șapte pioni albi? Unde e al optulea?<br>Pionii s-au uitat unii la alții. Lipsea Pip, cel mai mic și mai curios dintre ei. Pip voia mereu să vadă ce se află dincolo de marginea tablei. Chessy a simțit că i se strânge inima: fără Pip, copiii nu mai puteau juca la ora de șah.",cine:"Chessy",face:"descoperă că lipsește pionul Pip"},
+ {m:2,t:"Chessy i-a întrebat pe toți. Nebunul Ned a ridicat din umeri, iar dama albă a spus că a dormit toată noaptea. Doar Turnul Toma, care stătea mereu în colț și vedea tot, și-a amintit ceva:<br>— Ieri, după oră, un copil a închis cutia în grabă. Pip s-a rostogolit pe jos și a dispărut sub catedră!<br>— Mulțumesc, Toma! a strigat Chessy. Știu ce am de făcut.",cine:"Turnul Toma",face:"își amintește că Pip s-a rostogolit sub catedră"},
+ {m:2,t:"Chessy a sărit de pe raft pe gresia clasei. Pătratele gresiei erau albe și gri, exact ca o tablă de șah uriașă. Căluțul a pornit la drum așa cum știa el cel mai bine: două pătrate înainte și unul într-o parte, în formă de L. Hop, hop, cotitură! A ocolit ghiozdanele, a trecut pe lângă coșul de gunoi și a ajuns, gâfâind, la catedră.",cine:"Chessy",face:"sare în formă de L până la catedră"},
+ {m:3,t:"Sub catedră era întuneric și mirosea a praf. Chessy a găsit o gumă pierdută, două creioane și, în sfârșit, pe Pip! Pionul era prins între două scânduri ale podelei și nu se putea mișca.<br>— Ajutor, Chessy! a strigat Pip.<br>Chiar atunci s-a auzit ușa. Doamna de serviciu intra în clasă cu mătura mare. Mătura se apropia, se apropia… Încă puțin și Pip ar fi fost măturat în făraș!",cine:"Pip",face:"e prins între scânduri, iar mătura se apropie"},
+ {m:4,t:"Chessy a nechezat cât de tare a putut. Din cutie au alergat toate piesele: turnurile, nebunii, regii și pionii. S-au prins unul de altul și au făcut un lanț lung, până sub catedră. Chessy l-a apucat pe Pip și… trage, trage, hop! Pip a ieșit din crăpătură exact când mătura a trecut pe lângă ei.<br>La ora de șah, copiii au găsit toate cele 32 de piese la locul lor. Iar Pip a promis că de-acum înainte va explora doar pe tablă.",cine:"Piesele de șah",face:"îl salvează pe Pip împreună"}
+]},
+{id:'B',title:'Ariciul Tibi și podul de crengi',icon:'🦔',frag:[
+ {m:0,t:"La marginea pădurii, lângă un pârâu limpede, locuia ariciul Tibi. Casa lui era sub rădăcinile unui stejar bătrân. În fiecare toamnă, Tibi trecea pârâul pe un trunchi căzut, care îi folosea drept pod, și aduna mere din livada de pe celălalt mal. Le punea în cămară, unul lângă altul, ca să aibă ce mânca toată iarna.",cine:"Ariciul Tibi",face:"adună mere pentru iarnă din livada de peste pârâu"},
+ {m:1,t:"Într-o noapte a venit o furtună puternică. Vântul a urlat, ploaia a bătut în frunze, iar pârâul s-a umflat și a devenit un râu tulbure. Dimineața, Tibi a ieșit din casă și a rămas cu gura căscată: trunchiul care îi era pod dispăruse! Apa îl luase cu ea. Livada era tot acolo, pe celălalt mal, dar Tibi nu mai avea cum să ajungă la mere.",cine:"Furtuna",face:"a luat podul de peste pârâu"},
+ {m:2,t:"— Îmi fac singur alt pod! a hotărât Tibi.<br>A găsit o creangă groasă și a împins-o din toate puterile. Creanga nu s-a mișcat. A tras de ea, a împins-o cu spatele, a încercat să o rostogolească. Nimic! S-a așezat obosit pe o piatră, cu țepii zbârliți de supărare.<br>— Sunt prea mic pentru o treabă atât de mare, a oftat el.",cine:"Tibi",face:"încearcă singur să mute o creangă grea"},
+ {m:2,t:"Veverița Mira l-a văzut de sus, din copac.<br>— De ce stai supărat, Tibi?<br>Ariciul i-a povestit totul. Mira a coborât repede și a chemat-o și pe vecina lor, bursucul Bobo, care era cel mai puternic din pădure. Mira a adunat crengi subțiri și lungi, iar Bobo a târât un buștean mare până la mal. Tibi a adus iederă, ca să lege crengile între ele.",cine:"Prietenii lui Tibi",face:"aduc crengi, un buștean și iederă pentru pod"},
+ {m:3,t:"Bobo a împins bușteanul peste apă. Mira a sărit pe el ca să-l țină drept. Dar malul era alunecos după ploaie: Bobo și-a pierdut echilibrul, a dat drumul bușteanului, iar apa l-a luat cu tot cu Mira!<br>— Ajutooor! a strigat veverița, agățată de buștean, în timp ce curentul o ducea tot mai departe.",cine:"Mira",face:"este luată de apă pe buștean"},
+ {m:4,t:"Tibi a gândit repede.<br>— Bobo, ține de creanga cea lungă! Eu o întind spre Mira!<br>Mira s-a prins de creangă, iar cei doi au tras-o la mal, împreună cu bușteanul. Ud leoarcă, dar zâmbind, cei trei au așezat bușteanul la loc și l-au legat bine cu iederă. Până seara, podul era gata.<br>L-au numit „Podul Prieteniei”. Iar în prima seară, Tibi a adus mere pentru toți trei.",cine:"Animalele",face:"o salvează pe Mira și construiesc podul împreună"}
+]},
+{id:'C',title:'Robotelul Bip vine la școală',icon:'🤖',frag:[
+ {m:0,t:"La cercul de științe al școlii din orașul nostru, elevii clasei a IV-a au construit un robotel. L-au numit Bip. Bip avea ochi rotunzi, făcuți din becuri verzi, și două brațe care puteau duce creta la tablă. Când intra cineva în clasă, Bip spunea:<br>— Bună dimineața! Astăzi este o zi minunată!<br>Copiii erau tare mândri de el.",cine:"Elevii clasei a IV-a",face:"construiesc un robotel numit Bip"},
+ {m:1,t:"Cu o zi înainte de Târgul de științe al orașului, Bip a început să încurce totul. A udat cactusul de trei ori, deși cactușii au nevoie de foarte puțină apă. Doamnei învățătoare i-a spus „Noapte bună!” la ora opt dimineața. Apoi a dus buretele la coșul de gunoi și creta în acvariu!<br>— Ce s-a întâmplat cu Bip? s-au întrebat copiii, îngrijorați.",cine:"Bip",face:"începe să încurce totul înaintea târgului"},
+ {m:2,t:"Copiii nu s-au certat și nu și-au aruncat vina unul pe altul. S-au împărțit pe sarcini, ca o echipă adevărată. Ana a citit din nou caietul cu instrucțiuni. Matei a verificat, unul câte unul, firele și bateriile. Ioana a desenat pe o foaie schema robotului, ca să vadă totul mai clar. Au lucrat până seara, dar nu au găsit greșeala.",cine:"Copiii",face:"caută împreună ce s-a stricat"},
+ {m:2,t:"A doua zi, la târg, au mai încercat o dată. Ioana s-a uitat atent la schemă și apoi la robot.<br>— Stați puțin! a zis ea. Pe desen, butonul de pe spate trebuie să fie pe „Clasă”. La Bip, butonul e pe „Test”!<br>Probabil îl mutase cineva din greșeală, când îl împachetaseră. Acum știau ce aveau de făcut.",cine:"Ioana",face:"descoperă că butonul lui Bip e pe poziția greșită"},
+ {m:3,t:"Dar în acel moment s-a auzit vocea prezentatorului:<br>— Juriul trece acum la standul clasei a IV-a!<br>Trei domni și o doamnă cu legitimații pe piept s-au oprit chiar în fața lor. Bip clipea din ochi și scotea niște sunete ciudate: „Bip-bop-noapte-bună-bop!” Copiii aveau doar câteva secunde. Mâinile lui Matei tremurau.",cine:"Juriul",face:"sosește la stand când Bip încă nu merge"},
+ {m:4,t:"Ana a apăsat butonul și l-a mutat pe „Clasă”. Bip a tăcut o clipă, ochii i s-au aprins verzi și a spus clar:<br>— Bună dimineața! Eu sunt Bip și am fost construit de o echipă!<br>Apoi a dus creta la tablă și a desenat o inimă. Juriul a zâmbit. Clasa a IV-a a primit „Premiul pentru cea mai bună echipă”, pentru că toți copiii lucraseră împreună.",cine:"Echipa",face:"îl repară pe Bip și câștigă premiul pentru echipă"}
+]},
+{id:'Z',title:'Zmeul lui Radu',icon:'🪁',frag:[
+ {m:0,t:"În satul de la poalele dealului, în fiecare septembrie avea loc Concursul de zmeie. Radu abia aștepta ziua aceea. Împreună cu bunicul, și-a făcut un zmeu roșu din hârtie și bețe de alun. Bunicul l-a învățat cum să lege sfoara și i-a spus:<br>— Zmeul nu-l ții cu forța, Radule. Îl ții cu răbdare.",cine:"Radu",face:"își face un zmeu roșu împreună cu bunicul"},
+ {m:1,t:"În dimineața concursului, Radu a lăsat zmeul pe banca din curte și a fugit să-și ia geaca. Când s-a întors, l-a văzut pe Grivei, cățelul familiei, cu coada zmeului în gură! Grivei credea că e o jucărie nouă și o rupsese în bucăți mici, care fluturau prin toată curtea.<br>— Grivei, ce-ai făcut?! a strigat Radu, cu lacrimi în ochi. Fără coadă, zmeul nu poate zbura!",cine:"Câinele Grivei",face:"rupe coada zmeului"},
+ {m:2,t:"Ilinca, fetița vecinilor, a auzit totul peste gard. A venit repede în curte.<br>— Nu plânge! Uite, am niște panglici, a spus ea și și-a desfăcut fundițele colorate din păr: una galbenă, una albastră și una verde.<br>Au legat panglicile una de alta. Noua coadă era mai lungă și mult mai frumoasă decât cea veche. Radu i-a mulțumit Ilincăi și au pornit amândoi spre deal.",cine:"Ilinca",face:"îi dă panglicile ei pentru o coadă nouă"},
+ {m:2,t:"Pe deal erau zeci de copii și zmeie de toate formele: pești, dragoni, fluturi. Arbitrul a fluierat. Radu a alergat în josul pantei, iar vântul a prins zmeul roșu. Coada colorată se unduia ca un curcubeu. Zmeul a urcat tot mai sus, peste toate celelalte. Copiii arătau spre cer și strigau:<br>— Uitați-vă la zmeul cu panglici!",cine:"Zmeul lui Radu",face:"urcă cel mai sus pe cer"},
+ {m:3,t:"Deodată, o pală puternică de vânt a împins zmeul spre plopul înalt de la marginea dealului. Coada s-a agățat de o creangă. Zmeul se zbătea, iar hârtia începuse să se rupă. Radu a vrut să tragă tare de sfoară, cât putea de tare. Dacă trăgea, zmeul se rupea. Dacă nu făcea nimic, vântul îl putea sfâșia.",cine:"Zmeul",face:"se agață în plopul înalt"},
+ {m:4,t:"Atunci Radu și-a amintit vorbele bunicului: „cu răbdare, nu cu forța”. A slăbit sfoara, încet, încet. Zmeul a coborât puțin, coada s-a desprins singură de pe creangă, iar vântul l-a ridicat din nou. Juriul i-a dat lui Radu premiul pentru „cel mai frumos zmeu”: o cutie cu bomboane. Radu a împărțit-o cu Ilinca, pe banca din curte, sub privirea vinovată a lui Grivei.",cine:"Radu",face:"eliberează zmeul cu răbdare și împarte premiul cu Ilinca"}
+]}];
+
+let DISC=DISC_STORIES[0];
+let discI=0,discTries=0,discDone=false,discOk=0;
+let roV=null;function ldV(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().filter(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith('ro'));roV=v[0]||null;}
+if('speechSynthesis' in window){ldV();speechSynthesis.addEventListener('voiceschanged',ldV);}
+function stopFrag(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}const bt=document.getElementById('btnListen');if(bt)bt.textContent='🔊 Ascultă fragmentul';}
+function readFrag(html){
+  if(!('speechSynthesis' in window)){setFeedback('discFeedback','Acest browser nu poate citi cu voce tare. Citește fragmentul împreună cu doamna sau domnul învățător.','hint');return;}
+  const bt=document.getElementById('btnListen');
+  if(speechSynthesis.speaking){stopFrag();return;}
+  const d=document.createElement('div');d.innerHTML=html.replace(/<br\s*\/?>/gi,' ');
+  const txt=d.textContent.replace(/[—–]/g,', ').replace(/\s+/g,' ').trim();
+  const parts=txt.match(/[^.!?…]+[.!?…]*[”"]?/g)||[txt];
+  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t.trim());u.lang='ro-RO';if(roV)u.voice=roV;u.rate=0.9;
+    if(i===parts.length-1)u.onend=()=>{if(bt)bt.textContent='🔊 Ascultă fragmentul';};speechSynthesis.speak(u);});
+  if(bt)bt.textContent='⏹️ Oprește citirea';
+}
+function renderDisc(){
+  const f=DISC.frag[discI],N=DISC.frag.length;
+  $('discProg').style.width=(discI/N*100)+'%';
+  discTries=0;discDone=false;$('allDone').hidden=true;
+  $('btnDiscCheck').hidden=true;$('btnDiscShow').hidden=true;$('btnDiscNext').hidden=true;$('btnDiscRestart').hidden=true;
+  const b=$('discBody');
+  b.innerHTML='<div style="text-align:center;margin-bottom:8px"><span class="mlabel" style="background:var(--soft)">Fragmentul '+(discI+1)+' din '+N+'</span></div>'+
+   '<div class="sentence-box"><span class="ttl">'+DISC.icon+' '+DISC.title+'</span>'+f.t+'</div>'+
+   '<div style="text-align:center;margin:-4px 0 12px"><button type="button" class="action secondary" id="btnListen">🔊 Ascultă fragmentul</button></div>'+
+   '<div class="oral"><p class="oral-t">📖 Pasul 1: Citește fragmentul cu atenție (sau ascultă-l).</p><p class="oral-t">🗣️ Pasul 2: <b>Povestește oral</b> fragmentul, cu cuvintele tale.</p>'+
+   '<div style="text-align:center;margin:0 0 10px"><button type="button" class="qchip" id="told" aria-pressed="false">🗣️ Am povestit fragmentul</button></div>'+
+   '<p class="oral-t">❓ Apoi răspunde oral la întrebări și atinge-le pe cele la care ai răspuns:</p>'+
+   '<div class="qchips" id="qchips">'+
+   ['Cine?|c','Ce face?|a','Unde?|','Când?|','De ce?|'].map(q=>{const p=q.split('|');return '<button type="button" class="qchip '+p[1]+'" aria-pressed="false">'+p[0]+'</button>';}).join('')+
+   '</div><p class="note" style="text-align:center;margin:6px 0 0">Bifează <b>Am povestit fragmentul</b>, apoi cel puțin <b class="c">Cine?</b> și <b class="a">Ce face?</b>, ca să poți scrie.</p></div>'+
+   '<div id="writeBox" hidden><p class="oral-t">✍️ Pasul 3: Scrie <b>în caiet</b> ideea principală, într-o propoziție (<b class="c">Cine?</b> + <b class="a">Ce face?</b>), și momentul subiectului. Când ai terminat, apasă <b>Verifică</b>.</p></div>';
+  stopFrag();$('btnListen').onclick=()=>readFrag(f.t);
+  b.querySelectorAll('.qchip').forEach(q=>q.addEventListener('click',()=>{
+    q.setAttribute('aria-pressed',q.getAttribute('aria-pressed')==='true'?'false':'true');
+    const on=t=>[...b.querySelectorAll('.qchip')].some(x=>x.textContent===t&&x.getAttribute('aria-pressed')==='true');
+    const ready=on('Cine?')&&on('Ce face?')&&$('told').getAttribute('aria-pressed')==='true';
+    $('writeBox').hidden=!ready;$('btnDiscCheck').hidden=discDone||!ready;
+  }));
+  setFeedback('discFeedback','');updateScore();
+}
+function discReveal(){
+  const f=DISC.frag[discI];
+  discDone=true;updateScore();
+  $('discBody').insertAdjacentHTML('beforeend','<div class="model">Ideea principală: „'+idea(f)+'”<br>'+cf(f)+'<br>Momentul: '+momName(f.m)+'</div>'+
+   '<div class="row" id="selfRow"><button type="button" class="action" id="selfOk">✅ Am scris la fel</button><button type="button" class="action secondary" id="selfFix">✏️ Mai corectez în caiet</button></div>');
+  const li=document.createElement('li');li.innerHTML='<span class="m">'+momName(f.m)+'</span>'+(discI+1)+'. '+idea(f);$('discList').appendChild(li);
+  $('btnDiscCheck').hidden=true;
+  setFeedback('discFeedback','Compară ce ai scris în caiet cu ideea principală de mai sus.','hint');
+  const done=ok=>{
+    $('selfRow').remove();
+    if(ok){discOk++;score+=1;updateScore();setFeedback('discFeedback','Ai descoperit singur ideea principală și momentul!','good');}
+    else setFeedback('discFeedback','Nu e chiar la fel. Corectează în caiet cu ideea de mai sus și spune-o oral cu cuvintele tale.','bad');
+    if(discI<DISC.frag.length-1)$('btnDiscNext').hidden=false;
+    else{
+      $('discProg').style.width='100%';$('btnDiscRestart').hidden=false;
+      setTimeout(()=>{setFeedback('discFeedback','Ai parcurs toată povestea! Ai scris corect '+discOk+' din '+DISC.frag.length+' idei fără ajutor. Acesta este <b>planul de idei</b> al poveștii: încearcă să o povestești după el.','good');score+=2;updateScore();$('allDone').hidden=false;globalThis.EPS_levelFireworks?.();},ok?400:1500);
+    }
+  };
+  $('selfOk').addEventListener('click',()=>done(true));
+  $('selfFix').addEventListener('click',()=>done(false));
+}
+function pickDisc(k){
+  DISC=DISC_STORIES[k];discI=0;discOk=0;$('discList').innerHTML='';
+  document.querySelectorAll('#discPick .mode').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  renderDisc();
+}
+DISC_STORIES.forEach((st,k)=>{const b=document.createElement('button');b.type='button';b.className='mode';b.setAttribute('aria-pressed',k===0);b.textContent=st.icon+' '+st.title;b.addEventListener('click',()=>pickDisc(k));$('discPick').appendChild(b);});
+$('btnDiscCheck').addEventListener('click',discReveal);
+$('btnDiscNext').addEventListener('click',()=>{discI++;renderDisc();});
+$('btnDiscRestart').addEventListener('click',()=>{discI=0;discOk=0;$('discList').innerHTML='';renderDisc();});
+
+renderDisc();
+</script>
+<script src="sne-data.js"></script><script src="sne.js"></script>
+<script>
+SNE.init({app:'idei',set:'llr3',titlu:'Detectivii Ideilor Principale',disciplina:'Limba și literatura română',clasa:'clasa a III-a',
+acts:[{id:'disc',nume:'Fragmentul: citește, povestește, găsește ideea principală',std:['3.4'],lvl:'cons',ce:'Evidențiază cuvintele-cheie și formulează ideea principală.'}],
+obs:['2.2','4.4','3.1'],ctx(){return {act:'disc'};}});
+</script>
+</body>
+</html>

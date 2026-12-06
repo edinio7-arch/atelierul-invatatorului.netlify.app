@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cum se face zăpada artificială</title>
+<style>
+:root{--ink:#1f2f45;--blue:#1864ab;--sky:#e7f5ff;--ok:#2f9e44;--bad:#e8590c;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Comic Sans MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#d0ebff,#f8fbff 340px);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+h1{text-align:center;color:var(--blue);margin:6px 0 2px;font-size:clamp(1.6em,4vw,2.3em)}
+.sub{text-align:center;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}
+.tab{font:inherit;font-weight:bold;border:3px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tab.on{background:var(--blue);color:#fff}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(24,100,171,.15)}
+.chessy{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.chessy img{width:64px;height:auto}
+.bub{background:#fff9db;border:3px solid #fab005;border-radius:16px;padding:10px 14px;font-weight:bold;flex:1}
+.btn{font:inherit;font-weight:bold;border:0;border-radius:14px;padding:10px 16px;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0b4a85}
+.btn.light{background:#fff;color:var(--blue);border:3px solid var(--blue);box-shadow:none}
+.btn.green{background:var(--ok);box-shadow:0 3px 0 #1b6b2c}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:10px 0}
+.lab{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center}
+@media(max-width:720px){.lab{grid-template-columns:1fr}}
+.ing{display:flex;flex-direction:column;gap:10px}
+.ing .it{display:flex;align-items:center;gap:10px;background:var(--sky);border-radius:16px;padding:8px 10px}
+.ing .ic{font-size:2.2em;width:52px;text-align:center}
+.ing .nm{flex:1;font-weight:bold}
+.ing .ct{font-weight:bold;min-width:84px;text-align:center}
+.bowlbox{position:relative;height:280px;display:flex;align-items:flex-end;justify-content:center}
+.bowl{width:min(320px,90%);height:150px;background:linear-gradient(#74c0fc,#339af0);border-radius:0 0 160px 160px;position:relative;overflow:hidden;border:5px solid #1c7ed6;border-top-width:8px}
+.mix{position:absolute;left:0;right:0;bottom:0;background:#fff;transition:height .5s,background .5s,border-radius .5s}
+.mix.dry{background:repeating-radial-gradient(circle at 30% 30%,#fff 0 6px,#f1f3f5 6px 10px)}
+.mix.wet{background:linear-gradient(#e7f5ff,#d0ebff);border-radius:40% 40% 0 0}
+.mix.ok{background:radial-gradient(circle at 30% 40%,#fff 0 8px,#f8f9fa 9px 14px),#fff}
+.spoon{position:absolute;top:10px;font-size:3em;transition:transform .3s}
+.stir .spoon{animation:stir .5s linear infinite}
+@keyframes stir{0%{transform:translateX(-40px) rotate(-20deg)}50%{transform:translateX(40px) rotate(20deg)}100%{transform:translateX(-40px) rotate(-20deg)}}
+.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px #74c0fc;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(320px) rotate(360deg);opacity:0}}
+.status{text-align:center;font-weight:bold;min-height:2.6em;font-size:1.1em;margin-top:6px}
+.status.good{color:var(--ok)}.status.bad{color:var(--bad)}
+.snowman{display:flex;flex-direction:column;align-items:center;gap:0;min-height:260px;justify-content:flex-end}
+.ball{background:radial-gradient(circle at 35% 30%,#fff,#e9ecef);border-radius:50%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.05),0 4px 10px rgba(0,0,0,.1);display:grid;place-items:center;font-size:1.4em;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.fizz{position:relative;height:250px;display:flex;align-items:flex-end;justify-content:center}
+.bub2{position:absolute;bottom:40px;width:14px;height:14px;border:2px solid #4dabf7;border-radius:50%;animation:rise 1.6s ease-out forwards}
+@keyframes rise{to{transform:translateY(-200px) scale(1.4);opacity:0}}
+.pile{width:220px;background:radial-gradient(circle at 35% 30%,#fff,#e9ecef);border-radius:110px 110px 20px 20px;transition:height 1s,width 1s}
+.q{background:var(--sky);border-radius:16px;padding:12px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:bold}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;border:3px solid var(--blue);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer}
+.opt.right{background:#d3f9d8;border-color:var(--ok)}.opt.wrong{background:#ffe8cc;border-color:var(--bad)}
+.why{margin-top:8px}
+.safe{background:#fff4e6;border:3px dashed #fd7e14;border-radius:16px;padding:10px 14px;margin-top:12px}
+table.obs{width:100%;border-collapse:collapse;margin-top:8px}
+table.obs td,table.obs th{border:2px solid #a5d8ff;padding:8px;text-align:left;vertical-align:top}
+table.obs th{background:var(--sky)}
+.line{border-bottom:2px dotted #868e96;min-height:1.6em}
+.pred{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pred .opt.sel{background:#d0ebff}
+
+.slope{position:relative;height:200px;border-radius:16px;overflow:hidden;background:linear-gradient(#cfe8ff,#eef7ff);margin:8px 0}
+.slope .ground{position:absolute;left:0;right:0;bottom:0;height:30px;background:#8d6e63;transition:background .6s,height .8s;clip-path:polygon(0 40%,100% 0,100% 100%,0 100%)}
+.slope .ground.snowy{background:#fff;height:60px}
+.slope .gun{position:absolute;left:10px;bottom:28px}
+.slope .tree{position:absolute;bottom:40px;font-size:2.2em}.slope .t1{left:58%}.slope .t2{left:76%}
+.slope .skier{position:absolute;right:12px;bottom:58px;font-size:2.4em;opacity:0;transition:opacity .6s}
+.slope .skier.on{opacity:1}
+.drop{position:absolute;left:70px;bottom:80px;font-size:14px;pointer-events:none;animation:spray 1.6s ease-out forwards}
+@keyframes spray{0%{transform:translate(0,0)}60%{transform:translate(var(--dx),-70px)}100%{transform:translate(calc(var(--dx)*1.4),var(--dy));opacity:.9}}
+@media print{.tabs,.chessy,.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>❄️ Cum se face zăpada artificială</h1>
+<p class="sub">Un experiment STEAM cu bicarbonat de sodiu și săpun lichid</p>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-v="v1">1. 🤔 Ce crezi?</button>
+  <button class="tab" data-v="v2">2. 🧪 Laboratorul</button>
+  <button class="tab" data-v="v3">3. ⛄ Omul de zăpadă</button>
+  <button class="tab" data-v="v4">4. 🫧 Zăpada care se topește</button>
+  <button class="tab" data-v="v5">5. 💡 De ce?</button>
+  <button class="tab" data-v="v7">6. 🎿 Zăpada de pe pârtie</button>
+  <button class="tab" data-v="v6">7. 📝 Fișa mea</button>
+  <button class="tab" data-v="v8">8. 🌟 Mai multe idei</button>
+</div>
+
+<!-- 1. PREDICȚIE -->
+<section class="card view" id="v1">
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub">Salut, cercetătorule! Afară nu ninge, dar putem face zăpadă în clasă! Înainte de experiment, un om de știință face o <b>predicție</b>: spune ce crede că se va întâmpla.</div></div>
+  <div class="q"><p>Ce crezi că se va întâmpla când amestecăm praful alb de bicarbonat cu puțin săpun lichid?</p>
+    <div class="pred" id="pred">
+      <button class="opt" data-p="Se face o pastă ca zăpada, pe care o putem modela.">Se face o pastă ca zăpada ❄️</button>
+      <button class="opt" data-p="Se face spumă multă, ca la baie.">Se face spumă multă 🫧</button>
+      <button class="opt" data-p="Se face un lichid alb.">Se face un lichid alb 🥛</button>
+      <button class="opt" data-p="Nu se întâmplă nimic.">Nu se întâmplă nimic 😐</button>
+    </div>
+  </div>
+  <div class="q"><p>Cum crezi că o să fie „zăpada” când o atingi?</p>
+    <div class="pred" id="pred2">
+      <button class="opt" data-p="rece">Rece 🥶</button>
+      <button class="opt" data-p="caldă">Caldă 🔥</button>
+      <button class="opt" data-p="nici rece, nici caldă">Nici rece, nici caldă 🙂</button>
+    </div>
+  </div>
+  <p class="status" id="predMsg"></p>
+  <div class="row"><button class="btn" data-go="v2">Hai la laborator ▶</button></div>
+  <div class="safe"><b>⚠️ Reguli de siguranță pentru experimentul real:</b>
+    <ul style="margin:6px 0 0">
+      <li>Zăpada artificială <b>nu se mănâncă</b> și nu se duce la gură.</li>
+      <li>Ferește-ți ochii! Dacă ajunge săpun sau bicarbonat în ochi, clătește cu multă apă și anunță adultul.</li>
+      <li>Lucrează pe o tavă sau pe un ziar și spală-te pe mâini la final.</li>
+      <li>Oțetul îl toarnă un adult sau copilul, cu grijă, doar cu ajutorul adultului.</li>
+    </ul></div>
+</section>
+
+<!-- 2. LABORATOR -->
+<section class="card view" id="v2" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub" id="labBub">Pune în bol linguri de bicarbonat și de săpun lichid. Apoi amestecă și verifică dacă zăpada se poate modela. Secretul este <b>proporția</b>: câte linguri din fiecare!</div></div>
+  <div class="lab">
+    <div class="ing">
+      <div class="it"><span class="ic">🧂</span><span class="nm">Bicarbonat de sodiu</span><button class="btn light" data-ing="b" data-d="-1">−</button><span class="ct" id="cb">0 linguri</span><button class="btn" data-ing="b" data-d="1">+</button></div>
+      <div class="it"><span class="ic">🧴</span><span class="nm">Săpun lichid</span><button class="btn light" data-ing="s" data-d="-1">−</button><span class="ct" id="cs">0 linguri</span><button class="btn" data-ing="s" data-d="1">+</button></div>
+      <div class="it"><span class="ic">💧</span><span class="nm">Apă (opțional)</span><button class="btn light" data-ing="a" data-d="-1">−</button><span class="ct" id="ca">0 linguri</span><button class="btn" data-ing="a" data-d="1">+</button></div>
+      <div class="row"><button class="btn green" id="stir">🥄 Amestecă</button><button class="btn light" id="empty">🗑️ Golește bolul</button></div>
+    </div>
+    <div>
+      <div class="bowlbox" id="bowlbox"><span class="spoon" id="spoon">🥄</span><div class="bowl"><div class="mix" id="mix" style="height:0"></div></div></div>
+      <p class="status" id="labMsg">Bolul e gol.</p>
+    </div>
+  </div>
+  <div class="q"><p>📏 Rețeta care merge de obicei (pentru experimentul real):</p>
+    <p style="font-weight:normal;margin:0">Aproximativ <b>5 linguri de bicarbonat</b> la <b>1 lingură de săpun lichid</b>. Dacă se fărâmițează, mai pune puțin săpun sau câteva picături de apă. Dacă e lipicioasă, mai pune bicarbonat. Amestecă bine cu mâna până se poate face bulgăre.</p></div>
+  <div class="row"><button class="btn" id="toV3" data-go="v3" disabled>Am făcut zăpadă! Hai să facem un om de zăpadă ⛄ ▶</button></div>
+</section>
+
+<!-- 3. OM DE ZĂPADĂ -->
+<section class="card view" id="v3" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub" id="smBub">Zăpada noastră se poate modela, ca zăpada adevărată! Construiește omul de zăpadă: apasă pe butoane, în ordine.</div></div>
+  <div class="snowman" id="snowman"></div>
+  <div class="row">
+    <button class="btn" data-sm="1">⚪ Bulgărele mare</button>
+    <button class="btn" data-sm="2">⚪ Bulgărele mijlociu</button>
+    <button class="btn" data-sm="3">⚪ Capul</button>
+    <button class="btn" data-sm="4">🥕 Nasul și ochii</button>
+    <button class="btn" data-sm="5">🎩 Pălăria</button>
+    <button class="btn light" data-sm="0">↺ De la capăt</button>
+  </div>
+  <p class="status" id="smMsg"></p>
+  <div class="row"><button class="btn" data-go="v4">Ce se întâmplă dacă turnăm oțet? ▶</button></div>
+</section>
+
+<!-- 4. OȚET -->
+<section class="card view" id="v4" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub">Acum, cu ajutorul unui adult, picurăm puțin <b>oțet</b> peste zăpadă. Mai întâi: ce crezi că se va întâmpla?</div></div>
+  <div class="pred" id="pred3">
+    <button class="opt" data-p="Face bule și se topește">Face bule și „se topește” 🫧</button>
+    <button class="opt" data-p="Îngheață și mai tare">Îngheață și mai tare 🧊</button>
+    <button class="opt" data-p="Nu se întâmplă nimic">Nu se întâmplă nimic 😐</button>
+  </div>
+  <div class="fizz" id="fizz"><div class="pile" id="pile" style="height:120px"></div></div>
+  <div class="row"><button class="btn green" id="vin">🍶 Picură oțet</button><button class="btn light" id="vinReset">↺ Mai fac zăpadă</button></div>
+  <p class="status" id="vinMsg"></p>
+  <div class="row"><button class="btn" data-go="v5">De ce se întâmplă toate acestea? ▶</button></div>
+</section>
+
+<!-- 5. EXPLICAȚIE + ÎNTREBĂRI -->
+<section class="card view" id="v5" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub">Hai să înțelegem ce am observat!</div></div>
+  <div class="q"><p>❄️ De ce seamănă cu zăpada?</p><p style="font-weight:normal;margin:0">Bicarbonatul e un praf alb, foarte fin. Săpunul lipește firișoarele între ele, așa că amestecul se poate strânge în bulgări, ca zăpada umedă. Dacă pui prea puțin săpun, se fărâmițează. Dacă pui prea mult, devine lipicios.</p></div>
+  <div class="q"><p>🥶 De ce se simte rece?</p><p style="font-weight:normal;margin:0">Zăpada artificială ni se pare rece când o atingem, deși e la temperatura camerei. Ea „trage” căldura din mâna noastră. Dar nu se topește la căldură, ca zăpada adevărată, pentru că nu e făcută din apă înghețată.</p></div>
+  <div class="q"><p>🫧 De ce face bule cu oțetul?</p><p style="font-weight:normal;margin:0">Bicarbonatul și oțetul <b>reacționează</b>: din ele se formează un gaz nou, <b>dioxidul de carbon</b>. Bulele sunt acest gaz care iese. Este o <b>transformare chimică</b>: se obține ceva nou, care nu era înainte.</p></div>
+  <h3>Verifică ce ai învățat</h3>
+  <div id="quiz"></div>
+  <p class="status" id="quizMsg"></p>
+  <div class="row"><button class="btn" data-go="v7">Și oamenii fac zăpadă! Hai pe pârtie 🎿 ▶</button></div>
+</section>
+
+<!-- 6b. PÂRTIE -->
+<section class="card view" id="v7" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub">Și oamenii fac zăpadă artificială! Iarna, când ninge prea puțin, pe pârtiile de schi pornesc <b>tunurile de zăpadă</b>. Hai să vedem cum lucrează!</div></div>
+  <div class="q"><p>🎿 Cum face tunul zăpadă?</p><p style="font-weight:normal;margin:0">Tunul de zăpadă aruncă în aer <b>apă pulverizată</b> în picături foarte mici, împinse de aer cu presiune. Dacă afară e destul de frig, picăturile <b>îngheață</b> cât timp zboară și cad pe pârtie ca fulgi mărunți. Asta e zăpadă adevărată, făcută din apă, nu din bicarbonat!</p></div>
+  <div class="q"><p>🌡️ Încearcă tu: la ce temperatură poate lucra tunul?</p>
+    <p style="font-weight:normal;margin:0 0 6px">Mută cursorul și apasă „Pornește tunul”.</p>
+    <div class="row"><label for="temp"><b>Temperatura aerului: <span id="tval">-5</span> °C</b></label><input id="temp" type="range" min="-12" max="10" value="-5" style="width:min(420px,90%)"></div>
+    <div class="slope" id="slope"><svg class="gun" viewBox="0 0 90 80" width="78" height="70" aria-label="tun de zăpadă"><rect x="40" y="38" width="6" height="34" fill="#495057"/><rect x="26" y="70" width="34" height="6" rx="3" fill="#495057"/><g transform="rotate(-20 45 30)"><rect x="18" y="14" width="56" height="34" rx="10" fill="#fab005" stroke="#495057" stroke-width="3"/><circle cx="74" cy="31" r="15" fill="#e9ecef" stroke="#495057" stroke-width="3"/><path d="M74 18v26M61 31h26M65 22l18 18M83 22L65 40" stroke="#868e96" stroke-width="2"/></g></svg><div class="ground" id="ground"></div><span class="tree t1">🌲</span><span class="tree t2">🌲</span><span class="skier" id="skier">⛷️</span></div>
+    <div class="row"><button class="btn green" id="gun">❄️ Pornește tunul</button></div>
+    <p class="status" id="gunMsg"></p>
+  </div>
+  <div class="q"><p>⚖️ Să comparăm cele trei feluri de zăpadă</p>
+    <table class="obs">
+      <tr><th></th><th>❄️ Zăpada naturală</th><th>🎿 Zăpada din tun</th><th>🧪 Zăpada noastră</th></tr>
+      <tr><th>Din ce e făcută?</th><td>apă înghețată în nori</td><td>apă înghețată în aer, lângă pârtie</td><td>bicarbonat și săpun lichid</td></tr>
+      <tr><th>Are nevoie de frig?</th><td>da</td><td>da, de obicei sub 0 °C</td><td>nu, o facem în clasă</td></tr>
+      <tr><th>Se topește la căldură?</th><td>da</td><td>da</td><td>nu (dar „se topește” cu oțet!)</td></tr>
+      <tr><th>Cum arată fulgii?</th><td>fulgi mari, cu 6 brațe</td><td>bobițe mici, mai tari</td><td>un praf alb lipit</td></tr>
+    </table>
+  </div>
+  <div class="q"><p>🌍 Gândește-te!</p><p style="font-weight:normal;margin:0">Tunurile au nevoie de <b>multă apă</b> și de <b>multă energie electrică</b>. De aceea oamenii le folosesc doar când e nevoie și caută soluții care consumă mai puțin. Oamenii de știință și inginerii au copiat natura: au „făcut nori” mici, din care îngheață apa, ca să avem zăpadă și atunci când nu ninge.</p></div>
+  <h3>Verifică</h3>
+  <div id="quiz2"></div>
+  <p class="status" id="quiz2Msg"></p>
+</section>
+<!-- 8. IDEI -->
+<section class="card view" id="v8" hidden>
+  <div class="chessy"><img src="../img/chessy.png" alt="Chessy"><div class="bub">Ți-a plăcut? Iată încă 7 idei de iarnă pentru clasă. Toate se fac cu materiale simple, sub îndrumarea unui adult.</div></div>
+  <div class="q"><p>1. ✂️ Fulgi de zăpadă din hârtie</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> hârtie albă, foarfecă cu vârf rotunjit<br><b>Ce faci:</b> Împăturește o foaie în 6 (ca o felie de pizza), decupează mici forme pe margini și desfă-o.<br><b>Întrebarea:</b> De ce fulgii adevărați au aproape mereu 6 brațe la fel?<br><b>Ce învățăm:</b> simetria și formele geometrice (matematică + arte)</p></div><div class="q"><p>2. 🧂 De ce se pune sare pe drum iarna?</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> 2 cuburi de gheață, sare, 2 farfurii<br><b>Ce faci:</b> Pune câte un cub pe fiecare farfurie. Presară sare doar pe unul. Verifică la fiecare 5 minute.<br><b>Întrebarea:</b> Care cub se topește mai repede?<br><b>Ce învățăm:</b> sarea grăbește topirea gheții; de aceea drumurile se sărează (dar sarea poate dăuna plantelor)</p></div><div class="q"><p>3. 🌡️ Cât de rece e zăpada noastră?</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> un termometru, zăpada artificială, un pahar cu apă din cameră<br><b>Ce faci:</b> Măsoară temperatura apei, apoi pune termometrul în zăpada noastră și așteaptă 2 minute.<br><b>Întrebarea:</b> Termometrul arată mai puțin? Ce spun mâinile, ce spune termometrul?<br><b>Ce învățăm:</b> măsurarea temperaturii; diferența dintre „cum simt” și „cât măsor”</p></div><div class="q"><p>4. 🌈 Vulcanul de zăpadă colorat</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> zăpada artificială, oțet, colorant alimentar, o pipetă<br><b>Ce faci:</b> Fă un munte din zăpadă, scobește un crater, apoi picură oțet colorat în el.<br><b>Întrebarea:</b> Unde apar cele mai multe bule? Se amestecă culorile?<br><b>Ce învățăm:</b> reacția bicarbonat + oțet și amestecul culorilor</p></div><div class="q"><p>5. 🫙 Furtuna de zăpadă în borcan</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> borcan, apă, ulei, vopsea albă sau lipici alb, o tabletă efervescentă<br><b>Ce faci:</b> Este experimentul extra din Vinerea STEAM: picăturile albe urcă și coboară ca fulgii.<br><b>Întrebarea:</b> De ce urcă și coboară „fulgii”?<br><b>Ce învățăm:</b> densitatea și gazele (îl găsești în Vinerea STEAM, la experimentele extra)</p></div><div class="q"><p>6. 🧴 Altă rețetă: cu balsam de păr</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> bicarbonat, balsam de păr (sau spumă de ras), un bol<br><b>Ce faci:</b> Amestecă aproximativ 4–5 părți bicarbonat cu 1 parte balsam, până se poate modela.<br><b>Întrebarea:</b> Care rețetă iese mai pufoasă: cu săpun sau cu balsam?<br><b>Ce învățăm:</b> compararea a două rețete, schimbând un singur lucru (test corect)</p></div><div class="q"><p>7. 🏔️ Cine are nevoie de zăpadă?</p><p style="font-weight:normal;margin:0"><b>Ai nevoie de:</b> imagini cu pârtii, animale de iarnă, râuri primăvara<br><b>Ce faci:</b> Discutați: cine se bucură de zăpadă (copii, schiori), cine are nevoie de ea (plante, râuri, animale).<br><b>Întrebarea:</b> Ce se întâmplă primăvara cu zăpada de pe munte?<br><b>Ce învățăm:</b> circuitul apei în natură; de ce iernile cu puțină zăpadă sunt o problemă</p></div>
+  <div class="safe"><b>⚠️ La toate:</b> nimic nu se gustă, lucrăm pe tavă, foarfeca o folosim cu grijă, iar la final ne spălăm pe mâini.</div>
+</section>
+<!-- 6. FIȘA -->
+<section class="card view" id="v6" hidden>
+  <div class="row noprint"><button class="btn" onclick="window.print()">🖨️ Tipărește fișa</button></div>
+  <h2 style="text-align:center;margin:4px 0">Fișa cercetătorului: Zăpada artificială</h2>
+  <p>Nume: <span class="line" style="display:inline-block;width:60%"></span> &nbsp; Data: <span class="line" style="display:inline-block;width:20%"></span></p>
+  <table class="obs">
+    <tr><th>Materiale</th><td>bicarbonat de sodiu, săpun lichid, apă (opțional), oțet, un bol, o lingură, o tavă</td></tr>
+    <tr><th>Predicția mea</th><td id="fPred"><div class="line"></div></td></tr>
+    <tr><th>Câte linguri am pus</th><td>Bicarbonat: ______ &nbsp; Săpun: ______ &nbsp; Apă: ______</td></tr>
+    <tr><th>Ce am observat (culoare, cum se simte, dacă se modelează)</th><td><div class="line"></div><div class="line"></div></td></tr>
+    <tr><th>Ce s-a întâmplat cu oțetul</th><td><div class="line"></div><div class="line"></div></td></tr>
+    <tr><th>Unde folosesc oamenii zăpada artificială și de ce?</th><td><div class="line"></div><div class="line"></div></td></tr>
+    <tr><th>Predicția mea a fost corectă?</th><td>☐ Da &nbsp;&nbsp; ☐ Parțial &nbsp;&nbsp; ☐ Nu</td></tr>
+    <tr><th>Desenează omul tău de zăpadă</th><td style="height:160px"></td></tr>
+  </table>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function show(v){document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+let P1='',P2='',P3='';
+function predGroup(id,cb){document.querySelectorAll('#'+id+' .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .opt').forEach(x=>x.classList.toggle('sel',x===b));cb(b.dataset.p);});}
+function predShow(){$('predMsg').textContent=(P1||P2)?'Predicția ta: '+(P1||'…')+(P2?' Atingerea: '+P2+'.':'')+' Acum hai să verificăm!':'';$('fPred').innerHTML=P1?P1+(P2?' Se va simți '+P2+'.':''):'<div class="line"></div>';}
+predGroup('pred',p=>{P1=p;predShow();});predGroup('pred2',p=>{P2=p;predShow();});
+predGroup('pred3',p=>{P3=p;$('vinMsg').textContent='Predicția ta: '+p+'. Acum picură oțetul!';$('vinMsg').className='status';});
+
+/* ---- laborator ---- */
+const Q={b:0,s:0,a:0};let mixed=false,state='empty';
+function lab(){
+  $('cb').textContent=Q.b+(Q.b===1?' lingură':' linguri');$('cs').textContent=Q.s+(Q.s===1?' lingură':' linguri');$('ca').textContent=Q.a+(Q.a===1?' lingură':' linguri');
+  const tot=Q.b+Q.s+Q.a,m=$('mix');m.style.height=Math.min(100,tot*9)+'%';m.className='mix';
+  const msg=$('labMsg');msg.className='status';
+  if(!tot){msg.textContent='Bolul e gol.';state='empty';$('toV3').disabled=true;return;}
+  if(!mixed){msg.textContent='Am pus ingredientele. Acum apasă „Amestecă”!';state='raw';$('toV3').disabled=true;return;}
+  const liq=Q.s+Q.a*1.3;
+  if(Q.b===0){state='wet';m.classList.add('wet');msg.textContent='Fără bicarbonat avem doar săpun. Nu e zăpadă! Pune bicarbonat.';msg.className='status bad';}
+  else if(Q.s===0&&Q.a===0){state='dry';m.classList.add('dry');msg.textContent='E doar praf: nu se lipește. Mai pune puțin săpun lichid!';msg.className='status bad';}
+  else{const r=Q.b/liq;
+    if(r>7){state='dry';m.classList.add('dry');msg.textContent='Prea uscată: se fărâmițează. Mai pune puțin săpun sau câteva picături de apă.';msg.className='status bad';}
+    else if(r<3.5){state='wet';m.classList.add('wet');msg.textContent='Prea lipicioasă și moale. Mai pune bicarbonat!';msg.className='status bad';}
+    else{state='ok';globalThis.EPS_levelFireworks?.();m.classList.add('ok');msg.textContent='❄️ Perfect! Zăpada se strânge în bulgări și e rece la atingere. Bravo!';msg.className='status good';snow(26);}
+  }
+  $('toV3').disabled=state!=='ok';
+}
+document.querySelectorAll('[data-ing]').forEach(b=>b.onclick=()=>{const k=b.dataset.ing;Q[k]=Math.max(0,Math.min(12,Q[k]+ +b.dataset.d));mixed=false;lab();});
+$('stir').onclick=()=>{if(!(Q.b+Q.s+Q.a)){$('labMsg').textContent='Mai întâi pune ceva în bol!';return;}const bb=$('bowlbox');bb.classList.add('stir');$('labMsg').textContent='Amestecăm…';$('labMsg').className='status';setTimeout(()=>{bb.classList.remove('stir');mixed=true;lab();},1300);};
+$('empty').onclick=()=>{Q.b=Q.s=Q.a=0;mixed=false;lab();};
+function snow(n){const box=$('bowlbox');for(let i=0;i<n;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(12+Math.random()*16)+'px';f.style.animationDuration=(1.4+Math.random()*1.6)+'s';f.style.animationDelay=(Math.random()*.8)+'s';box.appendChild(f);setTimeout(()=>f.remove(),3500);}}
+
+/* ---- om de zăpadă ---- */
+let sm=0;const SM=['','Ai făcut bulgărele mare! Strânge bine zăpada în palme.','Acum bulgărele mijlociu, așezat deasupra.','Și capul! Omul de zăpadă prinde formă.','Un morcov pentru nas și doi ochi. Ce simpatic!','Gata! Ai construit un om de zăpadă din zăpadă artificială. ⛄'];
+function drawSM(){const s=$('snowman');s.innerHTML='';
+  if(sm>=5)s.insertAdjacentHTML('beforeend','<div style="font-size:2.4em;margin-bottom:-14px;animation:pop .35s">🎩</div>');
+  if(sm>=3)s.insertAdjacentHTML('beforeend',`<div class="ball" style="width:80px;height:80px">${sm>=4?'<span style="font-size:.9em">👀<br>🥕</span>':''}</div>`);
+  if(sm>=2)s.insertAdjacentHTML('beforeend','<div class="ball" style="width:115px;height:115px;margin-top:-8px">• • •</div>');
+  if(sm>=1)s.insertAdjacentHTML('beforeend','<div class="ball" style="width:155px;height:155px;margin-top:-10px"></div>');
+}
+document.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sm;const m=$('smMsg');
+  if(k===0){sm=0;drawSM();m.textContent='';return;}
+  if(k!==sm+1){m.textContent=k<=sm?'Ai făcut deja partea asta!':'Construiește în ordine: începe de jos, cu bulgărele mare.';m.className='status bad';return;}
+  sm=k;drawSM();m.textContent=SM[k];m.className='status good';});
+
+/* ---- oțet ---- */
+let h=120,w=220;
+$('vin').onclick=()=>{const pile=$('pile');if(h<=10){$('vinMsg').textContent='Zăpada s-a „topit” toată! Apasă „Mai fac zăpadă”.';return;}
+  const fz=$('fizz');for(let i=0;i<22;i++){const b=document.createElement('span');b.className='bub2';b.style.left=(35+Math.random()*30)+'%';b.style.animationDelay=(Math.random()*.9)+'s';fz.appendChild(b);setTimeout(()=>b.remove(),2600);}
+  h=Math.max(10,h-35);w=Math.max(90,w-25);pile.style.height=h+'px';pile.style.width=w+'px';
+  $('vinMsg').innerHTML='🫧 Sfârrr! Apar <b>bule</b> și zăpada se „topește”. Bicarbonatul reacționează cu oțetul și se formează un gaz: dioxidul de carbon.'+(P3?(P3.startsWith('Face')?' Predicția ta a fost corectă!':' Ai prezis altceva, dar așa învață oamenii de știință: verificând!'):'');$('vinMsg').className='status good';};
+$('vinReset').onclick=()=>{h=120;w=220;$('pile').style.height=h+'px';$('pile').style.width=w+'px';$('vinMsg').textContent='';};
+
+/* ---- întrebări ---- */
+const QZ=[
+ ['Din ce am făcut zăpada artificială?',['Bicarbonat și săpun lichid','Gheață și sare','Făină și apă'],0,'Am amestecat bicarbonat de sodiu cu puțin săpun lichid.'],
+ ['Zăpada se fărâmițează și nu se lipește. Ce faci?',['Mai pun puțin săpun sau apă','Mai pun bicarbonat','O pun la congelator'],0,'Îi lipsește lichidul care leagă firișoarele de praf.'],
+ ['Zăpada e lipicioasă și moale. Ce faci?',['Mai pun bicarbonat','Mai pun săpun','Mai pun apă'],0,'Are prea mult lichid; bicarbonatul o face din nou ca zăpada.'],
+ ['Ce apare când picurăm oțet pe zăpada artificială?',['Bule de gaz','Gheață','Fum colorat'],0,'Oțetul și bicarbonatul formează dioxid de carbon, adică bulele pe care le vezi.'],
+ ['Zăpada artificială se poate mânca?',['Nu, niciodată','Da, puțin','Da, dacă e rece'],0,'Nu se mănâncă: e făcută din săpun și bicarbonat.'],
+ ['Ce face un om de știință înainte de experiment?',['O predicție','Nimic','Ghicește rezultatul după experiment'],0,'Predicția este ce crezi că se va întâmpla; apoi o verifici prin experiment.']
+];
+function renderAssessment(questions,containerId,messageId){
+ const container=$(containerId), message=$(messageId);
+ const answers=new Map(), cards=[];
+ container.replaceChildren();message.textContent='';
+ questions.forEach(([question,options,correct,why],index)=>{
+   const card=document.createElement('div');card.className='q';
+   const label=document.createElement('p');label.textContent=(index+1)+'. '+question;
+   const buttons=document.createElement('div');buttons.className='opts';
+   card.append(label,buttons);container.appendChild(card);cards.push({card,options,correct,why});
+   const order=options.map((_,i)=>i);
+   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+   order.forEach(k=>{
+     const b=document.createElement('button');b.className='opt';b.textContent=options[k];
+     buttons.appendChild(b);b.onclick=()=>{
+       if(answers.has(index))return;
+       answers.set(index,k);buttons.querySelectorAll('button').forEach(x=>x.disabled=true);
+       b.setAttribute('aria-pressed','true');b.style.fontWeight='bold';
+       message.textContent='Răspunsuri înregistrate: '+answers.size+' din '+questions.length+'.';
+       if(answers.size!==questions.length)return;
+       let score=0;
+       cards.forEach(({card,options,correct,why},i)=>{
+         const good=answers.get(i)===correct;if(good)score++;
+         const explanation=document.createElement('p');explanation.textContent=(good?'Corect. ':'Răspuns corect: '+options[correct]+'. ')+why;card.appendChild(explanation);
+       });
+       message.textContent='Ai răspuns corect la '+score+' din '+questions.length+' întrebări. ';
+       const retry=document.createElement('button');retry.className='btn';retry.textContent='Reiau chestionarul';retry.onclick=()=>renderAssessment(questions,containerId,messageId);message.appendChild(retry);
+     };
+   });
+ });
+}
+renderAssessment(QZ,'quiz','quizMsg');lab();
+
+
+/* ---- pârtie ---- */
+$('temp').oninput=()=>{$('tval').textContent=$('temp').value;};
+$('gun').onclick=()=>{const t=+$('temp').value,sl=$('slope'),m=$('gunMsg');
+  const kind=t<=-2?'snow':t<=0?'wet':'rain';
+  for(let i=0;i<26;i++){const d=document.createElement('span');d.className='drop';d.textContent=kind==='rain'?'💧':kind==='wet'?(i%2?'💧':'❄'):'❄';
+    d.style.color='#4dabf7';d.style.setProperty('--dx',(80+Math.random()*420)+'px');d.style.setProperty('--dy',(40+Math.random()*30)+'px');d.style.animationDelay=(Math.random()*.9)+'s';sl.appendChild(d);setTimeout(()=>d.remove(),2800);}
+  setTimeout(()=>{const g=$('ground'),sk=$('skier');
+    if(kind==='snow'){g.classList.add('snowy');sk.classList.add('on');m.textContent='❄️ La '+t+' °C picăturile îngheață în aer și pârtia se acoperă cu zăpadă. Schiorii pot coborî!';m.className='status good';}
+    else if(kind==='wet'){g.classList.remove('snowy');sk.classList.remove('on');m.textContent='🌨️ La '+t+' °C e la limită: doar o parte din picături îngheață. Iese o zăpadă udă și puțină. Tunurile merg mai bine când e mai frig.';m.className='status bad';}
+    else{g.classList.remove('snowy');sk.classList.remove('on');m.textContent='💧 La '+t+' °C e prea cald: picăturile nu îngheață și pe pârtie doar „plouă”. Tunul nu poate face zăpadă.';m.className='status bad';}
+  },1500);};
+const QZ2=[
+ ['Din ce face tunul zăpada de pe pârtie?',['Din apă','Din bicarbonat','Din făină'],0,'Tunul pulverizează apă, iar picăturile îngheață în aer.'],
+ ['Când poate tunul să facă zăpadă?',['Când afară e destul de frig','Vara, la soare','Oricând'],0,'Picăturile trebuie să înghețe cât zboară, deci e nevoie de frig.'],
+ ['De ce nu folosim tunurile tot timpul?',['Consumă multă apă și energie','Sunt prea mici','Fac zăpadă colorată'],0,'Apa și energia sunt prețioase, de aceea tunurile se folosesc cu grijă.'],
+ ['Prin ce seamănă zăpada noastră cu cea din tun?',['Amândouă imită zăpada naturală','Amândouă sunt din bicarbonat','Amândouă se fac doar vara'],0,'Și oamenii de pe pârtie, și noi am imitat natura, fiecare în felul lui.']
+];
+renderAssessment(QZ2,'quiz2','quiz2Msg');
+</script>
+</body>
+</html>

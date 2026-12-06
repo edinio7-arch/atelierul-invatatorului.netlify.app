@@ -1,0 +1,612 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+</head><body>
+<title>Detectivii Adjectivului</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* Layout: aceeași structură ca „Detectivii Substantivului” (o coloană, 7 probe în file); culoare principală turcoaz, genurile păstrează culorile din jocul despre substantiv. */
+:root{
+  --bg:#e8f7f4; --bg2:#fff1d6; --panel:#ffffff; --ink:#1f3433; --muted:#5b706e; --line:#cfe4e0;
+  --primary:#0d7a6f; --primary-ink:#ffffff; --primary-edge:#09564e; --soft:#dcf2ee;
+  --cream:#fff7e3; --cream-line:#e8c97a;
+  --good:#1f8a4b; --good-bg:#d6f3e0; --bad:#cf2f3f; --bad-bg:#fcdcdf;
+  --m:#2d6fdb; --m-bg:#dce9ff; --f:#d6407a; --f-bg:#ffdcea; --n:#2f8f5b; --n-bg:#d8f2e2;
+  --c1:#d9480f; --c2:#7048e8; --c3:#0c8599;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11211f; --bg2:#262019; --panel:#1b2c2a; --ink:#e9f5f3; --muted:#a6bebb; --line:#33504c;
+    --primary:#4fd1c0; --primary-ink:#0f1f1d; --primary-edge:#2a9d8f; --soft:#22413d;
+    --cream:#2e2a22; --cream-line:#7d6a3e;
+    --good:#6fdc9a; --good-bg:#17402a; --bad:#ff8b95; --bad-bg:#52262c;
+    --m:#7ba8ff; --m-bg:#1f3359; --f:#ff8fb8; --f-bg:#55263d; --n:#7fd9a2; --n-bg:#1d4630;
+    --c1:#ff9b6b; --c2:#b197fc; --c3:#66d9e8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11211f; --bg2:#262019; --panel:#1b2c2a; --ink:#e9f5f3; --muted:#a6bebb; --line:#33504c;
+  --primary:#4fd1c0; --primary-ink:#0f1f1d; --primary-edge:#2a9d8f; --soft:#22413d;
+  --cream:#2e2a22; --cream-line:#7d6a3e;
+  --good:#6fdc9a; --good-bg:#17402a; --bad:#ff8b95; --bad-bg:#52262c;
+  --m:#7ba8ff; --m-bg:#1f3359; --f:#ff8fb8; --f-bg:#55263d; --n:#7fd9a2; --n-bg:#1d4630;
+  --c1:#ff9b6b; --c2:#b197fc; --c3:#66d9e8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:linear-gradient(135deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:17px;padding-inline:16px;padding-block:20px 40px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;text-align:center;margin:6px 0;color:var(--primary);text-wrap:balance}
+.subtitle{text-align:center;margin:0 0 14px;color:var(--muted);font-weight:700;text-wrap:balance}
+.hint-line{max-width:680px;margin:0 auto 14px;text-align:center;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+.hint-line b.m{color:var(--m)} .hint-line b.f{color:var(--f)} .hint-line b.n{color:var(--n)}
+.score-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.nav button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--primary);border-radius:12px;padding:9px 14px;cursor:pointer}
+.nav button.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-edge)}
+.nav button.done::after{content:" ✓"}
+button:focus-visible,select:focus-visible,.word:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.stage{display:none;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px}
+.stage.active{display:block}
+.stage h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,4vw,1.9rem);text-align:center;margin:0 0 10px;color:var(--primary);text-wrap:balance}
+.instructions{text-align:center;margin:0 auto 18px;max-width:660px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px 14px}
+.sentence-box{background:var(--cream);border:2px solid var(--cream-line);border-radius:16px;padding:16px;line-height:2;font-size:1.3rem;margin-bottom:16px}
+.word{display:inline-block;padding:3px 8px;border-radius:9px;margin:2px;cursor:pointer;user-select:none;border:2px solid transparent}
+.word:hover{background:var(--soft)}
+.word.selected{background:var(--soft);border-color:var(--primary)}
+.word.correct{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.word.incorrect{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.card{font:inherit;font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ink);min-width:120px;padding:14px 16px;text-align:center;border-radius:14px;background:var(--cream);border:3px solid var(--cream-line);cursor:pointer}
+.card:hover{transform:translateY(-2px)}
+.card.selected{background:var(--soft);border-color:var(--primary)}
+.card.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default}
+.card.incorrect{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);cursor:default}
+.row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.action{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--primary);color:var(--primary-ink);box-shadow:0 4px 0 var(--primary-edge)}
+.action:active{transform:translateY(2px);box-shadow:0 2px 0 var(--primary-edge)}
+.action.secondary{background:var(--panel);color:var(--primary);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.action.alt{background:var(--c2);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c2) 60%,#000)}
+:root[data-theme="dark"] .action.alt{color:#1b1530}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .action.alt{color:#1b1530}}
+.feedback{min-height:44px;text-align:center;font-weight:800;font-size:1.08rem;margin-top:8px;text-wrap:balance}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+.pool{min-height:70px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:inherit;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--primary);background:var(--panel);border:2px solid var(--primary);border-radius:12px;padding:8px 14px;cursor:grab}
+.chip.selected{background:var(--soft);box-shadow:0 0 0 3px var(--primary)}
+.chip.ok{border-color:var(--good);color:var(--good);background:var(--good-bg)}
+.chip.no{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.zone{min-height:150px;padding:12px;border-radius:16px;border:3px dashed var(--line);background:var(--panel);text-align:center;cursor:pointer}
+.zone h3{margin:2px 0 8px;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.zone.c1{border-color:var(--c1)} .zone.c1 h3{color:var(--c1)}
+.zone.c2{border-color:var(--c2)} .zone.c2 h3{color:var(--c2)}
+.zone.c3{border-color:var(--c3)} .zone.c3 h3{color:var(--c3)}
+.zone.over{background:var(--soft)}
+.zone .drop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.zone small{display:block;color:var(--muted);font-weight:700;margin-bottom:8px}
+.bigword{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,6vw,2.4rem);text-align:center;color:var(--primary);margin:14px 0;text-wrap:balance}
+.bigword .adj{background:var(--soft);border-bottom:4px solid var(--primary);border-radius:8px;padding:0 6px}
+.blank{display:inline-block;min-width:4ch;border-bottom:4px solid var(--primary);margin-left:.2em}
+.arrow{color:var(--muted);margin:0 .3em}
+.challenge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--cream);border:2px solid var(--cream-line);border-radius:14px;padding:14px;min-width:0}
+.panel h3{margin:0 0 8px;font-family:var(--display);font-weight:600;color:var(--primary);font-size:1.1rem}
+select{width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.memento{max-width:680px;margin:18px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.memento summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:2px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--soft)}
+td.m{background:var(--m-bg)} td.f{background:var(--f-bg)} td.n{background:var(--n-bg)}
+.note{color:var(--muted);font-weight:700;margin:10px 0 0;font-size:.95rem}
+.final-card{text-align:center;margin-top:16px;font-family:var(--display);font-size:1.5rem;color:var(--good);font-weight:600}
+.cheer{max-width:680px;margin:0 auto 14px;text-align:center;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--primary);text-wrap:balance;min-height:1.6em}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+.feedback.good{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+button.pill{font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.encourage{display:none;align-items:center;gap:12px;background:#fff4e7;border:1px solid #edcba4;border-radius:14px;padding:12px 14px;margin:12px auto 0;max-width:660px;color:#694321;line-height:1.4}
+.encourage.visible{display:flex;animation:enc-pop .38s ease-out}
+.encourage .face{font-size:38px;flex:none;animation:face-wobble .65s ease-in-out 2}
+.encourage strong{display:block;font-size:16px;margin-bottom:2px}
+.encourage span.words{font-size:14px}
+:root[data-theme="dark"] .encourage{background:#3a2c1c;border-color:#7d6a3e;color:#f2dcc0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .encourage{background:#3a2c1c;border-color:#7d6a3e;color:#f2dcc0}}
+.sad-sticker{position:fixed;z-index:20;pointer-events:none;user-select:none;font-size:clamp(26px,4vw,42px);animation:sad-drift 1.9s ease-out forwards;filter:drop-shadow(0 3px 5px #0002)}
+@keyframes sad-drift{0%{opacity:0;transform:translateY(-12px) scale(.65) rotate(-8deg)}20%{opacity:1;transform:translateY(5px) scale(1.12) rotate(7deg)}65%{opacity:.9}100%{opacity:0;transform:translateY(95px) scale(.8) rotate(-10deg)}}
+@keyframes enc-pop{from{opacity:.3;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes face-wobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion: reduce){.confetti{display:none}.feedback.good{animation:none}.encourage.visible,.encourage .face{animation:none}.sad-sticker{display:none}}
+@media(max-width:700px){body{font-size:16px}.stage{padding:16px}.zones,.challenge{grid-template-columns:1fr}.sentence-box{font-size:1.12rem}.card{min-width:100px}}
+@media (prefers-reduced-motion: reduce){.card:hover,.action:active{transform:none}}
+</style>
+
+<div class="wrap">
+  <h1>🔍 Detectivii Adjectivului</h1>
+  <p class="subtitle">🕵️ Misiune: găsește adjectivele, descoperă ce însușiri arată și cum se potrivesc cu substantivul.</p>
+  <p class="hint-line">Întrebarea detectivului: <b>Ce fel de?</b> · <b class="m">un băiat vesel</b> · <b class="f">o fată veselă</b> · <b class="n">un caiet nou</b></p>
+
+  <div class="score-bar">
+    <div class="pill">⭐ Puncte: <span id="score">0</span></div>
+    <div class="pill">🧩 Probe rezolvate: <span id="doneCount">0</span>/7</div>
+    <button type="button" class="pill" id="snd" title="Sunet">🔊 Sunet</button>
+  </div>
+
+  <p class="cheer" id="cheer" role="status"></p>
+
+  <div class="nav" id="nav">
+    <button class="active" data-s="0">🔎 1. Găsește</button>
+    <button data-s="1">🧐 2. Substantiv sau adjectiv</button>
+    <button data-s="2">👫 3. Genul</button>
+    <button data-s="3">👥 4. Numărul</button>
+    <button data-s="4">🧺 5. Coșurile</button>
+    <button data-s="5">↔️ 6. Contrariile</button>
+    <button data-s="6">🏆 7. Misiunea finală</button>
+  </div>
+
+  <section class="stage active" id="stage0">
+    <h2>🔎 Proba 1: Vânează adjectivele</h2>
+    <p class="instructions">Atinge toate cuvintele care sunt adjective. Întreabă-te: <b>ce fel de?</b> Apoi apasă „Verifică”.</p>
+    <div class="sentence-box" id="adjSentence"></div>
+    <div class="row">
+      <button class="action" id="btnCheckAdj">✅ Verifică</button>
+      <button class="action secondary" id="btnNewAdj">🔄 Alt text</button>
+    </div>
+    <div class="feedback" id="adjFeedback" role="status"></div>
+  </section>
+
+  <section class="stage" id="stage1">
+    <h2>🧐 Proba 2: Substantiv sau adjectiv?</h2>
+    <p class="instructions">Alege un cuvânt, apoi spune dacă este <b>substantiv</b> (numește o ființă sau un lucru) sau <b>adjectiv</b> (arată cum este, ce fel de).</p>
+    <div class="cards" id="posCards"></div>
+    <div class="row">
+      <button class="action alt" data-p="subst">Substantiv</button>
+      <button class="action" data-p="adj">Adjectiv</button>
+    </div>
+    <div class="feedback" id="posFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewPos">🔄 Cuvinte noi</button></div>
+  </section>
+
+  <section class="stage" id="stage2">
+    <h2>👫 Proba 3: Potrivește genul</h2>
+    <p class="instructions">Adjectivul ia <b>genul</b> substantivului. Alege forma potrivită.</p>
+    <div class="bigword" id="genWord"></div>
+    <div class="cards" id="genOptions"></div>
+    <div class="feedback" id="genFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewGen">🔄 Altă provocare</button></div>
+  </section>
+
+  <section class="stage" id="stage3">
+    <h2>👥 Proba 4: De la unul la mai mulți</h2>
+    <p class="instructions">Adjectivul ia și <b>numărul</b> substantivului. Când substantivul trece la plural, trece și adjectivul.</p>
+    <div class="bigword" id="numWord"></div>
+    <div class="cards" id="numOptions"></div>
+    <div class="feedback" id="numFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewNum">🔄 Altă provocare</button></div>
+  </section>
+
+  <section class="stage" id="stage4">
+    <h2>🧺 Proba 5: Ce însușire arată?</h2>
+    <p class="instructions">Trage fiecare adjectiv în coșul lui. Pe telefon sau tabletă: atinge cuvântul, apoi atinge coșul. Atinge un cuvânt din coș ca să-l scoți.</p>
+    <div class="pool" id="pool"></div>
+    <div class="zones">
+      <div class="zone c1" data-c="culoare"><h3>Culoarea</h3><small>Ce culoare are?</small><div class="drop"></div></div>
+      <div class="zone c2" data-c="marime"><h3>Mărimea și forma</h3><small>Cât de mare e? Ce formă are?</small><div class="drop"></div></div>
+      <div class="zone c3" data-c="caracter"><h3>Cum este o ființă</h3><small>Cum se poartă? Ce fire are?</small><div class="drop"></div></div>
+    </div>
+    <div class="row">
+      <button class="action" id="btnCheckSort">✅ Verifică</button>
+      <button class="action secondary" id="btnNewSort">🔄 Cuvinte noi</button>
+    </div>
+    <div class="feedback" id="sortFeedback" role="status"></div>
+  </section>
+
+  <section class="stage" id="stage5">
+    <h2>↔️ Proba 6: Găsește contrariul</h2>
+    <p class="instructions">Alege adjectivul cu <b>sens opus</b> (antonimul).</p>
+    <div class="bigword" id="antWord"></div>
+    <div class="cards" id="antOptions"></div>
+    <div class="feedback" id="antFeedback" role="status"></div>
+    <div class="row"><button class="action secondary" id="btnNewAnt">🔄 Altă provocare</button></div>
+  </section>
+
+  <section class="stage" id="stage6">
+    <h2>🏆 Misiunea finală</h2>
+    <p class="instructions">Privește adjectivul subliniat. Spune ce <b>substantiv</b> descrie, apoi ce <b>gen</b> și ce <b>număr</b> are.</p>
+    <div class="bigword" id="finalWord"></div>
+    <div class="challenge">
+      <div class="panel">
+        <h3>Ce descrie?</h3>
+        <label for="finalNoun" class="note">Alege substantivul:</label>
+        <select id="finalNoun"></select>
+      </div>
+      <div class="panel">
+        <h3>Genul</h3>
+        <label for="finalGender" class="note">Alege:</label>
+        <select id="finalGender">
+          <option value="">— selectează —</option>
+          <option value="m">Masculin</option>
+          <option value="f">Feminin</option>
+          <option value="n">Neutru</option>
+        </select>
+      </div>
+      <div class="panel">
+        <h3>Numărul</h3>
+        <label for="finalNumber" class="note">Alege:</label>
+        <select id="finalNumber">
+          <option value="">— selectează —</option>
+          <option value="sg">Singular</option>
+          <option value="pl">Plural</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <button class="action" id="btnCheckFinal">✅ Verifică misiunea</button>
+      <button class="action secondary" id="btnNewFinal">🔄 Alt grup</button>
+    </div>
+    <div class="feedback" id="finalFeedback" role="status"></div>
+    <div class="final-card" id="allDone" hidden>🏆 Diploma de Detectiv al Adjectivului!<br>Toate cele 7 probe sunt rezolvate. Ești un detectiv adevărat! 🎉🕵️</div>
+  </section>
+
+  <details class="memento">
+    <summary>Memento: tot ce știu despre adjectiv</summary>
+    <p class="note" style="margin-top:10px"><b>Adjectivul</b> arată o însușire a unei ființe, a unui lucru sau a unui fenomen: culoarea, mărimea, forma, felul de a fi. Răspunde la întrebarea <b>ce fel de?</b> De obicei stă lângă substantiv și se scrie cu literă mică.</p>
+    <p class="note"><b>Acordul:</b> adjectivul are același <b>gen</b> și același <b>număr</b> ca substantivul pe care îl descrie.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Gen</th><th>Singular</th><th>Plural</th></tr>
+        <tr><td class="m">Masculin</td><td class="m">un băiat vesel</td><td class="m">doi băieți veseli</td></tr>
+        <tr><td class="f">Feminin</td><td class="f">o fată veselă</td><td class="f">două fete vesele</td></tr>
+        <tr><td class="n">Neutru</td><td class="n">un caiet nou</td><td class="n">două caiete noi</td></tr>
+      </table>
+    </div>
+    <p class="note">Contrarii (antonime): mic – mare, cald – rece, vesel – trist, harnic – leneș.</p>
+  </details>
+</div>
+
+<script>
+/* adjective: [masc. sg, fem. sg, masc. pl, fem. pl, categorie] */
+const ADJ = {};
+[
+  ['harnic','harnică','harnici','harnice','caracter'],['vesel','veselă','veseli','vesele','caracter'],
+  ['curajos','curajoasă','curajoși','curajoase','caracter'],['curios','curioasă','curioși','curioase','caracter'],
+  ['blând','blândă','blânzi','blânde','caracter'],['isteț','isteață','isteți','istețe','caracter'],
+  ['leneș','leneșă','leneși','leneșe','caracter'],['politicos','politicoasă','politicoși','politicoase','caracter'],
+  ['mic','mică','mici','mici','marime'],['mare','mare','mari','mari','marime'],['înalt','înaltă','înalți','înalte','marime'],
+  ['scund','scundă','scunzi','scunde','marime'],['lung','lungă','lungi','lungi','marime'],['rotund','rotundă','rotunzi','rotunde','marime'],
+  ['gros','groasă','groși','groase','marime'],['pătrat','pătrată','pătrați','pătrate','marime'],
+  ['alb','albă','albi','albe','culoare'],['negru','neagră','negri','negre','culoare'],['roșu','roșie','roșii','roșii','culoare'],
+  ['galben','galbenă','galbeni','galbene','culoare'],['albastru','albastră','albaștri','albastre','culoare'],['verde','verde','verzi','verzi','culoare'],
+  ['portocaliu','portocalie','portocalii','portocalii','culoare'],['cenușiu','cenușie','cenușii','cenușii','culoare'],
+  ['nou','nouă','noi','noi',null],['bun','bună','buni','bune',null],['frumos','frumoasă','frumoși','frumoase',null],
+  ['moale','moale','moi','moi',null],['vechi','veche','vechi','vechi',null],['cald','caldă','calzi','calde',null],['adânc','adâncă','adânci','adânci',null]
+].forEach(([ms,fs,mp,fp,cat])=>ADJ[ms]={ms,fs,mp,fp,cat});
+
+/* grupuri substantiv + adjectiv care au sens: [sg, pl, gen, adjectiv] */
+const PAIRS = [
+  ['băiat','băieți','m','vesel'],['elev','elevi','m','harnic'],['cățel','căței','m','blând'],['urs','urși','m','mare'],
+  ['copac','copaci','m','înalt'],['nor','nori','m','alb'],['leu','lei','m','curajos'],['pește','pești','m','mic'],
+  ['bunic','bunici','m','bun'],['prieten','prieteni','m','curios'],['pui','pui','m','galben'],['iepure','iepuri','m','cenușiu'],
+  ['fată','fete','f','harnic'],['floare','flori','f','galben'],['carte','cărți','f','nou'],['pisică','pisici','f','negru'],
+  ['casă','case','f','mare'],['vulpe','vulpi','f','isteț'],['pădure','păduri','f','verde'],['pernă','perne','f','moale'],
+  ['albină','albine','f','mic'],['mână','mâini','f','cald'],['masă','mese','f','rotund'],['fetiță','fetițe','f','vesel'],
+  ['caiet','caiete','n','nou'],['creion','creioane','n','roșu'],['balon','baloane','n','albastru'],['tren','trenuri','n','lung'],
+  ['covor','covoare','n','moale'],['tablou','tablouri','n','frumos'],['ceas','ceasuri','n','vechi'],['lac','lacuri','n','adânc'],
+  ['ghiozdan','ghiozdane','n','portocaliu'],['scaun','scaune','n','înalt'],['măr','mere','n','roșu'],['drum','drumuri','n','lung']
+].map(([sg,pl,g,a])=>({sg,pl,g,a:ADJ[a]}));
+
+const ANTONYMS = [['mic','mare'],['cald','rece'],['vesel','trist'],['nou','vechi'],['înalt','scund'],['harnic','leneș'],
+  ['lung','scurt'],['alb','negru'],['gros','subțire'],['bun','rău'],['curajos','fricos'],['ușor','greu'],
+  ['plin','gol'],['curat','murdar'],['larg','îngust'],['tânăr','bătrân'],['dulce','amar'],['rapid','lent'],['luminos','întunecat'],['zgomotos','liniștit']];
+
+const SENTENCES = [
+  [['Ursulețul',0],['mic',1],['doarme',0],['într-un',0],['pătuț',0],['cald.',1]],
+  [['Fetița',0],['harnică',1],['a',0],['cules',0],['flori',0],['parfumate.',1]],
+  [['Un',0],['nor',0],['alb',1],['plutește',0],['pe',0],['cerul',0],['albastru.',1]],
+  [['Vulpea',0],['isteață',1],['a',0],['găsit',0],['o',0],['ciupercă',0],['mare.',1]],
+  [['Bunicul',0],['blând',1],['ne',0],['spune',0],['povești',0],['frumoase.',1]],
+  [['Pisica',0],['neagră',1],['bea',0],['lapte',0],['cald.',1]],
+  [['Copiii',0],['veseli',1],['au',0],['primit',0],['cărți',0],['noi',1],['și',0],['creioane',0],['colorate.',1]],
+  [['Leul',0],['curajos',1],['a',0],['trecut',0],['un',0],['râu',0],['adânc.',1]]
+];
+
+const GEN_NAME={m:'masculin',f:'feminin',n:'neutru'};
+const NUM_NAME={sg:'singular',pl:'plural'};
+const CAT_NAME={culoare:'culoarea',marime:'mărimea sau forma',caracter:'cum este o ființă'};
+let score=0; const completed=new Set();
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickN(l,n){return shuffle(l).slice(0,n);}
+function pick(l){return l[Math.floor(Math.random()*l.length)];}
+function form(a,g,num){ if(g==='f') return num==='sg'?a.fs:a.fp; if(g==='m') return num==='sg'?a.ms:a.mp; return num==='sg'?a.ms:a.fp; }
+function art(g,num){ return num==='sg' ? (g==='f'?'o':'un') : (g==='m'?'doi':'două'); }
+function group(p,num){ return art(p.g,num)+' '+(num==='sg'?p.sg:p.pl)+' '+form(p.a,p.g,num); }
+function forms(a){ return [...new Set([a.ms,a.fs,a.mp,a.fp])]; }
+
+function updateScore(){
+  $('score').textContent=score; $('doneCount').textContent=completed.size;
+  document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('done',completed.has(i)));
+  $('allDone').hidden=completed.size<7;
+  $('cheer').textContent=CHEER[Math.min(completed.size,7)];
+}
+function addPoint(stage,amount){const was=completed.size;score+=amount;completed.add(stage);updateScore();if(completed.size>was)globalThis.EPS_levelFireworks?.();}
+function showStage(i){
+  clearSad();
+  document.querySelectorAll('.stage').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  document.querySelectorAll('#nav button').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+}
+const PRAISE=['Ești grozav! 🌟','Bravo, detectivule! 🕵️','Continuă tot așa! 🚀','Ce minte isteață! 🧠','Superb! 🎉','Ai ochi de detectiv! 👀','Foarte bine! 👏'];
+let on=true,AC,encIdx=0;
+function tone(f,d,t,st){if(!on)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+(st||0);o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.18,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.start(T);o.stop(T+d)}catch(e){}}
+const okSound=()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',i*.09));
+const badSound=()=>tone(170,.3,'sawtooth');
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n,emojis,dur){
+  if(reduced()) return;
+  for(let i=0;i<n;i++){
+    const c=document.createElement('span'); c.className='confetti'; c.textContent=emojis[i%emojis.length];
+    c.style.left=Math.random()*95+'vw'; c.style.animationDuration=(dur+Math.random()*1.5)+'s'; c.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),(dur+3)*1000);
+  }
+}
+const confetti=()=>burst(36,['🎉','⭐','🌟','🎊','🏆','🔍','💛','✨'],2.5);
+const smallConfetti=()=>burst(14,['🔍','🕵️','⭐','🌟','✨'],2.2);
+const ENCOURAGE=[
+ ['Nu-i nimic, învățăm!','Citește încă o dată cu atenție. Fiecare încercare te face un detectiv mai bun.'],
+ ['Curaj, mergem mai departe!','O greșeală nu te face mai puțin isteț. Caută indiciul și întreabă: ce fel de?'],
+ ['Mai exersăm puțin!','Respiră, uită-te din nou la cuvânt și gândește pas cu pas.'],
+ ['Încă un pas spre reușită!','Acum știi ce mai trebuie să exersezi. Mai încearcă, o să reușești!'],
+ ['Nu renunța, detectivule!','Detectivii buni mai încearcă o dată. Ești pe drumul cel bun!']
+];
+function clearSad(){document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());document.querySelectorAll('.encourage.visible').forEach(n=>n.classList.remove('visible'));}
+function encBox(){
+  const st=document.querySelector('.stage.active'); let box=st.querySelector('.encourage');
+  if(!box){box=document.createElement('div');box.className='encourage';box.setAttribute('role','status');box.setAttribute('aria-live','polite');const fb=st.querySelector('.feedback');fb.insertAdjacentElement('afterend',box);}
+  return box;
+}
+function wrongFeedback(){
+  const box=encBox(), m=ENCOURAGE[encIdx++%ENCOURAGE.length];
+  box.innerHTML='<span class="face" aria-hidden="true">😢</span><div><strong>'+m[0]+'</strong><span class="words">'+m[1]+'</span></div>';
+  box.classList.remove('visible'); void box.offsetWidth; box.classList.add('visible');
+  document.querySelectorAll('.sad-sticker').forEach(n=>n.remove());
+  for(let i=0;i<6;i++){const f=document.createElement('span');f.className='sad-sticker';f.setAttribute('aria-hidden','true');f.textContent=['😢','🥺','😥','💧','😔','💧'][i];f.style.left=(i%2?91:3)+'%';f.style.top=(22+Math.floor(i/2)*19)+'%';f.style.animationDelay=(i*.045)+'s';document.body.append(f);setTimeout(()=>f.remove(),2400);}
+}
+function setFeedback(id,text,cls){
+  const el=$(id);
+  if(!text){ clearSad(); }
+  else if(cls==='good'){ clearSad(); text='✅ '+text+' '+pick(PRAISE); okSound(); smallConfetti(); }
+  else if(cls==='bad'){
+    if(/^(Alege|Mai sunt)/.test(text)) text='👉 '+text;
+    else { text='🤔 '+text; badSound(); wrongFeedback(); }
+  }
+  el.textContent=text;el.className='feedback'+(cls?' '+cls:'');
+}
+const CHEER=['Hai la treabă, detectivule! 🔎 Prima probă te așteaptă.','Bun început! 🌱 Ai rezolvat prima probă.','Excelent! 🚀 Ai deja 2 probe rezolvate.','Ești pe drumul cel bun! 🌟 3 probe rezolvate.','Foarte bine! 💪 Ai trecut de jumătate.','Aproape ai ajuns! 🏁 Încă puțin și ești campion.','Mai ai o singură probă! 🎯 Poți să o faci!','Misiune îndeplinită! 🏆 Ești un adevărat detectiv al adjectivului!'];
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showStage(+b.dataset.s)));
+$('snd').addEventListener('click',()=>{on=!on;$('snd').textContent=on?'🔊 Sunet':'🔇 Fără sunet';});
+
+/* PROBA 1 */
+let lastSentence=-1;
+function newAdjRound(){
+  $('btnCheckAdj').disabled=false;
+  let k; do{k=Math.floor(Math.random()*SENTENCES.length);}while(k===lastSentence);
+  lastSentence=k;
+  const box=$('adjSentence'); box.innerHTML='';
+  SENTENCES[k].forEach(([w,isAdj])=>{
+    const s=document.createElement('span'); s.className='word'; s.textContent=w; s.dataset.adj=isAdj?'1':'0';
+    s.tabIndex=0; s.setAttribute('role','button');
+    const t=()=>s.classList.toggle('selected');
+    s.addEventListener('click',t); s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+    box.appendChild(s); box.appendChild(document.createTextNode(' '));
+  });
+  setFeedback('adjFeedback','');
+}
+function checkAdj(){
+  if($('btnCheckAdj').disabled)return;
+  const words=document.querySelectorAll('#adjSentence .word'); let ok=0;
+  words.forEach(el=>{
+    const should=el.dataset.adj==='1', sel=el.classList.contains('selected');
+    el.classList.remove('correct','incorrect');
+    if(should===sel){ok++; if(should) el.classList.add('correct');} else el.classList.add('incorrect');
+  });
+  if(ok===words.length){setFeedback('adjFeedback','Excelent! Ai găsit toate adjectivele.','good');$('btnCheckAdj').disabled=true;addPoint(0,2);}
+  else setFeedback('adjFeedback','Ai '+ok+' din '+words.length+' alegeri corecte. Pentru cuvintele roșii, întreabă: ce fel de?','bad');
+}
+$('btnCheckAdj').addEventListener('click',checkAdj);
+$('btnNewAdj').addEventListener('click',newAdjRound);
+
+/* PROBA 2 */
+let posSel=null;
+const SAFE_ADJ=Object.values(ADJ).filter(a=>!['mare','bun','vechi'].includes(a.ms));
+function newPosRound(){
+  posSel=null;
+  const nouns=pickN(PAIRS,3).map(p=>({w:p.sg,t:'subst'}));
+  const adjs=pickN(SAFE_ADJ,3).map(a=>({w:Math.random()<0.5?a.ms:a.fs,t:'adj'}));
+  const wrap=$('posCards'); wrap.innerHTML='';
+  shuffle([...nouns,...adjs]).forEach(it=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=it.w;
+    b.addEventListener('click',()=>{
+      if(b.classList.contains('correct')||b.classList.contains('incorrect')) return;
+      wrap.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));
+      b.classList.add('selected'); posSel={it,el:b};
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('posFeedback','');
+}
+function answerPos(t){
+  if(!posSel){setFeedback('posFeedback','Alege mai întâi un cuvânt.','bad');return;}
+  const {it,el}=posSel; el.classList.remove('selected');
+  const why=it.t==='adj' ? '„'+it.w+'” este adjectiv: arată ce fel de este cineva sau ceva.' : '„'+it.w+'” este substantiv: numește o ființă sau un lucru.';
+  if(it.t===t){el.classList.add('correct');setFeedback('posFeedback','Corect! '+why,'good');addPoint(1,2);}
+  else{el.classList.add('incorrect');setFeedback('posFeedback','Nu chiar. '+why,'bad');}
+  posSel=null;
+}
+document.querySelectorAll('#stage1 .action[data-p]').forEach(b=>b.addEventListener('click',()=>answerPos(b.dataset.p)));
+$('btnNewPos').addEventListener('click',newPosRound);
+
+/* opțiuni comune pentru probele 3 și 4 */
+function optionRound(wrapId,fbId,answer,options,okMsg,stage){
+  const wrap=$(wrapId); wrap.innerHTML='';
+  shuffle(options).forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=o;
+    b.addEventListener('click',()=>{
+      if(wrap.querySelector('.correct')) return;
+      if(o===answer){b.classList.add('correct');setFeedback(fbId,'Corect! '+okMsg,'good');addPoint(stage,2);}
+      else{b.classList.add('incorrect');setFeedback(fbId,'Mai încearcă. '+okMsg,'bad');}
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback(fbId,'');
+}
+
+/* PROBA 3: genul */
+function newGenRound(){
+  const p=pick(PAIRS.filter(p=>p.a.ms!==p.a.fs));
+  const ans=form(p.a,p.g,'sg');
+  $('genWord').innerHTML='';
+  $('genWord').append(art(p.g,'sg')+' '+p.sg);
+  const bl=document.createElement('span'); bl.className='blank'; $('genWord').append(bl);
+  optionRound('genOptions','genFeedback',ans,forms(p.a),
+    '„'+p.sg+'” este de genul '+GEN_NAME[p.g]+', singular, deci spunem „'+group(p,'sg')+'”.',2);
+}
+$('btnNewGen').addEventListener('click',newGenRound);
+
+/* PROBA 4: numărul */
+function newNumRound(){
+  const p=pick(PAIRS);
+  const ans=form(p.a,p.g,'pl');
+  const w=$('numWord'); w.innerHTML='';
+  w.append(group(p,'sg'));
+  const ar=document.createElement('span'); ar.className='arrow'; ar.textContent='→'; w.append(ar);
+  w.append(art(p.g,'pl')+' '+p.pl);
+  const bl=document.createElement('span'); bl.className='blank'; w.append(bl);
+  optionRound('numOptions','numFeedback',ans,forms(p.a),
+    '„'+p.pl+'” este la plural, deci și adjectivul trece la plural: „'+group(p,'pl')+'”.',3);
+}
+$('btnNewNum').addEventListener('click',newNumRound);
+
+/* PROBA 5: coșurile */
+let sortItems=[],chipSel=null,dragged=null;
+function ofCat(c){return Object.values(ADJ).filter(a=>a.cat===c);}
+function newSortRound(){
+  $('btnCheckSort').disabled=false;
+  sortItems=shuffle([...pickN(ofCat('culoare'),2),...pickN(ofCat('marime'),2),...pickN(ofCat('caracter'),2)]);
+  chipSel=null;
+  const pool=$('pool'); pool.innerHTML='';
+  document.querySelectorAll('.zone .drop').forEach(d=>d.innerHTML='');
+  sortItems.forEach((a,i)=>{
+    const c=document.createElement('button'); c.type='button'; c.className='chip'; c.textContent=a.ms;
+    c.draggable=true; c.dataset.i=i;
+    c.addEventListener('dragstart',e=>{dragged=c;e.dataTransfer.setData('text/plain',String(i));});
+    c.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(c.parentElement.id!=='pool'){pool.appendChild(c);c.classList.remove('ok','no','selected');return;}
+      const was=c.classList.contains('selected');
+      pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+      chipSel=was?null:c; if(!was) c.classList.add('selected');
+    });
+    pool.appendChild(c);
+  });
+  setFeedback('sortFeedback','');
+}
+function placeChip(c,z){z.querySelector('.drop').appendChild(c);c.classList.remove('selected','ok','no');chipSel=null;}
+document.querySelectorAll('.zone').forEach(z=>{
+  z.addEventListener('click',()=>{if(chipSel) placeChip(chipSel,z);});
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+  z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(dragged){placeChip(dragged,z);dragged=null;}});
+});
+function checkSort(){
+  if($('btnCheckSort').disabled)return;
+  let ok=0,placed=0;
+  document.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.chip').forEach(c=>{
+    placed++; const a=sortItems[+c.dataset.i];
+    if(a.cat===z.dataset.c){c.classList.add('ok');c.classList.remove('no');ok++;}
+    else{c.classList.add('no');c.classList.remove('ok');}
+  }));
+  if(placed<sortItems.length){setFeedback('sortFeedback','Mai sunt adjective în afara coșurilor. Pune-le pe toate, apoi verifică.','bad');return;}
+  if(ok===sortItems.length){setFeedback('sortFeedback','Perfect! Toate adjectivele sunt în coșul potrivit.','good');$('btnCheckSort').disabled=true;addPoint(4,2);}
+  else{
+    const wrong=sortItems.filter((a,i)=>document.querySelector('.chip[data-i="'+i+'"]').classList.contains('no'));
+    setFeedback('sortFeedback','Ai '+ok+' din '+sortItems.length+' corecte. Verifică: '+wrong.map(a=>'„'+a.ms+'” arată '+CAT_NAME[a.cat]).join(' · '),'bad');
+  }
+}
+$('btnCheckSort').addEventListener('click',checkSort);
+$('btnNewSort').addEventListener('click',newSortRound);
+
+/* PROBA 6: contrariile */
+function newAntRound(){
+  const pair=pick(ANTONYMS); const flip=Math.random()<0.5;
+  const shown=flip?pair[1]:pair[0], ans=flip?pair[0]:pair[1];
+  const others=shuffle(ANTONYMS.filter(p=>p!==pair).flat()).slice(0,2);
+  $('antWord').textContent='„'+shown+'” ↔ ?';
+  const wrap=$('antOptions'); wrap.innerHTML='';
+  shuffle([ans,...others]).forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='card'; b.textContent=o;
+    b.addEventListener('click',()=>{
+      if(wrap.querySelector('.correct')) return;
+      if(o===ans){b.classList.add('correct');setFeedback('antFeedback','Corect! „'+shown+'” și „'+ans+'” au sensuri opuse.','good');addPoint(5,2);}
+      else{b.classList.add('incorrect');setFeedback('antFeedback','Mai încearcă. „'+o+'” nu are sensul opus lui „'+shown+'”.','bad');}
+    });
+    wrap.appendChild(b);
+  });
+  setFeedback('antFeedback','');
+}
+$('btnNewAnt').addEventListener('click',newAntRound);
+
+/* PROBA 7: misiunea finală */
+let finalCur=null;
+function newFinalRound(){
+  $('btnCheckFinal').disabled=false;
+  const p=pick(PAIRS), num=Math.random()<0.5?'sg':'pl';
+  const a=art(p.g,num), n=num==='sg'?p.sg:p.pl, adj=form(p.a,p.g,num);
+  finalCur={p,num,noun:n,adj};
+  const w=$('finalWord'); w.innerHTML='';
+  w.append('„'+a+' '+n+' ');
+  const s=document.createElement('span'); s.className='adj'; s.textContent=adj; w.append(s); w.append('”');
+  const others=pickN(PAIRS.filter(x=>x.sg!==p.sg),2).map(x=>num==='sg'?x.sg:x.pl);
+  const sel=$('finalNoun'); sel.innerHTML='<option value="">— selectează —</option>';
+  shuffle([n,...others]).forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op);});
+  $('finalGender').value=''; $('finalNumber').value='';
+  setFeedback('finalFeedback','');
+}
+function checkFinal(){
+  if($('btnCheckFinal').disabled)return;
+  const nn=$('finalNoun').value,g=$('finalGender').value,n=$('finalNumber').value;
+  if(!nn||!g||!n){setFeedback('finalFeedback','Alege substantivul, genul și numărul.','bad');return;}
+  const c=finalCur;
+  const exp='Adjectivul „'+c.adj+'” descrie substantivul „'+c.noun+'” și are același gen și număr: '+GEN_NAME[c.p.g]+', '+NUM_NAME[c.num]+'.';
+  if(nn===c.noun&&g===c.p.g&&n===c.num){setFeedback('finalFeedback','Misiune rezolvată! '+exp,'good');$('btnCheckFinal').disabled=true;addPoint(6,3);}
+  else setFeedback('finalFeedback','Nu chiar. '+exp,'bad');
+}
+$('btnCheckFinal').addEventListener('click',checkFinal);
+$('btnNewFinal').addEventListener('click',newFinalRound);
+
+newAdjRound(); newPosRound(); newGenRound(); newNumRound(); newSortRound(); newAntRound(); newFinalRound(); updateScore();
+</script>
+
+<script src="sne-data.js"></script><script src="sne.js"></script>
+<script>
+SNE.init({app:'adjectiv',set:'llr3',titlu:'Detectivii Adjectivului',disciplina:'Limba și literatura română',clasa:'clasa a III-a',
+acts:[
+ {id:'stage0',nume:'1. Găsește adjectivele',std:['1.1b'],lvl:'baza',ce:'Extrage adjectivele din text cu reperul „ce fel de?”.'},
+ {id:'stage1',nume:'2. Substantiv sau adjectiv',std:['1.1b'],lvl:'cons',ce:'Deosebește singur adjectivul de substantiv.'},
+ {id:'stage2',nume:'3. Genul',std:['3.5'],lvl:'cons',ce:'Acordă adjectivul în gen cu substantivul.'},
+ {id:'stage3',nume:'4. Numărul',std:['3.5'],lvl:'cons',ce:'Acordă adjectivul în număr cu substantivul.'},
+ {id:'stage4',nume:'5. Coșurile',std:['1.1b'],lvl:'cons',ce:'Sortează cuvintele după partea de vorbire.'},
+ {id:'stage5',nume:'6. Contrariile',std:['1.3'],lvl:'baza',ce:'Găsește adjectivul cu sens opus (relații de sens).'},
+ {id:'stage6',nume:'7. Misiunea finală',std:['1.1b','3.5'],lvl:'av',ce:'Identifică adjectivul, substantivul determinat, genul și numărul.'}],
+obs:[],ctx(){const st=document.querySelector('.stage.active');return st?{act:st.id}:null;}});
+</script>
+</body></html>

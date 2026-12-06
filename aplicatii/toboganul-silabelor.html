@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Să învățăm să citim cu Chessy</title>
+<style>
+:root{--g:#9fd21f;--gd:#5f7f22;--gl:#c9f07a;--y:#f5c400;--pink:#f28b8b;--ink:#1f2f45;--bad:#d62839;--good:#1f8a70;--hl:#1971c2;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Comic Sans MS','Segoe UI',Verdana,sans-serif;background:linear-gradient(160deg,#f4ffe0,#dff5b8);color:var(--ink);min-height:100vh;padding:16px 12px 40px}
+h1{text-align:center;margin:0 0 4px;font-size:clamp(1.6em,6vw,2.4em);color:var(--gd);text-shadow:2px 2px 0 #fff}
+.sub{text-align:center;margin:0 0 12px;font-size:1.1em}
+.letters{text-align:center;font-weight:bold;font-size:1.3em;letter-spacing:.25em;color:var(--hl);margin-bottom:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px auto;max-width:960px}
+.chip{font:inherit;font-weight:bold;padding:8px 14px;border-radius:999px;border:3px solid var(--gd);background:#fff;color:var(--gd);cursor:pointer}
+.chip.on{background:var(--gd);color:#fff}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid var(--gd);background:#fff}
+.wrap{max-width:960px;margin:0 auto;background:#fff;border-radius:26px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.task{text-align:center;font-size:1.15em;background:#f6ffe6;border:2px dashed var(--g);border-radius:14px;padding:10px;margin-bottom:10px;min-height:2.6em}
+.tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:0;margin-bottom:10px}
+.tray:empty{display:none}
+.tile{font:inherit;font-weight:bold;font-size:clamp(1.5rem,5vw,2.3rem);min-width:70px;height:68px;padding:0 16px;border-radius:999px;border:3px solid var(--gd);background:var(--gl);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--gd)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gd)}
+.tile:disabled{opacity:.25;cursor:default}
+.tile.hint{outline:4px solid var(--y);outline-offset:3px}
+.tile.no{animation:shake .4s;background:#fbd4d4;border-color:var(--bad)}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.scene{position:relative;width:100%;aspect-ratio:1000/560;--u:.9px;overflow:hidden;border-radius:18px;background:linear-gradient(#f9fff0,#fff)}
+.scene svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.caps .piece,.caps .box,.caps .tile{text-transform:uppercase}
+.piece{position:absolute;transform:translate(-50%,-50%);background:var(--gl);border:calc(var(--u)*4) solid #2c3a10;border-radius:999px;padding:calc(var(--u)*4) calc(var(--u)*18);font-weight:bold;font-size:calc(var(--u)*46);white-space:nowrap;cursor:pointer;user-select:none;line-height:1.15;z-index:2}
+.piece.small{font-size:calc(var(--u)*30);padding:calc(var(--u)*3) calc(var(--u)*12)}
+.piece.read{background:#fff3b0;border-color:var(--hl)}
+.piece.cur{background:var(--y)}
+.box{position:absolute;left:63%;top:73%;width:35.5%;height:21%;background:var(--gl);border:calc(var(--u)*5) solid #2c3a10;border-radius:calc(var(--u)*34);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);font-weight:bold;font-size:calc(var(--u)*64);white-space:nowrap;overflow:hidden;padding:0 calc(var(--u)*10)}
+.box span{color:#4a5a20}
+.box.done{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.box .final{color:var(--ink)}
+.arrow{position:absolute;left:57%;top:60%;width:7%;z-index:1}
+.buddy{position:absolute;left:84%;top:16%;width:12.5%;transition:transform .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.bubble{position:absolute;left:79%;top:3%;background:#fff;border:3px solid #e8590c;color:#e8590c;font-weight:bold;font-size:calc(var(--u)*34);padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*20);opacity:0;transform:scale(.6);transition:all .3s;pointer-events:none}
+.bubble.on{opacity:1;transform:scale(1)}
+.pic{position:absolute;left:57%;top:4%;width:25%;height:42%;background:#fff;border:calc(var(--u)*4) dashed var(--g);border-radius:calc(var(--u)*26);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*92);line-height:1;letter-spacing:-.05em}
+.pic:empty{display:none}
+.pic{white-space:nowrap;overflow:hidden}
+.pic.show{animation:pop .5s}
+.pic{background:linear-gradient(135deg,#fff7d6,#e3f4ff)}
+.piece.lock{opacity:.55;filter:grayscale(.6)}
+.piece.cur{opacity:1;filter:none;background:#fff3b0;border-color:#e8590c;animation:glow 1.2s infinite alternate}
+.piece.open{opacity:1;filter:none;background:#b8f5c8;border-color:var(--good);cursor:pointer;animation:glow2 .9s infinite alternate}
+.box.tapme{cursor:pointer;animation:glow2 .9s infinite alternate}
+.box.tapme::after{content:'👆';position:absolute;right:4%;bottom:6%;font-size:.6em}
+.piece.open::after{content:'👆';position:absolute;right:-.9em;bottom:-.7em;font-size:.8em}
+@keyframes glow{to{box-shadow:0 0 0 calc(var(--u)*10) rgba(232,89,12,.25)}}
+@keyframes glow2{to{box-shadow:0 0 0 calc(var(--u)*12) rgba(31,138,112,.3)}}
+.shake{animation:shake .4s!important}
+.bar[hidden]{display:none}
+#fInfo{font-weight:bold;color:var(--gd)}
+.tab{font:inherit;font-weight:bold;font-size:1.05em;padding:10px 16px;border-radius:14px;border:none;background:#fff;color:#a63f08;cursor:pointer;box-shadow:0 4px 0 #f4b183}
+.tab.on{background:#e8590c;color:#fff;box-shadow:0 4px 0 #a63f08}
+.game[hidden]{display:none}
+.wrap.game{margin-top:10px}
+.caps .m-word,.caps .p-sent{text-transform:uppercase}
+.m-board{position:relative;display:flex;justify-content:space-between;gap:16px;background:#fbfdff;border:3px dashed #9cc3ea;border-radius:20px;padding:14px clamp(10px,4vw,40px)}
+#mSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.m-col{display:flex;flex-direction:column;gap:14px;z-index:1}
+.m-right{align-items:flex-end;justify-content:space-around}
+.m-pic{width:clamp(64px,18vw,104px);aspect-ratio:1;font-size:clamp(3rem,12vw,5rem);line-height:1;border-radius:18px;border:4px solid #fff;box-shadow:0 0 0 3px #9cc3ea;cursor:pointer;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.m-word{font:inherit;font-weight:bold;font-size:clamp(1.3rem,5vw,2rem);letter-spacing:.04em;padding:10px 18px;border-radius:12px;border:4px solid transparent;background:#dbeeff;color:#1c4f82;cursor:pointer;min-height:clamp(64px,18vw,104px)}
+.m-pic.sel,.m-word.sel{outline:5px solid #f5c400;outline-offset:3px}
+.m-pic.done,.m-word.done{border-style:solid;cursor:default}
+.m-word.done{background:#e6f7ec}
+.m-pic.no,.m-word.no{animation:shake .4s;outline:4px solid var(--bad)}
+.p-pics{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);flex-wrap:wrap;margin-bottom:16px}
+.p-pic{position:relative;width:clamp(96px,27vw,190px);aspect-ratio:1.15;border-radius:18px;border:4px solid #fff;box-shadow:0 0 0 3px #9cc3ea;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.p-pic.sel{outline:5px solid #f5c400;outline-offset:3px}
+.p-num{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;border:3px solid #e03131;color:#e03131;background:#fff;font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center}
+.p-em{font-size:clamp(2.6rem,10vw,4.6rem);line-height:1;white-space:nowrap}
+.p-list{display:flex;flex-direction:column;gap:14px;align-items:center}
+.p-row{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid #f3a5b4;border-radius:14px;padding:8px 16px;max-width:100%}
+.p-box{width:58px;height:58px;flex:none;border:3px solid #1971c2;border-radius:10px;background:#eef6ff;font:inherit;font-weight:bold;font-size:1.8em;color:#1971c2;cursor:pointer}
+.p-box.ok{border-color:var(--good);background:#d3f9e0;color:var(--good)}
+.p-box.no{border-color:var(--bad);background:#ffe3e3;color:var(--bad);animation:shake .4s}
+.p-sent{font-size:clamp(1.4rem,5.5vw,2.2rem);line-height:1.7}
+.pw{display:inline-block;white-space:nowrap}
+.sy{display:inline-block;border-bottom:3px solid #555;border-radius:0 0 50% 50%/0 0 14px 14px;padding:0 1px 3px;margin:0 1px}
+.art-full{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;position:relative;z-index:1}
+.p-em{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.ch-card,.m-pic,.big-pic,.tx-opt:not(.word),.p-pic,.pic{position:relative;isolation:isolate;overflow:hidden}
+.pic{position:absolute}
+.ch-card::before,.m-pic::before,.big-pic::before,.tx-opt:not(.word)::before,.p-pic::before,.pic::before{content:'';position:absolute;top:8%;right:10%;width:28%;aspect-ratio:1;border-radius:50%;background:#ffe59c;opacity:.8;z-index:-1}
+.ch-card::after,.m-pic::after,.big-pic::after,.tx-opt:not(.word)::after,.p-pic::after,.pic::after{content:'';position:absolute;bottom:-22%;left:-12%;width:124%;height:44%;background:#b2e2a6;border-radius:50%;z-index:-1}
+.pic:empty::before,.pic:empty::after{display:none}
+.emo{position:relative;z-index:1;height:1em;width:auto;vertical-align:-.12em;filter:drop-shadow(0 .05em .05em rgba(0,0,0,.18))}
+.vv,.cc{font-weight:inherit;font-style:normal}
+body.vc .vv{color:#e03131}body.vc .cc{color:#1864ab}
+.pic,.ch-card,.m-pic,.p-pic,.big-pic,.tx-opt{background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%)!important}
+.ch-card,.big-pic,.tx-opt:not(.word){animation:float 3s ease-in-out infinite}
+.ch-card:nth-child(2),.m-pic:nth-child(even){animation-delay:-1.5s}
+@keyframes float{50%{transform:translateY(-5px)}}
+.ch-card.ok,.tx-opt.ok,.sl-tile.ok,.dn-btn.ok{animation:pop .5s}
+@media (prefers-reduced-motion:reduce){.ch-card,.m-pic,.big-pic,.tx-opt{animation:none!important}}
+.big-pic{margin:6px auto 14px;width:clamp(150px,40vw,240px);aspect-ratio:1;border-radius:28px;background-color:#fff1bf;border:5px solid #fff;box-shadow:0 0 0 4px #ffd43b,0 10px 20px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:clamp(6rem,24vw,9rem);line-height:1;white-space:nowrap;overflow:hidden}
+#dnPic{background-color:#e3f4ff;box-shadow:0 0 0 4px #74c0fc,0 10px 20px rgba(0,0,0,.12)}
+.sl-opts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.sl-tile{font:inherit;font-weight:bold;font-size:clamp(2.8rem,10vw,4rem);width:clamp(80px,22vw,110px);aspect-ratio:1;border-radius:22px;border:none;background:linear-gradient(#fff,#e7f5ff);color:#1864ab;box-shadow:0 6px 0 #74c0fc;cursor:pointer}
+.sl-tile.ok{background:linear-gradient(#fff,#d3f9d8);color:var(--good);box-shadow:0 6px 0 var(--good)}
+.sl-tile.no{animation:shake .4s;background:#ffe3e3}
+.sl-word{text-align:center;font-size:clamp(2rem,8vw,3.2rem);font-weight:bold;min-height:1.6em;margin-top:12px}
+u.first{text-decoration:none;background:#ffe066;border-radius:8px;padding:0 4px}
+.dn-text{text-align:center;font-size:clamp(1.8rem,7vw,3rem);font-weight:bold;line-height:1.7;margin-bottom:10px}
+.dn-row{display:flex;justify-content:center;gap:clamp(16px,6vw,40px)}
+.dn-btn{font:inherit;font-weight:bold;font-size:1.5em;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 26px;border-radius:22px;border:none;cursor:pointer}
+.dn-btn[data-v=da]{background:#d3f9d8;color:#2b8a3e;box-shadow:0 6px 0 #8ce99a}
+.dn-btn[data-v=nu]{background:#ffe3e3;color:#c92a2a;box-shadow:0 6px 0 #ffa8a8}
+.dn-i{font-size:2.6em;line-height:1}
+.dn-btn.ok{outline:5px solid var(--good);outline-offset:3px}
+.dn-btn.no{animation:shake .4s}
+.tx-text{background:#fffdf3;border:3px solid #ffe066;border-radius:20px;padding:10px 18px;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.8}
+.tx-text p{margin:4px 0}
+.tx-q{margin:14px 0 10px;text-align:center;font-size:1.25em;background:#f3f0ff;border:2px solid #b197fc;border-radius:14px;padding:10px}
+.tx-q small{color:#7048e8}
+.tx-qh{color:#5f3dc4}
+.tx-opts{display:flex;justify-content:center;gap:clamp(12px,5vw,30px);flex-wrap:wrap}
+.tx-opt{width:clamp(110px,30vw,170px);aspect-ratio:1;border-radius:24px;border:5px solid #fff;box-shadow:0 0 0 3px #b197fc,0 8px 16px rgba(0,0,0,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:clamp(4rem,14vw,6rem);line-height:1;overflow:hidden;white-space:nowrap}
+.tx-opt.word{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:bold;color:#1c4f82;aspect-ratio:auto;padding:22px 10px}
+.tx-opt.ok{outline:6px solid var(--good);outline-offset:3px}
+.tx-opt.no{animation:shake .4s;outline:5px solid var(--bad)}
+.lvbar select{font-size:1.15em;font-weight:bold;border-width:3px}
+#lvLetters span{display:inline-block;margin:0 .1em}
+#lvLetters .lnew{color:#fff;background:#e8590c;border-radius:10px;padding:0 .3em}
+.sl-tile.wide{width:auto;min-width:clamp(90px,24vw,150px);padding:0 14px;font-size:clamp(1.4rem,5vw,2rem);aspect-ratio:auto;height:clamp(70px,18vw,96px)}
+.ch-card.hintme{outline:6px dashed #f5c400;outline-offset:4px}
+.bubble{z-index:3}
+.judge{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:12px;background:#f3f8ff;border:2px solid #b8d4f5;border-radius:16px;padding:10px}
+.judge[hidden]{display:none}
+.judge-l{font-weight:bold;color:#3d4a5c}
+.btn.okb{background:var(--good);box-shadow:0 4px 0 #136652;font-size:1.25em}
+.btn.nob{background:#fff;color:var(--bad);box-shadow:0 4px 0 #f0b4b4;border:2px solid var(--bad)}
+.choice{margin-top:12px;background:linear-gradient(135deg,#fff4e6,#eef7ff);border:3px dashed #f4a261;border-radius:20px;padding:12px}
+.ch-title{text-align:center;font-weight:bold;font-size:1.25em;margin:0 0 10px;color:#a63f08}
+.ch-row{display:flex;justify-content:center;gap:clamp(8px,2.5vw,24px);flex-wrap:wrap}
+.ch-card{white-space:nowrap;overflow:hidden;font-size:clamp(4.4rem,17vw,7.4rem);line-height:1;width:clamp(120px,36vw,200px);aspect-ratio:1;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.12),0 0 0 3px #f4a261 inset;cursor:pointer;display:flex;align-items:center;justify-content:center;letter-spacing:-.08em;transition:transform .15s}
+.ch-card:hover{transform:translateY(-4px) rotate(-2deg)}
+.ch-card.ok{outline:6px solid var(--good);outline-offset:3px;transform:scale(1.08)}
+.ch-card.no{animation:shake .4s;outline:5px solid var(--bad);outline-offset:3px}
+.ch-card.dim{opacity:.35}
+.buddy.jump{animation:jump .7s 2}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-22%) rotate(-6deg)}}
+.buddy .arms{transform-origin:50% 60%}
+.buddy.jump .arms{animation:wave .35s infinite alternate}
+@keyframes wave{to{transform:rotate(8deg)}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.btn{font:inherit;font-weight:bold;font-size:1.1em;padding:11px 20px;border:none;border-radius:14px;background:var(--gd);color:#fff;cursor:pointer;box-shadow:0 4px 0 #3c5214}
+.btn.light{background:#f6ffe6;color:var(--gd);box-shadow:0 4px 0 var(--g)}
+.btn.big{background:#e8590c;box-shadow:0 4px 0 #a63f08;font-size:1.25em}
+.btn:disabled{opacity:.4;cursor:default}
+.fb{text-align:center;font-weight:bold;font-size:1.25em;min-height:1.6em;margin-top:8px}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dots span{width:30px;height:30px;border-radius:50%;background:#eef6dc;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:16px}
+.dots span.now{border-color:#e8590c;border-width:3px}
+.dots span.p{border-style:dashed}
+.legend{text-align:center;font-size:.9em;color:#5a6577;margin-top:6px}
+#status{color:var(--bad);text-align:center;margin:4px}
+.over{position:fixed;inset:0;background:rgba(30,50,10,.55);display:none;align-items:center;justify-content:center;z-index:9}
+.over.on{display:flex}
+.over div{background:#fff;border-radius:24px;padding:28px;text-align:center;max-width:420px;margin:16px}
+.over h2{color:var(--gd);margin-top:0;font-size:2em}
+button:focus-visible,.piece:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.buddy.jump,.buddy.jump .arms,.box.done,.tile.no{animation:none}}
+
+.par-word,.flu-word{text-align:center;font-weight:bold;font-size:clamp(2.6rem,11vw,5rem);letter-spacing:.04em;margin:10px 0 16px;min-height:1.3em}
+.par-word .hy,.flu-word .hy,.sl-word .hy{color:#adb5bd;font-style:normal;margin:0 .05em}
+.dot{color:#adb5bd;font-size:.6em;vertical-align:.2em;margin:0 .04em}.newl{color:#adb5bd;text-decoration:underline dotted}
+.par-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.slot-s{display:inline-flex;min-width:1.6em;justify-content:center;border-bottom:5px dashed #adb5bd;margin:0 .15em;color:#adb5bd}.slot-s.ok{border-bottom-color:var(--good);color:inherit}
+.sl-tile.wide.syl{width:auto;min-width:110px;padding:0 18px}
+.flu-info{text-align:center;font-weight:bold;font-size:1.2em;color:#a63f08}
+.btn.okb2{background:#2b8a3e;box-shadow:0 4px 0 #1b5e20;font-size:1.25em}
+.pst{font-weight:bold;font-size:1.2em;margin-right:10px}
+.arii-card{display:grid;grid-template-columns:200px 1fr;gap:0;border-radius:16px;overflow:hidden;border:3px solid #f4b183;background:#fff;margin:10px 0}
+.arii-card div{padding:10px 12px;border-bottom:2px solid #ffe8cc;line-height:1.45}
+.arii-card .k{background:#fff4e6;font-weight:bold;color:#a63f08}
+.arii-card div:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:640px){.arii-card{grid-template-columns:1fr}.arii-card .k{border-bottom:0;padding-bottom:2px}}
+.arii-note{text-align:center;color:#6b4e2e;font-style:italic;min-height:1em;margin:4px 0}
+.arii-src{font-size:.9em;color:#6b4e2e;text-align:center;margin-top:10px}
+#ariiGo{text-align:center}#ariiGo .tab{margin:4px}
+#ariiA .chip,#ariiC .chip{font-size:1em}
+
+.elk-pic,.mon-pic{display:grid;place-items:center;font-size:clamp(90px,22vw,150px);min-height:1.2em;line-height:1}
+.elk-pic img,.mon-pic img,#monOpts img{width:1em;height:1em;object-fit:contain}
+.elk-n{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.elk-n button{font:inherit;font-weight:bold;font-size:1.4em;width:58px;height:58px;border-radius:14px;border:3px solid var(--gd);background:#fff;color:var(--gd);cursor:pointer}
+.elk-row{display:flex;justify-content:center;margin:10px auto}
+.elk-c{width:clamp(60px,14vw,96px);height:clamp(60px,14vw,96px);border:4px solid #2f3e57;margin-left:-4px;background:#fff;display:grid;place-items:center;font-size:clamp(28px,7vw,48px);font-weight:bold;cursor:pointer}
+.elk-c:first-child{margin-left:0;border-radius:12px 0 0 12px}.elk-c:last-child{border-radius:0 12px 12px 0}
+.elk-c .tok{width:60%;height:60%;border-radius:50%;background:#f5c400;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);display:grid;place-items:center;animation:elkIn .25s ease-out}
+.elk-c .tok.v{background:#e8590c;color:#fff}.elk-c .tok.c{background:#1971c2;color:#fff}
+@keyframes elkIn{from{transform:translateY(-30px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.mon-top{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+.mon{width:150px;height:150px;border-radius:50% 50% 44% 44%;background:#7bc043;position:relative;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
+.mon-eyes{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.mon-eyes i{width:30px;height:30px;border-radius:50%;background:#fff;position:relative}.mon-eyes i:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#1f2f45;left:9px;top:10px}
+.mon-mouth{position:absolute;left:28px;right:28px;bottom:24px;height:46px;background:#5a1e1e;border-radius:0 0 60px 60px;transition:height .25s}
+.mon.eat .mon-mouth{height:12px}
+#monOpts button{font-size:clamp(60px,15vw,96px);line-height:1;padding:10px 16px;border-radius:18px;border:3px solid var(--gd);background:#fff;cursor:pointer}
+#monOpts button.fly{animation:monFly .6s ease-in forwards}
+@keyframes monFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.mon-menu{text-align:center;color:#5f7f22;font-weight:bold;min-height:1.4em}
+.snd-w{display:block;font-size:.22em;font-weight:bold;color:#1f2f45;margin-top:6px;letter-spacing:.05em}
+
+</style><link rel="stylesheet" href="realistic-images.css">
+<script src="realistic-images.js"></script>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+<style>#box.arcs span{position:relative}#box.arcs span{display:inline-block;margin:0 .06em}#box.arcs span.sy::after,#box.arcs:not(:has(.sy)) span::after,.piece.syl::after{content:'';position:absolute;left:10%;right:10%;bottom:-.18em;height:.22em;border-bottom:.07em solid #e0574f;border-radius:0 0 50% 50%/0 0 100% 100%}</style><style>#box .final.fsy{display:inline-flex;gap:0;position:static}#box .final.fsy::after{display:none}#box .final.fsy .sy{position:relative;display:inline-block;margin:0}#box .final.fsy .sy::after{content:"";position:absolute;left:8%;right:8%;bottom:-.18em;height:.22em;border-bottom:.07em solid #e0574f;border-radius:0 0 50% 50%/0 0 100% 100%}</style><style>#gVoci{padding:clamp(14px,3vw,26px)}#gVoci .voci-grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}#gVoci .disc{position:relative;width:min(100%,285px);aspect-ratio:1;margin:18px auto;border:7px solid #fff;box-shadow:0 0 0 2px #8da951,0 6px 15px #53652a30;border-radius:50%;background:conic-gradient(#f4c968 0 45deg,#85c8a9 45deg 90deg,#a5c9e8 90deg 135deg,#edb2c8 135deg 180deg,#f4c968 180deg 225deg,#85c8a9 225deg 270deg,#a5c9e8 270deg 315deg,#edb2c8 315deg);transition:transform .65s ease-out;display:grid;place-items:center}#gVoci .disc span{display:grid;place-items:center;width:34%;aspect-ratio:1;background:white;border-radius:50%;font-size:clamp(25px,6vw,48px)}#gVoci .wheelbox{position:relative}#gVoci .pointer{position:absolute;top:3px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #425a29;z-index:2}#gVoci textarea{width:100%;min-height:90px;font:inherit;padding:12px;border:2px solid #a6bf78;border-radius:12px}#gVoci .rolecard{background:#f8fce9;border:1px solid #c5dba0;border-radius:18px;padding:20px;text-align:center;min-height:150px}#gVoci .rolecard strong{display:block;font-size:clamp(1.5rem,5vw,2.4rem);color:#527328}#gVoci .rolecard p{font-size:1.15em}#gVoci .readtext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:clamp(20px,4vw,36px);padding:16px;background:#fff9e9;border-radius:14px}#gVoci .teacher{margin-top:16px;background:#edf4e1;padding:13px;border-radius:12px}#gVoci .roles{display:flex;flex-wrap:wrap;gap:8px}#gVoci .roles label{padding:7px 10px;border:1px solid #d5dfbf;border-radius:10px;background:white}#gVoci a,#gArii a{color:#315d32;font-weight:bold}#gVoci button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:620px){#gVoci .voci-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#gVoci .disc{transition:none!important}}</style></head><body>
+<h1>📖 Să învățăm să citim cu Chessy</h1>
+<p class="sub">Bucățile coboară pe tobogan și se lipesc jos. Citește-le!</p>
+<div class="bar lvbar"><label>📚 Am ajuns la litera: <select id="lvSel"></select></label></div>
+<div class="letters" id="lvLetters"></div>
+
+
+<div class="bar" id="tabs">
+  <button class="tab" data-g="gSL">1. 🔤 Sunete și silabe</button>
+  <button class="tab" data-g="gSnd">🎈 Jocuri cu sunete</button>
+  <button class="tab on" data-g="gTob">2. 🛝 Toboganul</button>
+  <button class="tab" data-g="gMatch">3. 🔗 Unește imaginea cu cuvântul</button>
+  <button class="tab" data-g="gDN">4. 👍 Da sau Nu?</button>
+  <button class="tab" data-g="gProp">5. 🔢 Propoziția și imaginea</button>
+  <button class="tab" data-g="gTX">6. 📖 Text scurt cu întrebări</button>
+</div>
+<div class="bar"><button class="chip" id="vcBtn">🔴🔵 Vocale colorate: NU</button></div>
+<div class="game wrap" id="gSnd" hidden>
+  <div class="bar" id="sndModes"><button class="chip on" data-m="elk">📦 Cutiile Elkonin</button><button class="chip" data-m="mon">👾 Monstrulețul mâncăcios</button></div>
+  <div id="elkBox">
+    <div class="task" id="elkTask">📦 Spune cuvântul. Apoi spune-l rar, sunet cu sunet, și atinge câte o cutie pentru fiecare sunet, de la stânga la dreapta.</div>
+    <div class="bar"><button class="chip on" id="elkCount">🔢 Câte cutii? alege tu</button><button class="chip" id="elkLet">🔤 Cu litere: NU</button><button class="chip" id="elkCl1" title="Cuvinte cu ce, ci, ge, gi, che, chi, ghe, ghi">🎓 Clasa I: ce, ci, che, chi…: NU</button></div>
+    <div class="elk-pic" id="elkPic"></div>
+    <div class="elk-n" id="elkN"></div>
+    <div class="elk-row" id="elkRow"></div>
+    <div class="fb" id="elkFb" role="status"></div>
+    <div class="ctrl"><span class="pst" id="elkStars"></span><button class="btn light" id="elkAgain">↺ Încă o dată</button><button class="btn" id="elkNew">Alt cuvânt ▶</button></div>
+  </div>
+  <div id="monBox" hidden>
+    <div class="task">👾 Monstrulețul mănâncă doar <b>rime</b>! Spune cuvântul de sus. Care imagine se termină la fel? Spune-le pe amândouă, apoi hrănește monstrulețul.</div>
+    <div class="mon-top"><div class="mon" id="mon"><div class="mon-eyes"><i></i><i></i></div><div class="mon-mouth" id="monMouth"></div></div><div class="mon-pic" id="monPic"></div></div>
+    <div class="ch-row" id="monOpts"></div>
+    <div class="fb" id="monFb" role="status"></div>
+    <div class="ctrl"><span class="pst" id="monStars"></span><button class="btn" id="monNew">Altă rimă ▶</button></div>
+    <p class="mon-menu" id="monMenu"></p>
+  </div>
+</div>
+<div class="game wrap" id="gVoci" hidden><div class="task"><b>🎭 Teatrul vocilor cu Chessy</b><br>Un rol pentru fiecare cititor. Citește, distrează-te și prinde curaj!</div><div class="bar"><label>Ce citim? <select id="vociTip"><option value="cuvinte">Silabe și cuvinte</option><option value="text" selected>Text / propoziții</option><option value="poezie">Poezie</option></select></label></div><div class="voci-grid"><div class="wheelbox"><div class="pointer"></div><div class="disc" id="vociDisc" aria-hidden="true"><span>🎭</span></div><div class="bar"><button class="chip on" id="vociSpin">Învârte ruleta</button></div></div><div><div class="rolecard" aria-live="polite"><div id="vociIcon" style="font-size:36px">🎭</div><strong id="vociName">Ce rol îți vine?</strong><p id="vociDesc">Învârte sau alege un rol potrivit.</p></div><div class="bar"><button class="chip" id="vociNatural">Citesc cu vocea mea</button><button class="chip" id="vociAgain">Reia rolurile</button></div></div></div><label for="vociText"><b>Textul nostru (opțional)</b></label><p>Folosește cartea sau fișa de azi, ori introdu un fragment potrivit literelor deja învățate.</p><textarea id="vociText" placeholder="Scrie sau lipește aici textul lecției…"></textarea><div id="vociRead" class="readtext" hidden></div><details class="teacher"><summary><b>🎓 Pentru învățător: alegerea și adaptarea rolurilor</b></summary><p>Alege rolurile în funcție de nivelul real, fără etichete publice. Copilul poate refuza un rol. Pentru elevii care încă decodează, oferă cuvinte scurte, silabe, ecou sau duet; nu impune viteza. Oferă rolurile tuturor, nu doar celor care întâmpină dificultăți.</p><div class="roles" id="vociRoles"></div><p>După 1–2 lecturi jucăușe, modelați o citire naturală și recitiți pentru sens. Întreabă: Ce ai înțeles? Ce indiciu ai găsit? Ce a devenit mai ușor?</p><p><b>Fundament:</b> lectura orală repetată, modelarea și feedbackul sunt practici documentate în ghidurile de literație. Ruleta vocilor este o adaptare de clasă pentru motivație, nu o intervenție demonstrată independent. Vocile gravă/delicată adaptează variantele masculină/feminină din practica profesorului, fără stereotipuri și fără forțarea vocii.</p><a href="atelierul-cititorului.html">Ghid metodic și evaluare diagnostică →</a></details></div><div class="game wrap" id="gArii" hidden><p><a href="atelierul-cititorului.html">📘 Ghidul profesorului: evaluare, intervenție și calculator de fluență</a></p>
+  <div class="task">🧭 <b>Pentru învățător: ariile literației, de la pregătitoare la clasa a IV-a.</b> Alege aria și clasa. Vezi ce poate face elevul, ce dificultăți apar, competențele, jocurile din ghid, cum adaptezi și ce arată progresul.</div>
+  <div class="bar" id="ariiA"></div>
+  <div class="bar" id="ariiC"></div>
+  <p class="arii-note" id="ariiNote"></p>
+  <div id="ariiBox"></div>
+  <div id="ariiGo"></div>
+  <p class="arii-src">Sursa: tabelul „Ariile de literație pe clase”. Paginile indicate trimit la <i>Ghidul de activități</i> al Fundației Noi Orizonturi. <b>CCPM</b> = cuvinte citite corect pe minut.</p>
+</div>
+<div class="game" id="gTob">
+<div class="bar" id="meleBar" hidden><label>⭐ Silabele sau cuvintele copilului (despărțite prin spațiu, silabele cu liniuță): <input id="meleIn" size="34"></label><button class="chip on" id="meleSave">Folosește lista</button></div>
+<div class="bar" id="catBar">
+  <button class="chip on" data-cat="mix">🪜 Pe rând (toate etapele)</button>
+  <button class="chip" data-cat="mele">⭐ Silabele mele</button>
+  <button class="chip" data-cat="s1">1. Silabe deschise (ma)</button>
+  <button class="chip" data-cat="s2">2. Silabe închise (am, mar)</button>
+  <button class="chip" data-cat="w2">3. Cuvinte din 2 silabe (ma-ma)</button>
+  <button class="chip" data-cat="w3">4. Cuvinte din 3–4 silabe (na-tu-ra)</button>
+  <button class="chip" data-cat="w5">5. Cuvinte mai grele (mun-te, tren)</button>
+  <button class="chip" data-cat="prop">6. Propoziții</button>
+</div>
+<div class="bar">
+  <button class="chip" id="capsBtn">Aa → AA</button>
+  <button class="chip" id="imgBtn">🖼️ Imaginea: o aleg la final</button>
+</div>
+<p id="status" role="status"></p>
+
+<div class="wrap">
+  <div class="task" id="task"></div>
+  <div class="tray" id="tray"></div>
+  <div class="scene" id="scene">
+    <svg class="bg" viewBox="0 0 1000 560" aria-hidden="true" data-eps-slide="natural-materials">
+      <defs>
+        <linearGradient id="epsWood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#85613c"/><stop offset=".3" stop-color="#ca9b61"/><stop offset=".62" stop-color="#e3bd83"/><stop offset="1" stop-color="#8c653c"/></linearGradient>
+        <linearGradient id="epsChute" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a7c7ac"/><stop offset=".24" stop-color="#e0eadb"/><stop offset=".52" stop-color="#91b49b"/><stop offset="1" stop-color="#4a7c65"/></linearGradient>
+        <filter id="epsSlideShadow" x="-20%" y="-10%" width="150%" height="135%"><feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#345439" flood-opacity=".18"/></filter>
+      </defs>
+      <ellipse cx="359" cy="542" rx="326" ry="10" fill="#73916b" opacity=".13"/>
+      <g filter="url(#epsSlideShadow)">
+        <g stroke="url(#epsWood)" stroke-width="19" stroke-linecap="round">
+          <line x1="70" y1="70" x2="70" y2="530"/><line x1="170" y1="70" x2="170" y2="530"/>
+          <line x1="70" y1="230" x2="170" y2="230"/><line x1="70" y1="320" x2="170" y2="320"/><line x1="70" y1="410" x2="170" y2="410"/><line x1="70" y1="500" x2="170" y2="500"/>
+        </g>
+        <path d="M66 88v430m100-430v430M83 225h74M83 315h74M83 405h74M83 495h74" stroke="#f1d6a6" stroke-width="3" opacity=".6"/>
+        <g fill="#6b5339"><circle cx="70" cy="230" r="3"/><circle cx="170" cy="230" r="3"/><circle cx="70" cy="410" r="3"/><circle cx="170" cy="410" r="3"/></g>
+        <path d="M350 401 320 531M455 477 446 531" stroke="#8c784e" stroke-width="15" stroke-linecap="round"/>
+        <path id="slidePath" d="M60,150 C260,160 380,480 620,520" fill="none" stroke="#476b53" stroke-width="68" stroke-linecap="round"/>
+        <path d="M60,150 C260,160 380,480 620,520" fill="none" stroke="url(#epsChute)" stroke-width="54" stroke-linecap="round"/>
+        <path d="M65,130 C260,140 380,460 620,500" fill="none" stroke="#e8efdb" stroke-width="8" stroke-linecap="round"/>
+        <path d="M60,172 C260,182 380,502 620,542" fill="none" stroke="#476d55" stroke-width="9" stroke-linecap="round" opacity=".65"/>
+        <path d="M72 147C257 163 394 485 610 517" fill="none" stroke="#f4f6e9" stroke-width="3" opacity=".55"/>
+      </g>
+    </svg>
+    <svg class="arrow" viewBox="0 0 70 40" aria-hidden="true"><path d="M4,8 L58,30" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M44,32 L60,31 L52,17" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img class="buddy" id="buddy" alt="Chessy" src="img/c6ae4a4cf681.webp"><div class="bubble" id="bubble">Bravo!</div>
+    <div class="pic" id="pic" aria-hidden="true"></div>
+    <div class="box" id="box" aria-live="polite"></div>
+  </div>
+  <div class="judge" id="judge" hidden><span class="judge-l">Domnul învățător ascultă:</span><button class="btn okb" id="okBtn">✔ A citit corect</button><button class="btn nob" id="noBtn">✖ Mai încearcă</button></div>
+  <div class="choice" id="choice" hidden></div>
+  <div class="ctrl">
+    <button class="btn light" id="listen" hidden>🔊</button>
+    <button class="btn light" id="hint" hidden>💡</button>
+    <button class="btn big" id="slide">🛝 Alunecă!</button>
+    <button class="btn light" id="again">↻ Din nou</button>
+    <button class="btn" id="next">Următorul ▶</button>
+  </div>
+  <div class="fb" id="fb" role="status"></div>
+  <div class="dots" id="dots"></div>
+  <p class="legend">Jocul folosește doar literele învățate până la litera aleasă sus; litera nouă apare mai des. O tură are 10 runde, în ordinea metodei: 2 silabe deschise, 1 silabă închisă, 2 cuvinte din 2 silabe, 1 cuvânt din 3–4 silabe, 2 cuvinte mai grele, apoi 2 propoziții, una scurtă și una mai lungă (cercul punctat).</p>
+</div>
+
+</div>
+<div class="game wrap" id="gPar" hidden>
+  <div class="task">🔍 Citește literele pe care le știi (în loc de ● sunt litere pe care încă nu le-am învățat). Ce cuvânt este? Când domnul învățător îți spune „Bravo!”, atinge imaginea.</div>
+  <div class="par-word" id="parWord"></div>
+  <div class="ch-row par-row" id="parOpts"></div>
+  <div class="fb" id="parFb" role="status"></div>
+  <div class="ctrl"><span class="pst" id="parStars"></span><button class="btn" id="parNew">Alt cuvânt ▶</button></div>
+</div>
+<div class="game wrap" id="gFlu" hidden>
+  <div class="task">⏱️ Citește cuvântul tare. Când domnul învățător îți spune „Bravo!”, atinge ✔. Cu „Un minut” vedem câte cuvinte citești într-un minut.</div>
+  <div class="bar" id="fluModes"><button class="chip on" data-k="mode" data-v="one">📄 Cuvânt cu cuvânt</button><button class="chip" data-k="mode" data-v="min">⏱️ Un minut</button>
+   <button class="chip on" data-k="src" data-v="nou">⭐ Cu litera nouă</button><button class="chip" data-k="src" data-v="tot">📚 Toate literele</button><button class="chip on" id="fluSyl">✂️ Pe silabe: DA</button></div>
+  <div class="flu-info" id="fluInfo"></div>
+  <div class="flu-word" id="fluWord"></div>
+  <div class="ctrl"><button class="btn big" id="fluGo" hidden>▶ Pornește minutul</button><button class="btn okb2" id="fluOk">✔ Am citit</button><button class="btn light" id="fluSkip">↷ Sar peste</button></div>
+  <div class="fb good" id="fluRes"></div>
+</div>
+<div class="game wrap" id="gMatch" hidden>
+  <div class="task">🔗 Citește cuvântul și unește-l cu imaginea potrivită. Atinge o imagine, apoi cuvântul ei.</div>
+  <div class="m-board" id="mBoard"><svg id="mSvg" aria-hidden="true"></svg><div class="m-col" id="mLeft"></div><div class="m-col m-right" id="mRight"></div></div>
+  <div class="fb" id="mFb" role="status"></div>
+  <div class="ctrl"><button class="btn" id="mNew">Alte cuvinte 🔄</button></div>
+</div>
+<div class="game wrap" id="gProp" hidden>
+  <div class="task">🔢 Citește fiecare propoziție. Scrie lângă ea numărul imaginii potrivite: atinge căsuța până apare numărul bun (sau atinge imaginea, apoi căsuța).</div>
+  <div class="p-pics" id="pPics"></div>
+  <div class="p-list" id="pList"></div>
+  <div class="fb" id="pFb" role="status"></div>
+  <div class="ctrl"><button class="btn big" id="pCheck">✔ Verifică</button><button class="btn light" id="pNew">Alte propoziții 🔄</button></div>
+</div>
+<div class="game wrap" id="gSL" hidden>
+  <div class="bar" id="slModes"><button class="chip on" data-m="first">🔤 Primul sunet</button><button class="chip" data-m="count">👏 Câte silabe?</button><button class="chip" data-m="pos">📍 Unde e sunetul?</button></div>
+  <div class="task" id="slTask"></div>
+  <div class="big-pic" id="slPic"></div>
+  <div class="sl-opts" id="slOpts"></div>
+  <div class="sl-word" id="slWord"></div>
+  <div class="fb" id="slFb" role="status"></div>
+  <div class="ctrl"><button class="btn" id="slNew">Altă imagine ▶</button></div>
+</div>
+<div class="game wrap" id="gDN" hidden>
+  <div class="task">👍 Citește. Se potrivește imaginea cu ce ai citit? Când domnul învățător îți spune „Bravo!”, atinge Da sau Nu.</div>
+  <div class="big-pic" id="dnPic"></div>
+  <div class="dn-text" id="dnText"></div>
+  <div class="dn-row"><button class="dn-btn" data-v="da"><span class="dn-i"></span>DA</button><button class="dn-btn" data-v="nu"><span class="dn-i"></span>NU</button></div>
+  <div class="fb" id="dnFb" role="status"></div>
+  <div class="ctrl"><button class="btn" id="dnNew">Următoarea ▶</button></div>
+</div>
+<div class="game wrap" id="gTX" hidden>
+  <div class="task">📖 Citește textul tare, pe silabe. Apoi domnul învățător îți pune întrebări. Poți să te uiți în text ca să găsești răspunsul.</div>
+  <div class="tx-text" id="txText"></div>
+  <div class="tx-q" id="txQ" hidden><span class="tx-qh">🗣️ Domnul învățător întreabă:</span> <b id="txQt"></b> <small id="txQk"></small></div>
+  <div class="tx-opts" id="txOpts"></div>
+  <div class="fb" id="txFb" role="status"></div>
+  <div class="ctrl"><button class="btn big" id="txGo">Am citit textul ▶ Întrebările</button></div>
+</div>
+<div class="over" id="over"><div><img alt="Chessy" src="img/c6ae4a4cf681.webp" style="height:120px"><h2>🏆 Bravo!</h2><p id="overTxt"></p><button class="btn big" id="overBtn">Încă o tură 🛝</button></div></div>
+
+<script>
+const EMO={"🍎": "img/44bf7a2d9dd2.webp", "🌳": "img/35a8044dee09.webp", "🌊": "img/1d1add726faf.webp", "🖼": "img/e9ee48d46d4d.webp", "🌿": "img/57f8daf4ec13.webp", "👣": "img/72234f1e400c.webp", "🍯": "img/4884e39497e8.webp", "🐱": "img/9797c3bb9e85.webp", "🦌": "img/7b64fd2822d6.webp", "1⃣": "img/767f6eddbce2.webp", "3⃣": "img/254f98318018.webp", "👷": "img/3f721e67b617.webp", "⛏": "img/c0bbefb456c5.webp", "❤": "img/765cd6d639e4.webp", "🚂": "img/53732c47a47e.webp", "🚃": "img/9599f211e2a7.webp", "🚚": "img/f3310dc3cd92.webp", "⛰": "img/d7c31a046489.webp", "🧈": "img/c15e8dc17f3d.webp", "🗼": "img/e7f2f67038f9.webp", "🐂": "img/c132839b9902.webp", "👨": "img/0bc076a0efe3.webp", "👩": "img/9a6ebad2c0db.webp", "👵": "img/266d94fc0ba2.webp", "🦆": "img/f8b66be418c9.webp", "🥧": "img/955f8ba1bcdc.webp", "💨": "img/92d17c8fef76.webp", "🤵": "img/e9e0175e4cf5.webp", "🗡": "img/bd5d2515b00d.webp", "🩹": "img/009db98e9ff9.webp", "🎨": "img/cff2da919c6a.webp", "🚪": "img/1f0eabe0a459.webp", "🧹": "img/2e1a968874ed.webp", "👉": "img/86ba86fca8e7.webp", "🥒": "img/59c071dc0a39.webp", "❄": "img/280061257cf0.webp", "👃": "img/d8e3e8b39289.webp", "😴": "img/4a32042e747d.webp", "💪": "img/92eee988df01.webp", "🥶": "img/2e45b6a783c2.webp", "😠": "img/db919c7ea889.webp", "😮": "img/56de193c0bd7.webp", "😲": "img/8dcd91f932ba.webp", "🏚": "img/58df7abca3e3.webp", "📓": "img/912ac9f7465b.webp", "👧": "img/24443786e602.webp", "👦": "img/e912987a1241.webp", "👓": "img/6776ad10bac9.webp", "👚": "img/bdfb1f006a15.webp", "👍": "img/a9c7b1b3aa97.webp", "👎": "img/aeecd81b0c78.webp", "⭐": "img/b3d19abe0815.webp", "🎉": "img/ab96911400fa.webp", "🏰": "img/7d089f7b4a52.webp", "🦏": "img/acddf919db47.webp", "🏖": "img/0c1cfd160cd1.webp", "🐑": "img/38074b52880b.webp", "🥚": "img/e2fcff04ee56.webp", "☁": "img/ef5cb548ee11.webp", "🛞": "img/761b0c32cb3d.webp", "🛴": "img/ea0a27ca091e.webp", "🖥": "img/64799fe6da86.webp", "🐈": "img/5c170624bae9.webp", "🐴": "img/d361e220cf4b.webp", "📖": "img/5f01c258239d.webp", "🏗": "img/41d143dc90c5.webp", "👕": "img/52756423c88a.webp", "⛺": "img/85203a0aa91f.webp", "🦀": "img/2b8817495219.webp", "🥐": "img/2e1e53924d85.webp", "🚜": "img/f1f8746247b7.webp", "🦄": "img/a710c25c8cec.webp", "🫐": "img/e0298c576d25.webp", "☕": "img/ba67c214818c.webp", "🛏": "img/fe81088cdb56.webp", "🍐": "img/9e8621615e4e.webp", "🐥": "img/ca232d071e26.webp", "🐖": "img/11b8156ff009.webp", "🐇": "img/41dbd4c3c97c.webp", "🍉": "img/c570ce2b0127.webp", "🎹": "img/dcd1f219f1ad.webp", "⛸": "img/3c599f8b9eef.webp", "🌙": "img/c4dea2bc42ab.webp", "🐺": "img/f6bfd623e636.webp", "🐌": "img/bbdfcb5fcac5.webp", "🌧": "img/f8029113d3ec.webp", "🌷": "img/e256c4568c09.webp", "💧": "img/ee7bca627fa3.webp", "🔍": "img/21a16499d130.webp", "🦁": "img/306960d97ed4.webp", "💍": "img/003409d6b036.webp", "🐫": "img/4f82715e3eb4.webp", "🦇": "img/6aec30c3f5a2.webp", "🧒": "img/8324c70caeb3.webp", "🍲": "img/b4f008eddb71.webp", "🧃": "img/e72ba3e2d215.webp", "🏠": "img/31593e94141d.webp", "🧂": "img/56f2514c23e8.webp", "🛷": "img/7776bd48c0f5.webp", "☀": "img/66f200573abc.webp", "🪜": "img/777a244620d9.webp", "🪑": "img/2557d0a771b9.webp", "🧼": "img/72b572d09135.webp", "🍑": "img/8d35eb131211.webp", "🐦": "img/1d5ee70479c9.webp", "🗽": "img/e3017d445e08.webp", "🦂": "img/82b6f6a280ec.webp", "🥗": "img/86ea58d9ad32.webp", "🎭": "img/5f8fd89f2fca.webp", "🏊": "img/7ef3df915685.webp", "🤴": "img/fef27fc952eb.webp", "👸": "img/9dc2b834f99c.webp", "🔌": "img/a9178c9da088.webp", "✈": "img/d56d074dd6ed.webp", "🐄": "img/06386185d3dd.webp", "🎻": "img/fcd26353e6a7.webp", "🚢": "img/032075d8f466.webp", "🦊": "img/111cd7169bc5.webp", "🐍": "img/f05ffd9a2008.webp", "🦅": "img/2c16c85c65e1.webp", "🐐": "img/4809a26323cf.webp", "🐢": "img/28107db2c795.webp", "📚": "img/d5e2d979af68.webp", "🐶": "img/05ccac131265.webp", "🧵": "img/00426a53959d.webp", "🐟": "img/b7d9ebac7825.webp", "🚗": "img/bfec040005c7.webp", "🧢": "img/040c7b6bde79.webp", "🐓": "img/e10f306a0ade.webp", "🍓": "img/2955958cd6fe.webp", "🪆": "img/d1468f7f35d6.webp", "🎤": "img/e0206f739ed4.webp", "🪷": "img/76c07b9a7e22.webp", "🐜": "img/2cb7aeba9711.webp", "🔥": "img/b0b1e9491bcd.webp", "🌸": "img/af20d0bef39c.webp", "🌼": "img/d7220e857f1f.webp", "🦋": "img/4f7ec28918f5.webp", "🥔": "img/d0bce7eeb1dc.webp", "🍽": "img/cc1510bad16d.webp", "🧣": "img/24136f093732.webp", "🪟": "img/976690749d46.webp", "👗": "img/cd003e222541.webp", "🪣": "img/9c3b37fe227a.webp", "🐅": "img/2ddc0cc366ae.webp", "🥨": "img/ec0956b58b56.webp", "🍩": "img/34c68a28a64c.webp", "🫏": "img/cfdad7404780.webp", "👄": "img/e9fa6843d57c.webp", "🚩": "img/ed4a0fa76527.webp", "🧲": "img/9f0352970c1e.webp", "🦍": "img/6b29ba9606bd.webp", "☂": "img/fc5a979a2184.webp", "💡": "img/5a2cfc00b469.webp", "🐸": "img/b0312114a63c.webp", "🎈": "img/72a568d161bc.webp", "🦉": "img/eca4053d6f29.webp", "🤖": "img/01e7715ebe59.webp", "💰": "img/08f31350a5d4.webp", "🐝": "img/73f850e0cd30.webp", "🎃": "img/9c4ec8074f4a.webp", "🌲": "img/6cae6e2123d4.webp", "📻": "img/1ace40bbb59d.webp", "🐬": "img/3785017aeabe.webp", "🦷": "img/d944b9070312.webp", "🎁": "img/568c25486534.webp", "🍊": "img/f076fae8bc12.webp", "🦛": "img/23132e0a3269.webp", "🗺": "img/b4ec8a367db1.webp", "♟": "img/23a1eedd7037.webp", "🥂": "img/ebc857ddca78.webp", "🏨": "img/9e4b10db58be.webp", "🎩": "img/0cff54cd9675.webp", "🧳": "img/761978932d02.webp", "🍰": "img/e7817f083c75.webp", "🧸": "img/6cf6ede6c888.webp", "🪀": "img/234acc3740f4.webp", "🪁": "img/d3328beed80a.webp", "📰": "img/28a77e067405.webp", "🧱": "img/1b3045532802.webp", "🎲": "img/67c1188d667a.webp", "🎵": "img/0ad2555eca05.webp", "🍚": "img/bc325cbedbec.webp", "🏪": "img/4ab6713334e6.webp", "🖊": "img/a5c9c3a257f3.webp", "🚕": "img/1c951182aabf.webp", "🔊": "img/04a99833cf49.webp", "🍞": "img/440769358d16.webp", "🍆": "img/15da3ba716d5.webp", "🐕": "img/0f52e36f8335.webp", "✋": "img/eefabb47ca90.webp", "🪿": "img/6ffbb5dd6af7.webp", "🧶": "img/240bfcfe34f4.webp", "🥝": "img/5282eb84b2b8.webp", "🐨": "img/622006f4b860.webp", "🥋": "img/f255e4f4e60a.webp", "🐻": "img/0db7cac88464.webp", "🐔": "img/5ab74e435e32.webp", "🍍": "img/4aaf1f0114ed.webp", "🍇": "img/6b547b17bd8b.webp", "🥕": "img/7fdc116e6441.webp", "🫑": "img/801937319d12.webp", "🍅": "img/2a70a3447d54.webp", "🧥": "img/ce84806c5e7d.webp", "🚰": "img/1f8dd5c80249.webp", "📅": "img/2760ea3f54ae.webp", "✂": "img/306e415963aa.webp", "📦": "img/8b3529f60518.webp", "🚁": "img/72c64a584eba.webp", "🖋": "img/126089519564.webp", "🥁": "img/b6cf59cc7e42.webp", "👴": "img/99c3c9277bac.webp"};
+const ART={"👨‍✈️⛵": "img/a64b8929eb9a.webp", "🍎🍎": "img/320ff62b654b.webp", "🍎": "img/657f421e2052.webp", "🫐🫐": "img/9b4aed1e9dad.webp", "🫐": "img/9b4aed1e9dad.webp", "🍯": "img/2c702735a9fa.webp", "🐱": "img/5af7b5114ba4.webp", "🌿": "img/6a7522298585.webp", "🪙": "img/2b9e1137c907.webp", "🌊": "img/57329fcf597e.webp", "👩": "img/bffed74847e3.webp", "🦌": "img/c466b0efbfc5.webp"};
+const escH=c=>c.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function emoHTML(s){
+  let g;try{g=[...new Intl.Segmenter('ro',{granularity:'grapheme'}).segment(s)].map(x=>x.segment);}catch(_){g=[...s];}
+  const special={'👨‍✈️⛵':['marinar'],'🌳🍎':['copac','copac'],'👨⛏️':['miner'],'👷⛏️':['miner'],'👷⛏️👷':['miner','miner']};
+  const photos=special[s]||g.map(x=>EPSPhotos.keyForEmoji(x));
+  if(photos.length&&photos.every(Boolean))return '<span class="eps-real-group" style="--photo-count:'+photos.length+'">'+photos.map(k=>EPSPhotos.html(k,'',EPSPhotos.names[k],ART[s]||EMO[g[0].replace(/\uFE0F/g,'')])).join('')+'</span>';
+  if(ART[s])return '<img class="art-full" alt="" src="'+ART[s]+'">';
+  return g.map(x=>{const k=x.replace(/\uFE0F/g,''),p=EPSPhotos.keyForEmoji(x);return p?EPSPhotos.html(p,'emo',EPSPhotos.names[p],EMO[k]):EMO[k]?'<img class="emo" alt="" src="'+EMO[k]+'">':escH(x);}).join('');}
+const VOICE={};
+/* ---------- Conținut: doar literele a m u i e n r t ---------- */
+const SIL=['ta','te','ti','tu','at','et','it','ut','na','ne','ni','nu','an','en','in','un','ra','re','ri','ru','ar','er','ir','ur','ma','me','mi','mu','am','em','im','um',
+ 'tam','tem','tim','tun','tur','tar','ter','tir','rat','rit','rut','ret','nat','nit','nut','mat','mit','tre','tra','tri','unt','ant','ent',
+ 'man','men','min','mun','ran','run','rin','nar','ner','nir','nur','nam','nim','num','ren','rum','rem','rim','mar','mer','mir','mur'];
+/* Cuvinte din fișe (pag. 6–13), despărțite în silabe. Se împart singure: un cuvânt dintr-o silabă = „litere → cuvânt”,
+   toate silabele de 2 litere = începutul turei, restul = „silabe mai lungi”. */
+const ALL=[
+ /* r, e, a m i u */
+ 'a-ur','a-u-ri','a-u-riu','A-u-ra','rar','iar','mu-ra','a-mar','a-ma-ra','Ma-ri-a','mar-mu-ra','ri-ma','ur-ma','ra-mu-ra','Ri-ri',
+ 'ai','ar','au','am','eu','ma-re','me-re','a-re','mi-ma','mi-re','a-u-rar','ui-mi-re','Iu-ri-e','mi-ma-re','ra-me','ri-me','mu-re','u-ra',
+ 'ma-ma-ie','ur-ma-re','mi-ra-re','a-ra-ma','ma-ra-ma','mir','mim','ram','miau','ra-ma','ar-ma','ar-me','ur-me','me-reu','a-ri-e',
+ 'mai','meri','mari','ieri','rai','ma-mi','Ma-ra','Mi-ra','Me-ra','Mi-mi','u-ra-re','a-u-rii','a-ma-re','Ma-ma-ia',
+ 'rea','ari','rari','ir','ma-ma','Mi-ru','Ru-ru','Iu-ri','a-ri-a','ma-re-e','mu-mi-e','a-u-ri-e','a-er','E-ma','meu','mie-re','ea','ei','E-mi',
+ /* n */
+ 'mi-na','mi-ne','re-nii','mi-ner','na-ra','Ma-ri-an','Ma-ri-na','ma-ri-nar','mi-nu-ne','a-nu-me','Ni-na','A-ni','A-na','Mi-na','Na-na',
+ 'nu-mi-re','re-nu-me','ru-i-na','ru-i-ne','i-ni-ma','Ma-rin','nea-muri','na-ni','nu-me','ni-meni','u-ni-re','I-ri-na','Ri-a-na','ru-me-ne','A-ri-na',
+ 'ani','reni','nea','nu','Ian','I-na','Ri-na','ru-men','ne-nea','E-ne','ma-ri-nari','Re-mi-na','Ia-ri-na','A-ri-a-na','re-u-ni-re',
+ 'nai','in','an','Rin','ren','nu-mai','ra-na','Ma-nu','u-nu','u-na','mi-ne-rii','iu-ni-e','ne-u-ni-re','ne-mu-ri-re',
+ /* t */
+ 'ta-re','ma-te','te-ma','me-rit','ter-min','mi-nu-nat','ter-mi-nat','a-ni-mat','ra-ta-re','tre-mu-rat','tu-nuri','tu-re','tar-te','ar-ta','a-tent',
+ 'ar-ma-ta','na-tu-ra','re-nu-mit','ru-i-nat','Ta-ni-a','ra-tat','mun-te','re-tur','ma-tur','ma-tu-re','me-ri-tat','a-min-tit','in-tra-re','tre-na','tu-rat',
+ 'rit-mat','Tra-ian','mu-rat','ma-ri-nat','an-tre-na','an-tre-nat','i-ri-tat','ti-ne-ret','mi-nat','ta-ur','u-rat','tre-nuri','ui-te','an-te-na','an-te-ne',
+ 'ma-ne-te','Ta-ma-ra','i-mi-tat','ta-ta','ti-ruri','ar-mu-ra','re-tur-nat','tun','mit','mat','Tim','turn','unt','tai','tei','trei','tren','tari','tir','tur','mi-nu-te','mu-ta-re','ma-ri-ne','ti-ne-re','Ti-na'
+].filter(w=>/^[amuienrt-]+$/i.test(w));
+const SCURT=ALL.filter(w=>!w.includes('-')&&w.length>1);
+const CUV2=ALL.filter(w=>w.includes('-')&&w.split('-').every(x=>x.length===2));
+const CUV=ALL.filter(w=>w.includes('-')&&!w.split('-').every(x=>x.length===2));
+const CUVG=CUV;
+const PROP=['A ter-mi-nat ieri.','E a-tent.','Ma-rin e ma-ri-nar.','Ma-ma a-re mie-re.','Ta-ni-a a-re trei tar-te.','Ta-ta e mi-ner.','Tim a-re un ta-ur.','A-na a-re tar-te.','Ma-ma a-re un tei.','Ma-ri-a e ma-re.','Ea a-re mu-re.','Mi-ra a-re me-re mari.','Ma-ra a-re me-re.','Ea e A-u-ra.','Mi-mi e ma-ma Ma-ri-ei.','Ia E-mei e ma-re.',
+ 'I-ri-na a-re me-re ru-me-ne.','Ma-nu a-re un ren.','Ni-na a-re un nai.',
+ 'Tra-ian nu a-re te-me.','Tim a-re trei tre-nuri.','Ta-ma-ra a-re un tren.','Ma-ma a-re unt.','Ta-ta e a-tent.',
+ 'Tim a ter-mi-nat te-ma.','A-na a-re un turn.','Ta-ta a-re un tir.','Tim e an-tre-nat.'];
+/* Imagini ajutătoare (emoji), doar pentru cuvintele care se pot desena */
+const IMG={/* doar imagini care arată exact cuvântul */
+ marinar:'👨‍✈️⛵',mure:'🫐🫐',mura:'🫐',aur:'🪙','marin e marinar':'👨‍✈️⛵','ea are mure':'🫐🫐',
+ mere:'🍎🍎',meri:'🌳🍎',mare:'🌊',rama:'🖼️',rame:'🖼️🖼️',ramura:'🌿',urma:'👣',urme:'👣',miere:'🍯',miau:'🐱',
+ ren:'🦌',reni:'🦌🦌',renii:'🦌🦌',unu:'1️⃣',trei:'3️⃣',miner:'👷⛏️',minerii:'👷⛏️👷',inima:'❤️',tren:'🚂',trenuri:'🚂🚃🚃',
+ tir:'🚚',tiruri:'🚚🚚',munte:'⛰️',unt:'🧈',turn:'🗼',taur:'🐂',tata:'👨',mama:'👩',mami:'👩',mamaie:'👵',riri:'🦆',
+ tarte:'🥧🥧',aer:'💨',mire:'🤵',arma:'🗡️',arme:'🗡️🗡️',rana:'🩹',arta:'🎨',intrare:'🚪',uite:'👉',murat:'🥒',
+ nea:'❄️',nara:'👃',nani:'😴',tare:'💪',tremurat:'🥶',iritat:'😠',mirare:'😮',uimire:'😲',ruina:'🏚️',ruine:'🏚️🏚️',tema:'📓',
+ 'mara are mere':'👧🍎','mira are mere mari':'👓🍎','irina are mere rumene':'👩‍🦰🍎','manu are un ren':'👦🦌',
+ 'tim are trei trenuri':'👦🚂🚂🚂','tamara are un tren':'👧🚂','mama are unt':'👩🧈','tania are trei tarte':'👧🥧🥧🥧','ana are un turn':'👧🗼',
+ 'tata are un tir':'👨🚚','tim are un taur':'👦🐂','ana are tarte':'👧🥧','mama are miere':'👩🍯','tata e miner':'👨⛏️','ia emei e mare':'👚','mimi e mama mariei':'👩👧'};
+const imgFor=r=>{const k=r.toLowerCase().replace(/[.!?]/g,'').trim();if(/^[A-ZĂÂÎȘȚ]/.test(r)&&!r.includes(' ')&&k!=='riri')return '';return IMG[k]||'';};
+const LET=['a','m','u','i','e','n','r','t'];
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.random()*a.length|0];
+const plain=s=>s.replace(/-/g,'');
+
+/* Ordinea după metoda fonetico-analitico-sintetică:
+   1 silabe deschise (ma) → 2 silabe închise (am, mar) → 3 cuvinte din 2 silabe deschise (ma-ma)
+   → 4 cuvinte din 3–4 silabe deschise (na-tu-ra) → 5 cuvinte cu silabe închise / grupuri de consoane / diftongi (mun-te, tren) → 6 propoziții */
+const V='aeiu',C='mnrt';
+const S1=[...C].flatMap(c=>[...V].map(v=>c+v));
+const S2=[...V].flatMap(v=>[...C].map(c=>v+c)).concat(SIL.filter(x=>x.length===3&&/^[mnrt][aeiu][mnrt]$/.test(x)));
+const simple=x=>/^[mnrt]?[aeiu]$/i.test(x);
+const W2=ALL.filter(w=>{const p=w.split('-');return p.length===2&&p.every(simple);});
+const W3=ALL.filter(w=>{const p=w.split('-');return p.length>=3&&p.every(simple);});
+const W5=ALL.filter(w=>!w.split('-').every(simple)&&w.length>2);
+const PROPS=PROP.map(w=>w.split(' ')).sort((a,b)=>a.length-b.length);
+const favNew=(list,f=x=>x)=>{if(NEWL&&Math.random()<.8){const n=list.filter(x=>hasNew(f(x)));if(n.length)return n;}return list;};
+const picFirst=list=>{list=favNew(list);const withPic=list.filter(w=>imgFor(plain(w)));if(!showImg&&withPic.length)return pick(withPic);return pick(withPic.length&&Math.random()<.6?withPic:list);};
+/* Fișele din „Clubul de lectură” (pag. 6–13), zi cu zi, în ordinea din carte */
+const FISE={
+ r:{t:'Litera r (pag. 6)',z:{Luni:['a-ur','a-u-ri','a-u-riu','A-u-ra'],'Marți':['rar','iar','mu-ra'],Miercuri:['a-mar','a-ma-ra','Ma-ri-a','mar-mu-ra'],Joi:['ri-ma','ur-ma','ra-mu-ra'],Vineri:['Ri-ri']},lec:[]},
+ e:{t:'Litera e (pag. 7)',z:{Luni:['ieri','a-er','ma-re','E-ma'],'Marți':['me-re','ur-me','mi-ra-re','ui-mi-re'],Miercuri:['eu','meu','miau','mie-re'],Joi:['ea','ei','E-mi','ur-ma-re'],Vineri:[]},
+   lec:['Ma-ra a-re me-re.','Ea e A-u-ra.','Mi-mi e ma-ma Ma-ri-ei.','Ia E-mei e ma-re.']},
+ rec:{t:'Recapitulare a, m, i, u, r, e (pag. 8–9)',z:{
+   Luni:['ai','ar','au','am','eu','ma-re','me-re','a-re','mi-ma','mi-re','a-u-rar','ui-mi-re','Iu-ri-e','mar-mu-ra','mi-ma-re'],
+   'Marți':['-rum-','-rem-','-rim-','-mar-','-mer-','a-mar','ra-me','ri-me','mu-re','u-ra','ma-ma-ie','ur-ma-re','mi-ra-re','a-ra-ma','ma-ra-ma'],
+   Miercuri:['mir','mim','ram','rar','miau','ra-ma','ar-ma','ar-me','ur-me','me-reu','Ma-ri-a','a-u-riu','a-ma-ra','ar-mu-ra','a-ri-e'],
+   Joi:['mai','meri','mari','ieri','rai','ma-mi','Ma-ra','Mi-ra','Me-ra','Mi-mi','u-ra-re','a-u-rii','ra-mu-ra','a-ma-re','Ma-ma-ia'],
+   Vineri:['rea','ari','rari','ir','iar','ma-ma','a-ur','Mi-ru','Ru-ru','Iu-ri','a-ri-a','A-u-ra','ma-re-e','mu-mi-e','a-u-ri-e']},
+   lec:['Ma-ri-a e ma-re.','Ea a-re mu-re.','Mi-ra a-re me-re mari.']},
+ n:{t:'Litera n (pag. 10–11)',z:{
+   Luni:['-man-','-men-','-min-','-mun-','-ran-','mi-na','mi-ne','re-nii','mi-ner','na-ra','Ma-ri-an','Ma-ri-na','ma-ri-nar','mi-nu-ne','a-nu-me'],
+   'Marți':['-run-','-rin-','-nar-','-ner-','-nir-','Ni-na','A-ni','A-na','Mi-na','Na-na','nu-mi-re','re-nu-me','ru-i-na','ru-i-ne','i-ni-ma'],
+   Miercuri:['-nur-','-nam-','-nim-','-num-','ren','Ma-rin','nea-muri','na-ni','nu-me','ni-meni','u-ni-re','I-ri-na','Ri-a-na','ru-me-ne','A-ri-na'],
+   Joi:['ani','reni','nea','nu','Ian','I-na','Ri-na','ru-men','ne-nea','E-ne','ma-ri-nari','Re-mi-na','Ia-ri-na','A-ri-a-na','re-u-ni-re'],
+   Vineri:['nai','in','an','ani','Rin','nu-mai','ra-na','Ma-nu','u-nu','u-na','ur-ma-re','mi-ne-rii','iu-ni-e','ne-u-ni-re','ne-mu-ri-re']},
+   lec:['I-ri-na a-re me-re ru-me-ne.','Ma-nu a-re un ren.','Ni-na a-re un nai.']},
+ t:{t:'Litera t (pag. 12–13)',z:{
+   Luni:['-tam-','-tem-','-tim-','-rat-','unt','ta-re','ma-te','te-ma','me-rit','ter-min','mi-nu-nat','ter-mi-nat','a-ni-mat','ra-ta-re','tre-mu-rat'],
+   'Marți':['-rut-','-ret-','-tar-','-ter-','rit','tu-nuri','tu-re','tar-te','ar-ta','a-tent','ar-ma-ta','na-tu-ra','re-nu-mit','ru-i-nat','Ta-ni-a'],
+   Miercuri:['-nat-','-nut-','tir','tur','nit','ra-tat','mun-te','re-tur','ti-ruri','ma-tur','ma-tu-re','me-ri-tat','re-tur-nat','a-min-tit','in-tra-re'],
+   Joi:['tai','tei','trei','tren','tari','tre-na','tu-rat','rit-mat','Tra-ian','mu-rat','ma-ri-nat','an-tre-na','an-tre-nat','i-ri-tat','ti-ne-ret'],
+   Vineri:['tun','mit','mat','Tim','turn','mi-nat','ta-ur','u-rat','tre-nuri','ui-te','an-te-na','an-te-ne','ma-ne-te','Ta-ma-ra','i-mi-tat']},
+   lec:['Tra-ian nu a-re te-me.','A ter-mi-nat ieri.','E a-tent.']}
+};
+function fisaItem(e){
+  if(e.includes(' '))return{cat:'prop',pieces:e.split(' '),result:plain(e)};
+  const w=e.replace(/^-|-$/g,'');
+  if(e.startsWith('-'))return{cat:'s2',pieces:[...w],result:w};
+  if(!w.includes('-'))return{cat:'w5',pieces:[...w],result:w};
+  return{cat:'w2',pieces:w.split('-'),result:plain(w)};
+}
+Object.values(FISE).forEach(F=>{Object.values(F.z).flat().forEach(e=>{const w=e.replace(/^-|-$/g,'');if(e.startsWith('-')){if(!SIL.includes(w))SIL.push(w);if(/^[mnrt][aeiu][mnrt]$/.test(w)&&!S2.includes(w))S2.push(w);return;}
+  if(!ALL.includes(w)){ALL.push(w);const p=w.split('-');if(p.every(simple)&&w.length>2){(p.length===2?W2:W3).push(w);}else if(w.length>2)W5.push(w);}});
+  F.lec.forEach(x=>{if(!PROP.includes(x)){PROP.push(x);PROPS.push(x.split(' '));}});});
+PROPS.sort((a,b)=>a.length-b.length);
+const LETTERS_ONLY=it=>it.pieces.every(p=>p.length===1);
+function makeItem(cat,k){
+  if(cat==='mele')return fisaItem(k);
+  if(cat==='fisa')return fisaItem(k);
+  if(cat==='s1'){const S1C=S1.filter(x=>/^[mnr]/.test(x));const r=pick(k==='cont'||Math.random()<.7?S1C:S1);return{cat,pieces:[...r],result:r};}
+  if(cat==='s2'){const r=pick(S2);return{cat,pieces:[...r],result:r};}
+  if(cat==='w2'||cat==='w3'){const r=picFirst(cat==='w2'?W2:W3);return{cat,pieces:r.split('-'),result:plain(r)};}
+  if(cat==='w5'){const r=picFirst(W5);return{cat,pieces:r.includes('-')?r.split('-'):[...r],result:plain(r)};}
+  if(cat==='mele')return fisaItem(k);
+  let pool=PROPS;if(!showImg){const wp=PROPS.filter(p=>imgFor(plain(p.join(' '))));if(wp.length)pool=wp;}
+  if(k==='scurta')pool=pool.filter(p=>p.length<=3);else if(k==='lunga')pool=pool.filter(p=>p.length>=4);
+  const r=pick(pool.length?pool:PROPS);return{cat:'prop',pieces:r,result:plain(r.join(' '))};
+}
+const TXT={s1:'silabă',s2:'silabă',w2:'cuvânt',w3:'cuvânt',w5:'cuvânt',prop:'propoziție'};
+const TASK={read:{},build:{}};
+['s1','s2','w2','w3','w5','prop'].forEach(c=>{
+  const unit=c==='s1'||c==='s2'?'literă':c==='prop'?'cuvânt':'silabă';
+  TASK.read[c]='Citește tare '+(unit==='cuvânt'?'fiecare cuvânt':'fiecare '+unit)+' care strălucește. Când domnul învățător îți spune „Bravo!”, apasă pe '+(unit==='cuvânt'?'el':'ea')+' și alunecă pe tobogan.';
+  TASK.build[c]='Ascultă '+(c==='prop'?'propoziția':TXT[c]==='silabă'?'silaba':'cuvântul')+' 🔊 și trimite bucățile pe tobogan, una câte una.';
+});
+let mode='read',cat='mix',round=0,plan=[],item=null,busy=false,stars=[],landed=0,tiles=[],errs=0;
+let planKind=[];let USED=new Set();
+function newPlan(){
+  if(cat==='fisa'){const F=FISE[$('fSel').value],d=$('dSel').value;planKind=[...new Set([...F.z[d],...(d==='Vineri'?F.lec:[])])];plan=planKind.map(()=>'fisa');round=0;stars=[];renderDots();return;}
+  if(cat==='mele'){const L=getMele().split(/\s+/).filter(Boolean);let seq=[];while(seq.length<10)seq=seq.concat(shuffle(L));planKind=seq.slice(0,Math.max(10,L.length));plan=planKind.map(()=>'mele');round=0;stars=[];renderDots();return;}
+  if(cat==='mix'){if(typeof LV!=='undefined'&&LV==='tot'){plan=['w2','w2','w3','w3','w5','w5','prop','prop','prop','prop'];planKind=[,,,,,,'scurta','scurta','lunga','lunga'];}else{plan=['s1','s1','s2','w2','w2','w3','w5','w5','prop','prop'];planKind=['cont',,,,,,,,'scurta','lunga'];}}
+  else{plan=Array(10).fill(cat);planKind=cat==='prop'?['scurta','scurta','scurta','scurta','scurta','lunga','lunga','lunga','lunga','lunga']:[];}
+  round=0;stars=[];USED=new Set();renderDots();
+}
+function renderDots(){
+  $('dots').innerHTML=plan.map((c,i)=>'<span class="'+(c==='prop'||(c==='fisa'&&String(planKind[i]).includes(' '))?'p ':'')+(i===round?'now':'')+'">'+(stars[i]||'')+'</span>').join('');
+}
+
+/* ---------- Geometrie tobogan ---------- */
+const P=[[60,150],[260,160],[380,480],[620,520]];
+function bez(t){const m=1-t;return[0,1].map(k=>m*m*m*P[0][k]+3*m*m*t*P[1][k]+3*m*t*t*P[2][k]+t*t*t*P[3][k]);}
+const pct=([x,y])=>({left:x/10+'%',top:y/5.6+'%'});
+function onSlide(t){const [x,y]=bez(t);return[x,y-38];}
+function scale(){const w=$('scene').clientWidth;$('scene').style.setProperty('--u',(w/1000)+'px');}
+new ResizeObserver(()=>{scale();fitBox();}).observe($('scene'));
+
+let showImg=false;
+function setPic(force){const e=imgFor(item.result);$('pic').style.fontSize='calc(var(--u) * '+Math.min(92,210/Math.max(1,gcount(e)))+')';$('pic').innerHTML=(showImg||force)?emoHTML(e):'';if(force&&e){$('pic').classList.remove('show');void $('pic').offsetWidth;$('pic').classList.add('show');}}
+function clearScene(){$('box').classList.remove('tapme');$('choice').hidden=true;$('choice').innerHTML='';document.querySelectorAll('#scene .piece').forEach(p=>p.remove());$('box').innerHTML='';$('box').classList.remove('done');$('buddy').classList.remove('jump');}
+function makePiece(txt,t){
+  const d=document.createElement('div');d.className='piece'+(item.cat==='prop'?' small':'')+(mode==='read'&&item.cat!=='prop'&&txt.length>1?' syl':'');d.textContent=txt;
+  Object.assign(d.style,pct(onSlide(t)));d.dataset.t=t;$('scene').appendChild(d);return d;
+}
+function slideDown(el,t0){
+  return new Promise(res=>{
+    const frames=[];const n=14;
+    for(let i=0;i<=n;i++){const t=t0+(1-t0)*i/n;frames.push(pct(onSlide(t)));}
+    frames.push({left:'80%',top:'83%',opacity:.2});
+    const dur=reduce?10:450+900*(1-t0);
+    const a=el.animate(frames,{duration:dur,easing:'ease-in',fill:'forwards'});
+    a.onfinish=()=>{el.remove();res();};
+  });
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function land(txt){
+  const s=document.createElement('span');s.textContent=item.cat==='prop'?plain(txt):txt;$('box').appendChild(s);landed++;fitBox();if(mode==='read'&&item.syl)sylMerge();else if(mode==='read'&&item.cat!=='prop'&&item.pieces.length>=3&&landed>=2){const acc=item.pieces.slice(0,landed).join('');$('fb').className='fb';$('fb').textContent=landed<item.pieces.length?'Citește legat: '+acc:'Acum tot cuvântul: '+acc;}
+  if(item.pieces.length>1)sayPiece(txt);
+}
+function fitBox(){
+  const b=$('box');b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);
+  while(b.scrollWidth>b.clientWidth+1&&f>8){f-=1;b.style.fontSize=f+'px';}
+}
+function finish(){
+  const b=$('box');const sy=item.cat!=='prop'?(item.syl||(!LETTERS_ONLY(item)?item.pieces:null)):null;
+  if(sy&&sy.length>1&&sy.join('').length===String(item.result).length){let i=0;const r=String(item.result);b.innerHTML='<span class="final fsy">'+sy.map(x=>{const q=r.slice(i,i+x.length);i+=x.length;return '<span class="sy">'+q+'</span>'}).join('')+'</span>';b.classList.add('arcs');}
+  else b.innerHTML='<span class="final">'+item.result+'</span>';fitBox();
+  b.classList.add('done');jump();
+  if(mode==='read'&&!(!showImg&&picOf())){rdx.phase='word';markRead();return;}
+  if(mode==='read')rdx.phase='done';
+  afterWord();
+}
+/* La silabe: imaginea unui cuvânt care ÎNCEPE cu silaba (legătura silabă–cuvânt) */
+const SYLPIC={ma:'👩',me:'🍎🍎',mi:'🍯',mu:'🫐🫐',na:'👃',ne:'❄️',ni:'🏖️',ra:'🦆🦆',re:'🦌',ri:'🦏',ru:'🏚️',ta:'👨',te:'📓',ti:'🚚',tu:'🗼'};
+const isSyl=()=>item.cat==='s1'||item.cat==='s2';
+function picOf(){return isSyl()?(SYLPIC[item.result.toLowerCase()]||''):imgFor(item.result);}
+/* Distractori aleși: seamănă la formă sau la înțeles, ca să oblige la citire atentă */
+const CONF={tren:'tir',tir:'tren',mama:'tata',tata:'mama',mare:'munte',munte:'mare',unt:'miere',miere:'unt',taur:'ren',ren:'taur',turn:'tren',
+ mere:'mure',mure:'mere',mura:'mere',rama:'rana',rana:'rama',marinar:'miner',miner:'marinar',inima:'nara',nara:'inima',mami:'tata',trei:'unu',unu:'trei',arme:'arta',arta:'arme',
+ 'manu are un ren':'tim are un taur','tim are un taur':'manu are un ren','tamara are un tren':'tata are un tir','tata are un tir':'tamara are un tren',
+ 'mama are unt':'mama are miere','mama are miere':'mama are unt','mara are mere':'ea are mure','ea are mure':'mara are mere','tim are trei trenuri':'tamara are un tren',
+ 'marin e marinar':'tata e miner','tata e miner':'marin e marinar','ana are un turn':'tamara are un tren','ana are tarte':'mara are mere'};
+/* Întrebare de înțelegere după propoziție (o citește învățătorul; răspunsurile au doar litere învățate) */
+const RQ={
+ 'mara are mere':{q:'Cine are mere?',a:'Ma-ra',b:'Mi-ra'},'mira are mere mari':{q:'Cum sunt merele Mirei?',a:'mari',b:'mu-re'},
+ 'ea are mure':{q:'Ce are ea?',a:'mu-re',b:'me-re'},'irina are mere rumene':{q:'Cine are mere rumene?',a:'I-ri-na',b:'Ni-na'},
+ 'manu are un ren':{q:'Ce are Manu?',a:'un ren',b:'un nai'},'nina are un nai':{q:'Ce are Nina?',a:'un nai',b:'un ren'},
+ 'tim are trei trenuri':{q:'Câte trenuri are Tim?',a:'trei',b:'u-nu'},'tamara are un tren':{q:'Ce are Tamara?',a:'un tren',b:'un ren'},
+ 'mama are unt':{q:'Ce are mama?',a:'unt',b:'mie-re'},'tania are trei tarte':{q:'Câte tarte are Tania?',a:'trei',b:'u-na'},
+ 'ana are un turn':{q:'Ce are Ana?',a:'un turn',b:'un tren'},'tata are un tir':{q:'Ce are tata?',a:'un tir',b:'un tren'},
+ 'tim a terminat tema':{q:'Ce a terminat Tim?',a:'te-ma',b:'un tren'},'mama are miere':{q:'Ce are mama?',a:'mie-re',b:'me-re'},
+ 'tata e miner':{q:'Ce meserie are tata?',a:'mi-ner',b:'ma-ri-nar'},'marin e marinar':{q:'Ce meserie are Marin?',a:'ma-ri-nar',b:'mi-ner'},
+ 'tim are un taur':{q:'Ce are Tim?',a:'un ta-ur',b:'un ren'},'ana are tarte':{q:'Ce are Ana?',a:'tar-te',b:'me-re'},
+ 'mama are un tei':{q:'Ce are mama?',a:'un tei',b:'un tren'},'tata e atent':{q:'Cine e atent?',a:'ta-ta',b:'Tim'},
+ 'traian nu are teme':{q:'Are Traian teme de făcut?',a:'👎',b:'👍'},'tim e antrenat':{q:'Cum este Tim?',a:'an-tre-nat',b:'i-ri-tat'},
+ 'ia emei e mare':{q:'Al cui este ia?',a:'E-mei',b:'Ma-ri-ei'},'mimi e mama mariei':{q:'Cine e mama Mariei?',a:'Mi-mi',b:'E-ma'}};
+function askQ(){
+  const q=RQ[item.result.toLowerCase().replace(/[.!?]/g,'').trim()];
+  if(!q){$('next').disabled=false;return;}
+  $('next').disabled=true;
+  const c=$('choice');const box=document.createElement('div');box.className='rq';
+  box.innerHTML='<p class="tx-q"><span class="tx-qh">🔎 Ai înțeles? 🗣️ Domnul învățător întreabă:</span> <b>'+q.q+'</b></p><div class="tx-opts"></div>';
+  c.appendChild(box);const row=box.querySelector('.tx-opts');let done=false,miss=0;
+  shuffle([q.a,q.b]).forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='tx-opt';b.style.background=PASTEL[(i+2)%PASTEL.length];
+    if(EMO[v.replace(/\uFE0F/g,'')]){b.innerHTML=emoHTML(v);}else{b.classList.add('word');b.innerHTML='<span class="tx-w">'+arcs(v)+'</span>';}
+    b.onclick=()=>{if(done)return;if(v===q.a){done=true;b.classList.add('ok');jump();if(miss)stars[round]='✔️';renderDots();$('fb').className='fb good';$('fb').textContent='🎉 Ai găsit răspunsul în propoziție!';$('next').disabled=false;}
+      else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('fb').className='fb bad';$('fb').textContent='Citește încă o dată propoziția și caută răspunsul în ea.';}};
+    row.appendChild(b);});
+  box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+}
+function afterWord(){
+  const choose=!showImg&&picOf();
+  const txt=item.result.replace(/\.$/,'');
+  $('fb').className='fb good';$('slide').disabled=true;busy=false;
+  if(choose){
+    if(mode==='build')setTimeout(()=>speak(item.result),reduce?0:350);
+    $('fb').className='fb good';$('fb').textContent=isSyl()?'📖 Citește tare silaba. Când domnul învățător îți spune „Bravo!”, alege imaginea care începe cu ea 👇':'📖 Citește tare '+(item.cat==='prop'?'propoziția':'cuvântul')+'. Când domnul învățător îți spune „Bravo!”, alege imaginea potrivită 👇';
+    $('next').disabled=true;showChoice();return;
+  }
+  if(showImg)setPic(false);
+  if(mode==='build')setTimeout(()=>speak(item.result),reduce?0:350);else jump();
+  stars[round]=(mode==='build'?errs:rdx.tries)>0?'✔️':'⭐';renderDots();
+  $('fb').textContent=pick(['🎉 Bravo!','🎉 Super!','🎉 Excelent!','🎉 Foarte bine!'])+' '+(mode==='read'?'Ai citit „'+txt+'”.':'Ai construit „'+txt+'”.');
+  $('next').disabled=false;
+}
+function jump(){$('buddy').classList.remove('jump');void $('buddy').offsetWidth;$('buddy').classList.add('jump');const bb=$('bubble');bb.textContent=pick(['Bravo!','Super!','Ura!','Excelent!']);bb.classList.add('on');clearTimeout(jump.t);jump.t=setTimeout(()=>bb.classList.remove('on'),1800);}
+const gcount=e=>{try{return [...new Intl.Segmenter('ro',{granularity:'grapheme'}).segment(e)].length;}catch(_){return [...e].length;}};
+const PASTEL=['#ffe3e3','#dff0ff','#fff1bf','#e2f7da','#f0e3ff','#ffe6cc'];
+function showChoice(){
+  const right=picOf(),isProp=item.cat==='prop',syl=isSyl();
+  const keys=Object.keys(IMG).filter(k=>isProp?k.includes(' '):!k.includes(' '));
+  const firstCh=e=>{try{const g=[...new Intl.Segmenter('ro',{granularity:'grapheme'}).segment(e)];return g[g.length-1].segment;}catch(_){return [...e].pop();}};
+  const seen=new Set([firstCh(right)]);const opts=[right];
+  if(syl){const s0=item.result.toLowerCase();const same=shuffle(Object.keys(SYLPIC).filter(k=>k!==s0&&k[0]===s0[0]));const other=shuffle(Object.keys(SYLPIC).filter(k=>k!==s0));
+    for(const k of [...same,...other]){const e=SYLPIC[k];if(opts.length>=2)break;if(seen.has(firstCh(e)))continue;seen.add(firstCh(e));opts.push(e);}}
+  const cw=CONF[item.result.toLowerCase().replace(/[.!?]/g,'').trim()];if(!syl&&cw){const ce=imgFor(cw)||IMG[cw];if(ce&&!seen.has(firstCh(ce))){seen.add(firstCh(ce));opts.push(ce);}}
+  for(const k of shuffle(keys)){const e=IMG[k];if(opts.length>=2)break;if(seen.has(firstCh(e)))continue;seen.add(firstCh(e));opts.push(e);}
+  const c=$('choice');c.innerHTML='<p class="ch-title">'+(syl?'Care imagine începe cu „'+item.result+'”? 👇':'Care imagine se potrivește? 👇')+'</p><div class="ch-row"></div>';
+  const row=c.querySelector('.ch-row');let wrong=0,done=false;
+  const bg=shuffle(PASTEL);
+  shuffle(opts).forEach((e,i)=>{const d=document.createElement('button');d.type='button';d.className='ch-card';d.style.background=bg[i];d.innerHTML=emoHTML(e);d.dataset.e=e;const n=gcount(e);if(n>1)d.style.fontSize='calc(clamp(120px,36vw,200px) / '+(n*1.3)+')';
+    d.setAttribute('aria-label','Imaginea '+(i+1));
+    d.onclick=()=>{if(done)return;
+      if(e===right){done=true;d.classList.add('ok');row.querySelectorAll('.ch-card').forEach(x=>{if(x!==d)x.classList.add('dim');});
+        if(!syl)setPic(true);jump();if(mode==='build')speak(item.result);
+        stars[round]=(wrong||(mode==='build'?errs:rdx.tries))?'✔️':'⭐';renderDots();
+        $('fb').className='fb good';$('fb').textContent=pick(['🎉 Bravo!','🎉 Corect!','🎉 Super!'])+' Ai ales imaginea potrivită.';if(isProp)askQ();else $('next').disabled=false;}
+      else{wrong++;chessyHint(wrong,row,right);d.classList.remove('no');void d.offsetWidth;d.classList.add('no');
+        $('fb').className='fb bad';$('fb').textContent=(syl?'Nu e aceasta. Spune tare cuvântul din imagine: începe cu „'+item.result+'”?':'Nu e aceasta. Mai citește o dată cuvântul și încearcă din nou!');}};
+    row.appendChild(d);});
+  c.hidden=false;c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+}
+
+let SYLD=false;try{SYLD=localStorage.getItem('eps-sil-mode')==='silabe'}catch(e){}
+function sylDirect(it){
+  it.syl=null;
+  if(it.cat==='prop'||!LETTERS_ONLY(it)||it.pieces.length<2)return;
+  const r=String(it.result);let h=r;try{h=hyOf(lowKey(r))}catch(e){}
+  const parts=[];{let i=0;(h.includes('-')?h.split('-'):[r]).forEach(x=>{parts.push(r.slice(i,i+x.length));i+=x.length;});}
+  if(SYLD){it.pieces=parts;return;}
+  it.syl=parts; /* sunete -> silabă -> cuvânt: m+a=ma, r+e=re, ma+re=mare */
+}
+function sylMerge(){
+  if(!item||!item.syl)return;const box=$('box'),spans=[...box.querySelectorAll('span')];
+  let n=0,cum=0;for(const sy of item.syl){cum+=sy.length;if(cum===landedLetters())break;n++;}
+  if(cum!==landedLetters())return;
+  const sy=item.syl[n],k=sy.length,loose=spans.filter(x=>!x.classList.contains('sy'));
+  if(k>1&&loose.length>=k){const take=loose.slice(-k),letters=take.map(x=>x.textContent);const m=document.createElement('span');m.className='sy';m.textContent=sy;take[0].replaceWith(m);take.slice(1).forEach(x=>x.remove());
+    $('fb').className='fb';$('fb').textContent=letters.join(' + ')+' = '+sy;}
+  else if(k===1){const t=loose[loose.length-1];if(t)t.classList.add('sy');}
+  if(n>=1){const pre=item.syl.slice(0,n).join(''),it0=item;setTimeout(()=>{if(item!==it0)return;$('fb').className='fb';$('fb').textContent=pre+' + '+sy+' = '+pre+sy+(n===item.syl.length-1?' 🎉':'');},1000);}
+  box.classList.add('arcs');fitBox();
+}
+function landedLetters(){return [...$('box').querySelectorAll('span')].reduce((a,x)=>a+x.textContent.length,0);}
+function sylBtn(){const b=document.getElementById('sylDir');if(b){b.textContent=SYLD?'📖 Citire: direct pe silabe':'🔤 Citire: m + a = ma, apoi ma + re';b.title='Apasă ca să schimbi felul în care citim';}}
+/* ---------- Runde ---------- */
+function startRound(){
+  {let t=0;do{item=makeItem(plan[round],planKind[round]);}while(item&&USED.has(String(item.result).toLowerCase())&&!['fisa','mele'].includes(plan[round])&&++t<25);if(item)USED.add(String(item.result).toLowerCase());}if(item&&mode==='read')sylDirect(item);busy=false;landed=0;errs=0;clearScene();renderDots();
+  $('fb').textContent='';$('fb').className='fb';$('task').textContent=TASK[mode][LETTERS_ONLY(item)&&item.cat!=='prop'?'s1':(/^s[12]$/.test(item.cat)?'w2':item.cat)];
+  $('next').disabled=mode==='build';$('slide').style.display='none';$('listen').style.display='none';$('judge').hidden=true;$('slide').disabled=false;$('hint').style.display='none';
+  $('tray').innerHTML='';setPic(false);$('box').classList.toggle('arcs',mode==='read'&&item.cat!=='prop'&&!LETTERS_ONLY(item));
+  if(mode==='read'){layRead(item);
+  }else{
+    let pool=item.pieces.map(w=>({w}));
+    tiles=pool;
+    tiles.forEach((tl,j)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=tl.w;tl.el=b;
+      b.addEventListener('click',()=>buildTap(tl));$('tray').appendChild(b);});
+  }
+}
+/* ---- Citire fără voce: adultul confirmă, apoi copilul apasă bucata ---- */
+let rdx={i:0,phase:'pieces',tries:0,open:false};
+function layRead(it){
+  rdx={i:0,phase:'pieces',tries:0,open:true};
+  const n=it.pieces.length;
+  it.pieces.forEach((p,i)=>{const t=n===1?.3:.06+i*(.74/(n-1));const d=makePiece(p,t);d.tabIndex=0;d.setAttribute('role','button');d.classList.add('lock');d.dataset.i=i;
+    const go=()=>tapRead(d);d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+  markRead();
+}
+function readPieces(){return [...document.querySelectorAll('#scene .piece')];}
+function markRead(){
+  readPieces().forEach(d=>{const i=+d.dataset.i;d.classList.toggle('cur',i===rdx.i&&!rdx.open);d.classList.toggle('open',i===rdx.i&&rdx.open);});
+  $('judge').hidden=true;$('box').classList.toggle('tapme',rdx.phase==='word');
+  const what=item.cat==='prop'?'cuvântul':LETTERS_ONLY(item)?'litera':'silaba';
+  const all=item.cat==='prop'?'toată propoziția':(item.cat==='s1'||item.cat==='s2')?'toată silaba':'tot cuvântul';
+  $('fb').className='fb';
+  if(rdx.phase==='pieces')$('fb').textContent='📖 Citește tare '+what+' care strălucește. Când domnul învățător îți spune „Bravo!”, apas-o 👆';
+  else if(rdx.phase==='word')$('fb').textContent='📖 Acum citește tare '+all+' de jos. Când domnul învățător îți spune „Bravo!”, apasă pe '+(item.cat==='prop'?'ea':'el')+' 👆';
+}
+async function tapRead(d){
+  if(busy||rdx.phase!=='pieces')return;
+  const i=+d.dataset.i;
+  if(i!==rdx.i||!rdx.open){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');
+    $('fb').className='fb bad';$('fb').textContent=i===rdx.i?'🔒 Întâi citește tare, apoi domnul învățător apasă ✔.':'🔒 Mergem pe rând: începe cu bucata care strălucește.';return;}
+  busy=true;d.classList.remove('open','cur');await slideDown(d,+d.dataset.t);land(d.textContent);busy=false;
+  rdx.i++;rdx.open=true;
+  if(rdx.i>=item.pieces.length){await wait(400);finish();}else markRead();
+}
+function judgeOk(){
+  if(busy)return;
+  if(rdx.phase==='pieces'&&!rdx.open){rdx.open=true;markRead();}
+  else if(rdx.phase==='word'){rdx.phase='done';$('judge').hidden=true;afterWord();}
+}
+function judgeNo(){
+  if(busy)return;rdx.tries++;
+  const d=rdx.phase==='pieces'?readPieces().find(x=>+x.dataset.i===rdx.i):$('box');
+  if(d){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');}
+  $('fb').className='fb bad';$('fb').textContent=pick(['Mai încearcă! Uită-te bine la fiecare literă. 🔍','Aproape! Citește încă o dată, încet. 🐢','Mai încearcă o dată, poți! 💪']);
+}
+async function readSlide(){
+  if(busy)return;busy=true;$('slide').disabled=true;
+  const ps=[...document.querySelectorAll('#scene .piece')];
+  for(const p of ps){p.classList.remove('cur');await slideDown(p,+p.dataset.t);land(p.textContent);await wait(reduce?300:250);}
+  await wait(500);finish();
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function buildTap(tl){
+  if(busy||landed>=item.pieces.length)return;
+  const need=item.pieces[landed];
+  document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
+  if(tl.w!==need){errs++;tl.el.classList.remove('no');void tl.el.offsetWidth;tl.el.classList.add('no');
+    $('fb').className='fb bad';$('fb').textContent='Nu încă. Începe cu prima bucată din stânga.';sayPiece(tl.w);return;}
+  busy=true;tl.el.disabled=true;$('fb').textContent='';
+  const d=makePiece(tl.w,0);await slideDown(d,0);land(tl.w);busy=false;
+  if(landed===item.pieces.length){await wait(500);finish();}
+}
+function hint(){
+  if(mode!=='build'||landed>=item.pieces.length)return;
+  const need=item.pieces[landed];const t=tiles.find(x=>x.w===need&&!x.el.disabled);if(t)t.el.classList.add('hint');
+  sayPiece(need);
+}
+function nextRound(){
+  if(round<plan.length-1){round++;startRound();}
+  else{const n=stars.filter(s=>s==='⭐').length;$('overTxt').textContent='Ai terminat tura! Ai strâns '+n+' ⭐ din '+plan.length+'.';$('over').classList.add('on');globalThis.EPS_levelFireworks?.();}
+}
+
+/* ---------- Voce (înregistrările tale + vocea română a browserului) ---------- */
+let rate=0.6,roVoice=null,clip=null;
+function loadVoices(){if(!('speechSynthesis' in window))return;const ro=speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith('ro'));roVoice=ro[0]||null;}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices);}
+function stopSpeech(){try{if(clip){clip.pause();clip=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+function playClip(k){const src=VOICE[k];if(!src)return false;try{stopSpeech();clip=new Audio(src);clip.play().catch(()=>{});return true;}catch(e){return false;}}
+const key=t=>String(t).toLowerCase().replace(/[^a-zăâîșț\s]/g,'').replace(/\s+/g,' ').trim();
+function speak(text){return;
+  if(playClip(key(text)))return;
+  if(!('speechSynthesis' in window)||(loadVoices(),!roVoice)){$('status').textContent='Browserul acesta nu are voce în limba română. Deschide jocul în Microsoft Edge sau Chrome, ori instalează vocea română în setările calculatorului.';return;}
+  stopSpeech();const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';u.rate=rate;u.voice=roVoice;speechSynthesis.speak(u);
+}
+function sayPiece(p){return;
+  const t=plain(p).toLowerCase();
+  if(t.length===1){if(playClip('sunet-'+t))return;if('aeiu'.includes(t))speak(t);else if('mnr'.includes(t))speak(t.repeat(3));return;}
+  speak(plain(p));
+}
+
+/* ---------- Butoane ---------- */
+$('slide').onclick=readSlide;
+$('next').onclick=nextRound;
+$('again').onclick=()=>{if(!busy)rebuild();};
+function rebuild(){/* reia aceeași rundă */const it=item;busy=false;landed=0;errs=0;clearScene();setPic(false);
+  $('fb').textContent='';$('next').disabled=mode==='build';$('judge').hidden=true;$('tray').innerHTML='';
+  if(mode==='read')layRead(it);
+  else{let pool=it.pieces.map(w=>({w}));tiles=pool;tiles.forEach(tl=>{const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=tl.w;tl.el=b;b.onclick=()=>buildTap(tl);$('tray').appendChild(b);});}
+}
+$('listen').onclick=()=>{if(mode==='read'&&landed<item.pieces.length&&!busy){$('fb').className='fb';$('fb').textContent='Încearcă întâi să citești singur, apoi apasă „Alunecă!”.';}speak(item.result);};
+$('hint').onclick=hint;
+$('okBtn').onclick=judgeOk;$('noBtn').onclick=judgeNo;
+$('box').addEventListener('click',()=>{if(mode==='read'&&rdx.phase==='word'&&!busy){rdx.phase='done';$('box').classList.remove('tapme');afterWord();}});
+
+$('imgBtn').onclick=()=>{showImg=!showImg;$('imgBtn').classList.toggle('on',showImg);$('imgBtn').textContent=showImg?'🖼️ Imaginea: se vede de la început':'🖼️ Imaginea: o aleg la final';setPic(false);};
+$('capsBtn').onclick=()=>{const on=document.body.classList.toggle('caps');$('capsBtn').textContent=on?'AA → aa':'Aa → AA';};
+document.querySelectorAll('#modeBar .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeBar .chip').forEach(x=>x.classList.toggle('on',x===b));startRound();if(mode==='build')setTimeout(()=>speak(item.result),300);});
+document.querySelectorAll('#catBar .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$('meleBar').hidden=cat!=='mele';document.querySelectorAll('#catBar .chip').forEach(x=>x.classList.toggle('on',x===b));newPlan();startRound();});
+$('overBtn').onclick=()=>{$('over').classList.remove('on');newPlan();startRound();};
+$('next').onclick=()=>{nextRound();if(mode==='build'&&!$('over').classList.contains('on'))setTimeout(()=>speak(item.result),300);};
+scale();newPlan();startRound();
+</script>
+<script>
+/* ===== Jocuri noi: „Unește imaginea cu cuvântul” și „Propoziția și imaginea” (fără sunet) ===== */
+const lastG=e=>{try{const g=[...new Intl.Segmenter('ro',{granularity:'grapheme'}).segment(e)];return g[g.length-1].segment;}catch(_){return [...e].pop();}};
+const isName=w=>/^[A-ZĂÂÎȘȚ]/.test(w);
+const LINE=['#e8590c','#1971c2','#2f9e44','#ae3ec9','#f08c00','#c2255c'];
+function fitEmoji(el,e,box){const n=gcount(e);el.style.fontSize=n>1?'calc('+box+' / '+(n*1.25)+')':'';}
+/* --- Tabs --- */
+function showGame(g){document.querySelectorAll('.game').forEach(x=>x.hidden=x.id!==g);document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.g===g));
+  if(g==='gMatch'&&!M.pairs)newMatch();if(g==='gSL'&&!SL.it)newSL();if(g==='gDN'&&!DN.x)newDN();if(g==='gTX'&&!TX.T)newTX();if(g==='gProp'&&!PS.items)newProp();if(g==='gMatch')requestAnimationFrame(drawLines);}
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>showGame(t.dataset.g));
+
+/* --- 1. Unește imaginea cu cuvântul --- */
+let M={},mStars=0;
+function newMatch(){
+  let pool=shuffle([...new Set([...W2,...W3,...W5])].filter(w=>!isName(w)&&imgFor(plain(w))));
+  if(NEWL){const n=pool.filter(hasNew);pool=n.slice(0,4).concat(pool.filter(w=>!n.slice(0,4).includes(w)));pool=pool.slice(0,4).concat(shuffle(pool.slice(4)));}
+  const seen=new Set(),pairs=[];
+  for(const w of pool){const e=imgFor(plain(w)),k=lastG(e);if(seen.has(k))continue;seen.add(k);pairs.push({w,e,id:pairs.length});if(pairs.length===5)break;}
+  M={pairs,sel:null,links:[],err:0};
+  const L=$('mLeft'),R=$('mRight');L.innerHTML='';R.innerHTML='';
+  const bg=shuffle(PASTEL);
+  pairs.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='m-pic';b.style.background=bg[i%bg.length];b.innerHTML=emoHTML(p.e);b.dataset.id=p.id;b.setAttribute('aria-label','Imaginea '+(i+1));
+    fitEmoji(b,p.e,'clamp(64px,18vw,104px)');b.onclick=()=>mTap('pic',b);L.appendChild(b);});
+  shuffle(pairs).forEach(p=>{const b=document.createElement('button');b.type='button';b.className='m-word';b.textContent=p.w.toUpperCase()===p.w?p.w:p.w;b.dataset.id=p.id;b.onclick=()=>mTap('word',b);R.appendChild(b);});
+  $('mFb').textContent='';$('mFb').className='fb';drawLines();
+}
+function mTap(kind,el){
+  if(el.classList.contains('done'))return;
+  const s=M.sel;
+  if(!s||s.kind===kind){if(s)s.el.classList.remove('sel');M.sel={kind,el};el.classList.add('sel');return;}
+  s.el.classList.remove('sel');M.sel=null;
+  const pic=kind==='pic'?el:s.el,word=kind==='word'?el:s.el;
+  if(pic.dataset.id===word.dataset.id){
+    const c=LINE[M.links.length%LINE.length];M.links.push({pic,word,c});
+    [pic,word].forEach(x=>{x.classList.add('done');x.style.borderColor=c;});drawLines();
+    if(M.links.length===M.pairs.length){globalThis.EPS_levelFireworks?.();mStars++;$('mFb').className='fb good';$('mFb').textContent=(M.err?'🎉 Bravo! Le-ai unit pe toate.':'🎉 Excelent! Toate din prima!')+' ⭐ '+mStars;}
+    else{$('mFb').className='fb good';$('mFb').textContent=pick(['Corect! ✔','Bravo! ✔','Da! ✔']);}
+  }else{M.err++;[pic,word].forEach(x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');});
+    $('mFb').className='fb bad';$('mFb').textContent='Nu se potrivesc. Mai citește o dată cuvântul!';}
+}
+function drawLines(){
+  const box=$('mBoard'),svg=$('mSvg');if(!box||box.offsetParent===null)return;
+  const r0=box.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+r0.width+' '+r0.height);
+  svg.innerHTML=M.links?M.links.map(l=>{const a=l.pic.getBoundingClientRect(),b=l.word.getBoundingClientRect();
+    const x1=a.right-r0.left,y1=a.top+a.height/2-r0.top,x2=b.left-r0.left,y2=b.top+b.height/2-r0.top;
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+l.c+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+x1+'" cy="'+y1+'" r="6" fill="'+l.c+'"/><circle cx="'+x2+'" cy="'+y2+'" r="6" fill="'+l.c+'"/>';}).join(''):'';
+}
+addEventListener('resize',drawLines);
+$('mNew').onclick=newMatch;
+
+/* --- 2. Propoziția și imaginea --- */
+let PS={},pStars=0;
+function arcs(sent){
+  return sent.split(' ').map(w=>{let pun='';const m=w.match(/[.,!?]+$/);if(m){pun=m[0];w=w.slice(0,-pun.length);}
+    return '<span class="pw">'+w.split('-').map(x=>'<span class="sy">'+x+'</span>').join('')+pun+'</span>';}).join(' ');
+}
+function newProp(){
+  let pool=shuffle([...new Set(PROPS.map(p=>p.join(' ')))].filter(x=>imgFor(plain(x))));
+  if(NEWL){const n=pool.filter(hasNew);pool=n.slice(0,2).concat(pool.filter(x=>!n.slice(0,2).includes(x)));}
+  const seen=new Set(),items=[];
+  for(const x of pool){const e=imgFor(plain(x)),k=lastG(e);if(seen.has(k))continue;seen.add(k);items.push({x,e});if(items.length===3)break;}
+  items.forEach((it,i)=>it.n=i+1);
+  PS={items,val:{},sel:null,checked:false};
+  const pics=$('pPics'),list=$('pList');pics.innerHTML='';list.innerHTML='';
+  const bg=shuffle(PASTEL);
+  items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='p-pic';b.style.background=bg[i];
+    b.innerHTML='<span class="p-num">'+it.n+'</span><span class="p-em"></span>';b.querySelector('.p-em').innerHTML=emoHTML(it.e);fitEmoji(b.querySelector('.p-em'),it.e,'clamp(70px,20vw,140px)');
+    b.onclick=()=>{document.querySelectorAll('.p-pic').forEach(x=>x.classList.toggle('sel',x===b&&PS.sel!==it.n));PS.sel=PS.sel===it.n?null:it.n;};pics.appendChild(b);});
+  shuffle(items).forEach(it=>{const row=document.createElement('div');row.className='p-row';
+    const box=document.createElement('button');box.type='button';box.className='p-box';box.setAttribute('aria-label','Numărul imaginii');
+    box.onclick=()=>{if(PS.checked)return;let v=PS.sel||((PS.val[it.x]||0)%items.length)+1;PS.val[it.x]=v;box.textContent=v;box.classList.remove('ok','no');
+      PS.sel=null;document.querySelectorAll('.p-pic').forEach(x=>x.classList.remove('sel'));};
+    const t=document.createElement('div');t.className='p-sent';t.innerHTML=arcs(it.x);
+    row.append(box,t);row.dataset.x=it.x;list.appendChild(row);});
+  $('pFb').textContent='';$('pFb').className='fb';
+}
+$('pCheck').onclick=()=>{
+  if(PS.checked||!PS.items.length)return;
+  const rows=[...document.querySelectorAll('.p-row')];
+  if(rows.some(r=>!PS.val[r.dataset.x])){$('pFb').className='fb bad';$('pFb').textContent='Scrie un număr lângă fiecare propoziție.';return;}
+  let ok=0;rows.forEach(r=>{const it=PS.items.find(i=>i.x===r.dataset.x),good=PS.val[it.x]===it.n;if(good)ok++;r.querySelector('.p-box').classList.add(good?'ok':'no');});
+  if(ok===rows.length){globalThis.EPS_levelFireworks?.();PS.checked=true;pStars++;$('pFb').className='fb good';$('pFb').textContent='🎉 Bravo! Toate sunt corecte! ⭐ '+pStars;}
+  else{$('pFb').className='fb bad';$('pFb').textContent='Ai '+ok+' din '+rows.length+' corecte. Mai citește propozițiile cu roșu și schimbă numărul.';}
+};
+$('pNew').onclick=newProp;
+</script>
+<script>
+/* ===== Pași noi (metode cu eficiență dovedită) ===== */
+/* --- Vocale colorate: vocalele roșii, consoanele albastre (sprijin vizual pentru despărțirea în silabe) --- */
+const VC_SEL='.piece,.box span,.m-word,.sy,.sl-word .sy,.tx-w';
+function vcWrap(el){const t=el.textContent;if(el.dataset.vc===t)return;if(el.querySelector('img')||el.querySelector('span.sy'))return;
+  el.innerHTML=[...t].map(c=>/[aeiouăâî]/i.test(c)?'<b class="vv">'+c+'</b>':/[a-zșț]/i.test(c)?'<b class="cc">'+c+'</b>':c).join('');el.dataset.vc=el.textContent;}
+new MutationObserver(()=>document.querySelectorAll(VC_SEL).forEach(vcWrap)).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelectorAll(VC_SEL).forEach(vcWrap);
+$('vcBtn').onclick=()=>{const on=document.body.classList.toggle('vc');$('vcBtn').classList.toggle('on',on);$('vcBtn').textContent=on?'🔴🔵 Vocale colorate: DA':'🔴🔵 Vocale colorate: NU';try{localStorage.setItem('tob_vc',on?'1':'');}catch(_){}};
+try{if(localStorage.getItem('tob_vc'))$('vcBtn').click();}catch(_){}
+
+/* --- Silabele mele: listă aleasă de învățător, repetată până la stăpânire --- */
+const MELE_DEF='ma mu mi ma-ma mi-re';
+function getMele(){let v='';try{v=localStorage.getItem('tob_mele')||'';}catch(_){}return v||MELE_DEF;}
+$('meleIn').value=getMele();
+$('meleSave').onclick=()=>{const v=$('meleIn').value.trim();try{localStorage.setItem('tob_mele',v);}catch(_){}newPlan();startRound();};
+
+/* --- Pasul 1: Sunet și literă (conștiință fonologică + corespondență sunet–literă) --- */
+const SLW=[['unt','🧈'],['ur-me','👣'],['tren','🚂'],['ta-ur','🐂'],['tar-te','🥧'],['ren','🦌'],['ma-re','🌊'],['ra-ma','🖼️'],
+ ['mun-te','⛰️'],['mie-re','🍯'],['me-re','🍎🍎'],['ma-ma','👩'],['i-ni-ma','❤️'],['in-tra-re','🚪'],['na-ra','👃'],['na-ni','😴'],['nea','❄️'],['a-er','💨'],['ar-ta','🎨']];
+let SL={},slStars=0,slLast=null;
+function newSL(){
+  let it;do{it=pick(SLW);}while(it===slLast);slLast=it;
+  const first=it[0][0].toLowerCase();
+  const opts=shuffle([first,...shuffle(LET.filter(l=>l!==first)).slice(0,2)]);
+  SL={it,first,done:false};
+  $('slPic').innerHTML=emoHTML(it[1]);fitEmoji($('slPic'),it[1],'clamp(150px,40vw,240px)');
+  $('slWord').innerHTML='';$('slFb').textContent='';$('slFb').className='fb';
+  const row=$('slOpts');row.innerHTML='';
+  opts.forEach(l=>{const b=document.createElement('button');b.type='button';b.className='sl-tile';b.textContent=l;
+    b.onclick=()=>{if(SL.done)return;
+      if(l===first){SL.done=true;b.classList.add('ok');slStars++;
+        $('slWord').innerHTML=arcs(it[0]).replace('<span class="sy">'+it[0][0],'<span class="sy"><u class="first">'+it[0][0]+'</u>');
+        $('slFb').className='fb good';$('slFb').textContent='🎉 Corect! Începe cu „'+first+'”. ⭐ '+slStars;}
+      else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('slFb').className='fb bad';$('slFb').textContent='Mai spune o dată cuvântul, încet. Ce sunet auzi primul?';}};
+    row.appendChild(b);});
+}
+$('slNew').onclick=newSL;
+
+/* --- Pasul 4: Da sau Nu? (verificarea înțelegerii: copilul trebuie să citească tot) --- */
+let DN={},dnStreak=0,dnBest=0;
+function dnPool(){return [...W2,...W3,...W5].filter(w=>!isName(w)&&imgFor(plain(w))).concat(PROPS.map(p=>p.join(' ')).filter(x=>imgFor(plain(x))));}
+function newDN(){
+  if(!dnPool().length){$('dnPic').innerHTML='';$('dnText').textContent='Acest joc apare după ce învățați mai multe litere.';DN={x:1,done:true};return;}
+  const pool=dnPool();const x=pick(favNew(pool));const right=imgFor(plain(x));const truth=Math.random()<.5;
+  let img=right;let truth2=truth;
+  if(!truth){const isS0=x.includes(' ');if(!pool.some(y=>y.includes(' ')===isS0&&lastG(imgFor(plain(y)))!==lastG(right)))truth2=true;}
+  if(!truth2){const isS=x.includes(' ');const others=shuffle(pool.filter(y=>y.includes(' ')===isS&&lastG(imgFor(plain(y)))!==lastG(right)));img=imgFor(plain(others[0]));}
+  DN={x,truth:truth2,done:false};
+  $('dnPic').innerHTML=emoHTML(img);fitEmoji($('dnPic'),img,'clamp(150px,40vw,240px)');
+  $('dnText').innerHTML=arcs(x.includes(' ')?x:x);$('dnFb').textContent='';$('dnFb').className='fb';
+  document.querySelectorAll('.dn-btn').forEach(b=>b.classList.remove('ok','no'));
+}
+document.querySelectorAll('.dn-btn').forEach(b=>b.onclick=()=>{if(DN.done)return;const said=b.dataset.v==='da';
+  if(said===DN.truth){DN.done=true;b.classList.add('ok');dnStreak++;dnBest=Math.max(dnBest,dnStreak);
+    $('dnFb').className='fb good';$('dnFb').textContent=(DN.truth?'🎉 Corect! Imaginea se potrivește.':'🎉 Corect! Imaginea NU se potrivește.')+' Corecte la rând: '+dnStreak;}
+  else{dnStreak=0;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('dnFb').className='fb bad';$('dnFb').textContent='Mai citește o dată, cuvânt cu cuvânt, și uită-te bine la imagine.';}});
+$('dnNew').onclick=newDN;
+
+/* --- Pasul 6: Text scurt cu întrebări (rememorare, deducție, vocabular – ca în inventarul de citire) --- */
+const TEXTS=[
+ {l:['A-na a-re me-re.','Tim a-re un tren.','Ma-ma a-re unt.'],q:[
+   {t:'Cine are mere?',k:'rememorare',o:[{w:'A-na',ok:1},{w:'Tim'}]},
+   {t:'Ce are mama?',k:'rememorare',o:[{e:'🧈',ok:1},{e:'🍎🍎'}]},
+   {t:'Cine are ceva bun de pus pe pâine?',k:'deducție',o:[{w:'Ma-ma',ok:1},{w:'Tim'}]}]},
+ {l:['Ta-ni-a a-re trei tar-te.','Ma-nu a-re un ren.','Ta-ta a-re un tir.'],q:[
+   {t:'Câte tarte are Tania?',k:'rememorare',o:[{e:'🥧🥧🥧',ok:1},{e:'🥧'}]},
+   {t:'Cine are un ren?',k:'rememorare',o:[{w:'Ma-nu',ok:1},{w:'Ta-ni-a'}]},
+   {t:'Cine poate duce lucruri grele, departe?',k:'deducție',o:[{w:'Ta-ta',ok:1},{w:'Ma-nu'}]}]},
+ {l:['Ma-ma a-re mie-re.','Ma-ri-a a-re me-re.','Tim a-re un ta-ur.'],q:[
+   {t:'Ce are Maria?',k:'rememorare',o:[{e:'🍎🍎',ok:1},{e:'🍯'}]},
+   {t:'Cine are un animal mare?',k:'deducție',o:[{w:'Tim',ok:1},{w:'Ma-ri-a'}]},
+   {t:'Ce au adus albinele pentru mama?',k:'deducție',o:[{e:'🍯',ok:1},{e:'🧈'}]}]},
+ {l:['Tra-ian nu a-re te-me.','A ter-mi-nat ieri.','E a-tent.'],q:[
+   {t:'Mai are Traian teme de făcut?',k:'rememorare',o:[{e:'👎',ok:1},{e:'👍'}]},
+   {t:'Ce a terminat Traian ieri?',k:'deducție',o:[{e:'📓',ok:1},{e:'🚂'}]},
+   {t:'Când a terminat temele?',k:'rememorare',o:[{w:'ieri',ok:1},{w:'a-cum',dis:1}]}]},
+ {l:['A-na a-re un turn.','Tim a-re tar-te.','Ma-ma a-re un tei.'],q:[
+   {t:'Ce are Ana?',k:'rememorare',o:[{e:'🗼',ok:1},{e:'🚂'}]},
+   {t:'Cine are ceva de mâncat?',k:'deducție',o:[{w:'Tim',ok:1},{w:'A-na'}]},
+   {t:'Ce este un tei?',k:'vocabular',o:[{e:'🌳',ok:1},{e:'🐂'}]}]}
+].map(T=>({...T,q:T.q.map(q=>({...q,o:q.o.filter(o=>!o.dis)})).filter(q=>q.o.length>1)}));
+let TX={i:-1},txI=-1;
+function newTX(){
+  if(!TEXTS.length){$('txText').innerHTML='<p>📖 Textele apar după ce învățați litera t.</p>';$('txQ').hidden=true;$('txOpts').innerHTML='';$('txGo').hidden=true;TX={T:1};return;}
+  txI=(txI+1)%TEXTS.length;const T=TEXTS[txI];TX={T,qi:-1,ok:0};
+  $('txText').innerHTML=T.l.map(x=>'<p>'+arcs(x)+'</p>').join('');
+  $('txQ').hidden=true;$('txOpts').innerHTML='';$('txFb').textContent='';$('txFb').className='fb';
+  $('txGo').hidden=false;$('txGo').textContent='Am citit textul ▶ Întrebările';
+}
+function txNext(){
+  const T=TX.T;TX.qi++;$('txFb').textContent='';$('txFb').className='fb';
+  if(TX.qi>=T.q.length){$('txQ').hidden=true;$('txOpts').innerHTML='';$('txGo').hidden=false;$('txGo').textContent='Alt text ▶';
+    $('txFb').className='fb good';$('txFb').textContent='🏁 Gata! Răspunsuri corecte din prima: '+TX.ok+' din '+T.q.length+'.';TX.end=true;return;}
+  const q=T.q[TX.qi];$('txQ').hidden=false;$('txQt').textContent=q.t;$('txQk').textContent='('+q.k+')';
+  const row=$('txOpts');row.innerHTML='';let first=true,done=false;
+  shuffle(q.o).forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='tx-opt';b.style.background=PASTEL[(i+txI)%PASTEL.length];
+    if(o.e){b.innerHTML=emoHTML(o.e);fitEmoji(b,o.e,'clamp(110px,30vw,170px)');}else{b.innerHTML='<span class="tx-w">'+o.w+'</span>';b.classList.add('word');}
+    b.onclick=()=>{if(done)return;
+      if(o.ok){done=true;if(first)TX.ok++;b.classList.add('ok');$('txFb').className='fb good';$('txFb').textContent='🎉 Corect!';$('txGo').hidden=false;$('txGo').textContent='Următoarea întrebare ▶';}
+      else{first=false;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('txFb').className='fb bad';$('txFb').textContent='Caută răspunsul în text. Citește din nou propozițiile.';}};
+    row.appendChild(b);});
+  $('txGo').hidden=true;
+}
+$('txGo').onclick=()=>{if(TX.end){TX.end=false;newTX();return;}txNext();};
+</script>
+
+<script>document.querySelectorAll('.dn-btn').forEach(b=>b.querySelector('.dn-i').innerHTML=emoHTML(b.dataset.v==='da'?'👍':'👎'));</script>
+<script>
+/* ===== Datele pentru tot anul: fișele „Clubul de lectură” (Editura EDU), pag. 6–55 ===== */
+const LVORDER=['a','m','i','u','r','e','n','t','o','c','ă','p','l','s','î','v','ț','ș','f','g','b','d','h','j','z','x','â','k','tot'];
+const LVNAME={k:'k, q, w, y',tot:'Tot alfabetul'};
+const YW={
+o:`-oa- om roi moi rom o-re o-rar ro-tar moa-ra no-tar a-ro-ma a-ro-mat a-ro-me ro-ti-re mo-ni-tor Tom tot toi ton ron An-ton roa-ta To-ma Oa-na no-te to-no-mat o-no-rat a-ma-tor mon-ta-re ui-mi-tor -rot- -tor- -non- -not- -mom- mo-rar mo-tan u-mor ro-man ma-ro ma-ro-niu an-tre-nor ro-ma-ne tro-ti-ne-te a-u-to-mat -mon- -nom- ou ori nou no-roi oa-ie Mo-ni ro-ti-tor mi-ni-on tro-ie-nit or-na-re a-ma-toa-re noi tron torn nor nori Ro-na A-ron Mi-ron ro-tit ro-ua Ra-mo-na I-oa-na Mi-ro-na a-u-tor mo-nu-ment roa-tă moa-ră`,
+c:`car cam cor coc toc ca-re trac-tor ca-reu mi-ca a-mic co-roa-na ca-mi-on a-run-cat tre-cu-te mar-ca-te cot cui nuc cai tac ac-tor car-ton ra-ton no-roc co-cor cu-ra-te Car-mi-na ar-cu-it cor-ne-te in-co-rect oac arc rac con corn to-cat car-te car-ne nec-tar cor-nuri ca-ra-mea u-ni-corn cu-tre-mur co-moa-ra co-mu-ni-cat cuc cum cort torc turc ar-curi cor-turi cre-ta tre-cut coar-ne ma-ca-ra Ca-ri-na Co-ri-na Mo-ni-ca No-ri-ca tic mic mac Marc Co-ra Cri-na An-ca Ti-ca co-tor tri-co-uri tri-co-tat co-rec-tat cu-min-te con-cu-rent tri-cou`,
+'ă':`măr rău tău tăi căi că-rat mă-runt că-runt mă-rar mă-car mă-run-te că-run-te că-ma-ră a-ră-miu că-ra-re -măt- -măm- -măn- -căm- -căr- no-uă o-măt ra-nă ră-nit u-măr mă-că-it mă-tu-ră mă-mi-că a-u-ră e-ro-i-nă -năi- -nău- -năt- -năr- -năm- mar-că tră-ia ur-mă nu-măr nu-că că-ti-nă a-ro-mă ca-ri-o-că a-ră-ta-re a-run-ca-tă -ră- -tă- -că- -răm- -răc- că-min cu-ră tu-ră mu-ră coa-mă ur-că-tor a-mă-nunt tră-i-re tre-mu-ră re-mor-că răi căni măi răni mări mă-tur ur-că toa-că nun-tă tre-nă ră-coa-re ur-mă-tor ra-mu-ră mu-ră-turi a-ră-tă-tor ca-nă`,
+p:`pe pat pun pur par pa-ră pe-te pe-ne pu-ne ru-pe pa-pu-ră pe-pe-ne pe-re-te ie-pu-re re-pa-ră păr pin rupt puc poc a-pă pe-nar po-nei par-că ia-pă pi-pe-tă par-ca-re pă-rin-te pu-ter-nic pic-tu-ră pom pai pui pot prin cu-pă pi-rat a-poi co-pac ca-pac pre-pa-ră pă-tu-ră com-pu-ne cum-pă-ră co-pi-tă prea rup cap mop opt pi-tic pa-tru pen-tru per-nă pru-nă pa-ti-ne a-pu-ne ca-pe-te că-pi-tan pri-e-ten prunc corp port porc copt pic-tor pun-te com-pot pia-tră noap-te cap-ca-nă a-pu-că pi-că-tu-ră poc-ni-tu-ră cum-pă-ră-turi pi-an`,
+l:`la loc lin lan lat la-mă lu-pă ca-lă le-ne lu-nă iu-li-e a-co-lo a-lu-ne a-ni-mal cu-li-nar leu lor pol pal cal pa-lat A-lin ca-nal la-căt lu-me la-le-le La-u-ra co-lo-nel Iu-li-a lu-mi-nă miel mult melc plin lemn mă-lai i-nel cla-pă cu-lori la-lea la-cri-mă lo-pa-tă cul-ca-re E-le-na lec-tu-ră lut luni plop calm clar co-lac pal-mă lu-cru lin-te co-pil cal-cu-le pal-mi-er că-mi-lă lu-ne-tă a-lin-tă lup puls Olt rol lent oa-lă ploa-ie lun-că cal-mant u-lei li-li-ac o-lim-pic li-to-ral ru-lo-tă om-le-tă`,
+s:`se să sar sap suc su-pă ma-să ca-să pa-să su-ie ră-sa-re sa-la-tă si-re-nă ca-se-tă se-ca-ră sac sui sur sat salt si-tă se-te sa-re pas-te pes-te pa-să-re as-cul-tă sa-ni-e să-nă-tos nas-tu-re sunt stau stai stol scor mas-că sa-lam soa-re sea-ră sca-ră scor-pi-on mes-te-că us-tu-roi se-cre-te se-ri-os scurt stors smoc post semn so-ră coa-se as-cuns se-nin scri-e scri-soa-re sta-tu-ie pus-ti-e sta-ni-ol cas-ta-ne somn sec stea pas prins cos-tă scoi-că să-pun sti-lou sca-un pier-si-că se-mes-tru si-li-tor pan-sa-ment Cris-ti-na`,
+'î':`în îi îl îmi î-not în-ca-pe îm-pă-cat în-tre-cut în-car-că în-soa-ră îm-pă-ră-tesc îm-pă-ti-mit îm-pă-tu-rat îm-pot-mo-lit îm-ple-ti-tu-ră în-tre în-cap în-clin în-că în-trec în-se-rat în-so-rit îm-pă-rat în-co-lo în-cli-nat îm-pli-ni-re îm-pros-pă-tat în-lem-ni-re î-nă-un-tru în-lă-tu-rat în-să în-tors îm-puns în-part în-semn în-ca-sa î-na-poi în-cli-nă în-tă-rit în-su-rat în-lo-cu-it în-lo-cu-i-tor în-mi-res-mat î-no-tă-tor îm-pă-ră-tea-să î-nalt în-spre îm-pac în-tins u-rî în-tre-rupt îm-ple-tit în-ră-ma în-nop-ta în-toar-să în-scri-e-re în-sem-na-re în-tu-ne-ric î-na-in-te în-cre-me-nit în-carc îm-pins î-nec în-scris în-sămi îm-pin-să îm-pie-trit îm-pru-mut în-ca-sat îm-pă-iat în-tu-ne-cos în-că-pe-re în-co-ro-na în-co-lo-na în-căr-că-tor`,
+v:`vis vas mov var tiv va-că va-ră vi-ne vi-te va-tă a-vi-on cu-vin-te vi-o-let vi-oa-ră Va-si-le văr vin vor viu val co-vor mo-tiv vul-tur va-por vo-lan vi-o-rea Vi-o-rel vi-ne-te ve-se-lă vi-pe-ră vers vărs vrei vrem vrea ve-sel va-luri vre-me e-lev ves-tă va-loa-re po-ves-te pri-vi-re vă-pa-ie ca-va-ler veac voal veri vrut văl ta-van vis-col vul-pe vies-pe vi-clean voi-ni-că mo-vi-lă Va-len-tin in-vi-tă a-ve-re sclav nerv vast vreau vals spor-tiv ve-nit vo-ios vi-neri vo-lei cre-ve-te ca-vi-ar e-van-tai e-le-vă vic-ti-mă`,
+'ț':`țin țap țes toți moț a-ță ța-ră ți-ne țea-pă țin-tă țe-li-nă cra-ti-ță sta-ți-e por-ți-e re-ți-ne marți țări porți preț tip via-ță pia-ță țur-țuri țea-vă țe-pos țes-toa-să con-ți-nut va-can-ță în-căl-țat țe-să-tor țărm colț cărți lanț scurți ță-ran co-teț că-țel col-țar ar-țar ță-ran-că ți-nu-tă ți-pă-tor țo-pă-ie mar-ți-pan lați colți munți uiți iuți în-văț ra-ță pu-ieți mas-cați va-leți în-va-ță în-țe-les în-țe-lept în-țea-pă as-cu-țit tați soț părți curți țel o-țet ca-uți pă-rinți as-culți pu-țin ță-ră-nesc țur-țu-re ron-ță-ie că-ru-ță tră-is-tu-ță`,
+'ș':`șal șir moș coș caș a-șa șa-se șun-că peș-te ști-re pu-i-șor mo-riș-că peș-ti-șor Pe-tri-șor co-co-loș șa șic șoc șanț cuști și-ret șap-te știu-că muș-te miș-că miș-ca-re în-și-rat ru-și-ne po-șe-tă ma-și-nă uși tuș preș laș moși șap-că șa-lău meș-ter cuș-că ma-șini ru-și-nat șu-ie-rat meș-te-rit șer-pu-it puș-cu-li-ță rași ruși urși șut șes co-coș șo-cat și-ruri pa-loș co-șuri mu-șu-roi și-re-turi co-șu-leț mie-lu-șel șorț marș știu șoim Criș u-șor puș-că ro-șu șo-tron șam-pon căp-șu-nă ro-șea-ță roș-ca-tă pă-pu-șă u-șu-rel`,
+f:`praf foc fum coif sfori fa-tă floa-re par-fum sto-fă pi-laf fe-reas-tră Flo-ri-na pu-foa-să stu-foa-să mi-cro-fon far puf frați flori fes for-mă fus-tă cu-făr pof-tă su-flă fan-to-mă fe-li-nar pre-fă-cut re-fă-cut fră-ți-or fier fin șef raft moft nu-făr su-flet car-tofi pan-tof șo-fer far-fu-rii fe-li-e pu-fu-leți pro-fe-sor par-fu-mat lift fel frac fus fiu fu-lar fer-moar fru-mos fer-mă per-fect a-fa-ră fo-to-liu flu-tu-re pre-fe-rat fus-ti-ță fan film fript foi fir fri-cos fu-rat a-fiș tu-fiș Foc-șani fur-ni-că fru-mu-șel far-fu-ri-e fa-mi-li-e co-fe-tă-ri-e`,
+g:`gol vag grup larg grec gu-ră ga-ră gru-pă Ga-lați ri-glă gu-li-e a-ga-ță go-go-șar re-gu-lă gă-lea-tă gri griș gram steag gu-mă glu-mă gră-tar gri-pă ti-gru gă-si-tă a-gra-fă ga-u-ră le-gu-me gă-ti-te fug merg strig leg rog co-vrig ți-glă ne-gru slu-gă mag-net plu-gu-șor go-ri-lă pre-gă-tit gre-șea-lă gre-u-ta-te prag lung gust greu goi gra-me gu-tui go-goși ti-găi și-rag a-lear-gă ga-roa-fă stri-ga-re ca-ta-log ga-ran-tat gros fag plug frig gras gar-duri groa-pă groa-să re-guli mă-gar Ga-bri-el cren-gu-ță gre-u-tăți în-gro-șat e-nig-mă`,
+b:`bol bani bulb cub tub bu-nă bi-lă ba-ră to-bă roa-bă bi-be-lou al-bi-nă bă-bu-ță bu-ni-că bu-bu-ie braț bon buni orb bar bi-rou bal-con bla-nă bo-boc bi-let buf-ni-ță ba-loa-ne be-ți-șor îm-bră-cat um-bre-lă plumb brusc bec bloc corb bu-ton ba-tic ro-bot bas-ton ban-că bis-tu-riu bis-cu-iți ba-lan-ță ta-blo-uri o-bo-sit brun Bran cuib alb ban bra-țe bu-toi bă-iat so-bă um-blă Sa-bi-na băr-bi-e băr-cu-ță ba-tis-tă Bu-cu-rești bea bob slab bot băț ca-blu bu-cle um-bră gră-bit bre-loc to-bo-șar bu-li-ne bros-cu-ță bi-le-țel blă-ni-ță`,
+d:`dar dor cod nod dans din-te ca-dou do-vleac duș-man du-șuri ca-do-uri din-ți-șor în-do-it a-du-nat Da-ni-e-la doi dop pod ard brad bi-don dea-luri po-duri cal-dă do-puri di-rec-tor bu-din-că de-li-cat a-de-văr dis-tan-ță disc deal din rid crud dan-suri la-dă du-lap a-dus De-va dis-trac-tiv pre-da-re de-di-cat dor-mi-tor pe-dep-sit card doar prind cald blond ri-duri An-drei ar-dei i-dei de-fect do-rin-ță dă-ru-it cre-din-ță in-di-go ra-di-o Dan dinți drum drag des mo-del del-fin dar-nic ban-dă dru-meț der-de-luș dar-ni-că per-de-le man-da-ri-ne de-fi-la-re`,
+h:`har hoț duh horn hoți ha-lat ha-lă ho-ră hra-nă hu-blou hi-e-nă Ho-ra-țiu or-hi-de-e Mi-ha-e-la hi-po-po-tam hai hop hol ham iaht ho-tel har-tă bu-hai hră-nit ha-ios hră-ni-tor ho-ta-re ar-hi-tect hi-po-drom di-ha-ni-e hac hal hei hăț hrib hai-duc har-pă hai-tă hin-tă hoi-nar hăi-nu-ță în-hă-mat Me-he-dinți Sa-ha-ra hi-ber-na-re hrean hit han șah hărți di-hor hu-să hai-de har-nic ha-mac Ho-ri-că ha-no-rac Hu-mu-lești ho-țo-man hoi-nă-rea-lă ho-tar Mi-hai hal-va Mih-nea hai-nă Ho-rea hal-bă hi-dră ho-mar ho-hot bi-ho-rean he-lan-că hand-ba-list pa-ha-re ham-ba-re`,
+j:`jar joi coji jaf vrej je-leu co-joc bu-jor co-laj muj-dei je-le-uri pi-ja-ma ju-ni-or ju-mă-ta-te Ja-po-ni-a joc Blaj vrăji jos Dej jo-ben ja-le jer-seu e-taj jur-nal ga-ra-je a-jun-se ju-că-uș je-toa-ne Ju-li-e-ta jug jet jilț treji just ju-riu jam-bon ste-jar vra-jă mij-loc ba-ga-je slu-ji-tor pe-i-saj ju-de-cat ju-că-tori jder ruj bej jur Jiu coa-jă pla-jă ti-jă joa-că jo-curi am-ba-laj a-ju-tor an-ga-jat cu-ra-jos pră-ji-tu-ră paj Cluj juni jad Dolj ja-lon a-jut de-jun ju-deț le-jer a-van-taj a-ran-jat ju-că-rii co-jo-car gri-ju-liu`,
+z:`zid zar cozi zis zori po-ză za-le blu-ză var-ză bar-ză ma-ză-re ze-i-ță ză-pa-dă mu-zi-că zi-a-rist zmeu praz orz haz gaz ra-ză frun-ze bu-ze ze-ro o-rez vi-zi-tă u-me-zit vo-tea-ză a-ra-gaz ma-ga-zin azi zbor zei roz cazi dan-sez zo-nă zi-ar zu-grav pa-ză zar-za-vat zbu-ră-tor bo-te-zat în-zes-trat Za-ha-ri-a brazi tunzi pierzi surzi iezi va-ză en-glez poz-naș pri-ză zum-zet bron-za-tă A-zo-rel a-u-zit pa-u-ză bul-do-zer zimți prinzi lăzi miez zi-dar Zi-na răz-boi iz-vor o-mizi co-zo-nac dez-bră-cat fi-zi-că ga-ze-lă re-zul-tat`,
+x:`pix Rex bax mixt fax bo-xăm ta-xăm a-xăm fi-xăm mi-xăm fix linx lux box text mi-xer ex-tras ex-trag fi-xez mi-xez Max flux a-xă A-lex pi-xuri xe-rox bo-xă e-xiști to-xic re-flex fi-xă ta-xă ta-xi i-nox fa-xuri ex-pres ex-trem ex-tern ex-pert ma-xim cla-xon tex-te tex-til lu-xat a-xat a-ne-xat e-xer-sat ta-xi-uri xi-lo-fon ex-ca-va-tor e-xa-mi-na Ru-xan-dra Ro-xa-na A-le-xan-dru A-le-xan-dra Xe-ni-a ma-xi-lar or-to-dox`,
+'â':`râu fân gând rând blând pâi-ne mâi-ne câi-ne mâ-nă zâ-nă mân-ca-re cân-tă-reț în-cân-tat mân-gâ-ie sâm-bă-tă când plâng vând câini pâini gân-duri brân-ză cân-tec lân-gă sâm-buri mâ-râ-it fâl-fâ-it hâr-ti-e vâ-nă-tă pâ-râ-iaș frâu prânz gât mâini râs pân-ză gân-dac plă-pând mân-dru zâm-be-te gân-di-tor bâ-zâ-it pâl-ni-e bă-trâ-nă rât târg vânt vârf cârn rân-duri vâ-nat târ-ziu gâs-că bâr-log câr-ti-ță vân-za-re vâ-nă-tor mân-dri-e pâr-ti-e frânt sfânt crâng brâu grâu lâ-nă zâm-bet a-vânt frân-tă ca-târ gân-di-re blân-de-țe căl-câ-ie fră-mân-tă în-gâ-nă`,
+k:`ki-wi ko-a-la ka-ra-te ka-ra-tist yo-ga yo-yo ki-lo-gram ki-lo ka-ki`,
+tot:`trei plin prins corb mări ma-re ver-de ro-șu gal-ben ma-ro ro-bi-net în-căr-cat pe-ri-e co-lo-rat în-vă-țat clar parc mic corn crem î-nalt să-rat să-rac si-gur cu-rat cam-pi-on du-lă-pi-or ur-su-leț pă-pu-șă sol-dă-țel timp mac cal lac trist co-vor pal-ton fruc-te mor-covi co-pac stru-gu-re a-na-nas căp-șu-nă ca-i-se pier-si-că scări nins rac noi ploi ar-dei cân-tar vi-ori coar-dă sfe-clă go-go-șar vi-ne-te ro-și-e cas-tra-veți țe-li-nă cresc spun fierb văd cred pro-sop să-pun pas-tă șam-pon bal-sam gă-i-nă ie-pu-re mă-gă-ruș că-țe-luș pi-si-că urs`
+};
+/* Propoziții scurte din lecturi (cu imagine potrivită) */
+const YP={
+o:['Oa-na a-re o oa-ie ma-ro.','Ra-mo-na ia un ou.','Mi-ron a-re trei o-ra-re mari.'],
+c:['Am un tri-cou nou.','Co-ri-na cu Car-men au un cort mic.','Ca-rul cu mac a-re roa-ta mai ma-re.'],
+'ă':['Am o ca-nă cu mu-re.','To-ca-na a-re mă-rar.','Mă-mi-ca ta-ie un car-ton.','Mă-tu-ra nu e cu-ra-tă.'],
+p:['Pi-a pu-ne pru-ne pe tar-tă.','Pe pe-re-te e un por-tret.','Pe-tra e pri-e-te-na Ta-ti-a-nei.','Pe po-te-că a a-pă-rut un pi-tic.','Pe-tru a pri-mit un pi-an.'],
+l:['Că-lin a-re un e-li-cop-ter por-to-ca-liu.','La-u-ra cum-pă-ră o că-li-ma-ră.','E-mil ia mul-te a-cu-a-re-le.','Oa-la e pli-nă cu mă-lai.','Ca-lul e la poar-ta pa-la-tu-lui.']
+};
+/* Imagini pentru propozițiile din lecturi */
+const YPIMG={'oana are o oaie maro':'👧🐑','ramona ia un ou':'👧🥚','miron are trei orare mari':'👦📅📅📅','am un tricou nou':'👕','corina cu carmen au un cort mic':'👧👧⛺',
+ 'carul cu mac are roata mai mare':'🛞','am o cana cu mure':'☕🫐','matura nu e curata':'🧹','mamica taie un carton':'👩✂️📦','pia pune prune pe tarta':'👧🥧',
+ 'pe perete e un portret':'🖼️','petru a primit un pian':'👦🎹','calin are un elicopter portocaliu':'👦🚁','emil ia multe acuarele':'👦🎨',
+ 'oala e plina cu malai':'🍲','calul e la poarta palatului':'🐴🏰','laura cumpara o calimara':'👧🖋️'};
+/* Textele săptămânii (pasul 6), cu întrebări: rememorare, deducție, vocabular */
+const YT={
+o:{t:'Oa-na',l:['Oa-na a-re o oa-ie ma-ro.','Ra-mo-na ia un ou.','Mi-ron a-re trei o-ra-re mari.'],q:[
+ {t:'Ce animal are Oana?',k:'rememorare',o:[{e:'🐑',ok:1},{e:'🐄'}]},{t:'De ce culoare e oaia?',k:'rememorare',o:[{w:'ma-ro',ok:1},{w:'al-bă',dis:1},{w:'ro-și-e',dis:1}]},
+ {t:'Ce ia Ramona?',k:'rememorare',o:[{e:'🥚',ok:1},{e:'🍎'}]},{t:'Câte orare are Miron?',k:'rememorare',o:[{w:'trei',ok:1},{w:'u-nu'}]}]},
+c:{t:'Cor-tul',l:['Am un tri-cou nou.','Co-ri-na cu Car-men au un cort mic.','Ca-rul cu mac a-re roa-ta mai ma-re.'],q:[
+ {t:'Ce au Corina și Carmen?',k:'rememorare',o:[{e:'⛺',ok:1},{e:'🚚'}]},{t:'Cum este cortul?',k:'rememorare',o:[{w:'mic',ok:1},{w:'ma-re'}]},
+ {t:'Ce este nou?',k:'rememorare',o:[{e:'👕',ok:1},{e:'⛺'}]}]},
+'ă':{t:'Mă-mi-ca',l:['Am o ca-nă cu mu-re.','To-ca-na a-re mă-rar.','Mă-mi-ca ta-ie un car-ton.','Mă-tu-ra nu e cu-ra-tă.'],q:[
+ {t:'Ce este în cană?',k:'rememorare',o:[{w:'mu-re',ok:1},{w:'me-re'}]},{t:'Ce taie mămica?',k:'rememorare',o:[{w:'un car-ton',ok:1},{w:'o roa-tă'}]},
+ {t:'Cum e mătura?',k:'deducție',o:[{w:'ne-cu-ra-tă',ok:1},{w:'nou-ă'}]}]},
+p:{t:'Pi-tic',l:['Pi-a pu-ne pru-ne pe tar-tă.','Pe pe-re-te e un por-tret.','Pe po-te-că a a-pă-rut un pi-tic.','Pe-tru a pri-mit un pi-an.'],q:[
+ {t:'Ce pune Pia pe tartă?',k:'rememorare',o:[{w:'pru-ne',ok:1},{w:'pe-re'}]},{t:'Ce a primit Petru?',k:'rememorare',o:[{e:'🎹',ok:1},{e:'🎻'}]},
+ {t:'Unde a apărut piticul?',k:'rememorare',o:[{w:'pe po-te-că',ok:1},{w:'pe pe-re-te'}]},{t:'Ce este un portret?',k:'vocabular',o:[{e:'🖼️',ok:1},{e:'🚪'}]}]},
+l:{t:'Ca-lul',l:['Că-lin a-re un e-li-cop-ter por-to-ca-liu.','E-mil ia mul-te a-cu-a-re-le.','Oa-la e pli-nă cu mă-lai.','Ca-lul e la poar-ta pa-la-tu-lui.'],q:[
+ {t:'Ce are Călin?',k:'rememorare',o:[{e:'🚁',ok:1},{e:'🚂'}]},{t:'Unde e calul?',k:'rememorare',o:[{e:'🏰',ok:1},{e:'⛺'}]},
+ {t:'Ce face Emil cu acuarelele?',k:'deducție',o:[{e:'🎨',ok:1},{e:'🍲'}]}]},
+s:{t:'La ma-să',l:['Cris-ti-na e cu Si-mi-na a-ca-să.','Spre sea-ră a so-sit pri-e-te-na lor, Ca-si-na.','Cris-ti-na a pre-pa-rat o su-pă cu us-tu-roi, spa-nac și o tar-tă cu cas-ta-ne.','Si-mi-na a stors ca-i-se-le.','A tur-nat su-cul proas-păt, a-poi au pus ma-sa.'],q:[
+ {t:'Cine a sosit spre seară?',k:'rememorare',o:[{w:'Ca-si-na',ok:1},{w:'Si-mi-na'}]},{t:'Ce a pregătit Cristina?',k:'rememorare',o:[{e:'🍲',ok:1},{e:'🍞'}]},
+ {t:'Din ce a făcut Simina sucul?',k:'deducție',o:[{w:'ca-i-se',ok:1},{w:'me-re'}]}]},
+'î':{t:'La cum-pă-ră-turi',l:['E o-ra pa-tru.','Ta-ta s‑a în-tors.','A-lin îi sa-re î-na-in-te să îi ia pla-sa.','Pu-ne cum-pă-ră-tu-ri-le în că-ma-ră.'],q:[
+ {t:'Cine s-a întors?',k:'rememorare',o:[{w:'ta-ta',ok:1},{w:'ma-ma'}]},{t:'Cât e ora?',k:'rememorare',o:[{w:'pa-tru',ok:1},{w:'trei'}]},
+ {t:'Unde pune Alin cumpărăturile?',k:'rememorare',o:[{w:'în că-ma-ră',ok:1},{w:'pe pat'}]},{t:'Cum este Alin?',k:'deducție',o:[{w:'să-ri-tor',ok:1},{w:'su-pă-rat'}]}]},
+v:{t:'Vi-sul E-vei',l:['E-va e e-le-vă în cla-sa a tre-ia.','Ea a scris o po-ves-te în re-vis-ta cla-sei.','Vi-neri a a-vut un con-curs.','A-cum vi-sul ei s‑a îm-pli-nit: es-te o scri-i-toa-re ves-ti-tă.'],q:[
+ {t:'Ce a scris Eva?',k:'rememorare',o:[{w:'o po-ves-te',ok:1},{w:'un ca-iet'}]},{t:'Când a avut concurs?',k:'rememorare',o:[{w:'vi-neri',ok:1},{w:'luni'}]},
+ {t:'Ce înseamnă „vestită”?',k:'vocabular',o:[{w:'cu-nos-cu-tă',ok:1},{w:'tris-tă'}]}]},
+'ț':{t:'Că-țe-lul',l:['E marți sea-ra.','Ma-ra ur-că în ca-me-ra ei.','În pă-tuț stă-tea un că-țel ma-ro cu pe-te.','Nu e-ra prea cu-ră-țel.','L‑a spă-lat pu-țin și l‑a în-ve-lit în pro-sop.'],q:[
+ {t:'Ce era în pătuț?',k:'rememorare',o:[{e:'🐶',ok:1},{e:'🐱'}]},{t:'De ce l-a spălat Mara?',k:'deducție',o:[{w:'nu e-ra cu-rat',ok:1},{w:'e-ra mic'}]},
+ {t:'În ce zi se întâmplă?',k:'rememorare',o:[{w:'marți',ok:1},{w:'luni'}]}]},
+'ș':{t:'Șo-sea-ua',l:['Ra-reș so-seș-te la școa-lă și vrea să trea-că șo-sea-ua.','El aș-teap-tă pe tro-tu-ar pen-tru că vin ma-șini.'],q:[
+ {t:'Unde ajunge Rareș?',k:'rememorare',o:[{w:'la școa-lă',ok:1},{w:'la pa-tru'}]},{t:'De ce așteaptă Rareș?',k:'deducție',o:[{e:'🚗',ok:1},{e:'🐟'}]},
+ {t:'Unde stă Rareș?',k:'rememorare',o:[{w:'pe tro-tu-ar',ok:1},{w:'pe șo-sea'}]}]},
+f:{t:'Flu-ie-rul',l:['Flo-rin es-te un flă-cău din Foc-șani.','Toc-mai a în-vă-țat să fo-lo-seas-că flu-ie-rul.','El stă cul-cat în-tre flori par-fu-ma-te și flu-turi fi-ravi.'],q:[
+ {t:'Din ce oraș este Florin?',k:'rememorare',o:[{w:'Foc-șani',ok:1},{w:'Iași'}]},{t:'Ce zboară pe lângă el?',k:'rememorare',o:[{e:'🦋',ok:1},{e:'🐝'}]},
+ {t:'Ce înseamnă „flăcău”?',k:'vocabular',o:[{w:'un om',ok:1},{w:'un pom'}]}]},
+g:{t:'Su-pa de le-gu-me',l:['Ol-ga vrea să pre-gă-teas-că o su-pă gus-toa-să de le-gu-me.','Fo-lo-seș-te gu-lii, ar-dei gras și go-go-șari.','Su-pa va a-vea un gust mi-nu-nat.'],q:[
+ {t:'Ce pregătește Olga?',k:'rememorare',o:[{e:'🍲',ok:1},{e:'🍰'}]},{t:'Ce legumă folosește Olga?',k:'rememorare',o:[{e:'🫑',ok:1},{e:'🍓'}]},
+ {t:'Cum va fi supa?',k:'rememorare',o:[{w:'gus-toa-să',ok:1},{w:'a-ma-ră'}]}]},
+b:{t:'La bu-ni-ca',l:['Bi-an-ca es-te la bu-ni-ca.','Pen-tru că soa-re-le e fier-bin-te, ea stă pe o ban-că la um-bră.','Îl as-cul-tă pe Bar-bu cum ba-te la to-be.'],q:[
+ {t:'Unde stă Bianca?',k:'rememorare',o:[{w:'pe o ban-că',ok:1},{w:'în pat'}]},{t:'De ce stă la umbră?',k:'deducție',o:[{e:'☀️',ok:1},{e:'🌧️'}]},
+ {t:'La ce cântă Barbu?',k:'rememorare',o:[{e:'🥁',ok:1},{e:'🎻'}]}]},
+d:{t:'Mo-ta-nul Do-do',l:['Do-do e mo-ta-nul Da-nei.','El e ta-re do-lo-fan.','Da-na e su-pă-ra-tă pe el fi-ind-că doar-me dus.','Mo-ta-nul dă cu lă-bu-ța.'],q:[
+ {t:'Ce este Dodo?',k:'rememorare',o:[{e:'🐱',ok:1},{e:'🐶'}]},{t:'De ce e supărată Dana?',k:'rememorare',o:[{w:'Do-do doar-me',ok:1},{w:'Do-do plea-că'}]},
+ {t:'Ce înseamnă „dolofan”?',k:'vocabular',o:[{w:'gras',ok:1},{w:'slab'}]}]},
+h:{t:'Hor-nul ca-sei',l:['Ho-rea e un co-pil har-nic.','A-lă-turi de bu-ni-cul său cu-ră-ță hor-nul ca-sei.','A-poi se vor o-dih-ni în ha-mac.'],q:[
+ {t:'Ce curăță Horea?',k:'rememorare',o:[{w:'hor-nul',ok:1},{w:'ha-ma-cul',dis:1},{w:'pa-tul'}]},{t:'Cu cine lucrează Horea?',k:'rememorare',o:[{e:'👴',ok:1},{e:'👧'}]},
+ {t:'Ce înseamnă „harnic”?',k:'vocabular',o:[{w:'vred-nic',ok:1},{w:'le-neș'}]}]},
+j:{t:'Bu-jo-rii',l:['E joi.','Je-ni-ca a ve-nit de-ja de la școa-lă.','Au în-flo-rit bu-jo-rii, flo-ri-le ei pre-fe-ra-te.','Par-fu-mul lor se sim-te și la e-ta-jul doi.'],q:[
+ {t:'Ce au înflorit?',k:'rememorare',o:[{e:'🌸',ok:1},{e:'🍎'}]},{t:'În ce zi se întâmplă?',k:'rememorare',o:[{w:'joi',ok:1},{w:'luni'}]},
+ {t:'Cum se simte Jenica?',k:'deducție',o:[{w:'bu-cu-roa-să',ok:1},{w:'tris-tă'}]}]},
+z:{t:'Zoi-ca',l:['As-tăzi e o zi im-por-tan-tă pen-tru Zoi-ca.','Va cu-noaș-te un ma-re zi-a-rist.','Nu-me-le ei va a-pă-rea în zi-ar.'],q:[
+ {t:'Pe cine va cunoaște Zoica?',k:'rememorare',o:[{w:'un zi-a-rist',ok:1},{w:'un zi-dar'}]},{t:'Unde va apărea numele ei?',k:'rememorare',o:[{e:'📰',ok:1},{e:'📖'}]},
+ {t:'Cum se simte Zoica?',k:'deducție',o:[{w:'e-mo-ți-o-na-tă',ok:1},{w:'som-no-roa-să'}]}]},
+x:{t:'Rex',l:['Rex es-te că-țe-lul Ro-xa-nei.','E pri-e-te-nul ei de nă-dej-de.','Îl ia cu ea și în ex-cur-sii.'],q:[
+ {t:'Ce este Rex?',k:'rememorare',o:[{e:'🐶',ok:1},{e:'🐱'}]},{t:'Al cui este Rex?',k:'rememorare',o:[{w:'al Ro-xa-nei',ok:1},{w:'al lui A-lex'}]},
+ {t:'Ce înseamnă „de nădejde”?',k:'vocabular',o:[{w:'bun și si-gur',ok:1},{w:'rău și lent'}]}]},
+'â':{t:'Mia-u-nel',l:['Mia-u-nel e mâ-ni-os.','Pri-e-te-na lui, Mia-u-ni-ca, a mân-cat toa-tă smân-tâ-na.','A spus că vrea doar să gus-te, dar a tot gus-tat.'],q:[
+ {t:'Ce a mâncat Miaunica?',k:'rememorare',o:[{w:'smân-tâ-na',ok:1},{w:'pâi-nea'}]},{t:'Cum este Miaunel?',k:'rememorare',o:[{w:'mâ-ni-os',ok:1},{w:'ve-sel'}]},
+ {t:'De ce e supărat Miaunel?',k:'deducție',o:[{w:'nu a mai ră-mas smân-tâ-nă',ok:1},{w:'a-re un ghem nou',dis:1},{w:'a dor-mit mult'}]}]},
+tot:{t:'În na-tu-ră',l:['Mi-hai și Vlă-duț au mers la pă-du-re.','Se ros-to-go-lesc prin iar-ba moa-le și râd de bu-cu-ri-e.','În ju-rul lor zboa-ră o mul-ți-me de flu-tu-rași co-lo-rați.','Ni-căi-eri nu e mai fru-mos ca în mij-lo-cul na-tu-rii.'],q:[
+ {t:'Unde au mers Mihai și Vlăduț?',k:'rememorare',o:[{e:'🌲',ok:1},{e:'🏠'}]},{t:'Ce zboară în jurul lor?',k:'rememorare',o:[{e:'🦋',ok:1},{e:'🐦'}]},
+ {t:'Cum se simt băieții?',k:'deducție',o:[{w:'ve-seli',ok:1},{w:'triști'}]}]}
+};
+/* Imagini exacte: cuvânt → [imagine, articol] (un / o / '' pentru plural) */
+const YPIC={
+oaie:['🐑','o'],ou:['🥚','un'],nor:['☁️','un'],nori:['☁️☁️',''],'roată':['🛞','o'],trotinete:['🛴🛴',''],monitor:['🖥️','un'],motan:['🐈','un'],
+camion:['🚚','un'],cai:['🐴🐴',''],carte:['📖','o'],macara:['🏗️','o'],tricouri:['👕👕',''],tricou:['👕','un'],cort:['⛺','un'],rac:['🦀','un'],corn:['🥐','un'],tractor:['🚜','un'],unicorn:['🦄','un'],
+'măr':['🍎','un'],'mătură':['🧹','o'],'mură':['🫐','o'],'cană':['☕','o'],
+pat:['🛏️','un'],'pară':['🍐','o'],pom:['🌳','un'],pui:['🐥','un'],porc:['🐖','un'],iepure:['🐇','un'],pepene:['🍉','un'],copac:['🌳','un'],pian:['🎹','un'],patine:['⛸️⛸️',''],
+'lună':['🌙','o'],cal:['🐴','un'],lup:['🐺','un'],miel:['🐑','un'],melc:['🐌','un'],ploaie:['🌧️','o'],lalea:['🌷','o'],'lacrimă':['💧','o'],'lupă':['🔍','o'],leu:['🦁','un'],inel:['💍','un'],'cămilă':['🐫','o'],liliac:['🦇','un'],copil:['🧒','un'],'oală':['🍲','o'],
+suc:['🧃','un'],'supă':['🍲','o'],'casă':['🏠','o'],sare:['🧂','o'],sanie:['🛷','o'],soare:['☀️','un'],'scară':['🪜','o'],scaun:['🪑','un'],stea:['⭐','o'],'săpun':['🧼','un'],'piersică':['🍑','o'],'pasăre':['🐦','o'],statuie:['🗽','o'],scorpion:['🦂','un'],'salată':['🥗','o'],'mască':['🎭','o'],
+'înot':['🏊','un'],'împărat':['🤴','un'],'împărăteasă':['👸','o'],'încărcător':['🔌','un'],
+avion:['✈️','un'],'vacă':['🐄','o'],'vioară':['🎻','o'],vapor:['🚢','un'],vulpe:['🦊','o'],'viperă':['🐍','o'],vultur:['🦅','un'],
+'țap':['🐐','un'],'țestoasă':['🐢','o'],'cărți':['📚',''],'rață':['🦆','o'],'cățel':['🐶','un'],'ață':['🧵','o'],
+'pește':['🐟','un'],'mașină':['🚗','o'],'șapcă':['🧢','o'],'cocoș':['🐓','un'],'căpșună':['🍓','o'],'păpușă':['🪆','o'],
+microfon:['🎤','un'],'nufăr':['🪷','un'],'furnică':['🐜','o'],foc:['🔥','un'],floare:['🌸','o'],flori:['🌸🌼',''],'fată':['👧','o'],fluture:['🦋','un'],cartofi:['🥔🥔',''],farfurie:['🍽️','o'],fular:['🧣','un'],'fereastră':['🪟','o'],'fustă':['👗','o'],
+'găleată':['🪣','o'],tigru:['🐅','un'],covrig:['🥨','un'],'gogoși':['🍩🍩',''],'măgar':['🫏','un'],'gură':['👄','o'],steag:['🚩','un'],magnet:['🧲','un'],'gorilă':['🦍','o'],
+'umbrelă':['☂️','o'],bec:['💡','un'],'broscuță':['🐸','o'],baloane:['🎈🎈',''],'bufniță':['🦉','o'],robot:['🤖','un'],bani:['💰',''],'albină':['🐝','o'],'bunică':['👵','o'],
+dovleac:['🎃','un'],brad:['🌲','un'],radio:['📻','un'],delfin:['🐬','un'],dinte:['🦷','un'],cadou:['🎁','un'],mandarine:['🍊🍊',''],
+hipopotam:['🦛','un'],'hartă':['🗺️','o'],'șah':['♟️','un'],pahare:['🥂',''],hotel:['🏨','un'],
+joben:['🎩','un'],bagaje:['🧳🧳',''],'prăjitură':['🍰','o'],'jucării':['🧸🪀',''],
+zmeu:['🪁','un'],ziar:['📰','un'],zid:['🧱','un'],zar:['🎲','un'],'zăpadă':['❄️','o'],'muzică':['🎵','o'],orez:['🍚','un'],magazin:['🏪','un'],
+pix:['🖊️','un'],taxi:['🚕','un'],'boxă':['🔊','o'],
+'pâine':['🍞','o'],'vânătă':['🍆','o'],'câine':['🐕','un'],'mână':['✋','o'],'gâscă':['🪿','o'],'lână':['🧶','o'],
+kiwi:['🥝','un'],koala:['🐨','un'],yoyo:['🪀','un'],karate:['🥋',''],
+urs:['🐻','un'],'ursuleț':['🧸','un'],'găină':['🐔','o'],'pisică':['🐈','o'],ananas:['🍍','un'],struguri:['🍇',''],morcovi:['🥕🥕',''],ardei:['🫑','un'],'roșie':['🍅','o'],palton:['🧥','un'],robinet:['🚰','un'],
+mere:['🍎🍎',''],mure:['🫐🫐',''],tren:['🚂','un'],munte:['⛰️','un'],unt:['🧈','un'],taur:['🐂','un'],miere:['🍯','o'],turn:['🗼','un'],tir:['🚚','un']
+};
+
+</script>
+<script>
+/* ===== Motorul pe litere: jocul folosește doar literele învățate până la litera aleasă ===== */
+const VOWS='aeiouăâî';
+const GROUPS=/c[ei]|g[ei]|ch[ei]|gh[ei]/;   /* ce, ci, ge, gi, che, chi, ghe, ghi: încă nu */
+const toks=s=>s.split(/\s+/).filter(Boolean);
+const M_WORDS=[...new Set([...ALL,...Object.values(YW).flatMap(toks).filter(w=>!w.startsWith('-'))])];
+const M_SYLS=[...new Set([...SIL,...Object.values(YW).flatMap(toks).filter(w=>w.startsWith('-')).map(w=>w.replace(/-/g,''))])];
+const M_PROP=[...new Set([...PROP,...Object.values(YP).flat()])];
+const M_TEXTS=TEXTS.map(T=>({...T,lv:'t'})).concat(Object.entries(YT).map(([lv,T])=>({...T,lv,q:T.q.map(q=>({...q,o:q.o.filter(o=>!o.dis)}))})));
+const lowKey=s=>plain(s).toLowerCase().replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+const noDia=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ART_G={};
+/* imagini exacte pentru cuvintele din fișe */
+M_WORDS.forEach(w=>{const k=lowKey(w);if(YPIC[k]){IMG[k]=YPIC[k][0];ART_G[k]=YPIC[k][1];}});
+M_PROP.forEach(x=>{const k=lowKey(x),e=YPIMG[noDia(k)];if(e)IMG[k]=e;});
+const hyOf=k=>M_WORDS.find(w=>lowKey(w)===k)||k;
+const PICWORDS=()=>Object.keys(YPIC).map(k=>[hyOf(k),YPIC[k][0]]).concat(SLW0);
+const SLW0=SLW.slice();
+
+let LV='t',KNOWN=new Set(),NEWL='t';
+const fillArr=(a,b)=>{a.length=0;b.forEach(x=>a.push(x));};
+const okWord=w=>{const p=lowKey(w).replace(/[\s‑]/g,'');return p.length>0&&[...p].every(c=>KNOWN.has(c))&&!GROUPS.test(p);};
+const hasNew=w=>lowKey(w).includes(NEWL);
+const weight=list=>{if(!NEWL)return list;const n=list.filter(hasNew),o=list.filter(x=>!hasNew(x));if(!n.length)return list;const k=Math.max(3,Math.ceil(3*o.length/n.length));return o.concat(...Array(k).fill(n));};   /* ~3 din 4 exerciții au litera nouă */
+const NOGEN=new Set(['lună','ploaie','lacrimă','soare','stea','înot','zăpadă','muzică','karate','nor','nori','munte','mână','gură','dinte','împărat','împărăteasă','zid','turn','tir','hotel','magazin','radio','pește','fată','copil']);
+const MASS=new Set(['miere','unt','orez','lână','sare','suc']);
+const isSimple=x=>new RegExp('^[^'+VOWS+']?['+VOWS+']$').test(x.toLowerCase());
+
+function applyLevel(lv){
+  LV=lv;const idx=LVORDER.indexOf(lv);
+  KNOWN=new Set();LVORDER.slice(0,idx+1).forEach(l=>{if(l==='k')['k','q','w','y'].forEach(c=>KNOWN.add(c));else if(l!=='tot')KNOWN.add(l);});
+  NEWL=lv==='tot'?'':lv;
+  const vow=[...KNOWN].filter(c=>VOWS.includes(c)&&c!=='â'&&c!=='î'),con=[...KNOWN].filter(c=>!VOWS.includes(c)&&!'qwyk'.includes(c));
+  fillArr(LET,[...KNOWN].filter(c=>!'qwy'.includes(c)));
+  const s1=con.flatMap(c=>vow.map(v=>c+v)).filter(s=>!GROUPS.test(s+'a')&&!/^(c|g)[ei]$/.test(s));
+  fillArr(S1,weight(s1.length?s1:vow.length?vow:['a']));
+  const s2=vow.flatMap(v=>con.map(c=>v+c)).concat(M_SYLS.filter(s=>okWord(s)&&s.length>=3));
+  fillArr(S2,weight([...new Set(s2)]));
+  const words=M_WORDS.filter(okWord);
+  fillArr(ALL,words);
+  fillArr(W2,weight(words.filter(w=>{const p=w.split('-');return p.length===2&&p.every(isSimple);})));
+  fillArr(W3,weight(words.filter(w=>{const p=w.split('-');return p.length>=3&&p.every(isSimple);})));
+  fillArr(W5,weight(words.filter(w=>!w.split('-').every(isSimple)&&plain(w).length>2)));
+  /* propoziții: cele din fișe + propoziții noi cu imagine, doar din litere învățate */
+  const props=M_PROP.filter(okWord);
+  const names=words.filter(w=>/^[A-ZĂÂÎȘȚ]/.test(w)&&!/^(Olt|Bran|Dej|Blaj|Cluj|Dolj|Jiu|De-va|Ga-lați|Foc-șani|Bu-cu-rești|Hu-mu-lești|Me-he-dinți|Ja-po-ni-a|Sa-ha-ra)$/.test(w));
+  const nouns=Object.keys(YPIC).filter(k=>!NOGEN.has(k)&&okWord(hyOf(k))&&okWord((YPIC[k][1]||'a')));
+  if(names.length&&nouns.length&&['a','r','e'].every(c=>KNOWN.has(c))){
+    shuffle(nouns.filter(x=>hasNew(hyOf(x)))).concat(shuffle(nouns.filter(x=>!hasNew(hyOf(x))))).slice(0,24).forEach(k=>{
+      const nm=pick(names),art=MASS.has(k)?'':YPIC[k][1],s=nm+' a-re '+(art?art+' ':'')+hyOf(k)+'.';
+      const key=lowKey(s);IMG[key]=YPIC[k][0];props.push(s);
+      const other=shuffle(nouns.filter(o=>o!==k&&YPIC[o][0]!==YPIC[k][0]))[0];
+      if(other){const ao=MASS.has(other)?'':YPIC[other][1];RQ[key]={q:'Ce are '+plain(nm)+'?',a:(art?art+' ':'')+hyOf(k),b:(ao?ao+' ':'')+hyOf(other)};}
+    });
+  }
+  fillArr(PROP,props);fillArr(PROPS,weight(props).map(x=>x.split(' ')).sort((a,b)=>a.length-b.length));
+  /* texte: cel al literei curente primul */
+  const T=M_TEXTS.filter(t=>LVORDER.indexOf(t.lv)<=idx);
+  fillArr(TEXTS,T.filter(t=>t.lv===lv).concat(T.filter(t=>t.lv!==lv).reverse()));
+  /* sunet și literă / imagini pentru silabe */
+  const pw=PICWORDS().filter(([w])=>KNOWN.has(plain(w)[0].toLowerCase()));
+  const pw2=pw.length?pw:SLW0;{const n=pw2.filter(([w])=>hasNew(w)),o=pw2.filter(([w])=>!hasNew(w));fillArr(SLW,n.length&&NEWL?o.concat(...Array(Math.max(3,Math.ceil(3*o.length/n.length))).fill(n)):pw2);}
+  PICWORDS().forEach(([w,e])=>{const s=w.split('-')[0].toLowerCase();if(s.length===2&&isSimple(s)&&!SYLPIC[s]&&!/[ ]/.test(w))SYLPIC[s]=e;});
+  /* afișare */
+  $('lvLetters').innerHTML=LVORDER.slice(0,idx+1).filter(l=>l!=='tot').map(l=>'<span class="'+(l===lv?'lnew':'')+'">'+(l==='k'?'k q w y':l)+'</span>').join(' ');
+  try{localStorage.setItem('tob_lv',lv);}catch(_){}
+  M={};PS={};SL={};DN={};TX={};txI=-1;
+  newPlan();startRound();
+  const vis=[...document.querySelectorAll('.game')].find(g=>!g.hidden);if(vis&&vis.id!=='gTob')showGame(vis.id);
+}
+
+/* toboganul: alege din listele literei curente, cu rezervă când o listă e goală */
+makeItem=function(cat,k){
+  if(cat==='mele'||cat==='fisa')return fisaItem(k);
+  const early=LVORDER.indexOf(LV)<=LVORDER.indexOf('t');
+  const syl=L=>{const r=pick(favNew(L.length?L:S1));return{cat:cat==='s2'?'s2':'s1',pieces:[...r],result:r};};
+  const word=L=>{if(!L.length)return null;const r=picFirst(L);return{cat:cat==='prop'?'w5':cat,pieces:r.includes('-')?r.split('-'):[...r],result:plain(r)};};
+  if(cat==='s1'){let L=S1;if(early&&(k==='cont'||Math.random()<.7)){const c=S1.filter(x=>/^[mnr]/.test(x));if(c.length)L=c;}return syl(L);}
+  if(cat==='s2')return syl(S2);
+  if(cat!=='prop')return word(cat==='w2'?W2:cat==='w3'?W3:W5)||word(W2)||word(W3)||word(W5)||syl(S1);
+  let pool=PROPS;if(!showImg){const wp=PROPS.filter(p=>imgFor(plain(p.join(' '))));if(wp.length)pool=wp;}
+  if(k==='scurta')pool=pool.filter(p=>p.length<=3);else if(k==='lunga')pool=pool.filter(p=>p.length>=4);
+  if(!pool.length)pool=PROPS;
+  if(!pool.length)return word(W5)||word(W2)||syl(S1);
+  const r=pick(favNew(pool,p=>p.join(' ')));return{cat:'prop',pieces:r,result:plain(r.join(' '))};
+};
+
+/* Chessy încurajează cu indicii treptate, fără să spună imediat răspunsul */
+function chessyHint(n,row,right){
+  const first=(item.pieces[0]||'').toString();
+  const tips=['Hmm… mai citește o dată, încet! 🐴','Începe cu „'+plain(first)+'”. Ce vezi în imagine?','Uite, te ajut eu! 👀'];
+  const bb=$('bubble');bb.textContent=tips[Math.min(n,3)-1];bb.classList.add('on');clearTimeout(chessyHint.t);chessyHint.t=setTimeout(()=>bb.classList.remove('on'),3500);
+  $('buddy').classList.remove('jump');void $('buddy').offsetWidth;$('buddy').classList.add('jump');
+  if(n>=3&&row)row.querySelectorAll('.ch-card').forEach(c=>{if(c.dataset.e===right)c.classList.add('hintme');});
+}
+
+/* Pasul 1: trei jocuri de auz (ca în fișele EDU): primul sunet, câte silabe, unde se aude sunetul */
+let SLMODE='first';
+const SLT={first:'🔤 Spune tare ce vezi. Cu ce sunet începe cuvântul? Atinge litera.',count:'👏 Spune tare cuvântul și bate din palme la fiecare silabă. Câte silabe are?',pos:'📍 Spune tare cuvântul. Unde auzi sunetul? La începutul, în interiorul sau la sfârșitul cuvântului?'};
+newSL=function(){
+  const words=SLW.length?SLW:SLW0;let it;
+  let target=null,pool=words;
+  if(SLMODE==='pos'){
+    const cand=l=>words.filter(([w])=>{const p=plain(w).toLowerCase();const n=[...p].filter(c=>c===l).length;if(n!==1)return false;if('iu'.includes(l)&&p.endsWith(l))return false;return true;});
+    const ls=[...KNOWN].filter(l=>cand(l).length>1);target=NEWL&&cand(NEWL).length?NEWL:(ls.length?pick(ls):null);if(target)pool=cand(target);else{SLMODE='count';}
+  }
+  let g=0;do{it=pick(pool);g++;}while(it===slLast&&g<10);slLast=it;
+  const W=it[0],p=plain(W).toLowerCase(),first=p[0];
+  SL={it,done:false};
+  $('slTask').textContent=SLT[SLMODE]+(SLMODE==='pos'?' Sunetul „'+target+'”.':'');
+  $('slPic').innerHTML=emoHTML(it[1]);fitEmoji($('slPic'),it[1],'clamp(150px,40vw,240px)');
+  $('slWord').innerHTML='';$('slFb').textContent='';$('slFb').className='fb';
+  let opts,right;
+  if(SLMODE==='first'){right=first;opts=shuffle([first,...shuffle(LET.filter(l=>l!==first)).slice(0,2)]);}
+  else if(SLMODE==='count'){right=String(W.split('-').length);opts=['1','2','3','4'];}
+  else{const i=p.indexOf(target);right=i===0?'început':i===p.length-1?'final':'mijloc';opts=['început','mijloc','final'];}
+  const row=$('slOpts');row.innerHTML='';
+  opts.forEach(l=>{const b=document.createElement('button');b.type='button';b.className='sl-tile'+(SLMODE!=='first'?' wide':'');
+    b.textContent=SLMODE==='count'?'👏'.repeat(+l):SLMODE==='pos'?({'început':'⬅️ la început','mijloc':'⏺ în interior','final':'la sfârșit ➡️'})[l]:l;
+    b.onclick=()=>{if(SL.done)return;
+      if(l===right){SL.done=true;b.classList.add('ok');slStars++;
+        let shown=arcs(W);if(SLMODE==='first')shown=shown.replace('<span class="sy">'+W[0],'<span class="sy"><u class="first">'+W[0]+'</u>');
+        if(SLMODE==='pos'){const i=W.toLowerCase().indexOf(target);shown=arcs(W.slice(0,i)+'\u0000'+W.slice(i+1)).replace('\u0000','<u class="first">'+W[i]+'</u>');}
+        $('slWord').innerHTML=shown;
+        $('slFb').className='fb good';$('slFb').textContent='🎉 Corect! ⭐ '+slStars;}
+      else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('slFb').className='fb bad';
+        $('slFb').textContent=SLMODE==='count'?'Mai spune o dată cuvântul și bate din palme.':'Mai spune o dată cuvântul, încet, și ascultă bine.';}};
+    row.appendChild(b);});
+};
+$('slNew').onclick=()=>newSL();
+document.querySelectorAll('#slModes .chip').forEach(b=>b.onclick=()=>{SLMODE=b.dataset.m;document.querySelectorAll('#slModes .chip').forEach(x=>x.classList.toggle('on',x===b));newSL();});
+
+/* alegerea literei */
+LVORDER.forEach(l=>$('lvSel').insertAdjacentHTML('beforeend','<option value="'+l+'">'+(LVNAME[l]||l)+'</option>'));
+$('lvSel').onchange=e=>applyLevel(e.target.value);
+let startLv='t';try{const s=localStorage.getItem('tob_lv');if(s&&LVORDER.includes(s))startLv=s;}catch(_){}
+$('lvSel').value=startLv;applyLevel(startLv);
+</script>
+
+<details class="wrap" style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold;color:#a63f08">📘 Ghid pentru învățător</summary><ul style="line-height:1.5">
+<li>Sus alegeți litera la care ați ajuns. Jocul folosește doar literele învățate, iar litera nouă apare mai des.</li>
+<li>Ordinea taburilor urmează metoda fonetico-analitico-sintetică: auzim (1), citim ce știm (2), citim pe silabe pe tobogan (3), legăm cuvântul de imagine (4–6), citim texte și înțelegem (7), apoi citim fluent (8).</li>
+<li><b>1. Sunete și silabe</b>: primul sunet, câte silabe, unde e sunetul, <b>„Aud sunetul?”</b> (DA/NU) și <b>„Construiește cuvântul”</b> (copilul atinge silabele în ordine; după a doua greșeală, Chessy luminează silaba bună).</li>
+<li><b>2. Citesc ce știu</b>: ca în fișele „Clubul de lectură”, literele neînvățate apar ca ●. Copilul citește ce știe și alege imaginea. E util mai ales la primele litere (a, m, i, u).</li>
+<li><b>🧭 Ariile literației</b> (ultimul tab): alegeți aria (conștientizare fonologică, decodare, vocabular, fluență, comprehensiune) și clasa (pregătitoare – a IV-a). Vedeți ce poate face elevul, dificultatea, competențele, jocurile din ghid, adaptarea și dovada progresului, plus butoane spre jocurile potrivite din aplicație.</li>
+<li><b>🎈 Jocuri cu sunete</b> (pentru clasa pregătitoare, după ghidul Fundației Noi Orizonturi): <b>Cutiile Elkonin</b>: copilul spune cuvântul rar și pune câte un jeton pentru fiecare sunet; când merge ușor, treceți la „Cu litere”. <b>Monstrulețul mâncăcios</b>: copilul găsește perechea care rimează și „hrănește” monstrulețul. Cereți apoi și alte rime, inventate de copii.</li>
+<li><b>8. Citim fluent</b>: cuvinte din fișe, pe silabe sau întregi. „Un minut” numără câte cuvinte citește copilul într-un minut și păstrează recordul pe acest dispozitiv (fără nume).</li>
+<li>Copilul citește tare, dumneavoastră spuneți „Bravo!”, abia apoi copilul atinge răspunsul. Jocul nu are sunete.</li></ul></details>
+<script>
+/* ===================== EXTINDERI (versiunea combinată) ===================== */
+const pwAll=()=>PICWORDS().filter(([w,e])=>e&&!/[ ]/.test(w)&&plain(w).length>=2);
+const sylHTML=w=>w.split('-').map(x=>'<span class="sy">'+x+'</span>').join('<i class="hy">-</i>');
+function chessySay(t,ms=3500){const bb=$('bubble');if(!bb)return;bb.textContent=t;bb.classList.add('on');clearTimeout(chessySay.t);chessySay.t=setTimeout(()=>bb.classList.remove('on'),ms);}
+function moveBuddy(host){const b=$('buddy'),bb=$('bubble');if(!b||!host)return;host.prepend(bb);host.prepend(b);}
+
+/* ---------- 1. Sunete: „Aud sunetul?” și „Construiește cuvântul” ---------- */
+$('slModes').insertAdjacentHTML('beforeend','<button class="chip" data-m="aud">👂 Aud sunetul?</button><button class="chip" data-m="build">🧩 Construiește cuvântul</button>');
+document.querySelectorAll('#slModes .chip').forEach(b=>b.onclick=()=>{SLMODE=b.dataset.m;document.querySelectorAll('#slModes .chip').forEach(x=>x.classList.toggle('on',x===b));newSL();});
+const _newSL=newSL;
+newSL=function(){
+  if(SLMODE!=='aud'&&SLMODE!=='build')return _newSL();
+  const words=(SLW.length?SLW:SLW0);$('slWord').innerHTML='';$('slFb').textContent='';$('slFb').className='fb';const row=$('slOpts');row.innerHTML='';
+  if(SLMODE==='aud'){
+    const okT=l=>!'xkqwyâîc g'.includes(l)||l==='c'||l==='g';
+    let target=NEWL&&okT(NEWL)?NEWL:pick([...KNOWN].filter(l=>!'xkqwyâî'.includes(l)));if(!target)target='a';
+    const clean=words.filter(([w])=>!(/[cg]/.test(target)&&GROUPS.test(lowKey(w))));
+    const yes=clean.filter(([w])=>lowKey(w).includes(target)),no=clean.filter(([w])=>!lowKey(w).includes(target));
+    const want=Math.random()<.55&&yes.length?true:!no.length;const it=pick(want?yes:no);if(!it){$('slTask').textContent='Nu am destule imagini pentru această literă.';return;}
+    SL={it,done:false};const W=it[0];
+    $('slTask').textContent='👂 Spune tare ce vezi în imagine. Auzi sunetul „'+target+'” în cuvânt? (Copilul răspunde, apoi atinge.)';
+    $('slPic').innerHTML=emoHTML(it[1]);fitEmoji($('slPic'),it[1],'clamp(150px,40vw,240px)');
+    [['da','👍 DA, îl aud'],['nu','👎 NU îl aud']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.className='sl-tile wide';b.textContent=t;
+      b.onclick=()=>{if(SL.done)return;const ok=(v==='da')===want;
+        if(ok){SL.done=true;b.classList.add('ok');slStars++;let sh=W;if(want){const i=lowKey(W.replace(/-/g,'§')).replace(/§/g,'-').indexOf(target);}
+          $('slWord').innerHTML=sylHTML(W).replace(new RegExp('('+target+')','i'),'<u class="first">$1</u>');$('slFb').className='fb good';$('slFb').textContent='🎉 Corect! ⭐ '+slStars;jump();}
+        else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('slFb').className='fb bad';$('slFb').textContent='Mai spune o dată cuvântul, foarte încet: '+'„'+'… ascultă fiecare sunet.';chessySay('Lungește cuvântul: spune-l rar, sunet cu sunet!');}};row.appendChild(b);});
+    return;}
+  /* construiește cuvântul din silabe, cu imagine (analiză–sinteză) */
+  let pool=pwAll().filter(([w])=>okWord(w)&&w.includes('-')&&w.split('-').length<=3);
+  if(!pool.length)pool=pwAll().filter(([w])=>w.includes('-')&&w.split('-').length<=3&&LVORDER.indexOf(LV)>=LVORDER.indexOf('t'));
+  if(!pool.length){$('slTask').textContent='🧩 Acest joc apare după ce învățați mai multe litere.';$('slPic').innerHTML='';return;}
+  const it=pick(pool),W=it[0],parts=W.split('-');SL={it,done:false};let k=0,miss=0;
+  $('slTask').textContent='🧩 Spune tare ce vezi. Atinge silabele în ordine, ca să construiești cuvântul.';
+  $('slPic').innerHTML=emoHTML(it[1]);fitEmoji($('slPic'),it[1],'clamp(150px,40vw,240px)');
+  $('slWord').innerHTML=parts.map(()=>'<span class="slot-s">?</span>').join('');
+  shuffle(parts.map((p,i)=>[p,i])).forEach(([p,i])=>{const b=document.createElement('button');b.type='button';b.className='sl-tile wide syl';b.innerHTML='<span class="sy">'+p+'</span>';
+    b.onclick=()=>{if(SL.done||b.disabled)return;
+      if(p===parts[k]){const s=$('slWord').querySelectorAll('.slot-s')[k];s.innerHTML='<span class="sy">'+p+'</span>';s.classList.add('ok');b.disabled=true;b.classList.add('ok');k++;
+        if(k===parts.length){SL.done=true;slStars++;$('slFb').className='fb good';$('slFb').textContent='🎉 Ai construit „'+plain(W)+'”! ⭐ '+slStars;jump();}}
+      else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('slFb').className='fb bad';$('slFb').textContent='Spune cuvântul încet, pe silabe. Ce silabă se aude '+(k?'după „'+parts.slice(0,k).join('-')+'”':'prima')+'?';
+        if(miss>=2)row.querySelectorAll('.syl').forEach(x=>{if(x.textContent===parts[k]&&!x.disabled)x.classList.add('hintme')});}};row.appendChild(b);});
+};
+
+/* ---------- tab nou: Citesc ce știu (lectură parțială, ca în fișele „Clubul de lectură”) ---------- */
+let PAR={};
+function maskW(w){let vis=0,tot=0;const h=w.split('-').map(s=>'<span class="sy">'+[...s].map(c=>{if(!/\p{L}/u.test(c))return c;tot++;if(KNOWN.has(c.toLowerCase())){vis++;return c}return '<b class="dot">●</b>'}).join('')+'</span>').join('<i class="hy">-</i>');
+  return {h,vis,tot,key:w.split('').map(c=>/\p{L}/u.test(c)&&!KNOWN.has(c.toLowerCase())?'●':c.toLowerCase()).join('')};}
+function newPar(){
+  const all=pwAll();const cand=all.map(([w,e])=>({w,e,m:maskW(w)})).filter(x=>x.m.vis>=1&&x.m.vis/x.m.tot>=.34);
+  let pool=cand.filter(x=>x.m.vis<x.m.tot);if(pool.length<4)pool=cand;if(NEWL&&Math.random()<.75){const pn=pool.filter(x=>hasNew(x.w));if(pn.length>=3)pool=pn;}if(!pool.length){$('parWord').innerHTML='—';return;}
+  let x,g=0;do{x=pick(pool);g++}while(PAR.last===x.w&&g<10);
+  const lastE=e=>e;const others=shuffle(cand.filter(o=>o.m.key!==x.m.key&&o.e!==x.e));
+  const same=others.filter(o=>o.w.split('-').length===x.w.split('-').length);const ds=[];[...(Math.random()<.5?same:[]),...others].forEach(o=>{if(ds.length<2&&!ds.some(d=>d.e===o.e))ds.push(o)});
+  PAR={last:x.w,x,done:false,miss:0};
+  $('parWord').innerHTML=x.m.h;
+  const row=$('parOpts');row.innerHTML='';
+  shuffle([x,...ds]).forEach(o=>{const c=document.createElement('button');c.type='button';c.className='ch-card par-c';c.innerHTML=emoHTML(o.e);c.style.background=pick(PASTEL);
+    c.onclick=()=>{if(PAR.done)return;
+      if(o===x){PAR.done=true;c.classList.add('ok');$('parWord').innerHTML=sylHTML(x.w).replace(/<span class="sy">([^<]*)<\/span>/g,(m,s)=>'<span class="sy">'+[...s].map(ch=>/\p{L}/u.test(ch)&&!KNOWN.has(ch.toLowerCase())?'<b class="newl">'+ch+'</b>':ch).join('')+'</span>');
+        $('parFb').className='fb good';$('parFb').textContent='🎉 Bravo! Este „'+plain(x.w)+'”.';jump();parStars++;$('parStars').textContent='⭐ '+parStars;}
+      else{PAR.miss++;c.classList.remove('no');void c.offsetWidth;c.classList.add('no');$('parFb').className='fb bad';
+        const fv=[...plain(x.w)].find(ch=>KNOWN.has(ch.toLowerCase()));
+        $('parFb').textContent=PAR.miss===1?'Citește literele pe care le știi. Câte silabe are cuvântul?':'Uită-te: cuvântul are '+x.w.split('-').length+' '+(x.w.split('-').length===1?'silabă':'silabe')+'. Spune tare ce vezi în fiecare imagine!';
+        chessySay(PAR.miss===1?'Hmm… citește ce știi și uită-te la imagini!':'Bate din palme silabele fiecărei imagini!');
+        if(PAR.miss>=3)row.querySelectorAll('.par-c').forEach(cc=>{if(cc.innerHTML===emoHTML(x.e))cc.classList.add('hintme')});}};row.appendChild(c);});
+  $('parFb').textContent='';$('parFb').className='fb';
+}
+let parStars=0;
+
+/* ---------- tab nou: Citim fluent (lista de cuvinte a fișei + un minut) ---------- */
+let FLU={list:[],i:0,n:0,skip:0,timer:null,left:0,mode:'one',src:'nou',syl:true};
+function fluPool(){let w=ALL.filter(x=>!/[ ]/.test(x));if(FLU.src==='nou'&&NEWL){const n=w.filter(x=>lowKey(x).includes(NEWL));if(n.length>=5)w=n}else w=weight(w);
+  return shuffle(w.length?w:W2.concat(W3));}
+function fluShow(){const w=FLU.list[FLU.i%FLU.list.length]||'';$('fluWord').innerHTML=FLU.syl?sylHTML(w):'<span class="sy">'+plain(w)+'</span>';
+  $('fluInfo').textContent=FLU.mode==='min'?(FLU.timer?'⏱️ '+FLU.left+' s · ':'')+'citite: '+FLU.n:'Cuvântul '+(FLU.i+1)+' · citite: '+FLU.n;}
+function fluStart(){clearInterval(FLU.timer);FLU.timer=null;FLU.list=fluPool();FLU.i=0;FLU.n=0;FLU.skip=0;FLU.left=60;$('fluRes').innerHTML='';$('fluGo').hidden=FLU.mode!=='min';$('fluOk').disabled=FLU.mode==='min';$('fluSkip').disabled=FLU.mode==='min';fluShow();}
+function fluNext(ok){if(ok)FLU.n++;else FLU.skip++;FLU.i++;fluShow();if(ok&&FLU.mode==='one'&&FLU.n%5===0){jump();}}
+function fluEnd(){clearInterval(FLU.timer);FLU.timer=null;$('fluOk').disabled=true;$('fluSkip').disabled=true;
+  let best=0;try{best=+localStorage.getItem('tob_flu_'+LV)||0;if(FLU.n>best)localStorage.setItem('tob_flu_'+LV,FLU.n);}catch(_){}
+  $('fluRes').innerHTML='🎉 Într-un minut ai citit <b>'+FLU.n+'</b> '+(FLU.n===1?'cuvânt':'cuvinte')+(FLU.skip?' (ai sărit '+FLU.skip+')':'')+'.'+(FLU.n>best&&best?' <b>Record nou!</b> (înainte: '+best+')':best?' Recordul pe acest dispozitiv: '+Math.max(best,FLU.n)+'.':'');jump();fluShow();}
+$('fluOk').onclick=()=>fluNext(true);$('fluSkip').onclick=()=>fluNext(false);
+$('fluGo').onclick=()=>{fluStart();$('fluGo').hidden=true;$('fluOk').disabled=false;$('fluSkip').disabled=false;FLU.timer=setInterval(()=>{FLU.left--;fluShow();if(FLU.left<=0)fluEnd()},1000);fluShow();};
+document.querySelectorAll('#fluModes .chip').forEach(b=>b.onclick=()=>{FLU[b.dataset.k]=b.dataset.v;document.querySelectorAll('#fluModes .chip[data-k="'+b.dataset.k+'"]').forEach(x=>x.classList.toggle('on',x===b));fluStart();});
+$('fluSyl').onclick=()=>{FLU.syl=!FLU.syl;$('fluSyl').classList.toggle('on',FLU.syl);$('fluSyl').textContent=FLU.syl?'✂️ Pe silabe: DA':'✂️ Pe silabe: NU';fluShow();};
+
+/* ---------- tab-uri: numerotare nouă ---------- */
+(function(){const tabs=$('tabs');const parB=document.createElement('button');parB.className='tab';parB.dataset.g='gPar';parB.textContent='🔍 Citesc ce știu';
+  tabs.querySelector('[data-g="gTob"]').before(parB);const fluB=document.createElement('button');fluB.className='tab';fluB.dataset.g='gFlu';fluB.textContent='⏱️ Citim fluent';tabs.appendChild(fluB);
+  const order=['gSL','gPar','gTob','gMatch','gDN','gProp','gTX','gFlu'];const names={gSL:'🔤 Sunete și silabe',gPar:'🔍 Citesc ce știu',gTob:'🛝 Toboganul',gMatch:'🔗 Unește imaginea cu cuvântul',gDN:'👍 Da sau Nu?',gProp:'🔢 Propoziția și imaginea',gTX:'📖 Text scurt cu întrebări',gFlu:'⏱️ Citim fluent'};
+  order.forEach((g,i)=>{const b=tabs.querySelector('[data-g="'+g+'"]');b.textContent=(i+1)+'. '+names[g];tabs.appendChild(b);});
+  tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showGame(t.dataset.g));})();
+const _showGame=showGame;
+showGame=function(g){_showGame(g);if(g==='gPar'&&!PAR.x)newPar();if(g==='gFlu'&&!FLU.list.length)fluStart();};
+$('parNew').onclick=newPar;
+const _applyLevel=applyLevel;
+applyLevel=function(lv){_applyLevel(lv);PAR={};FLU.list=[];clearInterval(FLU.timer);FLU.timer=null;const v=[...document.querySelectorAll('.game')].find(g=>!g.hidden);if(v&&(v.id==='gPar'||v.id==='gFlu'))showGame(v.id);};
+$('lvSel').onchange=e=>applyLevel(e.target.value);
+</script>
+
+
+<script>
+/* ===== Jocuri cu sunete (după ghidul Fundației Noi Orizonturi: Cutiile Elkonin, Monstrulețul mâncăcios) ===== */
+(function(){
+const ELK=[['ou','🥚','o u'],['ac','🪡','a c'],['nas','👃','n a s'],['urs','🐻','u r s'],['cal','🐴','c a l'],['pom','🌳','p o m'],['pat','🛏️','p a t'],['ren','🦌','r e n'],['leu','🦁','l e u'],['bou','🐂','b o u'],['foc','🔥','f o c'],['nor','☁️','n o r'],['apă','💧','a p ă'],['ușă','🚪','u ș ă'],['ață','🧵','a ț ă'],['oaie','🐑','o a i e'],
+ ['lună','🌙','l u n ă'],['mână','🖐️','m â n ă'],['rață','🦆','r a ț ă'],['casă','🏠','c a s ă'],['vacă','🐄','v a c ă'],['mere','🍎','m e r e'],['tren','🚂','t r e n'],['melc','🐌','m e l c'],['zmeu','🪁','z m e u'],['lapte','🥛','l a p t e'],['soare','☀️','s o a r e'],['pește','🐟','p e ș t e'],['os','🦴','o s'],['rac','🦀','r a c'],['lup','🐺','l u p'],['pui','🐥','p u i'],['pară','🍐','p a r ă'],['cană','☕','c a n ă'],['sare','🧂','s a r e'],['nucă','🌰','n u c ă'],['barcă','⛵','b a r c ă']];
+const ELK1=[["cer", "🌌", "c e r"], ["ceas", "⏰", "ce a s"], ["ceapă", "🧅", "ce a p ă"], ["cireșe", "🍒", "c i r e ș e"], ["ciocan", "🔨", "ci o c a n"], ["ciorap", "🧦", "ci o r a p"], ["ciupercă", "🍄", "ci u p e r c ă"], ["girafă", "🦒", "g i r a f ă"], ["geacă", "🧥", "ge a c ă"], ["deget", "☝️", "d e g e t"], ["ghem", "🧶", "gh e m"], ["ghete", "🥾", "gh e t e"], ["ghiozdan", "🎒", "ghi o z d a n"], ["chec", "🍰", "ch e c"], ["chitară", "🎸", "ch i t a r ă"], ["ureche", "👂", "u r e ch e"], ["ochi", "👁️", "o chi"], ["rechin", "🦈", "r e ch i n"]];let cls1=false;
+const RHY=[['soare','☀️','floare','🌸'],['câine','🐶','pâine','🍞'],['nas','👃','ananas','🍍'],['rață','🦆','ață','🧵'],['carte','📖','parte','🍰'],['pom','🌳','om','🧍'],['cal','🐴','val','🌊'],['pat','🛏️','sat','🏘️'],['coș','🧺','cocoș','🐓'],['zmeu','🪁','leu','🦁'],['stea','⭐','lalea','🌷'],['ou','🥚','bou','🐂'],['tren','🚂','ren','🦌'],['mână','🖐️','fântână','⛲'],['ac','🪡','rac','🦀'],['pară','🍐','scară','🪜'],['mură','🫐','gură','👄'],['cană','☕','rană','🩹'],['casă','🏠','masă','🍽️'],['lupă','🔍','supă','🍲'],['pisică','🐈','furnică','🐜'],['mască','🎭','cască','⛑️'],['găină','🐔','mașină','🚗'],['măr','🍎','păr','💇'],['inel','💍','cățel','🐶'],['vapor','🚢','covor','🟫'],['avion','✈️','camion','🚚'],['balon','🎈','pantalon','👖'],['dovleac','🎃','liliac','🦇'],['ploaie','🌧️','oaie','🐑'],['sare','🧂','mare','🌊']];
+const V='aeiouăâî';
+const pk=a=>a[Math.random()*a.length|0], shf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pic=e=>{try{return emoHTML(e);}catch(_){return e;}};
+let mode='elk', E={}, eSt=0, chooseN=true, withLet=false, lastE=null;
+const g=id=>document.getElementById(id);
+function fbk(id,t,c){const f=g(id);f.textContent=t;f.className='fb'+(c?' '+c:'');}
+function newElk(same){
+  if(!same){let it;do{it=pk(cls1?ELK1:ELK);}while(it===lastE);lastE=it;E={it,ph:it[2].split(' '),n:0,ok:!chooseN};}
+  else E={...E,n:0,ok:!chooseN};
+  g('elkPic').innerHTML=pic(E.it[1]);fbk('elkFb','');
+  const nb=g('elkN'),row=g('elkRow');row.innerHTML='';nb.innerHTML='';
+  if(chooseN){g('elkTask').textContent='📦 Spune cuvântul rar, sunet cu sunet. Câte sunete are? Alege numărul de cutii.';
+    [2,3,4,5].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{if(E.ok)return;
+      if(k===E.ph.length){E.ok=true;nb.innerHTML='';fbk('elkFb','Bravo! Are '+k+' sunete. Acum pune câte un jeton pentru fiecare sunet.','good');drawRow();}
+      else{b.style.opacity=.35;fbk('elkFb','Mai spune-l o dată, foarte rar, și numără pe degete.','bad');}};nb.append(b);});
+  } else {g('elkTask').textContent='📦 Spune cuvântul. Apoi spune-l rar, sunet cu sunet, și atinge câte o cutie pentru fiecare sunet, de la stânga la dreapta.';drawRow();}
+}
+function drawRow(){const row=g('elkRow');row.innerHTML='';
+  E.ph.forEach((p,i)=>{const c=document.createElement('div');c.className='elk-c';c.setAttribute('role','button');c.setAttribute('aria-label','cutia '+(i+1));
+    c.onclick=()=>{if(E.n===E.ph.length)return;if(i!==E.n){fbk('elkFb','Începem din stânga: cutia '+(E.n+1)+'.','bad');return;}
+      const t=document.createElement('span');t.className='tok'+(withLet?(V.includes(p)?' v':' c'):'');if(withLet)t.textContent=p;c.append(t);E.n++;fbk('elkFb','');
+      if(E.n===E.ph.length){eSt++;g('elkStars').textContent='⭐ '+eSt;fbk('elkFb','Bravo! '+E.it[0].toUpperCase()+': '+E.ph.join(' – ')+(withLet?'':' Uite și literele!')+((G=>G?'. „'+G+'” se aude ca un singur sunet.':'')(E.ph.find(x=>/^(ce|ci|ge|gi|chi?|che|ghi?|ghe|gh|ch)$/.test(x)&&x.length>1))),'good');
+        if(!withLet){const round=E;setTimeout(()=>{if(E!==round)return;[...row.children].forEach((cc,k)=>{const tk=cc.querySelector('.tok');if(tk){tk.textContent=E.ph[k];tk.classList.add(V.includes(E.ph[k])?'v':'c');}});},700);}}};
+    row.append(c);});
+}
+let R={}, rSt=0, menu=[], lastR=null;
+function newMon(){
+  let it;do{it=pk(RHY);}while(it===lastR);lastR=it;const sw=Math.random()<.5;
+  const [w,e,a,ae]=sw?[it[2],it[3],it[0],it[1]]:it;
+  const others=shf(RHY.filter(x=>x!==it).flatMap(x=>[[x[0],x[1]],[x[2],x[3]]]).filter(x=>x[0].slice(-2)!==w.slice(-2))).slice(0,2);
+  R={w,a,done:false};
+  g('monPic').innerHTML='<div>'+pic(e)+'<span class="snd-w">'+w.toUpperCase()+'</span></div>';fbk('monFb','');g('mon').classList.remove('eat');
+  const o=g('monOpts');o.innerHTML='';
+  shf([[a,ae],...others]).forEach(([ww,ee])=>{const b=document.createElement('button');b.type='button';b.innerHTML=pic(ee)+'<span class="snd-w">'+ww.toUpperCase()+'</span>';b.setAttribute('aria-label',ww);
+    b.onclick=()=>{if(R.done)return;
+      if(ww===a){R.done=true;const m=g('mon').getBoundingClientRect(),r=b.getBoundingClientRect();b.style.setProperty('--dx',(m.left+m.width/2-r.left-r.width/2)+'px');b.style.setProperty('--dy',(m.top+m.height*.7-r.top-r.height/2)+'px');b.classList.add('fly');
+        setTimeout(()=>{g('mon').classList.add('eat');setTimeout(()=>g('mon').classList.remove('eat'),250);setTimeout(()=>g('mon').classList.add('eat'),500);},550);
+        rSt++;g('monStars').textContent='⭐ '+rSt;menu.push(w+' – '+a);g('monMenu').textContent='🍽️ Meniul monstrulețului: '+menu.slice(-6).join(', ');
+        fbk('monFb','Miam! '+w.toUpperCase()+' rimează cu '+a.toUpperCase()+'. Mai găsește tu un cuvânt care rimează!','good');}
+      else{b.style.opacity=.35;fbk('monFb','Nu rimează. Spune-le pe amândouă și ascultă sfârșitul cuvântului.','bad');}};o.append(b);});
+}
+document.querySelectorAll('#sndModes .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#sndModes .chip').forEach(x=>x.classList.toggle('on',x===b));
+  g('elkBox').hidden=mode!=='elk';g('monBox').hidden=mode!=='mon';if(mode==='mon'&&!R.w)newMon();});
+g('elkCount').onclick=function(){chooseN=!chooseN;this.classList.toggle('on',chooseN);this.textContent=chooseN?'🔢 Câte cutii? alege tu':'🔢 Câte cutii? le arată jocul';newElk(true);};
+g('elkLet').onclick=function(){withLet=!withLet;this.classList.toggle('on',withLet);this.textContent='🔤 Cu litere: '+(withLet?'DA':'NU');newElk(true);};
+g('elkCl1').onclick=function(){cls1=!cls1;this.classList.toggle('on',cls1);this.textContent='🎓 Clasa I: ce, ci, che, chi…: '+(cls1?'DA':'NU');if(cls1&&!withLet)g('elkLet').click();newElk();};g('elkNew').onclick=()=>newElk();g('elkAgain').onclick=()=>newElk(true);g('monNew').onclick=newMon;
+const _sg=showGame;showGame=function(id){_sg(id);if(id==='gSnd'){document.getElementById('gSnd').hidden=false;if(!E.it)newElk();}};
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>showGame(t.dataset.g));
+})();
+</script>
+<script>
+(function(){
+const AR=[{"name": "Conștientizare fonologică", "note": "Emergent: noțiunea de cuvânt (componenta orală), segmentarea fonemică.", "d": {"poate": ["Distinge cuvintele unui enunț scurt. Desparte oral cuvinte familiare în silabe. Identifică sunetul inițial/final.", "Identifică poziția sunetelor. Separă și unește oral sunetele din cuvinte simple. Modifică un cuvânt prin schimbarea unui sunet.", "Analizează și sintetizează oral cuvinte cu structuri variate. Urmărește ordinea sunetelor/silabelor și efectul înlocuirii lor.", "Menține analiza/sinteza orală CP–II și o folosește când un cuvânt nou ridică dificultăți de citire ori scriere.", "Folosește stabil analiza și sinteza orală și poate reveni la succesiunea sunetelor pentru o omisiune sau substituire."], "dif": ["Nu distinge consecvent cuvântul, silaba sau sunetul în sarcina orală.", "Recunoaște unele sunete, dar nu reușește segmentarea sau sinteza orală.", "Pierde ordinea sunetelor sau nu poate opera cu o structură orală mai complexă.", "Erorile sugerează o achiziție fonemică nesigură; nivelul nu se deduce doar din CCPM.", "La cuvinte mai puțin familiare apar dificultăți orale de structură sonoră, confirmate prin probă."], "comp": ["CP 1.3: sunet inițial/final, silabe, cuvinte din propoziții rostite clar și rar.", "I 1.3: identificarea unor sunete, silabe, cuvinte în enunțuri rostite clar.", "II 1.3: sunetele și silabele în cuvinte, cuvintele în enunțuri.", "Reluare țintită a CP/I/II 1.3. Nu există o treaptă fonemică nouă distinctă pentru III.", "Reluare țintită a CP/I/II 1.3. Nu confundăm fonemele cu regulile ortografice de la IV."], "joc": ["Jocul cu marionete — p. 3; Sunetul inițial — p. 7", "Cutiile Elkonin — p. 5; Monstrulețul mâncăcios — p. 8", "Cutiile Elkonin — p. 5; Monstrulețul mâncăcios — p. 8", "Cutiile Elkonin — p. 5; Construirea cuvintelor — p. 16", "Cutiile Elkonin — p. 5; Construirea cuvintelor — p. 16"], "adapt": ["Pentru silabe: o deschidere a marionetei pe silabă. Pentru sunet: sortare orală de imagini. Alegi unitatea exactă.", "Folosești cuvinte simple și un jeton pentru fiecare fonem. Modelezi separarea, apoi unirea sunetelor.", "Crești complexitatea doar după o reușită sigură. Schimbi un singur sunet sau o silabă și compari cuvintele.", "Verifici întâi oral. Dacă se confirmă, lucrezi structura nesigură; legătura cu literele este o etapă separată.", "Intervenție pe operația lipsă, cu teme potrivite vârstei. Nu atribuim un nivel nou doar pentru că elevul este în IV."], "dov": ["Identifică unitatea vizată și la cuvinte familiare neexersate, fără model.", "Segmentează și sintetizează alte cuvinte cu structură comparabilă, independent.", "Menține ordinea sunetelor și explică/arată ce s-a schimbat în cuvinte noi.", "Analizează oral cuvântul și folosește achiziția în citire/scriere pe alte exemple.", "Aplică operația orală independent și transferă la alte cuvinte."]}, "ic": "👂", "link": [[["gSL", "1. 🔤 Sunete și silabe"], ["gSnd", "🎈 Jocuri cu sunete (Elkonin, Monstrulețul)"]], [["gSnd", "🎈 Cutiile Elkonin"], ["gSL", "1. 🔤 Sunete și silabe"]]]}, {"name": "Decodare", "note": "Probe: lista de cuvinte, acuratețea citirii. Emergent: recunoașterea și reproducerea alfabetului, recunoașterea cuvintelor. Legat de această arie: scrierea cuvintelor.", "d": {"poate": ["Asociază literele de tipar lucrate cu sunetele. Recunoaște cuvinte uzuale și pe alte suporturi, fără ghicire după imagine.", "Unește sunetele pentru a citi silabe, cuvinte noi cu litere cunoscute și propoziții scurte.", "Citește cuvinte cu structuri variate și mesaje scurte. Abordează un cuvânt nou și revine asupra unor erori.", "Aplică decodarea CP–II la cuvinte noi și polisilabice din lecturi sau alte discipline, fără omisiuni de secvențe.", "Păstrează acuratețea și la cuvinte lungi ori mai puțin familiare. Distinge pronunțarea cuvântului de cunoașterea sensului."], "dif": ["Confundă literele sau nu asociază sigur litera cu sunetul.", "Recunoaște literele, dar citește pe litere sau ghicește cuvântul.", "Acuratețea este la nivel II și probele arată omisiuni, substituiri ori structuri de cuvinte nesigure.", "Citirea cuvintelor noi produce erori de structură, deși alte achiziții sunt consolidate.", "La unele structuri noi apar erori de citire confirmate, nu doar necunoașterea termenului."], "comp": ["CP 3.1: recunoașterea cuvintelor uzuale scrise cu litere mari și mici de tipar.", "I 3.1: citirea cuvintelor și propozițiilor scurte, cu litere de tipar sau de mână.", "II 3.1: citirea unor mesaje scrise întâlnite în mediul cunoscut.", "CG 3, III: receptarea mesajelor scrise. Reluare a achizițiilor CP–II 3.1. III 3.1 este despre înțelegere.", "CG 3, IV: receptarea mesajelor scrise. Prerechizite CP–II 3.1, după nevoie."], "joc": ["Cutia cu litere — p. 14; Banca de cuvinte — p. 12", "Construirea cuvintelor — p. 16; Cutia cu litere — p. 14", "Construirea cuvintelor — p. 16; Banca de cuvinte — p. 12", "Construirea cuvintelor — p. 16; Banca de cuvinte — p. 12", "Construirea cuvintelor — p. 16; Banca de cuvinte — p. 12"], "adapt": ["Selectezi puține corespondențe și cuvinte uzuale. Reiei asocierea și verifici cuvântul și fără imagine.", "Modelezi sinteza. Elevul compune și citește cuvinte cu structuri accesibile; apoi trece la propoziții.", "Alegi tiparul de eroare confirmat, nu reiei toate literele. Adaptezi complexitatea cuvintelor și le introduci în mesaje scurte.", "Adaptezi la structurile dificile și termeni potriviți vârstei. Reunești segmentele în cuvânt, apoi citești în context.", "Lucrezi tiparul dificil cu cuvinte potrivite vârstei și revii la text. Dacă baza lipsește, cobori țintit la achiziția nesigură."], "dov": ["Recunoaște literele/cuvintele lucrate în altă ordine și pe alt suport.", "Citește independent cuvinte noi formate din corespondențele exersate.", "Citește corect cuvinte noi de același tip și le păstrează corecte în mesaj.", "Citește alte cuvinte cu structura exersată și se autocorectează când sensul nu se potrivește.", "Aplică citirea corectă la termeni noi și în alt text, fără model."]}, "ic": "🔤", "link": [[["gSL", "1. 🔤 Sunete și silabe"], ["gMatch", "3. 🔗 Unește imaginea cu cuvântul"]], [["gTob", "2. 🛝 Toboganul silabelor"], ["gMatch", "3. 🔗 Unește imaginea cu cuvântul"], ["gDN", "4. 👍 Da sau Nu?"]]]}, {"name": "Vocabular", "note": "", "d": {"poate": ["Asociază cuvinte familiare cu obiecte, imagini și acțiuni. Denumește și descrie prin însușiri simple.", "Explică prin exemplu cuvinte familiare și folosește adecvat cuvinte noi predate în mesaje simple.", "Explică sensuri din contexte accesibile, folosește cuvinte asemănătoare/opuse și descrie mai precis.", "Propune sensul unui cuvânt nou folosind indicii din mesaj și îl verifică înainte de utilizare.", "Selectează sensul potrivit contextului și folosește termeni mai preciși în explicații și susținerea ideilor."], "dif": ["Nu înțelege cuvintele esențiale ale mesajului ori nu le poate folosi în situații familiare.", "Cunoaște eticheta verbală, dar nu sensul sau utilizarea ei în alt context.", "Sensul cuvintelor limitează răspunsurile sau relatarea, după verificarea cerinței.", "Nu folosește contextul sau propune un sens care nu se potrivește mesajului.", "Confundă sensuri sau utilizează termenii fără precizie în mesaje și texte."], "comp": ["CP 1.1/1.2 pentru receptare și 2.2 pentru transmiterea informațiilor.", "I 1.1/1.2; I 2.2. Pentru înțelegere în text citit: I 3.2.", "II 1.1/1.2; II 2.2; II 3.2 pentru text citit. Conținuturi de vocabular.", "III 1.2: deducerea sensului în mesajul audiat. Pentru text citit: CG 3 și sarcina de receptare aleasă.", "IV 1.2 pentru mesaj audiat. Pentru text citit: CG 3, în funcție de sarcină."], "joc": ["Vocabularul desenat — p. 21; Aruncă mingea — p. 20", "Vocabularul desenat — p. 21; Aruncă mingea — p. 20", "Harta semantică — p. 26; Vocabularul desenat — p. 21", "Harta semantică — p. 26; Citire și interogare — p. 37", "Harta semantică — p. 26; Citire și interogare — p. 37"], "adapt": ["Obiecte, imagini și gesturi. Adultul explică și modelează un mesaj scurt. Distingi înțelegerea de exprimare.", "Explicații accesibile, exemple și contraexemple. Reiei cuvântul în contexte variate și ceri enunțuri proprii.", "Selectezi câteva cuvinte esențiale. Construiești categorii cu exemple, apoi propoziții și utilizări noi.", "Modelezi indiciile din context. Folosești întrebări de vocabular, apoi utilizare proprie a termenilor.", "Compari contexte, confirmi prin explicații/dicționar și exersezi utilizarea. Nu tratezi pronunțarea corectă drept dovadă a sensului."], "dov": ["Alege imaginea potrivită și folosește cuvântul într-o situație nouă accesibilă.", "Explică sau exemplifică sensul și utilizează adecvat cuvântul, fără model.", "Folosește cuvintele în alt enunț și explică înlocuirea unui cuvânt în context.", "Indică un indiciu pentru sens și folosește adecvat termenul într-un alt context.", "Justifică sensul în context și folosește termenul cu precizie într-o explicație nouă."]}, "ic": "💬", "link": [[["gMatch", "3. 🔗 Unește imaginea cu cuvântul"]], [["gMatch", "3. 🔗 Unește imaginea cu cuvântul"], ["gProp", "5. 🔢 Propoziția și imaginea"]]]}, {"name": "Fluență", "note": "Probe: CCPM (cuvinte citite corect pe minut) și acuratețea citirii.", "d": {"poate": ["Urmărește lectura adultului și participă la rostirea unor mesaje familiare. Recunoaște unele cuvinte uzuale.", "Citește cuvinte și enunțuri scurte în ritm propriu, cu tot mai puține opriri pe litere și început de pauză la final.", "Citește un text scurt în ritm propriu, grupează cuvinte în unități cu sens și respectă punctuația.", "Menține citirea corectă pe fragmente mai ample și adaptează pauzele și intonația la text/dialog.", "Citește cu suficientă automatizare pentru a urmări sensul și ajustează ritmul/expresivitatea după text și scop."], "dif": ["La CP urmărim bazele. Nu cerem citirea fluentă a unui text nou ca reper obligatoriu.", "Citește materialul corect, dar fragmentat și cu efort. Dacă erorile sunt multe, revii la decodare.", "Decodarea este suficient de corectă, dar automatizarea, pauzele ori intonația sunt nesigure.", "Fragmentarea sau lipsa grupării în unități de sens consumă efort, deși cuvintele sunt citite corect.", "Ritmul sau expresivitatea afectează urmărirea sensului, după verificarea acurateței și a vocabularului."], "comp": ["CP 3.1 pentru recunoașterea cuvintelor. Prerechizite ale fluenței.", "I 3.1: citirea cuvintelor și propozițiilor scurte.", "II 3.1: mesaje scrise; citire în ritm propriu cu intonația impusă de punctuație.", "CG 3, III. Consolidarea citirii pornind de la I/II 3.1. Fără cod nou distinct de fluență.", "CG 3, IV. Consolidarea bazelor citirii. Nu introducem praguri universale CCPM."], "joc": ["ABEL — p. 10; Banca de cuvinte — p. 12", "Citire imitativă — p. 32; Citire în cor — p. 35", "Cititul repetat — p. 29; Citire imitativă — p. 32", "Citire imitativă — p. 32; Cititul repetat — p. 29", "Cititul repetat — p. 29; Citire în cor — p. 35"], "adapt": ["Adultul modelează lectura. Copilul urmărește textul și recunoaște cuvinte din experiența sa. Fără normă de viteză.", "Model scurt, citire împreună, apoi individual. Alegi doar material accesibil și păstrezi sensul.", "Text accesibil. Model și recitire cu feedback pe corectitudine, pauze și grupare. Nu urmărești numai CCPM.", "Modelezi grupurile de sens. Exersezi pe text accesibil și urmărești aplicarea la alt fragment.", "Alegi fragmente variate accesibile, modelezi și retragi sprijinul. Verifici transferul și înțelegerea."], "dov": ["Recunoaște cuvintele uzuale pe alte suporturi și urmărește lectura cu sprijin redus.", "Citește un alt enunț comparabil cu mai puține întreruperi și corectitudine păstrată.", "Transfer pe alt text comparabil, cu sens păstrat; verifici și o întrebare de înțelegere.", "Păstrează acuratețea și gruparea la prima citire a unui material comparabil.", "Citește alt fragment, adaptează pauzele și poate explica mesajul, fără model integral."]}, "ic": "⏱️", "link": [[["gMatch", "3. 🔗 Cuvinte uzuale cu imagine"]], [["gFlu", "⏱️ Citim fluent"], ["gTob", "2. 🛝 Toboganul silabelor"]]]}, {"name": "Comprehensiune", "note": "Probe: comprehensiunea la citire și la audiere.", "d": {"poate": ["După audiere identifică tema/personaje/informații simple și interpretează imagini cu întâmplări familiare.", "Identifică mesajul unui text scurt, personaje, loc și informații explicite; asociază enunțuri și imagini.", "Urmărește succesiunea, redă cu sprijin un fragment, răspunde la întrebări și formulează mesajul în cuvinte proprii.", "Extrage detalii, selectează cuvinte-cheie și formulează o părere despre personaj, sprijinită pe text.", "Formulează concluzii simple, leagă informații și susține o opinie cu elemente semnificative din text."], "dif": ["Nu identifică semnificația ori informații din mesajul scurt audiat sau din imagini.", "Înțelegerea textului citit sau a mesajului audiat este nesigură. Distingi cele două probe.", "Nivel II la citire/audiere: are nevoie de consolidarea informațiilor, succesiunii și mesajului, după tipul erorilor.", "Citește corect, dar localizează/selectează greu informațiile ori nu explică răspunsul.", "Are nevoie să avanseze de la informații izolate la concluzii și justificări; rezultatul verde nu înseamnă automat performanță ridicată."], "comp": ["CP 1.1/1.2 pentru audiere; CP 3.2 pentru imagini.", "I 3.2 pentru text citit; I 1.1/1.2 pentru audiere.", "II 3.2 pentru text citit; II 1.1/1.2 pentru audiere.", "III 3.1, 3.3, 3.4, după sarcină; III 1.1 pentru audiere.", "IV 3.1, 3.3, 3.4, după sarcină; IV 1.1 pentru audiere."], "joc": ["Repovestire cu imagini — p. 38; Axa principalelor evenimente — p. 36", "Repovestire cu imagini — p. 38; Harta textului — p. 45", "Harta textului — p. 45; Citire și interogare — p. 37", "Harta textului — p. 45; Citire și interogare — p. 37", "Relația întrebare–răspuns — p. 55; Harta textului — p. 45"], "adapt": ["Adultul citește. Folosești puține imagini și întrebări concrete. Nu numești reușita citire independentă.", "Simplifici organizatorul la cine, unde, ce se întâmplă. Pentru citire proprie, textul trebuie să fie accesibil.", "Organizator simplu și lectură pe secvențe. Selectezi tipul de întrebare nesigur; modelezi revenirea la text.", "Modelezi căutarea dovezii și legătura între informații. Alegi o singură achiziție prioritară pentru secvență.", "Alegi întrebări cu indicii de pus în relație. Ceri dovezi și retragi treptat modelul de justificare."], "dov": ["Identifică informații pe un alt mesaj familiar și ordonează/explică imagini cu sprijin redus.", "Răspunde la informații și mesaj pe alt text accesibil, în condiția de evaluare precizată.", "Găsește informația sau explică succesiunea și mesajul pe alt text comparabil.", "Indică informația relevantă și justifică răspunsul și pe alt text accesibil.", "Susține o concluzie/opinie cu informații relevante dintr-un alt text."]}, "ic": "🧠", "link": [[["gProp", "5. 🔢 Propoziția și imaginea"]], [["gTX", "6. 📖 Text scurt cu întrebări"], ["gPar", "🔍 Citesc ce știu"], ["gProp", "5. 🔢 Propoziția și imaginea"]]]}];const CL=['Pregătitoare','Clasa I','Clasa a II-a','Clasa a III-a','Clasa a IV-a'];
+const ROWS=[['poate','✅ Ce poate face elevul'],['dif','⚠️ Dificultatea'],['comp','📋 Competențe de referință'],['joc','🎲 Jocuri din ghid (pagina)'],['adapt','🛠️ Cum adaptezi activitatea'],['dov','📈 Dovada progresului']];
+let A=0,C=0;try{const v=JSON.parse(localStorage.getItem('arii_sel')||'null');if(v){A=v[0];C=v[1];}}catch(_){}
+const g=id=>document.getElementById(id);const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function chips(id,arr,sel,cb){const b=g(id);b.innerHTML='';arr.forEach((t,i)=>{const c=document.createElement('button');c.className='chip'+(i===sel?' on':'');c.textContent=t;c.onclick=()=>cb(i);b.appendChild(c);});}
+function draw(){
+  chips('ariiA',AR.map(a=>a.ic+' '+a.name),A,i=>{A=i;draw()});chips('ariiC',CL,C,i=>{C=i;draw()});
+  try{localStorage.setItem('arii_sel',JSON.stringify([A,C]))}catch(_){}
+  const a=AR[A];g('ariiNote').textContent=a.note||'';
+  g('ariiBox').innerHTML='<div class="arii-card">'+ROWS.map(([k,l])=>'<div class="k">'+l+'</div><div>'+esc(a.d[k][C]||'—')+'</div>').join('')+'</div>';
+  const go=g('ariiGo');const L=C<=1?a.link[C]:null;
+  go.innerHTML=L?'<p style="font-weight:bold;margin:8px 0 4px">▶ Exersează aria în acest joc:</p>':'<p style="margin:8px 0">La clasele a II-a – a IV-a, jocurile din această aplicație sunt pentru recuperare țintită: le folosești doar dacă proba confirmă o achiziție nesigură de la clasele mici.</p>';
+  if(L)L.forEach(([t,lab])=>{const b=document.createElement('button');b.className='tab';const tb=document.querySelector('#tabs .tab[data-g="'+t+'"]');b.textContent=tb?tb.textContent:lab;b.onclick=()=>{showGame(t);window.scrollTo({top:0,behavior:'smooth'})};go.appendChild(b);});
+}
+const tabs=document.getElementById('tabs');const b=document.createElement('button');b.className='tab';b.dataset.g='gArii';b.textContent='🧭 Ariile literației (învățător)';b.onclick=()=>showGame('gArii');tabs.appendChild(b);
+const _sg=showGame;showGame=function(id){_sg(id);if(id==='gArii'){g('gArii').hidden=false;draw();}};
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>showGame(t.dataset.g));
+})();
+</script>
+<script src="sne-data.js"></script><script src="sne.js"></script>
+<script>
+SNE.init({app:'citire',set:'llr1',titlu:'Să învățăm să citim cu Chessy',disciplina:'Comunicare în limba română',clasa:'clasa I (țintă pentru finalul clasei pregătitoare)',
+nota:'Pentru clasa pregătitoare nu există standarde naționale de evaluare (OM 4615/2026 începe cu clasa I). Aplicația folosește standardele de la clasa I ca țintă: un copil care termină pregătitoarea ar trebui să se apropie de nivelul <b>De bază</b> de la clasa I.',
+acts:[
+ {id:'first',nume:'Sunete și silabe: Primul sunet',std:['1.3'],lvl:'baza',ce:'Spune cuvântul din imagine și alege sunetul de la început.'},
+ {id:'count',nume:'Sunete și silabe: Câte silabe?',std:['1.3'],lvls:['baza','cons','av'],ce:'Desparte în silabe: 2 silabe = De bază, 3 silabe = Consolidat, peste 3 silabe = Avansat.'},
+ {id:'pos',nume:'Sunete și silabe: Unde e sunetul?',std:['1.3'],lvl:'cons',ce:'Precizează poziția sunetului (la început, în interior, la sfârșit).'},
+ {id:'aud',nume:'Sunete și silabe: Aud sunetul?',std:['1.3'],lvl:'baza',ce:'Spune dacă se aude un sunet dat în cuvântul din imagine.'},
+ {id:'build',nume:'Sunete și silabe: Construiește cuvântul',std:['1.3'],lvl:'av',ce:'Reconstituie cuvântul ordonând silabele, cu suport vizual.'},
+ {id:'elk',nume:'Jocuri cu sunete: Cutiile Elkonin',std:['1.3'],lvl:'cons',ce:'Precizează numărul și ordinea sunetelor din cuvânt.'},
+ {id:'mon',nume:'Jocuri cu sunete: Monstrulețul mâncăcios',std:['1.3'],lvl:'cons',ce:'Găsește cuvântul care rimează (aceleași sunete la final).'},
+ {id:'par',nume:'Citesc ce știu',std:['3.1a'],lvl:'baza',ce:'Citește literele învățate dintr-un cuvânt și alege imaginea.'},
+ {id:'tob',nume:'Toboganul (silabe și cuvinte)',std:['3.1a'],lvl:'baza',ce:'Citește silabe și cuvinte, apoi alege imaginea potrivită.'},
+ {id:'tobp',nume:'Toboganul (propoziții)',std:['3.1a'],lvl:'cons',ce:'Citește o propoziție scurtă și alege imaginea potrivită.'},
+ {id:'match',nume:'Unește imaginea cu cuvântul',std:['3.1a'],lvl:'baza',ce:'Citește cuvinte și le leagă de imagini.'},
+ {id:'dn',nume:'Da sau Nu?',std:['3.1a'],lvl:'cons',ce:'Citește atent și verifică dacă imaginea se potrivește fiecărui cuvânt.'},
+ {id:'prop',nume:'Propoziția și imaginea',std:['3.1a'],lvl:'cons',ce:'Citește propoziții și le potrivește cu imaginile.'},
+ {id:'txl',nume:'Text scurt: întrebări despre ce scrie în text',std:['3.2'],lvl:'baza',ce:'Identifică informații formulate explicit.'},
+ {id:'txd',nume:'Text scurt: întrebări de deducție',std:['3.2'],lvl:'cons',ce:'Deduce informații care nu sunt scrise direct.'},
+ {id:'txv',nume:'Text scurt: ce înseamnă cuvântul',std:['3.1b'],lvl:'baza',ce:'Deduce sensul unui cuvânt din context.'}
+],
+obs:['1.1','1.2','2.1','3.4','4.1'],
+ctx(){
+  const g=[...document.querySelectorAll('.game')].find(x=>!x.hidden);if(!g)return null;
+  const chip=id=>{const c=document.querySelector('#'+id+' .chip.on');return c&&c.dataset.m;};
+  switch(g.id){
+    case 'gSnd':{const m=chip('sndModes');if(m==='mon'&&window.EPSMonsterSound&&EPSMonsterSound.active())return null;return m==='elk'||m==='mon'?{act:m}:null;}
+    case 'gSL':{if(SLMODE==='count'&&SL.it){const n=String(SL.it[0]).split('-').length;return {act:'count',lvl:n<=2?'baza':n===3?'cons':'av'};}return {act:SLMODE};}
+    case 'gPar':return {act:'par'};
+    case 'gTob':return {act:item&&item.cat==='prop'?'tobp':'tob'};
+    case 'gMatch':return {act:'match'};
+    case 'gDN':return {act:'dn'};
+    case 'gProp':return {act:'prop'};
+    case 'gTX':{const q=TX.T&&TX.T.q&&TX.T.q[TX.qi];const k=q&&q.k;return {act:k==='deducție'?'txd':k==='vocabular'?'txv':'txl'};}
+  }
+  return null;}
+});
+</script>
+<link rel="stylesheet" href="reading-steps.css">
+<script src="reading-steps.js"></script>
+<link rel="stylesheet" href="monster-initial.css">
+<script src="monster-initial.js"></script>
+<script src="asculta-cerinta.js"></script><style>
+#plOv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(20,30,50,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+#plOv[hidden]{display:none}
+.pl-c{background:#fff;border-radius:22px;max-width:620px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:96vh;overflow:auto}
+.pl-k{font-size:.95rem;color:#55607a;font-weight:700}
+.pl-it{font-size:clamp(56px,14vw,110px);font-weight:900;margin:14px 0;color:#1f2f45;letter-spacing:.04em}
+.pl-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pl-b button{font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:14px;padding:14px 22px;min-width:150px;cursor:pointer}
+.pl-ok{background:#2e9b5b;color:#fff}.pl-no{background:#e9eef5;color:#1f2f45}.pl-x{background:none;color:#55607a;text-decoration:underline;min-width:0!important}
+.pl-bar{height:8px;border-radius:9px;background:#e9eef5;margin:12px 0;overflow:hidden}.pl-bar i{display:block;height:100%;background:#f2b41d}
+.pl-rez{font-size:1.15rem;line-height:1.5}
+</style>
+<div id="plOv" hidden role="dialog" aria-modal="true" aria-label="Test de plasare la citire"><div class="pl-c" id="plC"></div></div>
+<script>
+(function(){
+ const ORD=LVORDER.filter(l=>l!=='tot'&&l!=='x'),C=()=>document.getElementById('plC'),ov=()=>document.getElementById('plOv');
+ const VW='aeiouăîâ';
+ function knownUpTo(i){const K=new Set();ORD.slice(0,i+1).forEach(l=>{if(l==='k')['k','q','w','y'].forEach(c=>K.add(c));else K.add(l)});return K}
+ function items(i){const L=ORD[i],K=knownUpTo(i),out=[{k:'Litera',t:L+' '+L.toLocaleUpperCase('ro')}];
+  const vs=[...K].filter(c=>VW.includes(c)&&c!=='â'&&c!=='î'),cs=[...K].filter(c=>!VW.includes(c)&&!'qwyk'.includes(c));
+  let syl='';if(VW.includes(L)){const c=cs[Math.floor(Math.random()*cs.length)];syl=c?c+L:L}else{const v=vs[Math.floor(Math.random()*vs.length)]||'a';syl=L+v;if(/^(c|g)[ei]$/.test(syl))syl=L+'a'}
+  if(syl.length>1)out.push({k:'Silaba',t:syl});
+  const save=KNOWN;let ws=[];try{KNOWN=K;ws=M_WORDS.filter(w=>okWord(w)&&w.replace(/-/g,'').includes(L)&&w.split('-').length<=3)}catch(e){}KNOWN=save;
+  if(ws.length)out.push({k:'Cuvântul',t:ws[Math.floor(Math.random()*ws.length)].replace(/-/g,'')});
+  return out}
+ let st;
+ function start(){st={i:0,step:3,lastOk:-1,firstNo:ORD.length,q:items(0),qi:0,ok:0,done:0};ov().hidden=false;draw()}
+ function next(){
+  const pass=st.ok>=Math.ceil(st.q.length*2/3);
+  if(pass){st.lastOk=Math.max(st.lastOk,st.i)}else st.firstNo=Math.min(st.firstNo,st.i);
+  let n;
+  if(st.step>1&&pass){n=st.i+st.step;if(n>=st.firstNo||n>=ORD.length){st.step=1;n=st.lastOk+1}}
+  else{st.step=1;n=st.lastOk+1}
+  if(n>=st.firstNo||n>=ORD.length)return rez();
+  st.i=n;st.q=items(n);st.qi=0;st.ok=0;draw()}
+ function draw(){const it=st.q[st.qi];
+  C().innerHTML='<p class="pl-k">🧭 Test de plasare · copilul citește cu voce tare, adultul apasă</p><div class="pl-bar"><i style="width:'+Math.round(100*st.i/ORD.length)+'%"></i></div><p class="pl-k">'+it.k+'</p><div class="pl-it">'+it.t+'</div><div class="pl-b"><button class="pl-ok" id="plOk">✓ A citit</button><button class="pl-no" id="plNo">✗ Nu încă</button></div><p><button class="pl-x" id="plX">Închide testul</button></p>';
+  document.getElementById('plOk').onclick=()=>ans(1);document.getElementById('plNo').onclick=()=>ans(0);document.getElementById('plX').onclick=()=>{ov().hidden=true}}
+ function ans(v){st.ok+=v;st.qi++;if(st.qi<st.q.length)draw();else next()}
+ function rez(){const i=st.lastOk,L=i>=0?ORD[i]:null,urm=ORD[i+1];
+  C().innerHTML='<p class="pl-k">🧭 Rezultatul testului</p><div class="pl-rez">'+(L?'Copilul citește sigur până la litera <b style="font-size:1.6em">'+L+'</b>.'+(urm?'<br>Următoarea literă de lucrat: <b>'+urm+'</b>.':'<br>Citește toate literele! 🎉'):'Începem de la prima literă, <b>a</b>.')+'</div><div class="pl-b" style="margin-top:18px"><button class="pl-ok" id="plSet">Lucrăm de la litera '+(L||'a')+'</button><button class="pl-no" id="plRe">Reia testul</button></div><p><button class="pl-x" id="plX">Închide</button></p>';
+  document.getElementById('plSet').onclick=()=>{const v=L||'a',s=document.getElementById('lvSel');if(s){s.value=v;s.dispatchEvent(new Event('change'))}else applyLevel(v);ov().hidden=true};
+  document.getElementById('plRe').onclick=start;document.getElementById('plX').onclick=()=>{ov().hidden=true}}
+ const bar=document.querySelector('.lvbar');if(bar){const b=document.createElement('button');b.type='button';b.className='chip';b.id='plStart';b.textContent='🧭 Test de plasare';b.style.marginLeft='10px';b.onclick=start;bar.appendChild(b)}
+ window.EPS_PLASARE={start};
+ {const bar=document.querySelector('.lvbar');if(bar){const b=document.createElement('button');b.type='button';b.className='chip';b.id='sylDir';b.style.marginLeft='10px';b.onclick=()=>{SYLD=!SYLD;try{localStorage.setItem('eps-sil-mode',SYLD?'silabe':'sunete')}catch(e){}sylBtn();if(typeof startRound==='function')startRound()};bar.appendChild(b);sylBtn();}}
+})();
+</script>
+<script>(function(){const roles=[["Robot", "🤖", "Rostește rar și clar, cu mici pauze între cuvinte.", "cuvinte text"], ["Pe silabe", "🧩", "Unește sunetele în silabe, apoi silabele în cuvânt. Recitește cuvântul întreg.", "cuvinte text poezie"], ["Slow-motion", "🐢", "Citește lent, fără grabă, păstrând cuvintele întregi.", "cuvinte text poezie"], ["Rap", "🎤", "Citește pe un ritm ușor, păstrând claritatea cuvintelor.", "text poezie"], ["Voce gravă", "🎙️", "Alege o voce puțin mai joasă, confortabilă.", "text poezie"], ["Voce delicată", "🦋", "Citește blând, cu o voce ușoară, fără să forțezi.", "text poezie"], ["Voce pițigăiată", "🐭", "Imită un personaj cu voce subțire, fără efort.", "text poezie"], ["Șoapta poveștii", "🌙", "Citește încet, dar suficient de clar pentru a fi auzit.", "cuvinte text poezie"], ["Prezentatorul", "📻", "Citește ca la radio, clar și cu pauze potrivite.", "text poezie"], ["Personajul misterios", "🎭", "Alege o emoție potrivită textului și citește expresiv.", "text poezie"], ["Ecoul", "🏔️", "Ascultă un model scurt de la profesor sau coleg și repetă.", "cuvinte text poezie"], ["În duet", "🤝", "Citește împreună cu un coleg sau cu profesorul.", "cuvinte text poezie"], ["Detectivul semnelor", "🔎", "Urmărește semnele de punctuație și respectă pauzele.", "text poezie"], ["Percuție ritmată", "👏", "Marchează ușor ritmul cu palmele și citește fără să pierzi sensul.", "poezie"], ["Voce de scenă", "🎪", "Citește suficient de tare pentru a fi auzit, fără să strigi.", "text poezie"], ["Ritm sprinten", "🚲", "Recitește într-un ritm puțin mai alert, doar dacă păstrezi acuratețea.", "poezie text"], ["Vocea mea", "⭐", "Citește natural, în ritmul tău, ca să înțeleagă ascultătorul.", "cuvinte text poezie"]];const el=id=>document.getElementById(id);let bag=[],rotation=0,last=-1;const eligible=()=>roles.map((r,i)=>[r,i]).filter(([r,i])=>r[3].split(' ').includes(el('vociTip').value)&&el('vociRole'+i)?.checked).map(x=>x[1]);function reset(){bag=[];last=-1;el('vociName').textContent='Ce rol îți vine?';el('vociIcon').textContent='🎭';el('vociDesc').textContent='Învârte sau alege un rol potrivit.';el('vociSpin').disabled=!eligible().length;}function show(i){const r=roles[i];last=i;el('vociName').textContent=r[0];el('vociIcon').textContent=r[1];el('vociDesc').textContent=r[2];}function choices(){const host=el('vociRoles');host.replaceChildren();roles.forEach((r,i)=>{if(!r[3].split(' ').includes(el('vociTip').value))return;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.id='vociRole'+i;c.onchange=reset;l.append(c,document.createTextNode(' '+r[1]+' '+r[0]));host.append(l);});reset();}el('vociTip').onchange=choices;el('vociSpin').onclick=()=>{const pool=eligible();if(!pool.length)return;if(!bag.length)bag=pool.slice();let next=bag.length>1?bag.filter(i=>i!==last):bag;const i=next[Math.floor(Math.random()*next.length)];bag=bag.filter(x=>x!==i);rotation+=720+Math.floor(Math.random()*360);el('vociDisc').style.transform='rotate('+rotation+'deg)';show(i);};el('vociNatural').onclick=()=>show(roles.length-1);el('vociAgain').onclick=reset;el('vociText').oninput=()=>{const s=el('vociText').value;el('vociRead').textContent=s;el('vociRead').hidden=!s.trim();};const b=document.createElement('button');b.className='tab';b.dataset.g='gVoci';b.textContent='🎭 Teatrul vocilor';b.onclick=()=>showGame('gVoci');el('tabs').appendChild(b);choices();if(location.hash==='#voci')showGame('gVoci');})();</script></body></html>
