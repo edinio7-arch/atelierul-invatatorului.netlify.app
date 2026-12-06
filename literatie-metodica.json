@@ -1,0 +1,281 @@
+{
+  "methods": [
+    {
+      "area": "Text tipărit",
+      "grades": "CP–I",
+      "title": "Orientarea în carte",
+      "steps": "Arată coperta, începutul rândului și sensul citirii. Urmărește cu degetul o propoziție scurtă, apoi copilul indică un cuvânt și o literă.",
+      "example": "Alege o carte ilustrată; unde începi să citești?",
+      "check": "Copilul indică începutul, sensul și delimitează un cuvânt.",
+      "sourceIndices": [
+        3
+      ]
+    },
+    {
+      "area": "Fonologie",
+      "grades": "CP–II",
+      "title": "Cuvinte, silabe, rime",
+      "steps": "Rostește propoziții și mută un bețișor pentru fiecare cuvânt. Bate din palme silabele. Compară cuvinte care rimează.",
+      "example": "Ana are mere. Câte cuvinte auzi? Desparte mere în silabe.",
+      "check": "Segmentează oral fără a depinde de litere.",
+      "sourceIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "area": "Fonologie",
+      "grades": "CP–II",
+      "title": "Buline pentru sunete",
+      "steps": "Rostește un cuvânt scurt; copilul mută câte o bulină pentru fiecare fonem, apoi unește sunetele. Variază poziția sunetului, adaugă sau substituie sunete după ce segmentarea este stabilă.",
+      "example": "rac: trei buline; înlocuiește /r/ cu /s/.",
+      "check": "Identifică și combină sunete, fără a ghici cuvântul din imagine.",
+      "sourceIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "area": "Decodare",
+      "grades": "CP–IV",
+      "title": "Sunet – literă – cuvânt",
+      "steps": "Predă explicit corespondențele deja selectate în planificare. Înlocuiește bulinele cu litere magnetice. Modelează sinteza, apoi citește cuvinte și propoziții alcătuite din corespondențe cunoscute.",
+      "example": "m, a, r, e → mare; apoi ramă (dacă ă a fost predată).",
+      "check": "Citește și scrie exemple noi, nu doar memorate.",
+      "sourceIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "area": "Decodare",
+      "grades": "CP–IV",
+      "title": "Citirea cuvintelor și ortografierea",
+      "steps": "Compară recunoașterea imediată cu citirea fără limită de timp. Exersează cuvinte noi cu aceeași structură, apoi propoziții; dictează cuvântul în context.",
+      "example": "nor, dor, cor; construiește și citește cor.",
+      "check": "Decodare corectă și transfer la cuvinte neexersate.",
+      "sourceIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "area": "Fluență",
+      "grades": "I–IV",
+      "title": "Lectură repetată cu scop",
+      "steps": "Alege un text accesibil. Modelează citirea; copilul citește în ecou, în pereche și singur, cu feedback. Reia pentru expresivitate și sens, nu pentru o cursă.",
+      "example": "Un copil găsește o pană. Citește propoziția întâi clar, apoi cu intonație potrivită.",
+      "check": "Urmărește acuratețea, ritmul, gruparea cuvintelor și sensul.",
+      "sourceIndices": [
+        0,
+        4
+      ]
+    },
+    {
+      "area": "Vocabular",
+      "grades": "CP–IV",
+      "title": "Vocabular înainte și în timpul lecturii",
+      "steps": "Selectează câteva cuvinte esențiale. Explică prin obiecte, exemple și nonexemple. Elevul spune ce știe, apoi folosește termenii în contexte noi.",
+      "example": "Firav: compară o plantă fragilă cu una viguroasă.",
+      "check": "Explică termenul și îl folosește potrivit într-un enunț.",
+      "sourceIndices": [
+        0,
+        5
+      ]
+    },
+    {
+      "area": "Vocabular",
+      "grades": "II–IV",
+      "title": "Detectivul cuvintelor necunoscute",
+      "steps": "Identifică porțiunea neclară, recitește, examinează structura cuvântului și contextul. Propune un sens, verifică-l în text sau dicționar; cere sprijin dacă indiciile nu ajung. Contextul ajută sensul, nu înlocuiește decodarea.",
+      "example": "Un rucsac impermeabil a rămas uscat în ploaie. Ce ar putea însemna impermeabil?",
+      "check": "Justifică sensul prin indiciu și îl verifică.",
+      "sourceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "CP–IV",
+      "title": "Gândirea cu voce tare",
+      "steps": "Alege 1–2 opriri semnificative. Spune ce ai înțeles, ce te nedumerește, ce indiciu cauți și cum îți revizuiești ideea. Modelează, exersează împreună, apoi lasă elevul să aplice singur.",
+      "example": "Mara a pus pelerina lângă ușă, deși era soare. Mai târziu a auzit tunete. Inițial nu înțeleg; continui și îmi verific explicația.",
+      "check": "Elevul verbalizează o strategie, nu doar răspunsul.",
+      "sourceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "CP–IV",
+      "title": "Semaforul înțelegerii",
+      "steps": "Verde: pot explica. Galben: am o nelămurire. Roșu: am pierdut firul. Oprește-te, recitește, explică în propriile cuvinte, caută indicii sau cere ajutor. La CP se aplică și textului audiat.",
+      "example": "După un paragraf, spune o idee și un lucru pe care nu l-ai înțeles.",
+      "check": "Elevul alege singur o strategie de reparare.",
+      "sourceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "CP–IV",
+      "title": "Inferențe cu dovezi",
+      "steps": "Pornește de la obiecte, imagini sau jocuri de rol. Leagă indiciul observabil de cunoștințe, apoi transferă la text. Acceptă ipoteze plauzibile și cere justificare.",
+      "example": "Daria își scutură umbrela la intrare. Ce bănuiești și pe ce te bazezi?",
+      "check": "Cred că… deoarece textul arată…",
+      "sourceIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "CP–IV",
+      "title": "Lectură cu o misiune",
+      "steps": "Activează cunoștințe anterioare și formulează o întrebare pentru prima lectură. Revino la text pentru detalii și dovezi, fără a fragmenta inutil povestea.",
+      "example": "De ce și-a schimbat personajul planul? Caută indiciile la recitire.",
+      "check": "Răspuns justificat și revizuirea predicțiilor.",
+      "sourceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "II–IV",
+      "title": "Predarea reciprocă",
+      "steps": "Modelează patru roluri: prezice, întreabă, clarifică și rezumă. În grup mic, rotiți rolurile după fiecare fragment. Profesorul oferă sprijin și feedback.",
+      "example": "Un elev anticipează; altul formulează o întrebare; altul lămurește; ultimul rezumă.",
+      "check": "Fiecare poate utiliza și explica fiecare strategie.",
+      "sourceIndices": [
+        6
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "CP–IV",
+      "title": "Organizatori grafici și rezumare",
+      "steps": "Alege schema după structura textului: succesiune, problemă–soluție, cauză–efect, comparație. Elevii selectează ideile importante și le reformulează.",
+      "example": "Trei cartonașe: înainte – întâmplare – după. La III–IV, explică legătura cauzală.",
+      "check": "Rezumat coerent, fidel, fără detalii inutile.",
+      "sourceIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "area": "Comprehensiune",
+      "grades": "II–IV",
+      "title": "Întrebări cu profunzime",
+      "steps": "Construiește itemi de localizare, inferență, interpretare și integrare, evaluare a conținutului și formei. Diferențiază oral/scris și cere dovezi potrivite vârstei.",
+      "example": "Ce aflăm direct? Ce deducem? Ce legătură există? Cum ne ajută titlul?",
+      "check": "Observă fiecare proces separat; nu reduce totul la un punctaj total.",
+      "sourceIndices": [
+        2,
+        8
+      ]
+    },
+    {
+      "area": "Feedback",
+      "grades": "CP–IV",
+      "title": "Răspunsul este începutul",
+      "steps": "După răspuns, cere explicația, oferă timp de gândire, invită la o altă perspectivă. Dacă răspunsul este greșit, află raționamentul și oferă feedback precis, apoi revino.",
+      "example": "Ce te-a făcut să alegi răspunsul? Unde ai găsit indiciul? Ce ai schimba?",
+      "check": "Elevul explică și își poate revizui răspunsul fără rușinare.",
+      "sourceIndices": [
+        7
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "observation": "Nu se orientează în carte sau nu delimitează cuvintele",
+      "area": "Text tipărit",
+      "intervention": "Arată-i cum se folosește o carte și exersați urmărirea cuvintelor în text, cu un text familiar.",
+      "recheck": "Verifică independent orientarea și delimitarea."
+    },
+    {
+      "observation": "Nu segmentează sau nu combină sunetele",
+      "area": "Fonologie",
+      "intervention": "Exerciții orale scurte, în grup mic: identificare, segmentare, sinteză; buline pentru fiecare sunet.",
+      "recheck": "Verifică folosind alte cuvinte cu structură comparabilă."
+    },
+    {
+      "observation": "Nu stăpânește corespondența sunet–literă",
+      "area": "Decodare",
+      "intervention": "Predă explicit corespondențele lipsă și exersează citirea și scrierea în cuvinte noi.",
+      "recheck": "Verifică transferul la cuvinte neexersate."
+    },
+    {
+      "observation": "Recunoaște puține cuvinte rapid, dar le citește corect cu timp",
+      "area": "Fluență",
+      "intervention": "Exersează recunoașterea prin decodare repetată, texte accesibile, citire în ecou și feedback.",
+      "recheck": "Verifică acuratețea și ușurința citirii, nu doar viteza."
+    },
+    {
+      "observation": "Citește greu și înțelege mai bine când ascultă",
+      "area": "Decodare",
+      "intervention": "Verifică decodarea și fluența separat; menține accesul la texte bogate prin audiere.",
+      "recheck": "Compară texte echivalente citite și audiate."
+    },
+    {
+      "observation": "Citește corect, dar greu și fără expresivitate",
+      "area": "Fluență",
+      "intervention": "Modelează gruparea în unități de sens, recitirea și intonația.",
+      "recheck": "Ascultă un fragment nou și cere o explicație scurtă."
+    },
+    {
+      "observation": "Citește fluent, dar nu înțelege suficient",
+      "area": "Comprehensiune",
+      "intervention": "Predă explicit monitorizarea sensului, inferențele, vocabularul și ideea principală.",
+      "recheck": "Verifică fiecare tip de întrebare pe un text nou."
+    },
+    {
+      "observation": "Nu înțelege nici când ascultă",
+      "area": "Vocabular",
+      "intervention": "Dezvoltă limbajul oral, vocabularul și cunoștințele despre temă; exersează inferențele cu sprijin.",
+      "recheck": "Verifică înțelegerea orală cu alt text familiar ca dificultate."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ariile majore ale literației",
+      "locator": "pp. 1–11"
+    },
+    {
+      "title": "Andrew Boryga, La fel ca fonetica, înțelegerea necesită predare explicită (2026), traducere din Drive",
+      "locator": "articol"
+    },
+    {
+      "title": "VOLENS, Cum dezvoltăm procesele cognitive (10 iunie 2025)",
+      "locator": "atelier; cadrul PISA"
+    },
+    {
+      "title": "Charles și Codruța Temple, Caietul de evaluare a literației emergente (2023)",
+      "locator": "probe și fișă sumativă"
+    },
+    {
+      "title": "Codruța și Charles Temple, Inventarul informal de citire, setul I (2023)",
+      "locator": "ghid, pp. 1–7"
+    },
+    {
+      "title": "Conștientizarea propriului vocabular – checklist",
+      "locator": "fișă"
+    },
+    {
+      "title": "Colin Harrison, Îmbunătățirea lecturii în Europa (2025)",
+      "locator": "predarea reciprocă"
+    },
+    {
+      "title": "Give Spark, Beyond Correct (2026)",
+      "locator": "inspirație pentru feedback; afirmațiile cantitative nu sunt preluate"
+    },
+    {
+      "title": "Mancaș, Stoicescu, Sarivan, Provocarea lecturii (2013)",
+      "locator": "introducere consultată; ghidul integral rămâne de studiat"
+    }
+  ]
+}

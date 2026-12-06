@@ -1,0 +1,189 @@
+{
+  "metoda": "Imagini și ilustrații generate pentru acest proiect cu ImageGen; reprezentări ilustrative, nu documentarea unor persoane sau experimente reale.",
+  "assets": [
+    {
+      "fisier": "mar.webp",
+      "subiect": "mar"
+    },
+    {
+      "fisier": "iepure.webp",
+      "subiect": "iepure"
+    },
+    {
+      "fisier": "miere.webp",
+      "subiect": "miere"
+    },
+    {
+      "fisier": "pisica.webp",
+      "subiect": "pisica"
+    },
+    {
+      "fisier": "mura.webp",
+      "subiect": "mura"
+    },
+    {
+      "fisier": "ren.webp",
+      "subiect": "ren"
+    },
+    {
+      "fisier": "copac.webp",
+      "subiect": "copac"
+    },
+    {
+      "fisier": "vaca.webp",
+      "subiect": "vaca"
+    },
+    {
+      "fisier": "oaie.webp",
+      "subiect": "oaie"
+    },
+    {
+      "fisier": "rata.webp",
+      "subiect": "rata"
+    },
+    {
+      "fisier": "balon.webp",
+      "subiect": "balon"
+    },
+    {
+      "fisier": "buburuza.webp",
+      "subiect": "buburuza"
+    },
+    {
+      "fisier": "ursulet.webp",
+      "subiect": "ursulet"
+    },
+    {
+      "fisier": "morcov.webp",
+      "subiect": "morcov"
+    },
+    {
+      "fisier": "para.webp",
+      "subiect": "para"
+    },
+    {
+      "fisier": "planta.webp",
+      "subiect": "planta"
+    },
+    {
+      "fisier": "magnet.webp",
+      "subiect": "magnet"
+    },
+    {
+      "fisier": "ou.webp",
+      "subiect": "ou"
+    },
+    {
+      "fisier": "marinar.webp",
+      "subiect": "marinar"
+    },
+    {
+      "fisier": "tata.webp",
+      "subiect": "tata",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "A friendly father, adult man around 35 years old, warm natural light-tan skin, short brown hair, subtle short beard, soft blue button shirt, visible torso and both relaxed hands, facing forward with a reassuring smile. Clearly an adult man, NOT a yellow emoji head.",
+      "sursa_fisier": "exec-b3d1ed60-3fed-4531-ad8e-2b2c06cfa7e4.png",
+      "sha256": "8eac9413eb832d4866aac3fb34f34d28fac4308fd6a54781c6d1d46e12b6208d"
+    },
+    {
+      "fisier": "mama.webp",
+      "subiect": "mama",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "A friendly mother, adult woman around 35 years old, warm natural light-tan skin, shoulder length brown hair, soft green cardigan over cream shirt, visible torso and both relaxed hands, facing forward with a reassuring smile. Clearly an adult woman, NOT a yellow emoji head.",
+      "sursa_fisier": "exec-a43ec5cf-e47d-4505-a02a-f616570de890.png",
+      "sha256": "42b293923c7e7ded873ebd9c8cb6a573115e93a18b9fa0aa78cbd5f4216b1e11"
+    },
+    {
+      "fisier": "fata.webp",
+      "subiect": "fata",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "One friendly girl around 7 years old, natural light-tan skin, brown shoulder length hair in a simple ponytail, soft lavender tee and dark blue trousers, entire body and hands visible, standing comfortably and smiling. Clearly a little girl, NOT a yellow emoji head.",
+      "sursa_fisier": "exec-1205593a-7e93-4a2e-982b-3fa779f7277e.png",
+      "sha256": "cbf5e3f7420d834e27d1ac74b760665c7c51539809165cf34b861a43d779c987"
+    },
+    {
+      "fisier": "baiat.webp",
+      "subiect": "baiat",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "One friendly boy around 7 years old, natural light-tan skin, short brown hair, soft teal tee and dark blue trousers, entire body and hands visible, standing comfortably and smiling. Clearly a little boy, NOT a yellow emoji head.",
+      "sursa_fisier": "exec-9a53ff05-4fe1-4fb4-b484-f09b6424df77.png",
+      "sha256": "a1e6b3e9f97e27300808dfca9a1ac7e761916d2a0c2528801fdae5016c6c34bd"
+    },
+    {
+      "fisier": "bunica.webp",
+      "subiect": "bunica",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "bunica",
+      "sursa_fisier": "exec-0959695f-3452-4bb5-86e4-bb2473db485c.png",
+      "sha256": "ba271c8fa910738ebcdab5520f04a59733cdfceab43fe39332aedc52f1783b35"
+    },
+    {
+      "fisier": "miner.webp",
+      "subiect": "miner",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "miner",
+      "sursa_fisier": "exec-bc97257e-e571-4509-99bc-82ed4a491b8b.png",
+      "sha256": "d7ab002cce8b65a236e8f8401891e1e0c0c7f946bef40fed7bd58bce1b822a6a"
+    },
+    {
+      "fisier": "ramura.webp",
+      "subiect": "ramura",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "ramura",
+      "sursa_fisier": "exec-92bbb2fa-d24f-4474-b522-c76fb71ef550.png",
+      "sha256": "2b032d4f651e18312d39b255cb5bfbf9934e6c1614de640504002600b0ab638e"
+    },
+    {
+      "fisier": "rama.webp",
+      "subiect": "rama",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "rama",
+      "sursa_fisier": "exec-b543ccd6-0f9e-4a51-8acc-c0ccee9b93f4.png",
+      "sha256": "ac72a4109eaab1f418cebe355a5709eaba87985142915204c941942f2b8dd8eb"
+    },
+    {
+      "fisier": "tren.webp",
+      "subiect": "tren",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "tren",
+      "sursa_fisier": "exec-c51c175c-3a8a-4d0b-a8f8-8b944b4375bb.png",
+      "sha256": "0c4212a6469cede872ccd838c77982cabcd3b9d0c06e3742cf4f7f702064359f"
+    },
+    {
+      "fisier": "camion.webp",
+      "subiect": "camion",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "camion",
+      "sursa_fisier": "exec-7ed65b26-709b-47c9-8c09-0f9906c10f7a.png",
+      "sha256": "2973f7a6527b999b2c423fa4fd0a2607e854f9684215a94c92f643d1b22b05a0"
+    },
+    {
+      "fisier": "mare.webp",
+      "subiect": "mare",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "mare",
+      "sursa_fisier": "exec-cffd2526-ef38-4a37-a859-2a562610a0ac.png",
+      "sha256": "98764c51959d73fb4eb9e1833b09f6d0f51b5b3a4dc64eb648015f2d00d6788b"
+    },
+    {
+      "fisier": "unt.webp",
+      "subiect": "unt",
+      "metoda": "ImageGen, ilustrație originală în culori naturale pentru acest proiect; fără fotografie de persoană reală.",
+      "data": "2026-11-20",
+      "cerinta": "unt",
+      "sursa_fisier": "exec-da6d8fae-f306-485d-9548-675411111fb5.png",
+      "sha256": "68ef7c05d892836687e4cb796ef97e0620d171586b27fd98b2123ec43a49076d"
+    }
+  ]
+}

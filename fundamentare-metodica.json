@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "scope": "Analiză inițială pe familii de tehnici; nu audit integral al aplicațiilor",
+  "sources": {
+    "M1": [
+      "EEF – asocierea numărului cu cantitatea",
+      "https://educationendowmentfoundation.org.uk/early-years/evidence-store/early-mathematics/teaching-association-between-number-and-quantity"
+    ],
+    "M2": [
+      "EEF – materiale manipulabile și reprezentări",
+      "https://educationendowmentfoundation.org.uk/early-years/maths/use-manipulatives-and-representations-to-develop-understanding"
+    ],
+    "M3": [
+      "WWC – intervenții matematice la clasele primare (2021)",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/26"
+    ],
+    "M4": [
+      "IES – modelarea problemelor cu grupuri egale",
+      "https://ies.ed.gov/ncee/rel/math-support-grades-3-6/intro"
+    ],
+    "L1": [
+      "WWC – deprinderile fundamentale de citire (2016, rev. 2019)",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/21"
+    ],
+    "L2": [
+      "WWC – comprehensiunea la citire (2010)",
+      "https://ies.ed.gov/ncee/wwc/practiceguide/14"
+    ],
+    "L3": [
+      "EEF – limbaj oral",
+      "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/oral-language-interventions/"
+    ],
+    "C1": [
+      "EEF – metacogniție și autoreglare",
+      "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation"
+    ],
+    "C2": [
+      "Carpenter, Pan & Butler (2022) – spațiere și reactualizare",
+      "https://www.nature.com/articles/s44159-022-00089-1"
+    ],
+    "C3": [
+      "EEF – feedback",
+      "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/Feedback"
+    ],
+    "C4": [
+      "EEF – învățare colaborativă",
+      "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/collaborative-learning-approaches"
+    ],
+    "S1": [
+      "EEF – predarea științelor la primar (2023)",
+      "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/primary-science-ks1-ks2"
+    ],
+    "S2": [
+      "EEF – dezvoltare socio-emoțională la primar (2019)",
+      "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/primary-sel"
+    ],
+    "S3": [
+      "EEF – activitate fizică",
+      "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/physical-activity/"
+    ],
+    "S4": [
+      "Hyatt (2007) – analiză critică Brain Gym",
+      "https://doi.org/10.1177/07419325070280020201"
+    ],
+    "C5": [
+      "EEF – sinteza cercetării cognitive în clasă (2021)",
+      "https://educationendowmentfoundation.org.uk/education-evidence/evidence-reviews/cognitive-science-approaches-in-the-classroom/"
+    ]
+  },
+  "techniques": [
+    {
+      "id": "numar",
+      "domain": "Matematică",
+      "title": "Formarea numărului cu magneți",
+      "practice": "Mulțime cunoscută, mulțime echipotentă, adăugăm un element, introducem cifra.",
+      "method": "Corespondență unu-la-unu; numărare; cardinalitate; succesor. Elevul construiește și verbalizează înainte de simbol.",
+      "science": "Predarea legăturii cantitate–număr și manipularea sunt susținute; scenariul concret este adaptarea profesorului.",
+      "limits": "Cifra reprezintă numărul de elemente, nu mulțimea însăși. Mută obiectele și schimbă-le culoarea/forma pentru a verifica invarianta cantității.",
+      "check": "Construiește singur o mulțime cu un element în plus; numără și alege cifra.",
+      "refs": [
+        "M1",
+        "M2"
+      ],
+      "app": "atelierul-numerelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "magneti",
+      "domain": "Matematică",
+      "title": "Magneți, buline și bețișoare",
+      "practice": "Obiecte reale, apoi bețe/buline magnetice, desen și simbol; joc de rol când ajută.",
+      "method": "Trecere flexibilă concret–reprezentare–abstract. Explicăm explicit relația între fiecare obiect și simbol; reducem sprijinul treptat.",
+      "science": "Reprezentările bine alese și limbajul matematic sunt recomandate în ghidurile de intervenție.",
+      "limits": "Materialul nu produce automat înțelegere; nu impune toate etapele în fiecare lecție. Magneți mari, fixați, sub supraveghere; evită magneții mici/detașabili.",
+      "check": "Elevul explică același calcul prin obiecte, schemă și operație, apoi îl rezolvă fără suport.",
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "app": "aventura-numerelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "compunere",
+      "domain": "Matematică",
+      "title": "Compunere, descompunere, zeci și unități",
+      "practice": "Buline de culori diferite și mănunchiuri de zece bețișoare.",
+      "method": "Relații parte–întreg; schimbul a 10 unități cu o zece; conservarea valorii.",
+      "science": "Manipulabilele pot sprijini conceptualizarea valorii poziționale când sunt proporționale și legate de notație.",
+      "limits": "Nu confunda culoarea cu valoarea; mănunchiul reprezintă exact zece unități.",
+      "check": "Reprezintă 23 în două moduri și explică schimbul.",
+      "refs": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "app": "aventura-numerelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "operatii",
+      "domain": "Matematică",
+      "title": "Adunarea și scăderea cu trecere peste ordin",
+      "practice": "Magneți și bețe, reprezentări ale schimbului de ordin, apoi săgeți și algoritm.",
+      "method": "Compunere/descompunere la 10 și schimbul de ordin. Modelează fiecare pas, apoi exersează independent.",
+      "science": "Reprezentările și predarea sistematică sunt susținute; notațiile proprii nu au validare separată.",
+      "limits": "Săgețile nu trebuie să înlocuiască explicația schimbului. Verifică fiecare exemplu și corectitudinea notației.",
+      "check": "Explică de ce se modifică zecile; rezolvă o operație nouă fără săgeți.",
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "app": "adunare-trecere.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "inmultire",
+      "domain": "Matematică",
+      "title": "Ziua Sofiei – introducerea înmulțirii",
+      "practice": "Trei invitați oferă fiecare câte patru trandafiri (bețișoare).",
+      "method": "Joc de rol → trei grupuri a câte patru → desen → 4 + 4 + 4 = 12 → 3 × 4 = 12 (trei grupe de patru).",
+      "science": "IES recomandă chiar dramatizarea problemelor cu grupuri egale, reprezentările și ecuațiile; povestea proprie nu a fost testată experimental.",
+      "limits": "Clarifică rolul fiecărui factor conform convenției folosite în manual; distinge 3 grupe de 4 de 4 grupe de 3. Adunarea repetată introduce înmulțirea în N, nu o definește în toate domeniile.",
+      "check": "Elevul modelează o situație nouă, compară grupe egale și inegale și explică factorii.",
+      "refs": [
+        "M3",
+        "M4",
+        "C2"
+      ],
+      "app": "inmultirea.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "tabela",
+      "domain": "Matematică",
+      "title": "Automatizarea tablei înmulțirii",
+      "practice": "Jocurile de calcul mintal după introducerea prin poveste.",
+      "method": "Înțelegere → strategii (dublu, 5×, distributivitate) → reactualizare activă spațiată și feedback.",
+      "science": "Spațierea și reactualizarea au susținere în cercetare; nu dovedește eficiența fiecărui joc.",
+      "limits": "Nu confunda viteza cu înțelegerea. Exersare scurtă, fără umilire sau clasament obligatoriu.",
+      "check": "Întrebări în zile diferite, inclusiv probleme noi și explicația strategiei.",
+      "refs": [
+        "M3",
+        "C2",
+        "C5"
+      ],
+      "app": "inmultirea.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "rotunjire",
+      "domain": "Matematică",
+      "title": "Ploaia și rotunjirea numerelor",
+      "practice": "Copilul pe axă între casă și școală; compară distanțele; apoi subliniază cifra ordinului și încercuiește cifra următoare.",
+      "method": "Numere de referință, distanță, mijloc, convenția egalității; abia apoi algoritmul.",
+      "science": "Axa numerică este recomandată de WWC; analogia ploii este un exemplu original.",
+      "limits": "La 5 distanțele sunt egale: alegerea vecinului superior este convenția de rotunjire școlară, nu o distanță mai mică. Tratează transportul: 296 → 300.",
+      "check": "Justifică 245, 249 și 250 rotunjite la sute; apoi calculează fără poveste.",
+      "refs": [
+        "M3",
+        "M2"
+      ],
+      "app": "rotunjirea-ploaia.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "necunoscut",
+      "domain": "Matematică",
+      "title": "Aflarea termenului necunoscut – intuitiv",
+      "practice": "Aplicăm reprezentări concrete și relațiile dintre termeni.",
+      "method": "Parte–întreg; relațiile inverse dintre operații; egalitatea ca relație, nu semn de rezultat.",
+      "science": "Reprezentările și explicațiile matematice clare sunt sprijinite de WWC.",
+      "limits": "Nu transforma transpunerea termenilor într-o regulă mecanică; verifică prin înlocuire.",
+      "check": "Rezolvă 8 + □ = 13 și □ − 5 = 8; explică diferența.",
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "app": "termen-necunoscut.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "paritate",
+      "domain": "Matematică",
+      "title": "Șotronul și vânătoarea numerelor",
+      "practice": "Sărituri pe numere pare/impare și căutare de cartonașe în curtea școlii.",
+      "method": "Formează perechi; rest zero sau unu; generalizează la cifra unităților, după înțelegere.",
+      "science": "Mișcarea și reprezentările fizice pot sprijini învățarea; efectul jocului particular nu este măsurat.",
+      "limits": "Zero este par. Numerele nu sunt același lucru cu cifrele. Previne alunecarea; variantă fără sărituri.",
+      "check": "Justifică 0, 7, 12 prin perechi sau regula cifrei unităților.",
+      "refs": [
+        "M1",
+        "M2",
+        "S3"
+      ],
+      "app": "ludoteca.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "cerc",
+      "domain": "Matematică",
+      "title": "Vaca, țărușul și sfoara",
+      "practice": "Povestea din copilărie: sfoara fixează distanța maximă față de țăruș.",
+      "method": "Centru, rază, cerc ca frontieră, disc ca regiune; traseu cu sfoară întinsă.",
+      "science": "Reprezentări și exemple concrete susțin înțelegerea, dacă relația cu noțiunea este explicită.",
+      "limits": "Iarba păscută reprezintă aproximativ discul; cercul este frontiera. Modelul presupune sfoară întinsă pentru frontieră.",
+      "check": "Desenează cercul, marchează centrul și raza; arată discul.",
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "app": "",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "figurativa",
+      "domain": "Matematică",
+      "title": "Metoda figurativă cu bețe magnetice",
+      "practice": "Joc de rol și obiecte înainte de segmente; adaptare a metodicii clasice.",
+      "method": "Identifică relațiile dintre mărimi, reprezintă prin segmente proporționale când este posibil, traduce în operații.",
+      "science": "WWC susține reprezentările și predarea explicită a structurilor problemelor; nu confirmă o singură schemă universală.",
+      "limits": "Distinge diferența de raport; nu desena bare egale pentru mărimi inegale. Nu forța metoda la orice problemă.",
+      "check": "Elevul creează propria schemă pentru o problemă nouă și explică ce reprezintă fiecare segment.",
+      "refs": [
+        "M3",
+        "M4"
+      ],
+      "app": "",
+      "status": "De dezvoltat ca lecție completă"
+    },
+    {
+      "id": "litere",
+      "domain": "Literație",
+      "title": "Metoda fonetică, analitico-sintetică",
+      "practice": "Poveste → propoziție → cuvinte → silabe → sunete cu buline → litera → sinteză.",
+      "method": "Analiză fonologică orală, corespondență fonem–grafem, sinteză și aplicare în cuvinte și texte.",
+      "science": "WWC susține puternic segmentarea sunetelor, asocierea cu litere și decodarea sistematică.",
+      "limits": "Sunetul nu este litera. Nu afișa grafemul înainte de identificarea sunetului-țintă; tratează grupurile de litere și excepțiile separat.",
+      "check": "Elevul identifică sunetul într-un cuvânt nou, îl asociază cu grafemul și decodează un cuvânt nou.",
+      "refs": [
+        "L1"
+      ],
+      "app": "atelierul-literelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "scriere",
+      "domain": "Literație",
+      "title": "Trasarea literelor în aer, nisip și sfoară",
+      "practice": "Model, trasare în aer/nisip, construire din sfoară, apoi scriere pe hârtie.",
+      "method": "Modelare a traseului și practică grafică progresivă, cu feedback.",
+      "science": "Legătura sunet–literă și scrierea sunt susținute; nu rezultă că fiecare suport tactil are eficiență proprie demonstrată.",
+      "limits": "Nu invoca stiluri de învățare fixe. Urmărește traseul corect, lizibilitatea și postura fără rigiditate.",
+      "check": "Scrie litera independent, apoi într-o silabă sau un cuvânt accesibil.",
+      "refs": [
+        "L1",
+        "C3"
+      ],
+      "app": "atelierul-literelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "substantiv",
+      "domain": "Română",
+      "title": "Detectivii substantivului – testul atingerii",
+      "practice": "Întreabă dacă obiectul denumit poate fi atins; apoi exemple abstracte.",
+      "method": "Observare inductivă și clasificare în contexte; denumiri de ființe, lucruri, fenomene, stări/noțiuni.",
+      "science": "Modelarea și feedbackul au susținere generală; testul atingerii nu este criteriu gramatical valid.",
+      "limits": "Corecție obligatorie: «pot atinge» este doar un punct de pornire. Bucurie, vânt, curaj sunt substantive; același cuvânt poate avea funcții diferite în contexte.",
+      "check": "Identifică substantive în enunțuri, inclusiv abstracte, și justifică prin ce denumesc.",
+      "refs": [
+        "C1",
+        "C3"
+      ],
+      "app": "detectivii-cuvintelor.html",
+      "status": "Necesită precizare științifică"
+    },
+    {
+      "id": "prelectura",
+      "domain": "Literație",
+      "title": "Sacoșa misterioasă, sunete și ruleta indiciilor",
+      "practice": "Obiecte pipăite, sunete din poveste, imagini; Văd – Cred că – Mă întreb.",
+      "method": "Activează cunoștințe relevante, vocabular și inferențe; separă observația de ipoteză.",
+      "science": "Limbajul oral și strategiile de comprehensiune sunt susținute; combinația particulară este o adaptare de clasă.",
+      "limits": "Predicția nu este fapt; verifică după lectură. Nu folosi imaginile ca substitut pentru decodarea cuvintelor.",
+      "check": "Elevul își justifică predicția prin indicii, apoi o confirmă sau o modifică.",
+      "refs": [
+        "L2",
+        "L3",
+        "C1"
+      ],
+      "app": "atelierul-cititorului.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "lectura",
+      "domain": "Literație",
+      "title": "Lectură repetată și metode VOLENS",
+      "practice": "Prelectură, prima lectură, lecturi ulterioare cu scop, metode selectate după text.",
+      "method": "Modelare explicită, gândire cu voce tare, hărți, întrebări, inferențe, rezumare; predare reciprocă și reflecție.",
+      "science": "WWC susține explicit predarea strategiilor; nu orice organizator grafic are același efect.",
+      "limits": "Povestea și obiectivul determină metoda. Nu folosi toate metodele obligatoriu; distinge comprehensiunea textului audiat de cea a textului citit.",
+      "check": "Elevul rezumă cu dovezi și repară o neînțelegere; aplică strategia la un text nou.",
+      "refs": [
+        "L1",
+        "L2",
+        "C1",
+        "L3"
+      ],
+      "app": "atelierul-cititorului.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "voci",
+      "domain": "Literație",
+      "title": "Teatrul vocilor – curaj la citit",
+      "practice": "Robot, silabe, ritm lent și alte roluri de lectură; rol potrivit elevului.",
+      "method": "Exersare orală cu sprijin, feedback și model de lectură naturală; oportunități de participare.",
+      "science": "Lectura orală a textelor și contextul motivant sunt susținute; eficiența ruletei vocilor nu a fost demonstrată direct.",
+      "limits": "Nu fixa aceleași roluri pentru copiii cu dificultăți și nu eticheta public. Vocea de robot este etapă temporară, nu model final al fluenței.",
+      "check": "A doua lectură naturală, cu acuratețe și expresivitate; întrebare de înțelegere.",
+      "refs": [
+        "L1",
+        "L2",
+        "C3"
+      ],
+      "app": "toboganul-silabelor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "diagnostic",
+      "domain": "Literație",
+      "title": "Evaluare diagnostică și remediere",
+      "practice": "Folosim profilurile de citire și instrumentele Școli cu scLipici discutate.",
+      "method": "Separă fonologia, decodarea, acuratețea, fluența, vocabularul, înțelegerea citită și audiată; intervenție și reevaluare.",
+      "science": "Predarea sistematică și diferențierea după dificultate sunt compatibile cu ghidurile WWC.",
+      "limits": "Nu aprecia citirea doar după cuvinte pe minut; nu utiliza probele originale drept test recreat sau normat. Nu expune rezultatele individuale.",
+      "check": "Compară două texte accesibile de dificultate apropiată; notează și înțelegerea, nu doar viteza.",
+      "refs": [
+        "L1",
+        "L2",
+        "C3"
+      ],
+      "app": "atelierul-cititorului.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "retrieval",
+      "domain": "Ludotecă",
+      "title": "Trenulețul, Mingea de foc și Portocalele",
+      "practice": "Întrebări și reacții rapide; trenulețul cu scaune, mingea transmisă, numere chemate.",
+      "method": "Reactualizare activă, repetiții distribuite, răspuns individual și feedback.",
+      "science": "Reactualizarea și spațierea au suport empiric; jocurile concrete nu sunt evaluate direct.",
+      "limits": "Lasă timp de gândire tuturor; evită eliminarea și dominarea de către cei rapizi. Minge moale; opțiuni pentru cei care nu vor să prindă.",
+      "check": "Bilet individual după joc; verifică peste câteva zile, fără presiunea vitezei.",
+      "refs": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "app": "ludoteca.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "detectiv",
+      "domain": "Ludotecă",
+      "title": "Detectivul clasei – 10 întrebări",
+      "practice": "Elevul ghicește persoana aleasă prin întrebări cu da/nu; adaptare pentru adjective.",
+      "method": "Formulare de întrebări, clasificare, raționament și limbaj oral.",
+      "science": "Cercetarea sprijină conversația structurată; jocul specific rămâne o adaptare.",
+      "limits": "Întrebări neutre, fără evaluări ale aspectului, abilităților sau situației personale. Folosește obiecte/personaje când este mai potrivit.",
+      "check": "Elevul explică de ce întrebarea reduce opțiunile; folosește un adjectiv în enunț.",
+      "refs": [
+        "L3",
+        "C4"
+      ],
+      "app": "ludoteca.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "coordonare",
+      "domain": "Joc și mișcare",
+      "title": "Fă ce fac eu, nu ce zic eu; culorile; degete istețe",
+      "practice": "Imitarea gesturilor contrare comenzii, alternări bilaterale și culori.",
+      "method": "Coordonare, atenție la regula sarcinii, inhibarea răspunsului dominant în activitate.",
+      "science": "Activitatea fizică are beneficii proprii; Brain Gym nu are suport robust pentru promisiunile despre învățare.",
+      "limits": "Nu afirmăm sincronizarea emisferelor sau transferul garantat la inteligență, citire ori matematică. Adaptare la mobilitate și daltonism (simboluri/forme).",
+      "check": "Observă respectarea regulii și coordonarea în joc, nu deduce îmbunătățirea generală a creierului.",
+      "refs": [
+        "S3",
+        "S4"
+      ],
+      "app": "provocarea-culorilor.html",
+      "status": "Necesită precizare științifică"
+    },
+    {
+      "id": "conuri",
+      "domain": "Joc și mișcare",
+      "title": "Ștafete cu conuri și jocuri muzicale",
+      "practice": "Slalom, trasee, X și 0, culori, ritm, percuție corporală și clopoței.",
+      "method": "Deprinderi motrice sau competențe muzicale explicite; progresie, cooperare, roluri.",
+      "science": "Activitatea fizică și colaborarea sunt susținute ca abordări generale; nu orice joc are efect academic.",
+      "limits": "Spațiu liber, trasee separate, echipament sigur, reguli fără contact; la muzică evaluăm ritmul și expresia, nu viteza de alergare.",
+      "check": "Observă precizia, participarea și progresul față de propriul nivel.",
+      "refs": [
+        "S3",
+        "C4"
+      ],
+      "app": "ludoteca.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "steam",
+      "domain": "STEAM",
+      "title": "Experimentul din poveste",
+      "practice": "Întrebare, predicții înregistrate, experiment, comparație, chestionar fără indicii și transfer.",
+      "method": "Investigație ghidată, variabile și observare, explicație științifică explicită, revizuirea ipotezelor.",
+      "science": "Ghidul EEF pentru științe oferă sprijin pentru predarea conceptelor și lucrul științific; cadrul propriu este o adaptare, nu o metodă validată ca întreg.",
+      "limits": "Predicția greșită nu se pedepsește. Controlăm variabilele și repetăm când se poate. Separăm modelul de fenomen (zăpadă artificială cu bicarbonat nu este zăpadă reală); evităm focul la elevi.",
+      "check": "Elevul explică ce a observat, ce ar schimba la experiment și transferul într-o situație nouă.",
+      "refs": [
+        "S1",
+        "C1",
+        "C3"
+      ],
+      "app": "vinerea-steam.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "pauza",
+      "domain": "Dezvoltare personală",
+      "title": "Pauza cu surprize și respirația",
+      "practice": "Ruletă opțională pentru întrebări, mișcare, creativitate sau liniștire.",
+      "method": "Autoreglare explicit predată, alegere, sprijin emoțional, activități scurte fără note.",
+      "science": "EEF recomandă predarea strategiilor de calmare și autoreglare. Efectul ruletei proprii nu este studiat.",
+      "limits": "Nu transforma emoția în abatere. Respirație confortabilă, fără apnee forțată; elevul poate refuza și cere sprijin adult.",
+      "check": "Elevul își poate alege o strategie și reveni când este pregătit; fără scor pe emoții.",
+      "refs": [
+        "S2",
+        "C1"
+      ],
+      "app": "pauza-cu-surprize.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "simultan",
+      "domain": "Pedagogie",
+      "title": "Clase simultane, feedback și management",
+      "practice": "Sarcini autonome, reguli, jocuri, monitorizarea progresului.",
+      "method": "Modelare, sarcini la nivel accesibil, alternarea grupelor, feedback specific și reflecție.",
+      "science": "Feedbackul și autoreglarea au susținere; organizarea particulară trebuie urmărită local.",
+      "limits": "Nu depuncta automat dificultatea, ritmul lent sau accesul limitat la sprijin acasă. Evită comparațiile publice și sancțiunile colective.",
+      "check": "Verifică independent ce a învățat fiecare grupă și ajustează sprijinul.",
+      "refs": [
+        "C1",
+        "C3",
+        "C4",
+        "S2"
+      ],
+      "app": "clasa-zambaretilor.html",
+      "status": "Susținere pentru principiu"
+    },
+    {
+      "id": "cadru",
+      "domain": "Pedagogie",
+      "title": "Sensing – Integrating – Acting – Embedding",
+      "practice": "Cadru de planificare cu poveste sau experiență, legarea de concept, acțiune și transfer.",
+      "method": "Obiectiv explicit, activarea cunoștințelor, demonstrație și practică, evaluare independentă; aplicare în situații diverse.",
+      "science": "Componentele sunt compatibile cu recomandările pentru reprezentări și metacogniție. Nu am identificat validare directă a întregului cadru în această formă.",
+      "limits": "Nu impune poveste în toate lecțiile; păstrează predarea explicită și verificarea achizițiilor.",
+      "check": "Elevul explică și aplică noțiunea la un exemplu diferit, nu doar reproduce povestea.",
+      "refs": [
+        "M2",
+        "C1",
+        "C3",
+        "C5"
+      ],
+      "app": "pedagogie.html",
+      "status": "Susținere pentru principiu"
+    }
+  ]
+}
