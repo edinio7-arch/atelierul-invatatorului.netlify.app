@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="O poveste pentru a descoperi perimetrul dreptunghiului: măsurăm curtea cotețului, parcurgem conturul și calculăm lungimea pentru mai multe ture.">
+  <title>Vulpea și curtea găinilor · Atelierul Învățătorului</title>
+  <style>
+    :root{color-scheme:light;--text:#24392e;--muted:#516556;--green:#246447;--line:#cfe0d3;--cream:#fff0d6}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f7ee;color:var(--text);font:17px/1.5 system-ui,sans-serif}
+    main,nav{max-width:1070px;margin:auto;padding:16px clamp(14px,4vw,36px)}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+    a{color:var(--green);text-underline-offset:.2em}
+    h1,h2,p{margin:0}
+    h1{font:700 clamp(38px,7vw,65px)/1.07 Georgia,serif;margin:6px 0 12px}
+    h2{font-size:clamp(22px,4vw,29px);line-height:1.2;margin-bottom:10px}
+    p+p{margin-top:8px}
+    .meta{font-weight:750;color:var(--green)}
+    .story,.panel{padding:clamp(16px,4vw,28px);border:1px solid var(--line);border-radius:20px;margin-bottom:18px;background:white}
+    .story{background:var(--cream);border-color:#e8d5ae}
+    .layout{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+    figure{margin:0;text-align:center;background:#f0f8ed;border:1px solid var(--line);border-radius:15px}
+    svg{display:block;width:100%;height:auto;margin:auto}
+    figcaption{font-size:13px;color:var(--muted);padding:0 9px 10px}
+    .actions,.measurements{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+    .button{border:1px solid var(--green);border-radius:9px;background:white;color:var(--green);padding:9px 13px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+    .primary{color:white;background:var(--green)}
+    .measurements label{display:grid;gap:4px;font-size:14px;font-weight:700}
+    .measurements button{align-self:end}
+    button:disabled{opacity:.55;cursor:default}
+    :focus-visible{outline:3px solid #aa6714;outline-offset:3px}
+    input{padding:8px;border:1px solid #b5caba;border-radius:8px;font:inherit;width:85px}
+    .math{padding:12px;background:#edf6ed;border-radius:10px;margin:10px 0;font-weight:750;overflow-wrap:anywhere}
+    .guide ol{padding-left:24px}
+    .guide li{padding-left:3px;margin:8px 0}
+    .print-only{display:none}
+    [hidden]{display:none!important}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}}
+    @page{size:A4;margin:13mm}
+    @media print{body{background:white}nav,.actions,.measurements,#question,#game{display:none!important}.print-only{display:block}.story,.panel{border:0;padding:0;break-inside:avoid}.layout{grid-template-columns:1.1fr 1fr}h1{font-size:31pt}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Navigare">
+    <a href="../">← Atelierul Învățătorului</a>
+    <a id="lessonLink" href="../?clasa=III&amp;materie=Matematic%C4%83&amp;lectie=perimetrul#learningPath">Înapoi la lecție</a>
+  </nav>
+  <main>
+    <header class="story">
+      <p class="meta">Matematică · Perimetrul dreptunghiului</p>
+      <h1>Vulpea și curtea găinilor</h1>
+      <div id="storyText">
+        <p>„Aseară a venit vulpea la mama și i-a mâncat patru găini. M-am gândit să împrejmuiesc curtea cotețului cu sârmă ghimpată. Dar câtă sârmă să cumpăr? Am luat ruleta și am măsurat lungimea și lățimea curții.”</p>
+        <p><strong>Cum aflu de câtă sârmă am nevoie pentru o tură completă?</strong></p>
+      </div>
+    </header>
+
+    <section class="panel" id="board" aria-labelledby="model">
+      <h2 id="model">Desenăm curtea la tablă</h2>
+      <div class="layout">
+        <figure>
+          <svg id="diagram" viewBox="0 0 520 356" role="img" aria-labelledby="diagramTitle">
+            <title id="diagramTitle">Curtea dreptunghiulară din jurul cotețului</title>
+            <rect x="95" y="95" width="330" height="166" fill="#dbeecf" stroke="#68866a" stroke-width="2" rx="2"/>
+            <g opacity=".95">
+              <rect x="226" y="154" width="68" height="48" rx="4" fill="#d6a763"/>
+              <path d="M216 157 L260 126 L304 157 Z" fill="#9d593c"/>
+              <rect x="249" y="175" width="22" height="27" rx="2" fill="#7f5038"/>
+              <text x="260" y="230" text-anchor="middle" fill="#33533d" font-size="17">Cotețul</text>
+            </g>
+            <g id="loops"></g>
+            <g id="dimensions" text-anchor="middle" font-size="20" font-weight="760" fill="#264936" hidden>
+              <text id="topLength" x="260" y="32"></text>
+              <text id="bottomLength" x="260" y="338"></text>
+              <text id="leftWidth" x="43" y="184"></text>
+              <text id="rightWidth" x="477" y="184"></text>
+            </g>
+          </svg>
+          <figcaption id="caption">Curtea din jurul cotețului, văzută de sus. Schiță fără scară.</figcaption>
+        </figure>
+
+        <div>
+          <p id="question" role="status">Ce formă are curtea? Ce putem măsura cu ruleta?</p>
+          <div class="actions">
+            <button type="button" class="button primary" id="next">Arată măsurătorile</button>
+            <button type="button" class="button" id="restart">Reia desenul</button>
+          </div>
+          <form id="measurements" class="measurements" hidden>
+            <label for="length">Lungime (m)<input id="length" type="number" min="1" max="99" value="12" required></label>
+            <label for="width">Lățime (m)<input id="width" type="number" min="1" max="99" value="8" required></label>
+            <label for="count">Ture<input id="count" type="number" min="1" max="8" value="5" required></label>
+            <button type="submit" class="button">Aplică valorile</button>
+          </form>
+          <p id="oneLap" class="math" hidden></p>
+          <p id="allLaps" class="math" hidden></p>
+          <p id="printedCalculation" class="print-only"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel guide" id="guide" aria-labelledby="teacher">
+      <h2 id="teacher">Cum conduci discuția</h2>
+      <ol>
+        <li><strong>Spui povestea și desenezi.</strong> Elevii identifică forma curții și trasează cu degetul drumul de jur împrejur.</li>
+        <li><strong>„Măsori” cu ruleta.</strong> Arăți o lungime și o lățime. Întrebi ce măsură au laturile opuse și le notezi pe desen.</li>
+        <li><strong>Parcurgi o tură.</strong> Un elev arată pe rând cele patru laturi. Adunați lungimile lor. Această lungime a conturului se numește perimetru.</li>
+        <li><strong>Continui povestea.</strong> „O tură nu mi-a ajuns. Dacă dau cinci ture, câtă sârmă îmi trebuie?” Elevii folosesc rezultatul deja aflat pentru o tură.</li>
+      </ol>
+      <div class="actions">
+        <button type="button" class="button" id="print">Tipărește modelul</button>
+      </div>
+    </section>
+
+    <section class="panel" id="game" aria-labelledby="play" hidden>
+      <h2 id="play">Câte ture în jurul curții?</h2>
+      <p id="challenge"></p>
+      <form id="gameForm">
+        <div class="measurements">
+          <label for="answerOne">Lungimea unei ture (m)<input id="answerOne" type="number" min="1" required></label>
+          <label for="answerAll">Lungimea tuturor turelor (m)<input id="answerAll" type="number" min="1" required></label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="button primary">Verifică răspunsul</button>
+          <button type="button" class="button" id="another">Altă curte</button>
+        </div>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const get = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    if (params.get('clasa') === 'IV') {
+      get('lessonLink').href = '../?clasa=IV&materie=Matematic%C4%83&lectie=perimetrul#learningPath';
+    }
+
+    if (params.get('mod') === 'elev') {
+      for (const id of ['storyText', 'board', 'guide']) get(id).hidden = true;
+      get('game').hidden = false;
+      const examples = [[9, 6, 3], [14, 8, 5], [12, 7, 4], [11, 5, 2]];
+      let index = 0;
+
+      function drawQuestion() {
+        const [length, width, count] = examples[index];
+        get('challenge').textContent = 'Curtea are lungimea de ' + length + ' m și lățimea de ' +
+          width + ' m. Cât măsoară o tură? Dar ' + count + ' ture?';
+        get('gameForm').reset();
+        get('feedback').textContent = '';
+      }
+
+      get('gameForm').onsubmit = event => {
+        event.preventDefault();
+        const [length, width, count] = examples[index];
+        const perimeter = 2 * (length + width);
+        const firstCorrect = get('answerOne').valueAsNumber === perimeter;
+        const secondCorrect = get('answerAll').valueAsNumber === perimeter * count;
+        get('feedback').textContent = firstCorrect && secondCorrect
+          ? 'Corect. O tură măsoară ' + perimeter + ' m, iar toate turele măsoară ' + perimeter * count + ' m.'
+          : firstCorrect ? 'O tură este corectă. Mai verifică lungimea tuturor turelor.'
+            : 'Mai încearcă. Verifică întâi lungimea conturului.';
+      };
+      get('another').onclick = () => {
+        index = (index + 1) % examples.length;
+        drawQuestion();
+        get('answerOne').focus();
+      };
+      drawQuestion();
+    } else {
+      const prompts = [
+        'Ce formă are curtea? Ce putem măsura cu ruleta?',
+        'Ce măsuri au laturile opuse? Ce laturi adunăm pentru a face o tură?',
+        'O singură tură nu mi-a fost de ajuns. Câtă sârmă îmi trebuie dacă fac mai multe ture?',
+        'Ce rămâne la fel când schimbăm numărul de ture? Ce se schimbă?'
+      ];
+      const nextLabels = ['Arată măsurătorile', 'Arată o tură', 'Arată toate turele'];
+      let stage = 0;
+      let length = 12;
+      let width = 8;
+      let count = 5;
+
+      function render() {
+        const perimeter = 2 * (length + width);
+        const total = perimeter * count;
+        const shown = stage >= 3 ? count : stage === 2 ? 1 : 0;
+        const oneText = 'O tură: ' + length + ' + ' + width + ' + ' + length + ' + ' + width + ' = ' + perimeter + ' m.';
+        const allText = count === 1 ? 'Pentru o tură rămân necesari ' + perimeter + ' m.'
+          : count + ' ture: ' + count + ' × ' + perimeter + ' = ' + total + ' m.';
+        for (const id of ['topLength', 'bottomLength']) get(id).textContent = length + ' m';
+        for (const id of ['leftWidth', 'rightWidth']) get(id).textContent = width + ' m';
+        get('dimensions').toggleAttribute('hidden', stage === 0);
+        get('measurements').hidden = stage === 0;
+        get('question').textContent = stage === 2 && count > 1
+          ? 'O singură tură nu mi-a fost de ajuns. Dacă dau ' + count + ' ture, câtă sârmă îmi trebuie?' : prompts[stage];
+        get('loops').replaceChildren();
+        for (let lap = 0; lap < shown; lap++) {
+          const outline = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          const offset = lap * 5;
+          for (const [key, value] of Object.entries({
+            x:95-offset, y:95-offset, width:330+offset*2, height:166+offset*2,
+            fill:'none', stroke:lap%2 ? '#a84e19' : '#216045', 'stroke-width':3
+          })) outline.setAttribute(key, value);
+          get('loops').append(outline);
+        }
+        get('diagramTitle').textContent = stage === 0 ? 'Curtea dreptunghiulară din jurul cotețului'
+          : 'Curte dreptunghiulară de ' + length + ' metri lungime și ' + width +
+            ' metri lățime' + (shown ? ', cu ' + shown + (shown === 1 ? ' tură desenată' : ' ture desenate') : '');
+        get('caption').textContent = shown ? (shown === 1 ? 'O tură desenată.' : shown + ' ture desenate.') + ' Schiță fără scară.'
+          : 'Curtea din jurul cotețului, văzută de sus. Schiță fără scară.';
+        get('oneLap').hidden = stage < 2;
+        get('oneLap').textContent = oneText;
+        get('allLaps').hidden = stage < 3;
+        get('allLaps').textContent = allText;
+        get('printedCalculation').textContent = oneText + ' ' + allText;
+        get('next').disabled = stage === 3;
+        get('next').textContent = nextLabels[stage] || 'Toate turele sunt pe desen';
+      }
+
+      get('next').onclick = () => { stage++; render(); };
+      get('restart').onclick = () => { stage = 0; render(); get('next').focus(); };
+      get('measurements').onsubmit = event => {
+        event.preventDefault();
+        length = get('length').valueAsNumber;
+        width = get('width').valueAsNumber;
+        count = get('count').valueAsNumber;
+        render();
+      };
+      get('print').onclick = () => {
+        const previous = stage;
+        stage = 3;
+        render();
+        window.print();
+        stage = previous;
+        render();
+      };
+      render();
+    }
+  </script>
+</body>
+</html>
