@@ -165,8 +165,6 @@ body > main > .hero {
   border-radius:24px!important;
   box-shadow:0 8px 22px #1c493216!important;
 }
-.hero > .atelier-hero-preview { background:linear-gradient(145deg,#f5e1a3,#d2e8cc 78%); }
-.hero .ahp-paper { box-shadow:0 7px 0 #80a78c35,0 13px 22px #193b2826; }
 #learningPath .lp-sub, #pentruInvatatori .prof-card p { color:var(--atelier-muted)!important; }
 #learningPath .lp-card, #pentruInvatatori .prof-card, .quick a {
   background:#fff!important;

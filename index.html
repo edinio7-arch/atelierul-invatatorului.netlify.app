@@ -160,28 +160,11 @@ main{max-width:1320px;padding-top:23px}
 @media(max-width:560px){#learningPath,#pentruInvatatori{padding:17px!important}.hero{min-height:0}.hero>div{padding:27px 20px}.hero h1{font-size:38px}.hero .hero-art{display:none!important}.organ-brand{font-size:17px}}
 @media print{body{background:#fff}.hero,#learningPath,#pentruInvatatori{box-shadow:none!important}}
 </style><style id="atelier-cover-refinement-v1">
-.hero{grid-template-columns:1.04fr .96fr!important;align-items:stretch}
-.hero>.atelier-hero-preview{padding:21px!important;display:flex;align-items:center;justify-content:center;min-width:0;background:linear-gradient(145deg,#fff1bc,#e5f1ff 75%)}
-.ahp-paper{position:relative;width:min(100%,520px);border:1.5px solid #c6d6e8;border-radius:20px;background:#fff;box-shadow:0 10px 0 #d9e8f4,0 20px 30px rgba(17,63,103,.13);padding:24px;transform:rotate(1deg);display:grid;gap:12px}
-.ahp-top{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;font-size:10px;font-weight:850;letter-spacing:1.4px;color:#42719b}
-.ahp-sticker{font-size:10px;color:#7e5905;background:#fff0ac;border:1px solid #e8d078;padding:5px 8px;border-radius:100px;letter-spacing:0}
-.ahp-title{font-size:clamp(21px,2.4vw,32px);line-height:1.2;font-weight:900;color:#133f80;letter-spacing:-.7px}
-.ahp-context{color:#63758a;font-size:13px}
-.ahp-steps{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.ahp-steps>div{display:flex;gap:9px;align-items:center;border:1px solid #c5ddec;background:#edf7ff;padding:11px 9px;border-radius:12px;font-size:12px;color:#183c65;font-weight:750}
-.ahp-steps>div:nth-child(2){background:#fff3dd;border-color:#f1d7a4}
-.ahp-steps>div:nth-child(3){background:#f4ebff;border-color:#ddc8f3}
-.ahp-steps>div:nth-child(4){background:#e8f8ed;border-color:#b9e2c6}
-.ahp-steps b{flex:none;display:grid;place-items:center;color:#fff;background:#237eb4;border-radius:8px;width:28px;height:28px;font-size:12px}
-.ahp-steps>div:nth-child(2) b{background:#d38c20}.ahp-steps>div:nth-child(3) b{background:#9067c9}.ahp-steps>div:nth-child(4) b{background:#3d9b6b}
-.ahp-foot{display:flex;flex-wrap:wrap;gap:7px;font-size:10px;font-weight:750;color:#315b80;border-top:1px dashed #d9e5ed;padding-top:12px}
-.ahp-foot span{background:#f5f8fc;padding:3px 7px;border-radius:99px}
+.hero{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
 .quick .atelier-letter-icon{display:grid;place-items:center;border:2px solid #94bfdd;background:#fff;color:#155d9b;border-radius:16px;width:58px;height:58px;font-size:34px;font-weight:950;box-shadow:4px 4px 0 #c6e8f8}
 .quick a:nth-child(3n+1) .atelier-letter-icon{color:#9a5911;background:#fff7de;border-color:#e4b760;box-shadow:4px 4px 0 #f6e2b2}
 .quick a:nth-child(3n) .atelier-letter-icon{color:#6c42a3;background:#f8f0ff;border-color:#c8afe9;box-shadow:4px 4px 0 #ead8fb}
 .quick .qicon:has(.atelier-letter-icon){padding:0;background:transparent!important;width:62px;height:62px}
-@media(max-width:850px){.hero{grid-template-columns:1fr!important}.hero>.atelier-hero-preview{padding:22px!important}.ahp-paper{transform:none}}
-@media(max-width:550px){.ahp-paper{padding:15px}.ahp-steps{grid-template-columns:1fr}.ahp-title{font-size:23px}}
 #disciplines .symbol{height:auto;aspect-ratio:16/9}
 #disciplines .symbol img.discipline-art{object-fit:cover}
 #chessVersion a{display:inline-block;text-decoration:none}
@@ -225,7 +208,7 @@ main{max-width:1320px;padding-top:23px}
   <nav id="lpSteps" class="lp-steps" aria-label="Parcursul lecției"></nav>
   <div id="lpContent"></div>
 </section>
-<section class="hero"><div><div class="eyebrow">De la poveste la competență</div><h1>Atelierul Învățătorului</h1><p>Din experiența unui învățător, pentru generații de învățători. Lecții, jocuri și fișe pentru toate clasele primare.</p><div class="search"><span aria-hidden="true">⌕</span><label class="sr" for="q">Caută în catalog</label><input id="q" type="search" placeholder="Ex.: înmulțire, silabe, Miko, evaluare..."><button class="btn" id="searchBtn">Caută</button></div><div class="stats" id="stats"></div></div><div class="atelier-hero-preview" aria-label="Exemplu de metodă de predare"><div class="ahp-paper"><div class="ahp-top"><span>DIN ATELIERUL MEU</span><span class="ahp-sticker">✦ METODĂ APLICATĂ</span></div><div class="ahp-title">Cum rezolvăm o problemă?</div><div class="ahp-context">O lecție, pas cu pas, de la citire la verificare.</div><div class="ahp-steps"><div><b>01</b><span>Citim și ne oprim</span></div><div><b>02</b><span>Descoperim datele</span></div><div><b>03</b><span>Punem întrebări</span></div><div><b>04</b><span>Rezolvăm și facem proba</span></div></div><div class="ahp-foot"><span>● Descoperire</span><span>● Exersare</span><span>● Evaluare</span></div></div></div></section>
+<section class="hero"><div><div class="eyebrow">De la poveste la competență</div><h1>Atelierul Învățătorului</h1><p>Din experiența unui învățător, pentru generații de învățători. Lecții, jocuri și fișe pentru toate clasele primare.</p><div class="search"><span aria-hidden="true">⌕</span><label class="sr" for="q">Caută în catalog</label><input id="q" type="search" placeholder="Ex.: înmulțire, silabe, Miko, evaluare..."><button class="btn" id="searchBtn">Caută</button></div><div class="stats" id="stats"></div></div></section>
 
 <div id="home"><section class="home-block" id="disciplineSection"><div class="section-head"><h2>Alege disciplina</h2></div><div class="grid topics" id="disciplines"></div></section><section class="home-block" id="gradeSection"><div class="section-head"><h2>Alege clasa</h2></div><div class="grid" id="classes"></div></section><section class="home-block"><div class="section-head"><h2>Din atelierul meu</h2><a href="povestea-atelierului.html">Povestea Atelierului</a></div><div class="quick"><a href="aplicatii/harta-tehnicilor.html"><span class="qicon"><span aria-hidden="true" class="atelier-letter-icon">M</span></span><span><strong>Metode și tehnici de predare</strong><small>Povești, întrebări, magneți și descoperirea regulilor</small></span></a><a href="aplicatii/fise-zilnice.html"><span class="qicon"><span aria-hidden="true" class="atelier-letter-icon">F</span></span><span><strong>Creator de fișe</strong><small>Fișe diferențiate și personalizabile pentru lecții</small></span></a><a href="aplicatii/evaluari-pe-module.html"><span class="qicon"><span aria-hidden="true" class="atelier-letter-icon">E</span></span><span><strong>Recapitulări și evaluări</strong><small>Module, variante și bareme · în dezvoltare</small></span></a></div></section><section id="pentruInvatatori" class="home-block" aria-label="Pentru învățători">
 <div class="prof-head"><span class="prof-icon" aria-hidden="true">🍎</span><div><h2>Pentru învățători</h2><p>Mai puțin timp pentru pregătire, mai mult timp pentru învățare. Metodă, lecție, exercițiu, fișă și evaluare, într-un singur loc.</p></div></div>
