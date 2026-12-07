@@ -56,7 +56,7 @@ legend{font-weight:750;padding-inline:5px}
 <section class="atelier-cover atelier-no-print">
 <h1>Generator de proiecte de lecție</h1>
 <p>Scrie ideile tale în rubrici. Deschide sugestiile dacă ai nevoie de un punct de pornire. Poți porni și de la o lecție din Atelier.</p>
-<p><a class="atelier-button primary" href="cum-predau.html">Mai simplu: alege lecția, scrie scenariul, iar Claude completează restul →</a></p>
+<p><a class="atelier-button primary" href="cum-predau.html">Alege o tehnică de predare sau scrie schița lecției →</a></p>
 <div class="editor-grid">
 <label class="field">Model<select id="format"><option value="clasic">Clasic · reper Gradul didactic I</option><option value="teach">Teach for Romania</option></select></label>
 <label class="field">Organizare<select id="organization"><option value="single">O singură clasă</option><option value="simultan">Clase simultane</option></select></label>
@@ -64,11 +64,12 @@ legend{font-weight:750;padding-inline:5px}
 </div>
 <div class="atelier-actions" style="margin-top:12px"><button type="button" class="atelier-button" id="load-example">Completează din lecția aleasă</button></div>
 <p class="atelier-note" id="layout-description"></p>
+<p><a href="#demers-didactic">Mergi la demersul didactic</a></p>
 </section>
 <form class="atelier-panel atelier-no-print" id="project">
 <h2>Datele lecției</h2><div class="editor-grid" id="info"></div>
 <div id="classes"></div>
-<h2>Desfășurarea lecției</h2>
+<h2 id="demers-didactic" tabindex="-1">Demersul didactic</h2>
 <p id="minutes" role="status"></p>
 <div id="steps"></div>
 <div class="atelier-actions"><button type="button" class="atelier-button" id="add-step">Adaugă etapă</button></div>
