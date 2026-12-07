@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Broscuța pe axă · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--card:#fff;--ink:#193956;--odd:#1d679e;--even:#193956;--pond:#dfedf7;--accent:#ffde83;--ok:#277544;--bad:#ae3f2a;--line:#cddfeb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:4px 0 2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.score{border:1px solid var(--line);font-size:1.4rem;background:var(--card);border-radius:999px;padding:4px 16px}
+.axis{display:flex;position:relative;overflow-x:auto;background:var(--pond);border-radius:20px;padding:10px 0 12px;margin:10px 0}
+.c{flex:1 0 60px;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.c .fr{font-style:normal;font-size:2.2rem;line-height:1;height:2.4rem}
+.c b{font-size:1.7rem;color:var(--even);line-height:1.2}
+.c.odd b{color:var(--odd)}
+.c .tk{display:block;width:100%;height:16px;position:relative;text-decoration:none}
+.c .tk::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ink);border-radius:2px}
+.c .tk::after{content:"";position:absolute;left:50%;top:0;width:4px;height:16px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.c.odd .tk::after{background:var(--odd)}
+.c span{font-size:1.7rem;line-height:1.3;margin-top:4px}
+.c.on b{background:var(--accent);color:#1d2b2a;border-radius:10px;padding:0 8px}
+.c.hop .fr{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-16px) scale(1.15)}}
+.panel{background:var(--card);border-radius:20px;padding:16px;text-align:center}
+.msg{font-size:clamp(1.2rem,4vw,1.7rem);margin:0 0 12px;min-height:2.4em}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-size:1.6rem;border:0;border-radius:16px;padding:10px 26px;cursor:pointer;background:var(--odd);color:#fff;min-width:84px}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+button.go{background:var(--accent);color:#1d2b2a}
+button.ok{background:var(--ok)}
+button.no{background:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.die{font-size:3rem;line-height:1}
+.rng{margin-block:14px}.rng button{border:1px solid var(--line)}
+.rng button{font-size:1.1rem;padding:4px 16px;min-width:0;background:var(--card);color:var(--ink)}
+.rng button.sel{background:var(--accent);color:#1d2b2a}
+.hint{font-size:.95rem;opacity:.8;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../jocuri-din-drive.html?grade=CP&amp;subject=Matematic%C4%83">Jocuri și resurse</a></nav></header>
+<main>
+<section class="atelier-cover"><div class="top"><h1>Broscuța pe axă</h1><div class="score" id="score" aria-label="Puncte">⭐ 0</div></div><p>Numără, găsește vecinii și compară numere pe axă.</p></section>
+<div class="row rng" id="rng" role="group" aria-label="Alege axa"></div>
+<div class="axis" id="axis" role="group" aria-label="Axa numerelor" tabindex="0"></div>
+<div class="panel atelier-panel">
+<p class="msg" id="msg" role="status">Aruncă zarul!</p>
+<div class="row" id="act"><button class="go" id="roll">🎲 Aruncă zarul</button></div>
+<p id="feedback" aria-live="polite"></p>
+<p class="hint">Numerele albastre sunt impare. Nu te grăbi, mai încearcă dacă greșești.</p>
+</div>
+<footer>Joc adaptat pentru Atelier după „Broscuța pe axă”, din colecția clasei pregătitoare.</footer>
+</main>
+<script>
+var E=["🐝","🐞","🪱","🚗","🛸","🦋","🧍","🎈","🐄","👸","🐀","🐛","🧹","☁️","🫏","🐕","⚽","🍦","🦒","🦈","🐈","🧚","🐑","🦔","🦆","🐖","🐙","☀️","🦖","🌈","🐁","🚜"];
+var pos=0,stars=0,ans=0,busy=false,MAX=10,roundTimer;
+var $=function(i){return document.getElementById(i)};
+var axis=$("axis"),msg=$("msg"),act=$("act");
+function draw(hop){
+  var sl=axis.scrollLeft;axis.innerHTML="";
+  for(var i=0;i<=MAX;i++){
+    var d=document.createElement("div");
+    d.className="c"+(i%2?" odd":"")+(i===pos?" on":"")+(i===pos&&hop?" hop":"");
+    d.innerHTML='<i class="fr">'+(i===pos?"🐸":"")+"</i><b>"+i+'</b><u class="tk"></u><span>'+E[i]+"</span>";
+    axis.appendChild(d);
+  }
+  axis.scrollLeft=sl;
+  var cur=axis.children[pos];
+  axis.scrollTo({left:cur.offsetLeft-axis.clientWidth/2+30,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  $("score").textContent="⭐ "+stars;
+}
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function options(a){
+  var s=[a],g=0;
+  while(s.length<3&&g++<50){var x=a+rnd(7)-3;if(x>=0&&x<=MAX&&s.indexOf(x)<0)s.push(x)}
+  return shuffle(s);
+}
+function question(){
+  var p=pos,t=[],q;
+  t.push(function(){return{t:"Pe ce număr a ajuns broscuța?",a:p,o:options(p)}});
+  if(p<MAX)t.push(function(){return{t:"Care este vecinul din dreapta al lui "+p+"?",a:p+1,o:options(p+1)}});
+  if(p>0)t.push(function(){return{t:"Care este vecinul din stânga al lui "+p+"?",a:p-1,o:options(p-1)}});
+  if(p>0&&p<MAX)t.push(function(){return{t:"Ce număr vine între "+(p-1)+" și "+(p+1)+"?",a:p,o:options(p)}});
+  t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mare?",a:Math.max(p,o),o:shuffle([p,o])}});
+  t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mic?",a:Math.min(p,o),o:shuffle([p,o])}});
+  q=t[rnd(t.length)]();
+  ans=q.a;$("feedback").textContent="";msg.textContent=q.t;act.innerHTML="";
+  q.o.forEach(function(n){
+    var b=document.createElement("button");b.textContent=n;
+    b.onclick=function(){check(b,n)};act.appendChild(b);
+  });
+}
+function check(b,n){
+  if(busy)return;
+  if(n!==ans){b.className="no";$("feedback").textContent="Mai încearcă!";setTimeout(function(){b.className=""},350);return}
+  busy=true;$("feedback").textContent="";b.className="ok";stars++;draw(false);
+  if(pos>=MAX){
+    msg.textContent="Bravo! Broscuța a ajuns la "+MAX+"! 🎉";
+    act.innerHTML='<button class="go" id="again">Joacă din nou</button>';
+    $("again").onclick=function(){pos=0;stars=0;busy=false;draw(false);start()};
+    return;
+  }
+  msg.textContent="Corect! Bravo! ⭐";
+  roundTimer=setTimeout(function(){busy=false;start()},750);
+}
+function start(){
+  $("feedback").textContent="";
+  msg.textContent="Aruncă zarul și ajută broscuța să ajungă la "+MAX+"!";
+  act.innerHTML='<button class="go" id="roll">🎲 Aruncă zarul</button>';
+  $("roll").onclick=roll;
+}
+function roll(){
+  var n=1+rnd(MAX<=10?3:6);
+  act.innerHTML='<span class="die">🎲 '+n+'</span>';
+  msg.textContent="Zarul arată "+n+". Broscuța sare!";
+  roundTimer=setTimeout(function(){pos=Math.min(MAX,pos+n);draw(true);roundTimer=setTimeout(question,500)},450);
+}
+function setMax(m){
+  clearTimeout(roundTimer);MAX=m;pos=0;stars=0;busy=false;
+  axis.setAttribute("aria-label","Axa numerelor de la 0 la "+m);
+  var bs=$("rng").children;
+  for(var i=0;i<bs.length;i++){var selected=bs[i].dataset.m==m;bs[i].className=selected?"sel":"";bs[i].setAttribute("aria-pressed",String(selected));}
+  axis.scrollLeft=0;draw(false);start();
+}
+[10,20,31].forEach(function(m){
+  var b=document.createElement("button");b.textContent="0-"+m;b.dataset.m=m;
+  b.onclick=function(){setMax(m)};$("rng").appendChild(b);
+});
+setMax(10);
+</script>
+</body>
+</html>

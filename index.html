@@ -192,7 +192,7 @@ main{max-width:1320px;padding-top:23px}
 <button type="button" class="organ-a" data-organ="class">▤ Clasa mea</button>
 <button class="organ-a" type="button" data-organ="fise">▧ De printat</button>
 <a class="organ-a" href="aplicatii/instrumentele-clasei.html">✎ Instrumente</a>
-<button type="button" class="organ-a" data-organ="games">✦ Jocuri</button>
+<a class="organ-a" href="jocuri-din-drive.html">✦ Jocuri</a>
 <details class="organ-more" id="organMore"><summary class="organ-a">Mai mult ▾</summary><div class="organ-dropdown">
 <a class="organ-a" href="povestea-atelierului.html">Povestea Atelierului</a>
 <a class="organ-a" href="scenarii-de-predare.html">Scenarii de predare</a>
@@ -215,6 +215,7 @@ main{max-width:1320px;padding-top:23px}
 </div></header><header class="legacy-header"><div class="header-inner"><button class="brand" id="brand"><span class="logo">✦</span><span><b>Atelierul Învățătorului</b><small>Predare · Învățare · Evaluare</small></span></button><button class="nav" id="homeNav">Acasă</button><button class="nav" data-discipline="disc:Română">Limba română</button><button class="nav" data-discipline="disc:Matematică">Matematică</button><button class="nav" data-discipline="disc:Științe">Științe</button><button class="nav" data-discipline="Istorie">Istorie</button><button class="nav" data-discipline="Geografie">Geografie</button><button class="nav" data-discipline="Educație civică">Educație civică</button><details class="nav-menu"><summary>Mai multe</summary><div class="nav-menu-list"><button class="nav" id="gamesNav">Jocuri</button><button class="nav" id="pauseNav">Pauza cu surprize</button><button class="nav" id="steamNav">Atelier STEAM</button><button class="nav" id="edusahNav">Educație prin Șah</button><button class="nav" id="classNav">Clasa Zâmbăreților</button><button class="nav" id="portfolioNav">Creațiile mele</button><button class="nav" id="dayNav">Ora mea de azi</button><button class="nav" id="settings">Catalog privat</button></div></details></div></header><main>
 <section id="learningPath" aria-labelledby="lpTitle">
   <h2 id="lpTitle">Alege clasa</h2>
+  <p id="lpContext" class="lp-sub">Alege materia și găsești lecția de predat, jocul și fișa în același loc.</p>
   <div id="lpModes" class="lp-steps" role="group" aria-label="Tipul de material">
     <button class="lp-step" type="button" data-lp-mode="predare" aria-pressed="true">Lecții de predat</button>
     <button class="lp-step" type="button" data-lp-mode="jocuri" aria-pressed="false">Jocuri pentru elevi</button>
@@ -270,10 +271,10 @@ const artByGroup={"disc:Română": "reading", "disc:Matematică": "math", "disc:
 function drawTiles(id,arr){let root=$(id);root.replaceChildren();arr.forEach(([g,t,ico,c,bg])=>{let b=el('button',undefined,'tile');b.style.setProperty('--color',c);b.style.setProperty('--tint',bg);let n=allResources().filter(x=>inGroup(x,g)).length;let icon=el('span',ico,'symbol');if (id === 'disciplines' && artByGroup[g]) {
     icon.replaceChildren(makeArt(artByGroup[g], disciplineArt[g]));
 }
-b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secțiunea'));b.onclick=()=>{current=g;subject='Toate';show=true;$('q').value='';reset();render();$('results').scrollIntoView({block:'start',behavior:'smooth'})};root.append(b)})}function drawHome(){drawTiles('classes',classes);drawTiles('disciplines',[['disc:Română','Limba română','Aa','#b97642','#fbefdb'],['disc:Matematică','Matematică','π','#386b9e','#e7eff9'],['disc:Științe','Științe ale naturii','⚗','#257760','#e4f1e7'],...sections.filter(x=>['Muzică și mișcare','Joc și mișcare','AVAP','Dezvoltare personală','Educație civică','Geografie','Istorie'].includes(x[0]))]);drawTiles('topics',[['Banca de idei','Banca de idei pedagogice','✦','#a66a2e','#fbefdb'],['Portofoliu','Creațiile mele / Portofoliu','▧','#77539d','#f1e8f7'],...sections.filter(x=>['Metodică','Planificări','Programe','Bibliotecă','TIC'].includes(x[0]))]);$('specials').replaceChildren();for(const [g,t,d,ico] of [['Pauza cu surprize','Pauza cu surprize','Întrebări, respirație și pauze active','✿'],['Școala Altfel','Școala Altfel','Cinci zile tematice','✦'],['Săptămâna Verde','Săptămâna Verde','Cinci zile de explorare și mediu','♧'],['Metodică','Pedagogie bazată pe dovezi','Principii și surse de cercetare','▧'],['Ludotecă','Ludoteca Învățătorului','Jocuri pentru toate etapele lecției · ruletă','🎲'],['Lecții noi','Lecții noi: litere, substantiv și rotunjire','Povești, jocuri, fișe și evaluări','✎'],['Literație','Să citim cu Chessy','Literație, povești și metode','Aa'],['Jocuri','Jocuri și lecții interactive','Matematică, română și științe','✦'],['STEAM','Atelierul STEAM','Experimente, simulări și planificare','⚗'],['Muzică și mișcare','Muzică și mișcare','Ritm, sunete și activități muzicale','♫'],['AVAP','Atelierul de arte','Desen, pictură, colaj și construcții','✎'],['SEL','Atelierul SEL','Învățare socio-emoțională','♡'],['Șah','Educație prin Șah','Platforma și resursele de șah','♞'],['Clasa Zâmbăreților','Clasa Zâmbăreților','Rutine și managementul clasei','☺']]){let b=el('button',undefined,'feature'),s=el('span');s.append(el('b',t),el('small',d));let thumb=el('span',undefined,'feature-ico');thumb.append(makeArt(artByGroup[g]||'concept'));b.append(thumb,s);b.onclick=()=>g==='Clasa Zâmbăreților'?location.assign('aplicatii/clasa-zambaretilor.html'):openGroup(g);$('specials').append(b)}$('notice').classList.toggle('hidden',catalog.length>0);$('stats').replaceChildren();[['5','clase'],[catalog.length,'resurse Drive'],[apps.length,'aplicații interactive']].forEach(([n,t])=>{let s=el('span');s.append(el('b',n),document.createTextNode(' '+t));$('stats').append(s)})}function reset(){for(let id of ['topic','kind','format'])$(id).value='Toate';limit=30}function home(){current='';subject='Toate';show=false;$('q').value='';reset();render()}function options(id,values){let s=$(id),old=s.value||'Toate';s.replaceChildren();['Toate',...values].forEach(v=>{let o=el('option',v);o.value=v;s.append(o)});s.value=['Toate',...values].includes(old)?old:'Toate'}function unique(a){return [...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ro'))}function render(){const q=norm($('q').value.trim());let searching=show||!!q||!!current;$('learningPath').classList.toggle('hidden',searching);$('chessVersion').classList.toggle('hidden',current!=='Șah');$('home').classList.toggle('hidden',searching);$('results').classList.toggle('hidden',!searching);if(!searching){drawHome();return}let all=allResources().filter(x=>(!current||inGroup(x,current))&&(!q||q.split(/\s+/).every(w=>norm([x.title,label(x.group),x.subject,x.type,x.description||'',...(x.grades||[]).map(label),...(x.topics||[]),...(x.tags||[])].join(' ')).includes(w))));let subjects=['Toate',...unique(all.map(x=>current?x.subject:label(x.group)))];if(!subjects.includes(subject))subject='Toate';$('subjects').replaceChildren();subjects.forEach(s=>{let b=el('button',s,'pill'+(s===subject?' active':''));b.onclick=()=>{subject=s;reset();render()};$('subjects').append(b)});let chosen=all.filter(x=>subject==='Toate'||(current?x.subject:label(x.group))===subject);options('topic',unique(chosen.flatMap(x=>x.topics||[])));options('kind',unique(chosen.map(x=>x.type)));options('format',unique(chosen.map(x=>x.format)));let filtered=chosen.filter(x=>($('topic').value==='Toate'||(x.topics||[]).includes($('topic').value))&&($('kind').value==='Toate'||x.type===$('kind').value)&&($('format').value==='Toate'||x.format===$('format').value));$('resultTitle').textContent=current?label(current):q?'Rezultate pentru „'+$('q').value+'”':'Toate resursele';$('count').textContent=filtered.length+' resurse găsite'+(filtered.length>limit?' · sunt afișate '+limit:'');$('list').replaceChildren();if(!filtered.length)$('list').append(el('p',catalog.length?'Nicio resursă indexată pentru aceste filtre. Încearcă alt conținut.':'Importă catalogul privat pentru a accesa materialele.','empty'));filtered.slice(0,limit).forEach(x=>{let r=el('article',undefined,'resource');r.append(el('span',x.format==='Dosar'?'DOSAR':x.format==='Imagine'?'IMG':x.format==='Document'?'DOC':x.format,'fileicon'));let body=el('div',undefined,'resource-body');let titleNode=el('strong',x.title);titleNode.tabIndex=0;titleNode.setAttribute('role','button');titleNode.onclick=()=>openDetail(x);titleNode.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(x)}};body.append(titleNode,el('small',(x.grades?x.grades.map(label).join(' / '):label(x.group))+' · '+x.subject+' · '+x.type));if(x.description)body.append(el('p',x.description,'appdesc'));if(x.topics?.length){let tags=el('div',undefined,'tags');x.topics.forEach(t=>tags.append(el('span',t,'tag')));body.append(tags)}let acts=el('div',undefined,'actions'),add=el('button','+ Ora de azi','btn');add.onclick=()=>{if(!day.some(y=>y.id===x.id)){day.push({text:x.title,id:x.id,format:x.format,done:false});updateDay()}add.textContent='✓ Adăugat';add.disabled=true};if(day.some(y=>y.id===x.id)){add.textContent='✓ Adăugat';add.disabled=true}let details=el('button','Fișa resursei','btn');details.onclick=()=>openDetail(x);acts.append(add,details);if(x.group!=='Banca de idei'||x.file)acts.append(link(x,appById.has(x.id)?'Joacă / predă ↗':'Deschide ↗'));r.append(body,acts);$('list').append(r)});$('more').classList.toggle('hidden',filtered.length<=limit)}function updateDay(){store('atelier.day.v2',day);$('day').replaceChildren();if(!day.length)$('day').append(el('p','Nu ai încă activități. Adaugă resurse din catalog sau scrie o activitate.'));day.forEach((v,i)=>{let l=el('div',undefined,'day-item'),check=el('input');check.type='checkbox';check.checked=v.done;check.setAttribute('aria-label','Activitate realizată');check.onchange=()=>{v.done=check.checked;updateDay()};l.append(check);if(v.id){let a=el('a',v.text,v.done?'done':'');a.href=fileLink(v);a.target='_blank';a.rel='noopener noreferrer';a.style.flex='1';l.append(a)}else{let t=el('input');t.type='text';t.placeholder='Activitate pentru lecție';t.value=v.text;t.setAttribute('aria-label','Activitate');t.oninput=()=>{v.text=t.value;store('atelier.day.v2',day)};l.append(t)}let del=el('button','×','btn');del.setAttribute('aria-label','Elimină activitatea');del.onclick=()=>{day.splice(i,1);updateDay()};l.append(del);$('day').append(l)})}function openDay(){home();$('daySection').scrollIntoView({behavior:'smooth'})}function search(){current='';subject='Toate';show=!!$('q').value.trim();reset();render()}$('q').oninput=search;$('searchBtn').onclick=()=>{search();if(show)$('results').scrollIntoView({behavior:'smooth'})};$('q').onkeydown=e=>{if(e.key==='Enter')$('searchBtn').click()};$('back').onclick=$('brand').onclick=$('homeNav').onclick=home;$('dayNav').onclick=openDay;function openGroup(g){current=g;subject='Toate';show=true;$('q').value='';reset();render();$('results').scrollIntoView({block:'start',behavior:'smooth'})}$('gamesNav').onclick=()=>openGroup('Jocuri');$('pauseNav').onclick=()=>openGroup('Pauza cu surprize');$('steamNav').onclick=()=>openGroup('STEAM');$('edusahNav').onclick=()=>openGroup('Șah');$('classNav').onclick=()=>location.assign('aplicatii/clasa-zambaretilor.html');$('portfolioNav').onclick=()=>openGroup('Portofoliu');for(let id of ['topic','kind','format'])$(id).onchange=()=>{limit=30;render()};$('resetFilters').onclick=()=>{subject='Toate';reset();render()};$('more').onclick=()=>{limit+=30;render()};$('addDay').onclick=()=>{day.push({text:'',done:false});updateDay()};$('printDay').onclick=()=>window.print();$('settings').onclick=$('importTop').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();$('clear').onclick=()=>{catalog=[];store('atelier.catalog.v5',catalog);drawHome();render();$('status').textContent='Catalogul local a fost eliminat. Fișierul HTML privat poate conține în continuare catalogul inițial.'};$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d)||!d.every(x=>x&&['title','group','type','id','subject','format'].every(k=>typeof x[k]==='string')&&/^[\w-]+$/.test(x.id)&&Array.isArray(x.topics)&&x.topics.every(t=>typeof t==='string')))throw Error();catalog=d;store('atelier.catalog.v5',d);drawHome();render();$('status').textContent=d.length+' resurse importate.'}catch{$('status').textContent='Catalog invalid. Folosește fișierul JSON V5.'}e.target.value=''};function openDetail(x){let d=$('detailBody');d.replaceChildren();d.append(el('div',x.subject+' · '+x.type,'eyebrow'),el('h2',x.title),el('p',x.grades?x.grades.map(label).join(' · '):label(x.group)));d.append(el('p',x.description||'Material indexat din Drive. Conținutul trebuie consultat în documentul original.'));let t=el('div',undefined,'tags');(x.topics||[]).forEach(v=>t.append(el('span',v,'tag')));d.append(t);if(x.source)d.append(el('p','Sursă: '+x.source));else if(originalIds.has(x.id))d.append(el('p','Proveniență: proiectul Educație prin Șah. Atribuirile originale rămân în aplicație.'));if(x.group!=='Banca de idei'||x.file)d.append(link(x,'Deschide resursa ↗'));$('detail').showModal()}$('detailClose').onclick=()=>$('detail').close();document.querySelectorAll('[data-discipline]').forEach(b=>b.onclick=()=>openGroup(b.dataset.discipline));drawHome();updateDay();render();if(location.hash==='#jocuri')openGroup('Jocuri');if(location.hash==='#sel')openGroup('SEL');
+b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secțiunea'));b.onclick=()=>{current=g;subject='Toate';show=true;$('q').value='';reset();render();$('results').scrollIntoView({block:'start',behavior:'smooth'})};root.append(b)})}function drawHome(){drawTiles('classes',classes);drawTiles('disciplines',[['disc:Română','Limba română','Aa','#b97642','#fbefdb'],['disc:Matematică','Matematică','π','#386b9e','#e7eff9'],['disc:Științe','Științe ale naturii','⚗','#257760','#e4f1e7'],...sections.filter(x=>['Muzică și mișcare','Joc și mișcare','AVAP','Dezvoltare personală','Educație civică','Geografie','Istorie'].includes(x[0]))]);drawTiles('topics',[['Banca de idei','Banca de idei pedagogice','✦','#a66a2e','#fbefdb'],['Portofoliu','Creațiile mele / Portofoliu','▧','#77539d','#f1e8f7'],...sections.filter(x=>['Metodică','Planificări','Programe','Bibliotecă','TIC'].includes(x[0]))]);$('specials').replaceChildren();for(const [g,t,d,ico] of [['Pauza cu surprize','Pauza cu surprize','Întrebări, respirație și pauze active','✿'],['Școala Altfel','Școala Altfel','Cinci zile tematice','✦'],['Săptămâna Verde','Săptămâna Verde','Cinci zile de explorare și mediu','♧'],['Metodică','Pedagogie bazată pe dovezi','Principii și surse de cercetare','▧'],['Ludotecă','Ludoteca Învățătorului','Jocuri pentru toate etapele lecției · ruletă','🎲'],['Lecții noi','Lecții noi: litere, substantiv și rotunjire','Povești, jocuri, fișe și evaluări','✎'],['Literație','Să citim cu Chessy','Literație, povești și metode','Aa'],['Jocuri','Jocuri și lecții interactive','Matematică, română și științe','✦'],['STEAM','Atelierul STEAM','Experimente, simulări și planificare','⚗'],['Muzică și mișcare','Muzică și mișcare','Ritm, sunete și activități muzicale','♫'],['AVAP','Atelierul de arte','Desen, pictură, colaj și construcții','✎'],['SEL','Atelierul SEL','Învățare socio-emoțională','♡'],['Șah','Educație prin Șah','Platforma și resursele de șah','♞'],['Clasa Zâmbăreților','Clasa Zâmbăreților','Rutine și managementul clasei','☺']]){let b=el('button',undefined,'feature'),s=el('span');s.append(el('b',t),el('small',d));let thumb=el('span',undefined,'feature-ico');thumb.append(makeArt(artByGroup[g]||'concept'));b.append(thumb,s);b.onclick=()=>g==='Clasa Zâmbăreților'?location.assign('aplicatii/clasa-zambaretilor.html'):openGroup(g);$('specials').append(b)}$('notice').classList.toggle('hidden',catalog.length>0);$('stats').replaceChildren();[['5','clase'],[catalog.length,'resurse Drive'],[apps.length,'aplicații interactive']].forEach(([n,t])=>{let s=el('span');s.append(el('b',n),document.createTextNode(' '+t));$('stats').append(s)})}function reset(){for(let id of ['topic','kind','format'])$(id).value='Toate';limit=30}function home(){current='';subject='Toate';show=false;$('q').value='';reset();render()}function options(id,values){let s=$(id),old=s.value||'Toate';s.replaceChildren();['Toate',...values].forEach(v=>{let o=el('option',v);o.value=v;s.append(o)});s.value=['Toate',...values].includes(old)?old:'Toate'}function unique(a){return [...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ro'))}function render(){const q=norm($('q').value.trim());let searching=show||!!q||!!current;$('learningPath').classList.toggle('hidden',searching);$('chessVersion').classList.toggle('hidden',current!=='Șah');$('home').classList.toggle('hidden',searching);$('results').classList.toggle('hidden',!searching);if(!searching){drawHome();return}let all=allResources().filter(x=>(!current||inGroup(x,current))&&(!q||q.split(/\s+/).every(w=>norm([x.title,label(x.group),x.subject,x.type,x.description||'',...(x.grades||[]).map(label),...(x.topics||[]),...(x.tags||[])].join(' ')).includes(w))));let subjects=['Toate',...unique(all.map(x=>current?x.subject:label(x.group)))];if(!subjects.includes(subject))subject='Toate';$('subjects').replaceChildren();subjects.forEach(s=>{let b=el('button',s,'pill'+(s===subject?' active':''));b.onclick=()=>{subject=s;reset();render()};$('subjects').append(b)});let chosen=all.filter(x=>subject==='Toate'||(current?x.subject:label(x.group))===subject);options('topic',unique(chosen.flatMap(x=>x.topics||[])));options('kind',unique(chosen.map(x=>x.type)));options('format',unique(chosen.map(x=>x.format)));let filtered=chosen.filter(x=>($('topic').value==='Toate'||(x.topics||[]).includes($('topic').value))&&($('kind').value==='Toate'||x.type===$('kind').value)&&($('format').value==='Toate'||x.format===$('format').value));$('resultTitle').textContent=current?label(current):q?'Rezultate pentru „'+$('q').value+'”':'Toate resursele';$('count').textContent=filtered.length+' resurse găsite'+(filtered.length>limit?' · sunt afișate '+limit:'');$('list').replaceChildren();if(!filtered.length)$('list').append(el('p',catalog.length?'Nicio resursă indexată pentru aceste filtre. Încearcă alt conținut.':'Importă catalogul privat pentru a accesa materialele.','empty'));filtered.slice(0,limit).forEach(x=>{let r=el('article',undefined,'resource');r.append(el('span',x.format==='Dosar'?'DOSAR':x.format==='Imagine'?'IMG':x.format==='Document'?'DOC':x.format,'fileicon'));let body=el('div',undefined,'resource-body');let titleNode=el('strong',x.title);titleNode.tabIndex=0;titleNode.setAttribute('role','button');titleNode.onclick=()=>openDetail(x);titleNode.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(x)}};body.append(titleNode,el('small',(x.grades?x.grades.map(label).join(' / '):label(x.group))+' · '+x.subject+' · '+x.type));if(x.description)body.append(el('p',x.description,'appdesc'));if(x.topics?.length){let tags=el('div',undefined,'tags');x.topics.forEach(t=>tags.append(el('span',t,'tag')));body.append(tags)}let acts=el('div',undefined,'actions'),add=el('button','+ Ora de azi','btn');add.onclick=()=>{if(!day.some(y=>y.id===x.id)){day.push({text:x.title,id:x.id,format:x.format,done:false});updateDay()}add.textContent='✓ Adăugat';add.disabled=true};if(day.some(y=>y.id===x.id)){add.textContent='✓ Adăugat';add.disabled=true}let details=el('button','Fișa resursei','btn');details.onclick=()=>openDetail(x);acts.append(add,details);if(x.group!=='Banca de idei'||x.file)acts.append(link(x,appById.has(x.id)?'Joacă / predă ↗':'Deschide ↗'));r.append(body,acts);$('list').append(r)});$('more').classList.toggle('hidden',filtered.length<=limit)}function updateDay(){store('atelier.day.v2',day);$('day').replaceChildren();if(!day.length)$('day').append(el('p','Nu ai încă activități. Adaugă resurse din catalog sau scrie o activitate.'));day.forEach((v,i)=>{let l=el('div',undefined,'day-item'),check=el('input');check.type='checkbox';check.checked=v.done;check.setAttribute('aria-label','Activitate realizată');check.onchange=()=>{v.done=check.checked;updateDay()};l.append(check);if(v.id){let a=el('a',v.text,v.done?'done':'');a.href=fileLink(v);a.target='_blank';a.rel='noopener noreferrer';a.style.flex='1';l.append(a)}else{let t=el('input');t.type='text';t.placeholder='Activitate pentru lecție';t.value=v.text;t.setAttribute('aria-label','Activitate');t.oninput=()=>{v.text=t.value;store('atelier.day.v2',day)};l.append(t)}let del=el('button','×','btn');del.setAttribute('aria-label','Elimină activitatea');del.onclick=()=>{day.splice(i,1);updateDay()};l.append(del);$('day').append(l)})}function openDay(){home();$('daySection').scrollIntoView({behavior:'smooth'})}function search(){current='';subject='Toate';show=!!$('q').value.trim();reset();render()}$('q').oninput=search;$('searchBtn').onclick=()=>{search();if(show)$('results').scrollIntoView({behavior:'smooth'})};$('q').onkeydown=e=>{if(e.key==='Enter')$('searchBtn').click()};$('back').onclick=$('brand').onclick=$('homeNav').onclick=home;$('dayNav').onclick=openDay;function openGroup(g){current=g;subject='Toate';show=true;$('q').value='';reset();render();$('results').scrollIntoView({block:'start',behavior:'smooth'})}$('gamesNav').onclick=()=>openGroup('Jocuri');$('pauseNav').onclick=()=>openGroup('Pauza cu surprize');$('steamNav').onclick=()=>openGroup('STEAM');$('edusahNav').onclick=()=>openGroup('Șah');$('classNav').onclick=()=>location.assign('aplicatii/clasa-zambaretilor.html');$('portfolioNav').onclick=()=>openGroup('Portofoliu');for(let id of ['topic','kind','format'])$(id).onchange=()=>{limit=30;render()};$('resetFilters').onclick=()=>{subject='Toate';reset();render()};$('more').onclick=()=>{limit+=30;render()};$('addDay').onclick=()=>{day.push({text:'',done:false});updateDay()};$('printDay').onclick=()=>window.print();$('settings').onclick=$('importTop').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();$('clear').onclick=()=>{catalog=[];store('atelier.catalog.v5',catalog);drawHome();render();$('status').textContent='Catalogul local a fost eliminat. Fișierul HTML privat poate conține în continuare catalogul inițial.'};$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d)||!d.every(x=>x&&['title','group','type','id','subject','format'].every(k=>typeof x[k]==='string')&&/^[\w-]+$/.test(x.id)&&Array.isArray(x.topics)&&x.topics.every(t=>typeof t==='string')))throw Error();const imported=new Map([...emb,...catalog,...d].map(item=>[item.id,item]));const merged=[...imported.values()];localStorage.setItem('atelier.catalog.v5',JSON.stringify(merged));catalog=merged;drawHome();render();document.dispatchEvent(new CustomEvent("atelier:parcurs",{detail:{}}));$('status').textContent=d.length+' resurse importate.'}catch(error){$('status').textContent=error?.name==='QuotaExceededError'?'Browserul nu are suficient spațiu pentru acest catalog.':'Importul a eșuat. Verifică dacă folosești catalogul JSON și dacă browserul permite salvarea locală.'}e.target.value=''};function openDetail(x){let d=$('detailBody');d.replaceChildren();d.append(el('div',x.subject+' · '+x.type,'eyebrow'),el('h2',x.title),el('p',x.grades?x.grades.map(label).join(' · '):label(x.group)));d.append(el('p',x.description||'Material indexat din Drive. Conținutul trebuie consultat în documentul original.'));let t=el('div',undefined,'tags');(x.topics||[]).forEach(v=>t.append(el('span',v,'tag')));d.append(t);if(x.source)d.append(el('p','Sursă: '+x.source));else if(originalIds.has(x.id))d.append(el('p','Proveniență: proiectul Educație prin Șah. Atribuirile originale rămân în aplicație.'));if(x.group!=='Banca de idei'||x.file)d.append(link(x,'Deschide resursa ↗'));$('detail').showModal()}$('detailClose').onclick=()=>$('detail').close();document.querySelectorAll('[data-discipline]').forEach(b=>b.onclick=()=>openGroup(b.dataset.discipline));drawHome();updateDay();render();if(location.hash==='#jocuri')openGroup('Jocuri');if(location.hash==='#sel')openGroup('SEL');
 </script>
 <script src="date/ordine-lectii-clasa-iii.js"></script>
-<script src="date/teme-fise.js"></script>
+<script src="date/teme-fise.js"></script><script src="date/jocuri-din-drive.js"></script>
 <script src="aplicatii/lesson-bank.js"></script><script id="atelier-parcurs-script">
 (function(){
  const grades=[["CP","Clasa pregătitoare","#e6f4ed","#287158"],["I","Clasa I","#e8f0fd","#386b9e"],["II","Clasa a II-a","#f3eafd","#77539d"],["III","Clasa a III-a","#fff0de","#a66a2e"],["IV","Clasa a IV-a","#fce9ec","#a34c67"]];
@@ -371,9 +372,21 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    grade = nextGrade;
    subject = nextSubject;
    lesson = nextLesson;
+   syncPathUrl();
    draw();
    heading.focus({preventScroll: true});
    root.closest("section").scrollIntoView({block: "start"});
+ }
+
+ function syncPathUrl() {
+   const url = new URL(location.href);
+   for (const [key,value] of [["clasa",grade],["materie",subject],["lectie",lesson],["mod",mode === "predare" ? null : mode]]) {
+     if (value) url.searchParams.set(key,value);
+     else url.searchParams.delete(key);
+   }
+   if (grade) url.hash = "learningPath";
+   else if (url.hash === "#learningPath") url.hash = "";
+   history.replaceState(null,"",url);
  }
 
  function breadcrumb() {
@@ -449,7 +462,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    const knownTopics = [...worksheetTopics(), ...modelsForSubject().map(model => model.title)];
    const titles = units.length ? [...units.flatMap(unit => unit.lessons.map(([title]) => title)), ...knownTopics]
      : [...knownTopics, ...(gradeSpecificTopics[grade]?.[subject] || examples[subject] || []),
-        ...pool.flatMap(item => item.topics || [])];
+        ...pool.filter(item => !item.sourcePath).flatMap(item => item.topics || [])];
    if (isGraphLesson(graphTitle)) titles.push(graphTitle);
    return titles;
  }
@@ -458,6 +471,15 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    const units = (window.ATELIER_CD_PRESS_III?.units || []).filter(
      unit => grade === "III" && unit.subject === subject
    );
+   const search = create("input", null, "lp-filter");
+   search.type = "search";
+   search.placeholder = "De exemplu, metoda grafică";
+   search.id = "lessonFilter";
+   const searchLabel = create("label", "Caută în lecțiile materiei", "lp-filter-label");
+   searchLabel.htmlFor = search.id;
+   const searchCount = create("p", null, "lp-sub");
+   searchCount.setAttribute("role","status");
+   root.append(searchLabel,search,searchCount);
    if (isGraphLesson(graphTitle)) {
      const featured = create("div", null, "lp-lesson lp-featured-topic");
      featured.append(lessonButton(graphTitle, "Probleme prin reprezentare cu segmente"));
@@ -495,15 +517,30 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        link.href = fileUrl(item);
        link.target = "_blank";
        link.rel = "noopener noreferrer";
+       if (item.sourcePath) link.title = item.sourcePath;
        all.append(link);
      }
      root.append(all);
    }
+   search.addEventListener("input", () => {
+     const words = normalized(search.value).trim().split(/\s+/).filter(Boolean);
+     const cards = [...root.querySelectorAll(".lp-lesson button")];
+     for (const card of cards) {
+       const label = normalized(card.firstElementChild.textContent);
+       card.hidden = !words.every(word => label.includes(word));
+     }
+     for (const group of root.querySelectorAll(".lp-lesson, .lp-lesson > section")) {
+       group.hidden = !group.querySelector("button:not([hidden])");
+     }
+     const total = cards.filter(card => !card.hidden).length;
+     searchCount.textContent = words.length ? (total ? total + (total === 1 ? " lecție găsită" : " lecții găsite") : "Nu am găsit lecții cu acest text.") : "";
+   });
  }
 
  function action(parent, label, href) {
    const link = create("a", label, "btn" + (parent.children.length === 0 ? " primary" : ""));
    link.href = href;
+   if (href.startsWith("https://")) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
    parent.append(link);
  }
 
@@ -547,6 +584,9 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      }
    }
    if (mode === "jocuri") {
+     for (const game of window.atelierGamesForLesson?.(grade,subject,lesson) || []) {
+       action(actions, game.title + (game.type !== "Joc în Atelier" ? " ↗" : ""),game.url);
+     }
      if (sharing) action(actions, "Împarte bomboanele în mod egal", sharingUrl + "?mod=elev");
      if (perimeter) action(actions, "Câte ture în jurul curții?", perimeterUrl + "&mod=elev");
      if (graph) action(actions, "Exersează reprezentarea prin segmente", boardUrl);
@@ -594,10 +634,16 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  function draw() {
    breadcrumb();
    root.replaceChildren();
-   heading.textContent = lesson || (subject ? "Alege lecția" : grade ? "Alege materia" : "Alege clasa");
+   const gradeName = grades.find(entry => entry[0] === grade)?.[1];
+   heading.textContent = lesson || (subject ? subjectForGrade() || worksheetSubject() : gradeName || "Alege clasa");
+   document.getElementById("lpContext").textContent = lesson ? ""
+     : subject ? "Alege lecția."
+     : grade ? "Alege materia."
+     : "Alege materia și găsești lecția de predat, jocul și fișa în același loc.";
+   document.getElementById("lpModes").hidden = !lesson && mode === "predare";
    modes.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lpMode === mode)));
    if (!grade || !subject) {
-     const grid = create("div", null, "lp-grid");
+     const grid = create("div", null, grade ? "lp-grid lp-subject-grid" : "lp-grid lp-class-grid");
      const entries = grade ? subjects.filter(([id]) =>
        !["Educație civică", "Istorie", "Geografie"].includes(id) || ["III", "IV"].includes(grade)
      ) : grades;
@@ -605,7 +651,13 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        const button = create("button", null, "lp-card");
        const icon = create("span", grade ? symbol : id, "lp-icon");
        icon.setAttribute("aria-hidden", "true");
-       if (!grade) {
+       if (grade) {
+         const artKey = ["Română","Matematică","Științe"].includes(id) ? "disc:" + id : id;
+         if (artByGroup[artKey]) {
+           icon.classList.add("lp-subject-art");
+           icon.replaceChildren(makeArt(artByGroup[artKey],disciplineArt[artKey]));
+         }
+       } else {
          icon.style.setProperty("--lptint", tint);
          icon.style.setProperty("--lpcolor", color);
        }
@@ -616,9 +668,11 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        grid.append(button);
      }
      root.append(grid);
-     if (!grade && mode === "jocuri") {
+     if (!grade) {
        const links = create("div", null, "lp-actions");
-       action(links, "Biblioteca jocurilor", "aplicatii/ludoteca.html");
+       action(links, "Jocuri și resurse digitale", "jocuri-din-drive.html");
+       action(links, "Materiale pentru predare", "resurse-pentru-predare.html");
+       action(links, "Ludoteca Atelierului", "aplicatii/ludoteca.html");
        root.append(links);
      }
      return;
@@ -629,13 +683,15 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  }
 
  heading.tabIndex = -1;
- modes.forEach(button => button.onclick = () => { mode = button.dataset.lpMode; draw(); });
+ modes.forEach(button => button.onclick = () => { mode = button.dataset.lpMode; syncPathUrl(); draw(); });
  document.addEventListener("atelier:parcurs", ({detail}) => {
+   if (detail.home) { mode = "predare"; grade = subject = lesson = null; syncPathUrl(); draw(); return; }
    mode = detail.mode || mode;
    if (detail.grade) setStep(detail.grade);
    else draw();
  });
  const route = new URLSearchParams(location.search);
+ if (["predare","jocuri","fise"].includes(route.get("mod"))) mode = route.get("mod");
  if (grades.some(([id]) => id === route.get("clasa"))) grade = route.get("clasa");
  if (grade && subjects.some(([id]) => id === route.get("materie"))) subject = route.get("materie");
  if (subject && route.get("lectie") === "metoda-grafica" && isGraphLesson(graphTitle)) lesson = graphTitle;
@@ -666,8 +722,8 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  document.querySelectorAll("#organClasses [data-grade]").forEach(b=>b.addEventListener("click",()=>grade(b.dataset.grade)));
  document.querySelectorAll("[data-organ]").forEach(b=>b.addEventListener("click",()=>{
    const action=b.dataset.organ;$("#organMore")?.removeAttribute("open");
-   if(action==="home"){document.querySelector("#homeNav")?.click();window.scrollTo({top:0,behavior:"smooth"})}
-   else if(action==="class"){showPath()}
+   if(action==="home"){document.querySelector("#homeNav")?.click();document.dispatchEvent(new CustomEvent("atelier:parcurs", {detail:{home:true}}));window.scrollTo({top:0,behavior:"smooth"})}
+   else if(action==="class"){showPath({mode:"predare"})}
    else if(action==="fise"){showPath({mode:"fise"})}
    else if(action==="games"){showPath({mode:"jocuri"})}
    else if(action==="steam"){document.querySelector("#steamNav")?.click();document.querySelector("#results")?.scrollIntoView({behavior:"smooth",block:"start"})}

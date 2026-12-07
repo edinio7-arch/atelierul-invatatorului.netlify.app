@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocuri și resurse digitale · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="atelier-theme.css">
+<style>
+.filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; align-items:start; }
+.filters label { display:grid; gap:4px; font-weight:700; }
+.filters select { width:100%; min-width:0; border:1px solid #92b2c7; border-radius:10px; padding:10px; font:inherit; }
+#count { margin:16px 0 0; }
+#games { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:14px; }
+#games article { display:flex; flex-direction:column; padding:22px; margin:0; }
+#games .atelier-actions { margin-top:auto; }
+</style>
+<script src="date/jocuri-din-drive.js" defer></script>
+<script src="jocuri-din-drive.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="resurse-pentru-predare.html">Resurse pentru predare</a></nav></header>
+<main>
+<section class="atelier-cover">
+<h1>Jocuri și resurse digitale</h1>
+<p>Jocuri de folosit cu elevii și resurse din colecția lui Eduard Plăvițu. Alege clasa și materia sau caută după lecție.</p>
+</section>
+<section class="atelier-panel" aria-label="Filtre">
+<div class="filters">
+<label for="grade">Clasa<select id="grade"><option value="">Toate clasele</option><option value="CP">Pregătitoare</option><option value="I">Clasa I</option><option value="II">Clasa a II-a</option><option value="III">Clasa a III-a</option><option value="IV">Clasa a IV-a</option></select></label>
+<label for="subject">Materia<select id="subject"><option value="">Toate materiile</option></select></label>
+<label for="type">Tipul<select id="type"><option value="">Toate tipurile</option><option>Joc în Atelier</option><option>Joc extern</option><option>Resursă externă</option></select></label>
+<label for="search">Lecție sau cuvânt-cheie<input id="search" type="search" placeholder="De exemplu, fracții"></label>
+</div>
+<p id="count" role="status"></p>
+</section>
+<section id="games" aria-label="Rezultate"></section>
+</main>
+</body>
+</html>
