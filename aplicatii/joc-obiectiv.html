@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocul lecției · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+#game h2{font-size:clamp(23px,4vw,36px);margin-block:14px}
+#model{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#model p{margin:0;padding:8px 14px;background:#e6f4ff;border:1px solid #b8d3e6;border-radius:12px;font-size:clamp(18px,4vw,25px)}
+#choices .atelier-button{font-size:clamp(17px,3vw,23px);min-height:48px}
+#choices .correct{background:#dff5e7;border-color:#277846;color:#185332;opacity:1}
+#feedback{min-height:2em;margin:12px 0}
+#stages [aria-pressed="true"]{background:#1b659b;border-color:#1b659b;color:white}
+</style>
+<script src="../date/obiective-lectii.js" defer></script>
+<script src="joc-obiectiv.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../index.html#learningPath" id="back">Înapoi la lecție</a></nav></header>
+<main>
+<section class="atelier-cover">
+<p class="atelier-note" id="grade"></p><h1 id="title">Jocul lecției</h1>
+<p id="objective"></p>
+<div class="atelier-actions" id="stages" role="group" aria-label="Etapa de exersare" hidden>
+<button type="button" class="atelier-button" data-stage="practice" aria-pressed="true">Formăm deprinderea</button>
+<button type="button" class="atelier-button" data-stage="transfer" aria-pressed="false">Aplicăm în situații noi</button>
+</div>
+</section>
+<section class="atelier-panel" id="game" hidden>
+<p id="progress" class="atelier-note"></p><h2 id="question" tabindex="-1"></h2>
+<div id="model"></div><div class="atelier-actions" id="choices"></div>
+<p id="feedback" role="status"></p><button class="atelier-button primary" id="next" type="button" hidden>Următoarea provocare</button>
+</section>
+</main>
+</body>
+</html>

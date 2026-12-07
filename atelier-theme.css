@@ -88,3 +88,11 @@
   .lp-class-grid, .lp-subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .lp-class-grid .lp-card { min-height:100px!important; }
 }
+
+.lp-objective { margin: 14px 0; border-color: var(--atelier-line); }
+.lp-objective h3 { font-size: 19px; color: var(--atelier-ink); }
+.lp-objective dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 12px; }
+.lp-objective dt { font-weight:700; color:var(--atelier-ink); }
+.lp-objective dd { margin:0; }
+.lp-objective p { color:var(--atelier-muted); font-size:14px; margin:8px 0; }
+.lp-objective .lp-note { font-size:13px; }
