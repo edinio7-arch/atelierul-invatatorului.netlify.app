@@ -15,6 +15,14 @@
 .result>span{display:block}
 #quotient{border-top:2px solid currentColor}
 #partial{margin-top:14px;font-size:1.13em}
+#subtraction{display:grid;grid-template-columns:1fr;gap:4px;padding:12px 14px;margin:12px 0;border:1px solid var(--atelier-line);border-radius:12px;background:#f6faf3;font-variant-numeric:tabular-nums}
+#subtraction p{margin:0}
+#subtraction-equation{font-size:clamp(20px,4vw,27px);font-weight:750}
+.drop-number{position:relative;display:flex;align-items:end;gap:3px;min-height:58px;font-size:clamp(23px,5vw,36px);font-weight:800;line-height:1.2}
+#drop-digit{display:inline-grid;place-items:center;min-width:1em;padding:2px 6px;background:#f7d888;color:#3e2d03;border-radius:7px}
+#drop-digit.falling{animation:fall .65s cubic-bezier(.5,.05,.82,.62) both}
+@keyframes fall{from{transform:translateY(-42px);opacity:.2}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#drop-digit.falling{animation:none}}
 #steps{margin-top:12px;padding-left:22px}
 .shaft{position:relative;min-height:238px;overflow:hidden;border:2px solid #536e5d;border-radius:16px;background:linear-gradient(90deg,#dce8df,#ecf3eb 35%,#ecf3eb 65%,#dce8df);color:#244a38}
 .shaft:before,.shaft:after{content:"";position:absolute;left:8px;right:8px;border-block-start:2px dashed #92aba0}
@@ -33,7 +41,7 @@
 #choose-example{font:inherit;padding:8px;border:1px solid var(--atelier-line);border-radius:10px;background:white;color:var(--atelier-ink);max-width:100%}
 @media(max-width:640px){.lift-workspace{grid-template-columns:1fr}}
 </style>
-<script src="liftul-impartirii.js" defer></script>
+<script src="liftul-impartirii.js?v=cadere" defer></script>
 </head>
 <body class="atelier-resource">
 <header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../index.html?clasa=III&amp;materie=Matematic%C4%83&amp;lectie=%C3%8Emp%C4%83r%C8%9Birea+unui+num%C4%83r+de+trei+cifre+la+un+num%C4%83r+de+o+cifr%C4%83#learningPath">Înapoi la lecție</a></nav></header>
@@ -41,7 +49,7 @@
 <section class="atelier-cover">
 <p class="atelier-note">Matematică · Împărțirea în scris</p>
 <h1>Cheamă liftul</h1>
-<p>Ai început să scrii câtul. Dacă numărul format este mai mic decât împărțitorul și mai ai o cifră de coborât, apasă <strong>0</strong>. Zero-ul ocupă locul lui în cât, iar liftul coboară cu cifra următoare.</p>
+<p>După o scădere, cifra următoare coboară singură. Dacă ai început câtul și numărul parțial e prea mic pentru împărțitor, apasă <strong>0</strong>. Scrii zero în cât și chemi liftul să aducă cifra următoare.</p>
 <label for="choose-example">Alege exemplul</label>
 <select id="choose-example"><option value="caiet">468 387 : 9 · Din caiet</option><option value="scurt">816 : 4 · Trei cifre</option><option value="final">841 : 4 · Zero la final și rest</option></select>
 </section>
@@ -51,6 +59,13 @@
 <h2>Împărțirea în scris</h2>
 <div class="division" aria-label="Calculul în lucru"><div class="digits" id="dividend"></div><div class="result"><span id="divisor"></span><span id="quotient" aria-label="Câtul">—</span></div></div>
 <p id="partial"></p>
+<div id="subtraction" hidden>
+<p id="subtraction-equation"></p>
+<div id="drop-display" hidden>
+<p class="atelier-note">Noul număr parțial</p>
+<div class="drop-number"><span id="drop-remainder"></span><span id="drop-digit" hidden></span></div>
+</div>
+</div>
 <div class="atelier-actions" id="controls">
 <button class="atelier-button primary" type="button" id="next-digit">Continuă</button>
 <button class="atelier-button" type="button" id="call-lift" aria-label="Apasă 0 și cheamă liftul" hidden>0 ↓</button>
