@@ -18,9 +18,29 @@
 #calculation{font-size:clamp(18px,3vw,23px);color:#144d75}
 .practice li{padding:10px 0}
 .print-model{display:none}
-@media print{.interactive-model{display:none}.print-model{display:block}.practice details{display:none}}
+.worked-example{padding:16px 0;border-top:1px solid var(--atelier-line);scroll-margin-top:6rem}
+.worked-example h3{margin:0 0 10px}
+.worked-example ol,.practice ol{padding-inline-start:1.55em}
+.worked-example .answer{margin-bottom:0}
+.segment-figure{margin:14px 0;padding:12px;background:#f5faff;border:1px solid var(--atelier-line);border-radius:12px;max-width:620px}
+.segment-figure figcaption{font-size:.92em;margin-bottom:10px}
+.segment-row{display:grid;grid-template-columns:clamp(5rem,24%,9rem) minmax(0,1fr);align-items:center;gap:8px;margin:6px 0}
+.segment-track{display:flex;align-items:stretch}
+.segment{box-sizing:border-box;display:grid;place-items:center;min-height:2em;min-width:0;width:var(--width);padding:3px 1px;background:#d9ecfb;border:1px solid #4587b3;border-radius:4px;text-align:center;color:#123b5a;font-size:.85em;font-weight:700;line-height:1.14}
+.segment-extra{background:#ffedc5;border-color:#946329;color:#5a3508}
+.segment-missing{background:#fff;border:2px dashed #946329;color:#5a3508}
+.practice-model-link{display:inline-block;margin:.35em 0;font-size:.92em}
+.print-choice{display:flex;align-items:center;gap:.45em;margin-top:12px}
+#exemple,#exersare{scroll-margin-top:6rem}
+@media print{
+  .interactive-model,.practice details,.practice-model-link,.lesson-navigation,.print-choice{display:none}
+  .print-model{display:block}
+  #exemple{display:none}
+  body:has(#printExamples:checked) #exemple{display:block}
+  .worked-example,.segment-figure,.practice li{break-inside:avoid}
+}
 </style>
-<script src="metoda-grafica.js" defer></script>
+<script src="metoda-grafica.js?v=exemple" defer></script>
 </head>
 <body class="atelier-resource">
 <header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../index.html?clasa=III&amp;materie=Matematic%C4%83&amp;lectie=Metoda+grafic%C4%83#learningPath">Clasa a III-a · Matematică</a></nav></header>
@@ -29,7 +49,7 @@
 <p class="atelier-note">Clasa a III-a · Matematică</p>
 <h1>Metoda grafică</h1>
 <p>Relații între numere, bețișoare magnetice, segmente și proba rezultatului. Model de predare de Eduard Plăvițu.</p>
-<nav class="lesson-navigation" aria-label="Cuprinsul lecției"><a class="atelier-button" href="#relatii">Relațiile dintre a și b</a><a class="atelier-button" href="#model">Problema la tablă</a><a class="atelier-button" href="#exersare">Probleme de exersat</a></nav>
+<nav class="lesson-navigation" aria-label="Cuprinsul lecției"><a class="atelier-button" href="#relatii">Relațiile dintre a și b</a><a class="atelier-button" href="#model">Problema la tablă</a><a class="atelier-button" href="#exemple">Exemple rezolvate</a><a class="atelier-button" href="#exersare">Probleme de exersat</a></nav>
 </section>
 <section class="atelier-panel" id="relatii">
 <h2>Mai întâi desenăm relațiile dintre a și b</h2>
@@ -47,14 +67,14 @@
 <div class="atelier-actions"><a class="atelier-button" href="atelierul-problemelor.html?activitate=grafica">Exersează reprezentarea la tablă</a></div>
 </section>
 <section class="atelier-panel" id="model">
-<h2>De la bețișoare la problema Anei și a lui Mihai</h2>
-<p><strong>Ana și Mihai au împreună 35 de obiecte. Mihai are cu 5 mai multe decât Ana. Câte obiecte are fiecare?</strong></p>
+<h2>De la bețișoare la problema Anei și a lui Eduard</h2>
+<p><strong>Ana și Eduard au împreună 35 de obiecte. Eduard are cu 5 mai multe decât Ana. Câte obiecte are fiecare?</strong></p>
 <p>Citim și ne oprim. Elevii subliniază <strong>împreună 35</strong> și <strong>cu 5 mai multe</strong>. Notează separat totalul, diferența și ce trebuie aflat. La fiecare pas, cere-le să formuleze întrebarea care justifică desenul sau operația. După primul calcul întreabă „Am răspuns la tot ce cere problema?”.</p>
 <div class="interactive-model">
 <div class="board"><svg viewBox="0 0 400 165" role="img" aria-labelledby="diagramTitle">
-<title id="diagramTitle">Reprezentarea Anei și a lui Mihai prin segmente</title>
+<title id="diagramTitle">Reprezentarea Anei și a lui Eduard prin segmente</title>
 <text x="8" y="52">Ana</text><rect class="unit" x="85" y="28" width="147" height="28" rx="8"/>
-<g id="rowMihai"><text x="8" y="119">Mihai</text><rect class="unit" x="85" y="95" width="147" height="28" rx="8"/><g id="surplus"><rect class="extra" x="236" y="95" width="47" height="28" rx="8"/><text x="243" y="116">+5</text></g></g>
+<g id="rowEduard"><text x="8" y="119">Eduard</text><rect class="unit" x="85" y="95" width="147" height="28" rx="8"/><g id="surplus"><rect class="extra" x="236" y="95" width="47" height="28" rx="8"/><text x="243" y="116">+5</text></g></g>
 <g id="totalBrace"><path class="brace" d="M296 30 Q310 30 310 44 V63 Q310 75 322 75 Q310 75 310 87 V107 Q310 122 296 122"/><text id="braceValue" x="327" y="82">35</text></g>
 <g id="values"><text x="145" y="49">15</text><text x="145" y="116">15</text></g>
 </svg></div>
@@ -68,23 +88,231 @@
 <button id="next" type="button" class="atelier-button primary">Pasul următor</button>
 </div>
 </div>
-<div class="print-model" id="printSteps"></div>
+<div class="print-model" id="printSteps">
+<figure class="segment-figure"><figcaption>Ana și Eduard împreună: 35. Rândurile pornesc cu aceeași parte.</figcaption>
+  <div class="segment-row"><strong>Ana</strong><div class="segment-track">
+    <span class="segment " style="--width:75.000%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>Eduard</strong><div class="segment-track">
+    <span class="segment " style="--width:75.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">+5</span>
+  </div></div>
+</figure>
+</div>
+</section>
+<section class="atelier-panel" id="exemple">
+<h2>Exemple rezolvate înainte de exersare</h2>
+<p>Citim enunțul, desenăm relațiile, punem întrebările pentru calcule și verificăm răspunsul.</p>
+<article class="worked-example" id="suma-diferenta">
+<h3>Sumă și diferență</h3>
+<p><strong>În două coșuri sunt 54 de mere. În al doilea sunt cu 8 mai multe decât în primul. Câte mere sunt în fiecare coș?</strong></p>
+<figure class="segment-figure"><figcaption>Primul coș și Al doilea coș împreună: 54. Rândurile pornesc cu aceeași parte.</figcaption>
+  <div class="segment-row"><strong>Primul coș</strong><div class="segment-track">
+    <span class="segment " style="--width:74.194%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>Al doilea coș</strong><div class="segment-track">
+    <span class="segment " style="--width:74.194%">?</span>
+    <span class="segment segment-extra" style="--width:25.806%">+8</span>
+  </div></div>
+</figure>
+<ol>
+<li>Câte mere ar fi fără cele 8 în plus? 54 − 8 = 46.</li>
+<li>Câte mere sunt în primul coș, adică într-un segment? 46 : 2 = 23.</li>
+<li>Câte mere sunt în al doilea coș? 23 + 8 = 31.</li>
+</ol>
+<p class="answer"><strong>Răspuns.</strong> 23 de mere în primul coș și 31 în al doilea.</p>
+<p><strong>Probă.</strong> 23 + 31 = 54 și 31 − 23 = 8.</p>
+</article>
+<article class="worked-example" id="suma-raport">
+<h3>Sumă și raport</h3>
+<p><strong>Două rafturi au împreună 48 de cărți. Pe al doilea sunt de 3 ori atâtea cărți câte sunt pe primul. Câte cărți sunt pe fiecare raft?</strong></p>
+<figure class="segment-figure"><figcaption>Primul raft și Al doilea raft împreună: 48. Toate segmentele au aceeași valoare.</figcaption>
+  <div class="segment-row"><strong>Primul raft</strong><div class="segment-track">
+    <span class="segment " style="--width:33.333%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>Al doilea raft</strong><div class="segment-track">
+    <span class="segment " style="--width:33.333%">?</span>
+    <span class="segment " style="--width:33.333%">?</span>
+    <span class="segment " style="--width:33.333%">?</span>
+  </div></div>
+</figure>
+<ol>
+<li>Câte segmente egale reprezintă totalul? 1 + 3 = 4.</li>
+<li>Câte cărți reprezintă un segment? 48 : 4 = 12.</li>
+<li>Câte cărți sunt pe al doilea raft? 3 × 12 = 36.</li>
+</ol>
+<p class="answer"><strong>Răspuns.</strong> 12 cărți pe primul raft și 36 pe al doilea.</p>
+<p><strong>Probă.</strong> 12 + 36 = 48 și 36 : 12 = 3.</p>
+</article>
+<article class="worked-example" id="trei-cantitati">
+<h3>Trei cantități</h3>
+<p><strong>Trei echipe strâng împreună 120 de capace. Echipa B strânge jumătate din cât strâng A și C la un loc. C strânge cu 12 mai multe decât A. Câte capace strânge fiecare?</strong></p>
+<figure class="segment-figure"><figcaption>Total: 120. A și C la un loc valorează cât două segmente egale cu B.</figcaption>
+  <div class="segment-row"><strong>B</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">B</span>
+  </div></div>
+  <div class="segment-row"><strong>A + C</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">B</span>
+    <span class="segment " style="--width:50.000%">B</span>
+  </div></div>
+</figure>
+<figure class="segment-figure"><figcaption>A și C: 80 după primul calcul. Partea în plus a lui C este 12.</figcaption>
+  <div class="segment-row"><strong>A</strong><div class="segment-track">
+    <span class="segment " style="--width:73.913%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>C</strong><div class="segment-track">
+    <span class="segment " style="--width:73.913%">?</span>
+    <span class="segment segment-extra" style="--width:26.087%">+12</span>
+  </div></div>
+</figure>
+<ol>
+<li>Câte capace a strâns B? În primul desen sunt trei segmente egale, deci 120 : 3 = 40.</li>
+<li>Câte au strâns A și C împreună? 2 × 40 = 80.</li>
+<li>În al doilea desen, cât rămâne după ce scoatem surplusul lui C? 80 − 12 = 68.</li>
+<li>Câte capace a strâns A? 68 : 2 = 34. Câte a strâns C? 34 + 12 = 46.</li>
+</ol>
+<p class="answer"><strong>Răspuns.</strong> A a strâns 34, B a strâns 40, iar C a strâns 46 de capace.</p>
+<p><strong>Probă.</strong> 34 + 40 + 46 = 120, (34 + 46) : 2 = 40 și 46 − 34 = 12.</p>
+</article>
+<article class="worked-example" id="varste">
+<h3>Vârste · extindere</h3>
+<p><strong>Tatăl are 37 de ani, iar fiul 13. Cu câți ani în urmă tatăl avea de 4 ori vârsta fiului?</strong></p>
+<figure class="segment-figure"><figcaption>În anul căutat, diferența a rămas 24 de ani. Cele trei segmente galbene reprezintă această diferență.</figcaption>
+  <div class="segment-row"><strong>Fiul</strong><div class="segment-track">
+    <span class="segment " style="--width:25.000%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>Tatăl</strong><div class="segment-track">
+    <span class="segment " style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+  </div></div>
+</figure>
+<ol>
+<li>Cu câți ani este mai mare tatăl? 37 − 13 = 24. Diferența rămâne aceeași.</li>
+<li>Ce valoare are un segment în anul căutat? Diferența acoperă trei segmente, deci 24 : 3 = 8. Atâția ani avea fiul.</li>
+<li>Cu câți ani în urmă avea fiul 8 ani? 13 − 8 = 5.</li>
+</ol>
+<p class="answer"><strong>Răspuns.</strong> Cu 5 ani în urmă.</p>
+<p><strong>Probă.</strong> 37 − 5 = 32, 13 − 5 = 8 și 32 : 8 = 4.</p>
+</article>
+<article class="worked-example" id="doua-situatii">
+<h3>Comparăm două situații · extindere</h3>
+<p><strong>După ce cumpără un album, Mara ar mai avea 18 lei. Pentru două albume identice i-ar lipsi 12 lei. Cât costă un album? Câți lei are Mara?</strong></p>
+<figure class="segment-figure"><figcaption>Aceeași sumă în portofel în ambele situații. Restul de 18 lei și suma lipsă de 12 lei formează prețul celui de-al doilea produs.</figcaption>
+  <div class="segment-row"><strong>Banii pe care îi are</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">1 album</span>
+    <span class="segment segment-extra" style="--width:30.000%">18 lei</span>
+  </div></div>
+  <div class="segment-row"><strong>Prețul a două</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">1 album</span>
+    <span class="segment segment-extra" style="--width:30.000%">18 lei</span>
+    <span class="segment segment-missing" style="--width:20.000%">12 lei</span>
+  </div></div>
+</figure>
+<ol>
+<li>Cât costă al doilea album? Folosim cei 18 lei rămași și adăugăm cei 12 lei care lipsesc. 18 + 12 = 30.</li>
+<li>Câți lei are Mara? Prețul primului album plus restul. 30 + 18 = 48.</li>
+</ol>
+<p class="answer"><strong>Răspuns.</strong> Un album costă 30 de lei. Mara are 48 de lei.</p>
+<p><strong>Probă.</strong> 48 − 30 = 18 și 2 × 30 − 48 = 12.</p>
+</article>
 </section>
 <section class="atelier-panel practice" id="exersare">
 <h2>Probleme de exersat</h2>
-<p>Elevii desenează înainte de a scrie operațiile. În fișa tipărită rămân enunțurile și modelul lecției.</p>
+<p>Elevii desenează înainte de a scrie operațiile. În fișa tipărită rămân enunțurile și modelul lecției. Poți include și exemplele explicate.</p>
 <ol>
 <li><strong>Sumă și diferență.</strong> În două cutii sunt 47 de cuburi. În a doua cutie sunt cu 9 mai multe. Câte cuburi sunt în fiecare cutie?
-<details><summary>Rezolvare</summary>Eliminăm 9 din total. (47 − 9) : 2 = 19. În prima cutie sunt 19, iar în a doua 28. Probă: 19 + 28 = 47 și 28 − 19 = 9.</details></li>
+
+<a class="practice-model-link" href="#suma-diferenta">Vezi un exemplu de același tip</a>
+<details><summary>Rezolvare cu desen</summary>
+<figure class="segment-figure"><figcaption>Prima cutie și A doua cutie împreună: 47. Rândurile pornesc cu aceeași parte.</figcaption>
+  <div class="segment-row"><strong>Prima cutie</strong><div class="segment-track">
+    <span class="segment " style="--width:67.857%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>A doua cutie</strong><div class="segment-track">
+    <span class="segment " style="--width:67.857%">?</span>
+    <span class="segment segment-extra" style="--width:32.143%">+9</span>
+  </div></div>
+</figure>
+<p>Eliminăm 9 din total. (47 − 9) : 2 = 19. În prima cutie sunt 19, iar în a doua 28. Probă: 19 + 28 = 47 și 28 − 19 = 9.</p>
+</details></li>
 <li><strong>Sumă și raport.</strong> La două mese sunt 36 de jetoane. La masa a doua sunt de 3 ori atâtea câte sunt la prima. Câte sunt la fiecare?
-<details><summary>Rezolvare</summary>Desenăm o parte și trei părți egale. 36 : 4 = 9. La prima sunt 9 și la a doua 27. Probă: 9 + 27 = 36 și 27 : 9 = 3.</details></li>
+
+<a class="practice-model-link" href="#suma-raport">Vezi un exemplu de același tip</a>
+<details><summary>Rezolvare cu desen</summary>
+<figure class="segment-figure"><figcaption>Prima masă și A doua masă împreună: 36. Toate segmentele au aceeași valoare.</figcaption>
+  <div class="segment-row"><strong>Prima masă</strong><div class="segment-track">
+    <span class="segment " style="--width:33.333%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>A doua masă</strong><div class="segment-track">
+    <span class="segment " style="--width:33.333%">?</span>
+    <span class="segment " style="--width:33.333%">?</span>
+    <span class="segment " style="--width:33.333%">?</span>
+  </div></div>
+</figure>
+<p>Desenăm o parte și trei părți egale. 36 : 4 = 9. La prima sunt 9 și la a doua 27. Probă: 9 + 27 = 36 și 27 : 9 = 3.</p>
+</details></li>
 <li><strong>Trei cantități.</strong> Trei echipe vând împreună 150 de semne de carte. Echipa B vinde jumătate din cât vând A și C la un loc. C vinde cu 20 mai multe decât A. Câte vinde fiecare?
-<details><summary>Rezolvare</summary>Luăm vânzarea lui B ca unitate. A și C vând împreună două asemenea unități. B vinde 150 : 3 = 50, iar A și C vând împreună 100. A vinde (100 − 20) : 2 = 40, iar C vinde 60. Probă: 40 + 50 + 60 = 150, 100 : 2 = 50 și 60 − 40 = 20.</details></li>
+
+<a class="practice-model-link" href="#trei-cantitati">Vezi un exemplu de același tip</a>
+<details><summary>Rezolvare cu desen</summary>
+<figure class="segment-figure"><figcaption>Total: 150. A și C la un loc valorează cât două segmente egale cu B.</figcaption>
+  <div class="segment-row"><strong>B</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">B</span>
+  </div></div>
+  <div class="segment-row"><strong>A + C</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">B</span>
+    <span class="segment " style="--width:50.000%">B</span>
+  </div></div>
+</figure>
+<figure class="segment-figure"><figcaption>A și C: 100 după primul calcul. Partea în plus a lui C este 20.</figcaption>
+  <div class="segment-row"><strong>A</strong><div class="segment-track">
+    <span class="segment " style="--width:66.667%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>C</strong><div class="segment-track">
+    <span class="segment " style="--width:66.667%">?</span>
+    <span class="segment segment-extra" style="--width:33.333%">+20</span>
+  </div></div>
+</figure>
+<p>Luăm vânzarea lui B ca unitate. A și C vând împreună două asemenea unități. B vinde 150 : 3 = 50, iar A și C vând împreună 100. A vinde (100 − 20) : 2 = 40, iar C vinde 60. Probă: 40 + 50 + 60 = 150, 100 : 2 = 50 și 60 − 40 = 20.</p>
+</details></li>
 <li><strong>Vârste · extindere.</strong> Mama are 38 de ani, iar fiica 14. Cu câți ani în urmă mama avea de 4 ori vârsta fiicei?
-<details><summary>Rezolvare</summary>Diferența lor de vârstă este mereu 24. În anul căutat, cele 24 de unități de vârstă acoperă 3 segmente egale. Fiica avea 24 : 3 = 8 ani, iar mama 32. Au trecut 14 − 8 = 6 ani. Probă: 38 − 6 = 32 și 32 : 8 = 4.</details></li>
+
+<a class="practice-model-link" href="#varste">Vezi un exemplu de același tip</a>
+<details><summary>Rezolvare cu desen</summary>
+<figure class="segment-figure"><figcaption>În anul căutat, diferența a rămas 24 de ani. Cele trei segmente galbene reprezintă această diferență.</figcaption>
+  <div class="segment-row"><strong>Fiica</strong><div class="segment-track">
+    <span class="segment " style="--width:25.000%">?</span>
+  </div></div>
+  <div class="segment-row"><strong>Mama</strong><div class="segment-track">
+    <span class="segment " style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+    <span class="segment segment-extra" style="--width:25.000%">?</span>
+  </div></div>
+</figure>
+<p>Diferența lor de vârstă este mereu 24. În anul căutat, cei 24 de ani de diferență acoperă 3 segmente egale. Fiica avea 24 : 3 = 8 ani, iar mama 32. Au trecut 14 − 8 = 6 ani. Probă: 38 − 6 = 32 și 32 : 8 = 4.</p>
+</details></li>
 <li><strong>Comparăm două situații · extindere.</strong> După ce cumpără un joc, Daria ar mai avea 21 de lei. Pentru două jocuri identice i-ar lipsi 14 lei. Cât costă jocul? Câți lei are Daria?
-<details><summary>Rezolvare</summary>Pentru al doilea joc folosește cei 21 de lei rămași și mai are nevoie de 14. Un joc costă 35 de lei. Daria are 35 + 21 = 56 de lei. Probă: 56 − 35 = 21 și 70 − 56 = 14.</details></li>
+
+<a class="practice-model-link" href="#doua-situatii">Vezi un exemplu de același tip</a>
+<details><summary>Rezolvare cu desen</summary>
+<figure class="segment-figure"><figcaption>Aceeași sumă în portofel în ambele situații. Restul de 21 lei și suma lipsă de 14 lei formează prețul celui de-al doilea produs.</figcaption>
+  <div class="segment-row"><strong>Banii pe care îi are</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">1 joc</span>
+    <span class="segment segment-extra" style="--width:30.000%">21 lei</span>
+  </div></div>
+  <div class="segment-row"><strong>Prețul a două</strong><div class="segment-track">
+    <span class="segment " style="--width:50.000%">1 joc</span>
+    <span class="segment segment-extra" style="--width:30.000%">21 lei</span>
+    <span class="segment segment-missing" style="--width:20.000%">14 lei</span>
+  </div></div>
+</figure>
+<p>Pentru al doilea joc folosește cei 21 de lei rămași și mai are nevoie de 14. Un joc costă 35 de lei. Daria are 35 + 21 = 56 de lei. Probă: 56 − 35 = 21 și 70 − 56 = 14.</p>
+</details></li>
 </ol>
+<label class="print-choice"><input type="checkbox" id="printExamples"> Include și exemplele explicate la tipărire</label>
 <div class="atelier-actions"><button type="button" class="atelier-button" id="printLesson">Tipărește modelul și problemele</button><a class="atelier-button" href="fise-zilnice.html?clasa=III&amp;materie=Matematic%C4%83&amp;tema=Metoda+grafic%C4%83">Generatorul de fișe</a></div>
 <footer>Surse pentru modelul de predare: „Pentru prima dată când predau metoda grafică” și „Pași metoda grafică”. Problemele de exersat sunt adaptări după tipurile din „4 probleme cu metoda grafică”, „De rezolvat” și fișele din dosarul de matematică al clasei a III-a.</footer>
 </section>
