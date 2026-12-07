@@ -185,7 +185,7 @@ main{max-width:1320px;padding-top:23px}
 #disciplines .symbol{height:auto;aspect-ratio:16/9}
 #disciplines .symbol img.discipline-art{object-fit:cover}
 #chessVersion a{display:inline-block;text-decoration:none}
-</style></head><body><header class="organ-header" id="organTop"><div class="organ-wrap">
+</style><link rel="stylesheet" href="atelier-theme.css"></head><body><header class="organ-header" id="organTop"><div class="organ-wrap">
 <a href="#organTop" class="organ-brand" id="organHome"><span class="organ-logo">✦</span><span>Atelierul Învățătorului</span></a>
 <nav class="organ-main" aria-label="Navigare principală">
 <button type="button" class="organ-a" data-organ="home">⌂ Acasă</button>
@@ -196,6 +196,8 @@ main{max-width:1320px;padding-top:23px}
 <details class="organ-more" id="organMore"><summary class="organ-a">Mai mult ▾</summary><div class="organ-dropdown">
 <a class="organ-a" href="povestea-atelierului.html">Povestea Atelierului</a>
 <a class="organ-a" href="scenarii-de-predare.html">Scenarii de predare</a>
+<a class="organ-a" href="resurse-pentru-predare.html">Resurse pentru predare</a>
+<a class="organ-a" href="clasa-zambaretilor.html">Clasa Zâmbăreților</a>
 <a class="organ-a" href="aplicatii/atelierul-problemelor.html">Atelierul problemelor</a>
 <button class="organ-a" data-organ="steam" type="button">Atelier STEAM</button>
 <button class="organ-a" data-organ="chess" type="button">Educație prin șah</button>
@@ -526,11 +528,15 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      } else if (perimeter) {
        action(actions, "Vulpea și curtea găinilor – desen la tablă", perimeterUrl);
      } else if (graph) {
-       action(actions, "Cum predau metoda grafică", "povestea-atelierului.html");
+       action(actions, "Cum predau metoda grafică", "aplicatii/metoda-grafica.html");
+       action(actions, "Exemplul cu căpșuni", "povestea-atelierului.html");
        action(actions, "Construiesc segmentele la tablă", boardUrl);
      } else if (subject === "Matematică" && /probleme|rezolv|sumă și diferență/i.test(lesson)) {
        action(actions, "Atelierul problemelor", "aplicatii/atelierul-problemelor.html");
      }
+   }
+   if (mode === "predare" && grade === "II" && subject === "Matematică" && /fracți/i.test(lesson)) {
+     action(actions, "Jumătăți și sferturi", "resurse-pentru-predare.html#fractii");
    }
    if (mode === "predare") {
      for (const model of modelsForSubject()) {

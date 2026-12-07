@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasa Zâmbăreților · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="atelier-theme.css">
+<script src="clasa-zambaretilor.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a></nav></header>
+<main>
+<section class="atelier-cover">
+<p class="atelier-note">Proiect de Eduard Plăvițu</p>
+<h1>Clasa Zâmbăreților</h1>
+<p>Întâlnirea de dimineață, prezența, formarea echipelor și borcanul de stele.</p>
+<div class="atelier-actions"><a class="atelier-button primary" href="aplicatii/clasa-zambaretilor.html">Deschide aplicația clasei</a></div>
+</section>
+<section class="atelier-panel">
+<h2>Scurtătura mea către originalul din Claude</h2>
+<p>Salvează aici adresa originalului. Scurtătura se păstrează în acest browser. Aplicația din Atelier pornește cu lista de elevi goală.</p>
+<form id="shortcut">
+<p><label for="artifactUrl">Adresa artefactului Claude</label><br><input required type="url" id="artifactUrl" placeholder="https://claude.ai/artifact/…" spellcheck="false"></p>
+<div class="atelier-actions">
+<button class="atelier-button" type="submit">Salvează pe acest dispozitiv</button>
+<a class="atelier-button primary" id="artifactOpen" rel="noopener noreferrer" target="_blank" hidden>Deschide originalul în Claude ↗</a>
+<button class="atelier-button" id="removeUrl" type="button" hidden>Șterge scurtătura</button>
+</div>
+<p role="status" id="shortcutStatus"></p>
+</form>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metoda grafică · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+.lesson-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.board{margin:18px 0;background:#f5faff;border:1px solid var(--atelier-line);border-radius:16px;padding:12px clamp(8px,2vw,20px)}
+.board svg{display:block;width:100%;height:auto;max-height:250px}
+.board text{fill:var(--atelier-ink);font:700 19px system-ui,sans-serif}
+.board .unit{fill:#63a7d6;stroke:#215a83;stroke-width:2}
+.board .extra{fill:#f4bd58;stroke:#815414;stroke-width:2}
+.board .muted{opacity:.35}
+.board .brace{stroke:#38526a;fill:none;stroke-width:2}
+#stepText{min-height:5.5em}
+#calculation{font-size:clamp(18px,3vw,23px);color:#144d75}
+.practice li{padding:10px 0}
+.print-model{display:none}
+@media print{.interactive-model{display:none}.print-model{display:block}.practice details{display:none}}
+</style>
+<script src="metoda-grafica.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../index.html?clasa=III&amp;materie=Matematic%C4%83&amp;lectie=Metoda+grafic%C4%83#learningPath">Clasa a III-a · Matematică</a></nav></header>
+<main>
+<section class="atelier-cover">
+<p class="atelier-note">Clasa a III-a · Matematică</p>
+<h1>Metoda grafică</h1>
+<p>Relații între numere, bețișoare magnetice, segmente și proba rezultatului. Model de predare de Eduard Plăvițu.</p>
+<nav class="lesson-navigation" aria-label="Cuprinsul lecției"><a class="atelier-button" href="#relatii">Relațiile dintre a și b</a><a class="atelier-button" href="#model">Problema la tablă</a><a class="atelier-button" href="#exersare">Probleme de exersat</a></nav>
+</section>
+<section class="atelier-panel" id="relatii">
+<h2>Mai întâi desenăm relațiile dintre a și b</h2>
+<p>Spune relația, iar elevii o reprezintă cu bețișoare sau prin desen. Întreabă „De la cine pornim?” și „Ce porțiuni trebuie să fie egale?”. Deschide explicația după ce elevii propun o reprezentare.</p>
+<details><summary>a este de 2 ori mai mare decât b</summary>Pentru b desenăm un segment. Pentru a desenăm două segmente egale cu cel al lui b.</details>
+<details><summary>a este de 4 ori mai mare decât b</summary>b are o parte, a are patru părți la fel de mari.</details>
+<details><summary>b este de 3 ori mai mare decât a</summary>a are o parte, b are trei părți la fel de mari.</details>
+<details><summary>b este dublul lui a</summary>a are o parte, b are două părți egale cu a.</details>
+<details><summary>a este cu 5 mai mare decât b</summary>Pe rândul lui a, după un segment egal cu b, adăugăm un segment etichetat 5.</details>
+<details><summary>a este de 6 ori mai mic decât b</summary>a are o parte, b are șase părți la fel de mari.</details>
+<details><summary>b este cu 10 mai mic decât a</summary>Pornim de la b. La a desenăm același segment și adăugăm o porțiune etichetată 10.</details>
+<details><summary>b este un sfert din a</summary>Împărțim segmentul lui a în patru părți egale. b este o singură astfel de parte.</details>
+<details><summary>a și b sunt numere consecutive</summary>Alegem o ordine posibilă. Dacă a este cel mai mic, la b adăugăm 1. Dacă b este cel mai mic, la a adăugăm 1.</details>
+<details><summary>b și a sunt numere impare consecutive</summary>Dacă b este cel mai mic, la a adăugăm 2. Dacă a este cel mai mic, la b adăugăm 2.</details>
+<div class="atelier-actions"><a class="atelier-button" href="atelierul-problemelor.html?activitate=grafica">Exersează reprezentarea la tablă</a></div>
+</section>
+<section class="atelier-panel" id="model">
+<h2>De la bețișoare la problema Anei și a lui Mihai</h2>
+<p><strong>Ana și Mihai au împreună 35 de obiecte. Mihai are cu 5 mai multe decât Ana. Câte obiecte are fiecare?</strong></p>
+<p>Citim și ne oprim. Elevii subliniază <strong>împreună 35</strong> și <strong>cu 5 mai multe</strong>. Notează separat totalul, diferența și ce trebuie aflat. La fiecare pas, cere-le să formuleze întrebarea care justifică desenul sau operația. După primul calcul întreabă „Am răspuns la tot ce cere problema?”.</p>
+<div class="interactive-model">
+<div class="board"><svg viewBox="0 0 400 165" role="img" aria-labelledby="diagramTitle">
+<title id="diagramTitle">Reprezentarea Anei și a lui Mihai prin segmente</title>
+<text x="8" y="52">Ana</text><rect class="unit" x="85" y="28" width="147" height="28" rx="8"/>
+<g id="rowMihai"><text x="8" y="119">Mihai</text><rect class="unit" x="85" y="95" width="147" height="28" rx="8"/><g id="surplus"><rect class="extra" x="236" y="95" width="47" height="28" rx="8"/><text x="243" y="116">+5</text></g></g>
+<g id="totalBrace"><path class="brace" d="M296 30 Q310 30 310 44 V63 Q310 75 322 75 Q310 75 310 87 V107 Q310 122 296 122"/><text id="braceValue" x="327" y="82">35</text></g>
+<g id="values"><text x="145" y="49">15</text><text x="145" y="116">15</text></g>
+</svg></div>
+<div aria-live="polite">
+<h3 id="stepTitle">1. Căutăm partea cea mai mică</h3>
+<p id="stepText">Cine are mai puține? Ana. Punem pentru ea un bețișor care reprezintă cât are Ana.</p>
+<p id="calculation"><strong></strong></p>
+</div>
+<div class="atelier-actions">
+<button id="previous" type="button" class="atelier-button">Înapoi</button>
+<button id="next" type="button" class="atelier-button primary">Pasul următor</button>
+</div>
+</div>
+<div class="print-model" id="printSteps"></div>
+</section>
+<section class="atelier-panel practice" id="exersare">
+<h2>Probleme de exersat</h2>
+<p>Elevii desenează înainte de a scrie operațiile. În fișa tipărită rămân enunțurile și modelul lecției.</p>
+<ol>
+<li><strong>Sumă și diferență.</strong> În două cutii sunt 47 de cuburi. În a doua cutie sunt cu 9 mai multe. Câte cuburi sunt în fiecare cutie?
+<details><summary>Rezolvare</summary>Eliminăm 9 din total. (47 − 9) : 2 = 19. În prima cutie sunt 19, iar în a doua 28. Probă: 19 + 28 = 47 și 28 − 19 = 9.</details></li>
+<li><strong>Sumă și raport.</strong> La două mese sunt 36 de jetoane. La masa a doua sunt de 3 ori atâtea câte sunt la prima. Câte sunt la fiecare?
+<details><summary>Rezolvare</summary>Desenăm o parte și trei părți egale. 36 : 4 = 9. La prima sunt 9 și la a doua 27. Probă: 9 + 27 = 36 și 27 : 9 = 3.</details></li>
+<li><strong>Trei cantități.</strong> Trei echipe vând împreună 150 de semne de carte. Echipa B vinde jumătate din cât vând A și C la un loc. C vinde cu 20 mai multe decât A. Câte vinde fiecare?
+<details><summary>Rezolvare</summary>Luăm vânzarea lui B ca unitate. A și C vând împreună două asemenea unități. B vinde 150 : 3 = 50, iar A și C vând împreună 100. A vinde (100 − 20) : 2 = 40, iar C vinde 60. Probă: 40 + 50 + 60 = 150, 100 : 2 = 50 și 60 − 40 = 20.</details></li>
+<li><strong>Vârste · extindere.</strong> Mama are 38 de ani, iar fiica 14. Cu câți ani în urmă mama avea de 4 ori vârsta fiicei?
+<details><summary>Rezolvare</summary>Diferența lor de vârstă este mereu 24. În anul căutat, cele 24 de unități de vârstă acoperă 3 segmente egale. Fiica avea 24 : 3 = 8 ani, iar mama 32. Au trecut 14 − 8 = 6 ani. Probă: 38 − 6 = 32 și 32 : 8 = 4.</details></li>
+<li><strong>Comparăm două situații · extindere.</strong> După ce cumpără un joc, Daria ar mai avea 21 de lei. Pentru două jocuri identice i-ar lipsi 14 lei. Cât costă jocul? Câți lei are Daria?
+<details><summary>Rezolvare</summary>Pentru al doilea joc folosește cei 21 de lei rămași și mai are nevoie de 14. Un joc costă 35 de lei. Daria are 35 + 21 = 56 de lei. Probă: 56 − 35 = 21 și 70 − 56 = 14.</details></li>
+</ol>
+<div class="atelier-actions"><button type="button" class="atelier-button" id="printLesson">Tipărește modelul și problemele</button><a class="atelier-button" href="fise-zilnice.html?clasa=III&amp;materie=Matematic%C4%83&amp;tema=Metoda+grafic%C4%83">Generatorul de fișe</a></div>
+<footer>Surse pentru modelul de predare: „Pentru prima dată când predau metoda grafică” și „Pași metoda grafică”. Problemele de exersat sunt adaptări după tipurile din „4 probleme cu metoda grafică”, „De rezolvat” și fișele din dosarul de matematică al clasei a III-a.</footer>
+</section>
+</main>
+</body>
+</html>
