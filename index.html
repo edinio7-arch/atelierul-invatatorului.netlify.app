@@ -431,6 +431,9 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      label:"Ce lipsește din balanță?", scenario:"balanță"},
    {grades:["II"], subject:"Matematică", title:"Introducerea înmulțirii",
      label:"Ziua Sofiei – trei buchete a câte patru", scenario:"trandafiri"},
+   {grades:["III","IV"], subject:"Matematică", title:"Împărțirea unui număr de trei cifre la un număr de o cifră",
+     aliases:["Cazuri speciale de împărțire","Împărțirea unui număr de două cifre la un număr de o cifră"],
+     label:"Cheamă liftul · zeroul în cât", page:"aplicatii/liftul-impartirii.html"},
    {grades:["III"], subject:"Matematică", title:"Împărțirea cu rest",
      label:"Merele lui Eduard – joc de rol și reprezentare", page:"aplicatii/impartirea-cu-rest.html"},
    {grades:["III"], subject:"Matematică", title:"Rotunjirea numerelor naturale de la 0 la 10 000",
@@ -584,7 +587,8 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  function lessonMaterials(pool) {
    const plan = window.atelierMatchObjective?.(grade,subject,lesson);
    const longDivision = ["III","IV"].includes(grade) && subject === "Matematică" &&
-     /împărțirea.+(?:o cifră|o singură cifră)/i.test(lesson) && !/număr de două cifre$/i.test(lesson);
+     (lesson === "Cazuri speciale de împărțire" ||
+       (/împărțirea.+(?:o cifră|o singură cifră)/i.test(lesson) && !/număr de două cifre$/i.test(lesson)));
    const graph = isGraphLesson(lesson);
    const actions = create("div", null, "lp-actions");
    const boardUrl = "aplicatii/atelierul-problemelor.html?activitate=grafica";
@@ -596,7 +600,6 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      ? grammarLessons[normalized(lesson).split(/[^a-z]+/, 1)[0]]
      : null;
    if (mode === "predare") {
-     if (longDivision) action(actions,"Cheamă liftul · zeroul în cât","aplicatii/liftul-impartirii.html");
      if (grammar) {
        action(actions, "Ce se colorează? – text pentru descoperire",
          "aplicatii/descoperim-partile-de-vorbire.html?" +
