@@ -187,3 +187,13 @@ body > main > .hero {
   body { background:#fff!important; }
   body > main > .hero { background:#fff!important; box-shadow:none!important; }
 }
+
+/* Butoanele din bara verde: text închis pe fond deschis, ca să se citească */
+body > header:not(.legacy-header) .back{background:#fff4d2!important;border:2px solid #f0c24f!important;color:#3d2a05!important;font-size:16px}
+body > header:not(.legacy-header) .back:hover{background:#ffe9a8!important}
+
+/* Scris mai mare pe toată platforma (cerut de învățător) */
+html{zoom:1.18}
+@media (max-width:600px){html{zoom:1.08}}
+@media print{html{zoom:1}}
+@media (max-width:600px){body > header:not(.legacy-header) .back{font-size:14px;padding:6px 10px}body > header:not(.legacy-header) > *{flex-wrap:wrap}select{max-width:100%}}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cum predau · Atelierul Învățătorului</title>
+<meta name="description" content="Alege clasa, materia și lecția: vezi scenariul de predare al lui Eduard Plăvițu, scrie-ți propriul scenariu și lasă-l pe Claude să completeze proiectul de lecție.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+/* VOICE: caietul de idei al unui învățător; IDEA: pașii unei lecții, de la scenariu la proiect; PICTURE: alegerea clasei și lecției, apoi cardul cu ideile; COLOUR: verdele Atelierului, galben pentru pașii scenei; TYPE: Baloo 2 + Andika; LAYOUT: trei pași, unul sub altul */
+:root{--ink:#21344d;--green:#1f5c48;--muted:#516862;--line:#d6e5db;--paper:#fffdf7;--sun:#fff4d2;--gold:#f0c24f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f8f2;color:var(--ink);font:17px/1.55 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1100px)/2))}
+.top a{font-weight:800}
+main{max-width:1100px;margin:auto;padding:0 18px 48px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);margin:16px 0 6px;color:var(--green)}
+h2{font-size:clamp(22px,3.4vw,28px);margin-bottom:10px}
+h3{font-size:20px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.step{background:var(--paper);border:1px solid #e6e0cf;border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 12px 26px -22px rgba(20,50,35,.45)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font:800 18px "Baloo 2",system-ui;margin-right:8px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{min-height:46px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 17px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.lbl{font-weight:800;font-size:15px;color:var(--muted);margin-top:12px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.lesson{text-align:left;min-height:64px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 17px "Andika",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.lesson small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.lesson[aria-pressed=true]{border-color:var(--green);background:#eaf5ee}
+.other{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+input,select,textarea{font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
+.idea{border-left:6px solid var(--gold);background:#fff;border-radius:8px 16px 16px 8px;padding:14px 16px;margin-top:12px}
+.idea ol{margin:8px 0 0;padding-left:22px}
+.idea li{margin:6px 0}
+.idea li b{color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 16px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--green);font:800 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--green);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{color:var(--muted);font-style:italic}
+textarea{width:100%;min-height:190px;resize:vertical;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.status{min-height:1.5em;margin-top:10px;font-weight:700;color:var(--green)}
+.status.err{color:#a24a00}
+.result{margin-top:14px;display:none}
+.result.on{display:block}
+.result table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+.result th,.result td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.result th{background:#edf6f1}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+.note{font-size:14.5px;color:var(--muted);margin-top:8px}
+:focus-visible{outline:3px solid #aa691d;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Atelierul Învățătorului</a><a href="generator-proiect-lectie.html">Generatorul complet</a></header>
+<main>
+  <h1>Cum predau</h1>
+  <p class="lead">Alege clasa și lecția. Vezi cum o predau eu, scrie-ți scenariul tău, iar Claude completează restul proiectului de lecție. Tu decizi dacă îl generezi.</p>
+
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1"><span class="num">1</span>Clasa și lecția</h2>
+    <p class="lbl">Clasa</p>
+    <div class="chips" id="grades" role="group" aria-label="Clasa"></div>
+    <p class="lbl">Materia</p>
+    <div class="chips" id="subjects" role="group" aria-label="Materia"></div>
+    <p class="lbl">Lecția</p>
+    <div class="lessons" id="lessons"></div>
+    <div class="other"><label for="custom" class="lbl" style="margin:0">Altă lecție:</label><input id="custom" type="text" placeholder="Scrie titlul lecției" style="flex:1 1 260px"><button class="btn" type="button" id="useCustom">Alege</button></div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <h2 id="s2"><span class="num">2</span>Ideile mele pentru lecție</h2>
+    <div id="ideas"><p class="empty">Alege o lecție ca să vezi ideile.</p></div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <h2 id="s3"><span class="num">3</span>Scenariul tău</h2>
+    <p class="note">Scrie lecția așa cum o vezi tu: povestea, ce fac copiii, ce scrii pe tablă, cum verifici. Poți porni de la ideile de mai sus.</p>
+    <textarea id="scenario" placeholder="De exemplu: Încep cu povestea Sofiei, care primește trei buchete de câte patru trandafiri..."></textarea>
+    <div class="row">
+      <label>Model <select id="format"><option value="clasic">Clasic · Gradul didactic I</option><option value="teach">Teach for Romania</option></select></label>
+      <label>Durata <input id="duration" type="number" min="20" max="120" value="45" style="width:6em"> min</label>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="button" id="fill">Completează restul cu Claude</button>
+      <button class="btn" type="button" id="stop" hidden>Oprește</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="result" id="result">
+      <h3>Proiectul completat</h3>
+      <div id="resultBody"></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="generate">Generează proiectul</button>
+        <button class="btn" type="button" id="again">Completează din nou</button>
+      </div>
+      <p class="note">„Generează proiectul” îl deschide în generator. Acolo poți schimba orice rubrică, apoi îl descarci în Word sau îl tipărești.</p>
+    </div>
+  </section>
+</main>
+<script src="../date/tehnici-predare.js"></script>
+<script>
+{
+const LESSONS=window.atelierTeaching.entries;
+const GR={CP:"Clasa pregătitoare",I:"Clasa I",II:"Clasa a II-a",III:"Clasa a III-a",IV:"Clasa a IV-a"};
+const $=id=>document.getElementById(id);
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let grade="III",subject=null,lesson=null,result=null,ctrl=null;
+try{const g=localStorage.getItem("atelier.clasa-aleasa");if(GR[g])grade=g}catch(e){}
+function discipline(g,s){
+  if(/român/i.test(s))return ["CP","I","II"].includes(g)?"Comunicare în limba română":"Limba și literatura română";
+  if(/matemat/i.test(s))return ["CP","I","II"].includes(g)?"Matematică și explorarea mediului":"Matematică";
+  return s;
+}
+function groups(){
+  const map=new Map();
+  for(const e of LESSONS){ if(!e.grades.includes(grade))continue;
+    const k=e.subject+"|"+norm(e.lesson);
+    if(!map.has(k))map.set(k,{subject:e.subject,lesson:e.lesson,items:[]});
+    const g=map.get(k); g.items.push(e); if(!e.plan&&e.lesson.length<g.lesson.length+5)g.lesson=g.items.find(x=>!x.plan)?.lesson||g.lesson;
+  }
+  return [...map.values()];
+}
+function draw(){
+  $("grades").innerHTML=Object.entries(GR).map(([k,v])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===grade}">${esc(v)}</button>`).join("");
+  const gs=groups(); const subs=[...new Set(gs.map(x=>x.subject))];
+  if(!subs.includes(subject))subject=subs[0]||null;
+  $("subjects").innerHTML=subs.length?subs.map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${s===subject}">${esc(s)}</button>`).join(""):'<span class="empty">Încă nu am idei pentru această clasă. Scrie lecția la „Altă lecție”.</span>';
+  const ls=gs.filter(x=>x.subject===subject);
+  $("lessons").innerHTML=ls.map((x,i)=>`<button class="lesson" type="button" data-i="${i}" aria-pressed="${lesson&&lesson.key===x.subject+x.lesson}">${esc(x.lesson)}<small>${esc(x.items.filter(e=>!e.plan).map(e=>e.title).join(" · ")||"Planul meu de lecție")}</small></button>`).join("");
+  $("lessons").onclick=e=>{const b=e.target.closest(".lesson");if(!b)return;const x=ls[+b.dataset.i];pick({key:x.subject+x.lesson,grade,subject:x.subject,lesson:x.lesson,items:x.items})};
+}
+function pick(l, scroll = true){
+  lesson=l; result=null; $("result").classList.remove("on"); $("status").textContent="";
+  draw();
+  const parts=l.items.map(e=>{
+    let h=`<div class="idea"><h3>${esc(e.title)}</h3>`;
+    if(e.objectives)h+=`<ol>${e.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ol><p class="note">${esc(e.observe||"")}</p>`;
+    if(e.steps.length)h+=`<ol>${e.steps.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join("")}</ol>`;
+    if(e.links.length)h+=`<div class="links">${e.links.map(k=>`<a class="btn" href="../${esc(k.href)}">${esc(k.label)} →</a>`).join("")}</div>`;
+    return h+"</div>";
+  });
+  $("ideas").innerHTML=`<p><b>${esc(GR[l.grade])} · ${esc(l.subject)} · ${esc(l.lesson)}</b></p>`+(parts.join("")||'<p class="empty">Încă nu am scris idei pentru lecția aceasta. Scrie-ți scenariul mai jos și Claude completează restul.</p>');
+  const sc=l.items.filter(e=>e.steps.length).map(e=>e.title+"\n"+e.steps.map(([a,b])=>"– "+a+": "+b).join("\n")).join("\n\n");
+  $("scenario").value=sc;
+  if (scroll) document.getElementById("s2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("grades").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;grade=b.dataset.g;subject=null;lesson=null;draw()};
+$("subjects").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;subject=b.dataset.s;draw()};
+$("useCustom").onclick=()=>{const t=$("custom").value.trim();if(!t){$("custom").focus();return}pick({key:"custom"+t,grade,subject:subject||"Matematică",lesson:t,items:[]})};
+const initial = new URLSearchParams(location.search);
+if (GR[initial.get("clasa")] && initial.get("materie") && initial.get("lectie")) {
+  grade = initial.get("clasa");
+  subject = initial.get("materie");
+  const title = initial.get("lectie");
+  const items = window.atelierTeaching.forLesson(grade, subject, title);
+  pick({key:subject + title, grade, subject, lesson:title, items}, false);
+} else {
+  draw();
+}
+
+const FIELDS={
+  clasic:{unit:"Unitatea de învățare",type:"Tipul lecției",purpose:"Scopul lecției",competences:"Competențe specifice (din programa în vigoare)",objectives:"Obiective operaționale, câte unul pe rând, O1, O2...",methods:"Metode și procedee",materials:"Mijloace și materiale didactice",organization:"Forme de organizare",assessment:"Modalități de evaluare",bibliography:"Bibliografie"},
+  teach:{unit:"Unitatea și tema săptămânii",type:"Dominanta lecției",context:"Observații despre colectiv",competences:"Competențe specifice din programă",idea:"Ideea esențială",question:"Întrebarea esențială",contents:"Conținuturi",objectives:"Obiective operaționale cu criterii de reușită, câte unul pe rând"}
+};
+const STAGES={clasic:["Moment organizatoric","Reactualizarea achizițiilor","Captarea atenției","Anunțarea temei și a obiectivelor","Dirijarea învățării","Obținerea performanței","Evaluare și feedback","Asigurarea retenției și a transferului"],
+  teach:["Moment organizatoric","Sensing · Captarea atenției","Integrating · Învățare ghidată","Acting · Exersare și aplicare","Verificare / bilet de ieșire","Embedding · Transfer și reflecție"]};
+let sampleP=null; const getSample=()=>sampleP||=(window.claude?.use?window.claude.use("sample"):Promise.resolve(null));
+getSample().then(s=>{ if(!s){ $("fill").textContent="Deschide în generator"; $("status").textContent=""; $("fill").dataset.offline="1"; }});
+
+function prompt(){
+  const f=$("format").value, l=lesson;
+  return `Ești asistentul unui învățător din România. Completează un proiect didactic pentru lecția de mai jos, pornind STRICT de la scenariul învățătorului.
+Reguli:
+- Păstrează activitățile, povestea, exemplele și metodele din scenariu, cu cuvintele învățătorului acolo unde se poate. Nu inventa metode noi pe care învățătorul nu le-a menționat; doar distribuie scenariul pe etape și completează rubricile administrative.
+- Scrie în limba română, cu diacritice, simplu, ca într-un proiect real.
+- Competențele specifice: din programa școlară în vigoare pentru clasa și disciplina date. Dacă nu ești sigur de cod, scrie competența fără cod.
+- Obiectivele: operaționale, observabile, câte unul pe rând, prefixate O1, O2...
+- Minutele etapelor însumează exact ${+$("duration").value||45}.
+- mode este unul dintre: "direct", "independent", "comun".
+Clasa: ${GR[l.grade]}
+Disciplina: ${discipline(l.grade,l.subject)}
+Lecția: ${l.lesson}
+Model: ${f==="teach"?"Teach for Romania":"clasic"}
+Etapele modelului (folosește-le în ordine, poți omite una dacă nu se potrivește): ${STAGES[f].join("; ")}
+Scenariul învățătorului:
+"""
+${$("scenario").value.trim()}
+"""
+Răspunde DOAR cu JSON valid, fără alt text, cu forma:
+{"sections":{${Object.keys(FIELDS[f]).map(k=>`"${k}":"..."`).join(",")}},
+"steps":[{"name":"","minutes":5,"objectives":"O1","mode":"comun","teacher":"","students":"","methods":"","evaluation":""${f==="teach"?',"support":""':""}}],
+"end":{"resources":"","annexes":""}}
+Semnificația câmpurilor din "sections": ${Object.entries(FIELDS[f]).map(([k,v])=>k+" = "+v).join("; ")}.`;
+}
+function parse(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("fără JSON");return JSON.parse(t.slice(a,b+1))}
+function showResult(r){
+  const f=$("format").value; const sec=r.sections||{};
+  const rows=Object.entries(FIELDS[f]).filter(([k])=>sec[k]).map(([k,v])=>`<tr><th scope="row">${esc(v.split(" (")[0].split(",")[0])}</th><td style="white-space:pre-wrap">${esc(sec[k])}</td></tr>`).join("");
+  const st=(r.steps||[]).map(s=>`<tr><td><b>${esc(s.name)}</b><br>${esc(s.minutes)} min · ${esc(s.objectives||"")}</td><td style="white-space:pre-wrap">${esc(s.teacher)}</td><td style="white-space:pre-wrap">${esc(s.students)}</td></tr>`).join("");
+  $("resultBody").innerHTML=`<div class="scroll"><table><tbody>${rows}</tbody></table></div><h3 style="margin-top:14px">Desfășurarea</h3><div class="scroll"><table><thead><tr><th>Etapa</th><th>Învățătorul</th><th>Elevii</th></tr></thead><tbody>${st}</tbody></table></div>`;
+  $("result").classList.add("on");
+}
+async function fill(){
+  if(!lesson){$("status").className="status err";$("status").textContent="Alege mai întâi clasa și lecția (pasul 1).";return}
+  if($("fill").dataset.offline){openGenerator(null);return}
+  if($("scenario").value.trim().length<20){$("status").className="status err";$("status").textContent="Scrie câteva rânduri despre cum vrei să predai lecția.";$("scenario").focus();return}
+  const sample=await getSample(); if(!sample){openGenerator(null);return}
+  ctrl=new AbortController(); $("fill").disabled=true; $("stop").hidden=false;
+  $("status").className="status"; $("status").textContent="Claude completează proiectul… durează cam un minut.";
+  try{
+    const r=await sample.json?await sample.json(prompt(),{signal:ctrl.signal,modelTier:"default"}):parse((await sample(prompt(),{signal:ctrl.signal})).text);
+    if(!r||!Array.isArray(r.steps))throw new Error("format");
+    result=r; showResult(r);
+    $("status").textContent="Gata. Citește proiectul; dacă îți convine, apasă „Generează proiectul”.";
+  }catch(e){
+    $("status").className="status err";
+    $("status").textContent=e?.code==="not_granted"?"Completarea cu Claude nu e permisă aici. Poți deschide direct generatorul.":e?.code==="rate_limited"?"Prea multe cereri acum. Încearcă din nou peste un minut.":ctrl.signal.aborted?"Oprit.":"N-a mers de data asta. Mai apasă o dată.";
+    if(e?.code==="not_granted"){$("fill").textContent="Deschide în generator";$("fill").dataset.offline="1"}
+  }finally{$("fill").disabled=false;$("stop").hidden=true}
+}
+function openGenerator(r){
+  const l=lesson; if(!l){$("status").className="status err";$("status").textContent="Alege mai întâi clasa și lecția (pasul 1).";return}
+  const f=$("format").value, materie=l.subject==="Română"?"Română":l.subject;
+  const key="atelier.proiect-lectie.v1."+JSON.stringify([l.grade,materie,l.lesson]);
+  const cls={className:GR[l.grade],discipline:discipline(l.grade,l.subject),topic:l.lesson,...((r&&r.sections)||{})};
+  const steps=r?r.steps.map(s=>({name:s.name||"",minutes:String(s.minutes??""),objectives:s.objectives||"",mode:["direct","independent","comun"].includes(s.mode)?s.mode:"",teacher:s.teacher||"",students:s.students||"",methods:s.methods||"",evaluation:s.evaluation||"",support:s.support||""}))
+    :[{name:"Scenariul meu",teacher:$("scenario").value.trim()},...STAGES[f].map(name=>({name}))];
+  const draft={simultaneous:false,info:{duration:String(+$("duration").value||45)},classes:[cls,{}],steps,end:(r&&r.end)||{}};
+  try{const old=JSON.parse(localStorage.getItem(key)||"null")||{drafts:{}};old.format=f;old.drafts=old.drafts||{};old.drafts[f]=draft;localStorage.setItem(key,JSON.stringify(old))}catch(e){}
+  location.href="generator-proiect-lectie.html?"+new URLSearchParams({clasa:l.grade,materie,lectie:l.lesson});
+}
+$("fill").onclick=fill; $("again").onclick=fill;
+$("stop").onclick=()=>ctrl?.abort();
+$("generate").onclick=()=>openGenerator(result);
+}
+</script>
+</body>
+</html>
