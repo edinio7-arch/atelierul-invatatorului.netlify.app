@@ -1,12 +1,27 @@
 (function (root) {
   'use strict';
   const ORDER = Object.freeze([0, 5, 1, 6, 2, 7, 3, 8, 4, 9]);
-  const EXAMPLES = [[7,6],[8,5],[9,4],[6,7],[5,8],[4,9],[8,6],[9,8],[6,6],[9,9]];
+  const DEMONSTRATION = [7, 6];
+  const EXAMPLES = [[6, 5], [7, 5], DEMONSTRATION, [8, 6], [7, 8], [9, 7], [8, 9], [9, 9], [9, 10]];
+  function valid(a,b) { return Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&a<=9&&b>=1&&b<=10&&a+b>=11&&a+b<=19; }
   const ALL = [];
-  for (let a=1;a<=9;a++) for (let b=1;b<=9;b++) if (a+b>10) ALL.push([a,b]);
-  function valid(a,b) { return Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&a<=9&&b>=1&&b<=9&&a+b>10; }
+  for (let a=1;a<=9;a++) for (let b=1;b<=10;b++) if (valid(a,b)) ALL.push([a,b]);
+  function shuffledItems(random = Math.random) {
+    const list = ALL.slice();
+    for (let i=list.length-1;i>0;i--) {
+      const j = Math.floor(random()*(i+1));
+      [list[i],list[j]]=[list[j],list[i]];
+    }
+    const seen = new Set();
+    return list.filter(([a,b])=>{
+      const sum = a+b;
+      if (seen.has(sum)) return false;
+      seen.add(sum);
+      return true;
+    }).slice(0,5);
+  }
   function create(a,b) {
-    if (!valid(a,b)) throw new RangeError('Termenii trebuie să fie între 1 și 9, iar suma să depășească 10.');
+    if (!valid(a,b)) throw new RangeError('Primul termen trebuie să fie între 1 și 9, al doilea între 1 și 10, iar suma între 11 și 19.');
     return {a,b,moved:[],remaining:Array.from({length:b},(_,i)=>'p'+i),solved:false};
   }
   function ready(s) { return s.a+s.moved.length===10; }
@@ -42,14 +57,15 @@
     return true;
   }
   function score(exam) { return exam.finished ? exam.answers.filter(x=>x.correct).length*20 : null; }
-  const API={ORDER,EXAMPLES,ALL,valid,create,ready,transfer,frames,options,answer,newExam,record,next,score};
+  const API={ORDER,EXAMPLES,ALL,valid,create,ready,transfer,frames,options,answer,newExam,record,next,score,shuffledItems};
   if(typeof module==='object'&&module.exports)module.exports=API;
   root.EPSAddition=API;
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id),storeKey='eps-addition-20-results-v1';
-  let mode='discover',state=create(7,6),practiceIndex=0,exam=null,lastMoved=null;
+  let mode='discover',state=create(...DEMONSTRATION),practiceIndex=0,exam=null,lastMoved=null;
   const select=$('example-select');
   EXAMPLES.forEach(([a,b],i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=a+' + '+b;select.append(o);});
+  select.value=String(EXAMPLES.indexOf(DEMONSTRATION));
   document.querySelectorAll('.print-frame').forEach(el=>{for(let i=0;i<10;i++)el.append(document.createElement('span'));});
   function objectNode(item) {
     const wrap=document.createElement('span');wrap.className='object '+item.kind;wrap.dataset.objectId=item.id;wrap.setAttribute('aria-hidden','true');
@@ -82,8 +98,8 @@
       if(isReady){const p2=document.createElement('p');p2.textContent=state.a+' + '+state.moved.length+' + '+remaining+' = 10 + '+remaining+' = '+(state.solved?state.a+state.b:'?');decomp.append(p2);}}
     $('demo-step').disabled=isReady||state.solved;$('show-result').hidden=!isReady||state.solved;
     $('answer-section').hidden=!isReady;$('answer-options').replaceChildren();
-    if(isReady)options(state.a,state.b).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=String(n);b.disabled=state.solved;if(state.solved&&n===state.a+state.b)b.className='chosen';b.addEventListener('click',()=>{const r=answer(state,n);if(!r.accepted)return;if(r.correct){globalThis.EPS_levelFireworks?.();feedback('Corect! '+state.a+' + '+state.b+' = '+n+'.','success');renderLearn();}else{state.miss=(state.miss||0)+1;const r=state.remaining.length;feedback(state.miss===1?'Mai numără: ai o zece în primul cadru și '+r+' obiecte în al doilea. Poți încerca din nou.':'💡 O zece și încă '+r+' unități. Pornește de la 10 și numără înainte '+r+' pași: 11, 12…','retry');}});$('answer-options').append(b);});
-    $('next-example').hidden=!state.solved;$('next-example').textContent=mode==='practice'&&practiceIndex===EXAMPLES.length-1?'Reiau seria de zece':'Următoarea adunare';
+    if(isReady)options(state.a,state.b).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=String(n);b.disabled=state.solved;if(state.solved&&n===state.a+state.b)b.className='chosen';b.addEventListener('click',()=>{const r=answer(state,n);if(!r.accepted)return;if(r.correct){globalThis.EPS_levelFireworks?.();feedback('Corect! '+state.a+' + '+state.b+' = '+n+'.','success');renderLearn();}else{state.miss=(state.miss||0)+1;const r=state.remaining.length;feedback(state.miss===1?'Mai numără: ai o zece în primul cadru și '+r+' obiecte în al doilea. Poți încerca din nou.':'💡 O zece și încă '+r+' unități. Pornește de la 10 și numără înainte.','retry');}});$('answer-options').append(b);});
+    $('next-example').hidden=!state.solved;$('next-example').textContent=mode==='practice'&&practiceIndex===EXAMPLES.length-1?'Reiau seria':'Următoarea adunare';
   }
   function movePasta(id) {
     if(!transfer(state,id))return;lastMoved=id;feedback(ready(state)?'Ai completat zecele. Acum poți alege rezultatul.':'Ai mutat o pastă. Numărul total de obiecte a rămas același.');renderLearn();
@@ -105,10 +121,9 @@
   $('show-result').addEventListener('click',()=>{if(!ready(state)||mode!=='discover')return;answer(state,state.a+state.b);feedback('Unele paste au completat zecele, celelalte au rămas în al doilea cadru.','success');renderLearn();});
   $('reset-example').addEventListener('click',()=>load(state.a,state.b));
   $('next-example').addEventListener('click',()=>{if(!state.solved)return;if(mode==='practice'){practiceIndex=(practiceIndex+1)%EXAMPLES.length;load(...EXAMPLES[practiceIndex]);}else {select.value=String((Number(select.value)+1)%EXAMPLES.length);load(...EXAMPLES[Number(select.value)]);}});
-  $('custom-example').addEventListener('submit',event=>{event.preventDefault();const a=Number($('term-a').value),b=Number($('term-b').value);if(!valid(a,b)){$('custom-feedback').textContent='Alege doi termeni întregi între 1 și 9, cu suma mai mare decât 10.';return;}$('custom-feedback').textContent='Exemplul ales: '+a+' + '+b+'.';switchMode('discover');load(a,b);});
+  $('custom-example').addEventListener('submit',event=>{event.preventDefault();const a=Number($('term-a').value),b=Number($('term-b').value);if(!valid(a,b)){$('custom-feedback').textContent='Alege primul termen între 1 și 9 și al doilea între 1 și 10. Suma trebuie să fie între 11 și 19.';return;}$('custom-feedback').textContent='Exemplul ales: '+a+' + '+b+'.';switchMode('discover');load(a,b);});
   $('print-sheet').addEventListener('click',()=>window.print());
   function lockModes(locked) {document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=locked);}
-  function shuffledItems() {const list=ALL.map(x=>x.slice());for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list.slice(0,5);}
   $('start-evaluation').addEventListener('click',()=>{exam=newExam(shuffledItems(),$('pupil-code').value.trim());$('evaluation-setup').hidden=true;$('evaluation-result').hidden=true;$('evaluation-work').hidden=false;lockModes(true);renderExam();});
   function renderExam() {
     const [a,b]=exam.items[exam.index];$('evaluation-progress').textContent='Adunarea '+(exam.index+1)+' din 5';$('evaluation-expression').textContent=a+' + '+b+' = ?';
