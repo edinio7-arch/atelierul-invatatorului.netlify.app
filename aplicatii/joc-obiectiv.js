@@ -36,8 +36,29 @@ if (lesson) {
       el("question").textContent = "Ai rezolvat toate provocările.";
       if (stage === "practice") el("feedback").textContent = "Poți continua cu „Aplicăm în situații noi”.";
     } else {
-      const [prompt,model,correct,second,third,hint] = queue[index];
+      const [prompt,model,correct,second,third,hint,spoken] = queue[index];
       el("question").textContent = prompt;
+      if (spoken) {
+        const transcript = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Text pentru învățător";
+        transcript.append(summary,document.createTextNode(spoken));
+        if ("speechSynthesis" in window) {
+          const listen = document.createElement("button");
+          listen.type = "button";
+          listen.className = "atelier-button";
+          listen.textContent = "Ascultă";
+          listen.onclick = () => {
+            const utterance = new SpeechSynthesisUtterance(spoken);
+            utterance.lang = "ro-RO";
+            utterance.rate = 0.8;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+          };
+          el("model").append(listen);
+        }
+        el("model").append(transcript);
+      }
       for (const line of model) {
         const card = document.createElement("p");
         card.textContent = line;

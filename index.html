@@ -459,7 +459,9 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    const units = (window.ATELIER_CD_PRESS_III?.units || []).filter(
      unit => grade === "III" && unit.subject === subject
    );
-   const knownTopics = [...worksheetTopics(), ...modelsForSubject().map(model => model.title)];
+   const objectiveTopics = Object.values(window.atelierObjectiveLessons || {})
+     .filter(plan => plan.grade === grade && plan.subject === subject).map(plan => plan.title);
+   const knownTopics = [...worksheetTopics(), ...modelsForSubject().map(model => model.title), ...objectiveTopics];
    const titles = units.length ? [...units.flatMap(unit => unit.lessons.map(([title]) => title)), ...knownTopics]
      : [...knownTopics, ...(gradeSpecificTopics[grade]?.[subject] || examples[subject] || []),
         ...pool.filter(item => !item.sourcePath).flatMap(item => item.topics || [])];
@@ -553,6 +555,16 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    }
    panel.append(goals);
    if (mode === "predare") {
+     if (plan.steps?.length) {
+       panel.append(create("h3","Cum desfășori lecția"));
+       const sequence = create("ol",null,"lp-teaching-sequence");
+       for (const [label,instructions] of plan.steps) {
+         const step = create("li");
+         step.append(create("strong",label),create("p",instructions));
+         sequence.append(step);
+       }
+       panel.append(sequence);
+     }
      panel.append(create("p",plan.observe));
      panel.append(create("p",plan.source,"lp-note"));
    }

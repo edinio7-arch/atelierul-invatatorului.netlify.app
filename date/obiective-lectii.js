@@ -2,6 +2,31 @@
   const clean = text => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const lessons = [
     {
+      id:"sunetul-i", grade:"CP", subject:"Română", title:"Sunetul „i” și literele I, i",
+      formation:"Identifică sunetul „i” în cuvinte rostite și recunoaște literele I și i de tipar.",
+      development:"Construiește și citește silabe și cuvinte folosind a, m și i.",
+      observe:"La final, ascultă fiecare elev citind patru silabe sau cuvinte. Reține pragul din plan: cel puțin trei răspunsuri corecte din patru.",
+      source:"Adaptare după planul de lecție pentru clasă simultană (CP și a III-a), de Eduard Plăvițu.",
+      steps:[
+        ["Cu învățătorul", "Rostește rar „iepure” și „inel”. Copiii repetă, bat din palme silabele și caută poziția sunetului. Arată I și i de tipar și modelează trasarea lor."],
+        ["Lucru independent", "Când lucrezi cu clasa a III-a, copiii de la pregătitoare folosesc cartonașele de lucru simultan. Le dai două sarcini: să marcheze poziția sunetului în cuvinte reprezentate prin imagini și să încercuiască și să traseze I și i."],
+        ["Cu învățătorul", "Reveniți la poziția sunetului, apoi folosiți Trenul silabelor. Copiii mută vagoanele cu A, M și I ca să formeze și să citească silabe și cuvinte."],
+        ["Bilet de ieșire „Citește-mi!”", "Ascultă pe rând fiecare copil citind mi, ma, Mia și mama. Cere-i apoi să numească un obiect din clasă în al cărui nume se aude „i”."]
+      ],
+      practice:[
+        ["Unde se aude „i” în cuvântul pe care îl auzi?",[],"La început","La mijloc","La sfârșit","Ascultă din nou. „I” este primul sunet.","inel"],
+        ["Unde se aude „i” în cuvântul pe care îl auzi?",[],"La mijloc","La început","La sfârșit","Ascultă prima silabă. Înainte de „i” se aude „b”.","bilet"],
+        ["Unde se aude „i” în cuvântul pe care îl auzi?",[],"La sfârșit","La mijloc","La început","Spune cuvântul rar. Ultimul sunet este „i”.","taxi"],
+        ["Alege perechea cu litera mare și litera mică pentru sunetul „i”.",[],"I, i","M, m","A, a","Litera i mică de tipar are un punct deasupra."]
+      ],
+      transfer:[
+        ["Ascultă silaba, apoi alege cum se scrie.",[],"mi","ma","am","Se aude întâi „m”, apoi „i”.","mi"],
+        ["Alege literele și așază-le în ordinea în care auzi silaba.",[],"i + m","m + i","i + a","Spune rar „im”. Întâi se aude „i”, apoi „m”.","im"],
+        ["Alege cuvântul pe care îl auzi și citește-l cu voce tare.",[],"Mia","mama","Mimi","Citește pe rând: M, i, a.","Mia"],
+        ["Ce silabă completează „ma” pentru a obține „mama”?",["ma + □"],"ma","mi","am","În „mama” se repetă silaba „ma”."]
+      ]
+    },
+    {
       id:"numarul-3", grade:"CP", subject:"Matematică", title:"Formarea numărului 3",
       formation:"Alcătuiește o mulțime de trei obiecte și o asociază cu cifra 3.",
       development:"Recunoaște trei obiecte în așezări diferite și completează o mulțime până la trei.",

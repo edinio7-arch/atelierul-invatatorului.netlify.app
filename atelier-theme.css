@@ -96,3 +96,6 @@
 .lp-objective dd { margin:0; }
 .lp-objective p { color:var(--atelier-muted); font-size:14px; margin:8px 0; }
 .lp-objective .lp-note { font-size:13px; }
+.lp-teaching-sequence { padding-inline-start:24px; }
+.lp-teaching-sequence li { margin-block:12px; }
+.lp-teaching-sequence p { margin:3px 0 0; }
