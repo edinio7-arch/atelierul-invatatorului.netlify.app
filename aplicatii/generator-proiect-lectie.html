@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator de proiecte de lecție · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+.editor-grid,.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.field{display:grid;align-content:start;gap:4px;font-weight:650}
+.field.full{grid-column:1/-1}
+.field :is(input,textarea,select){width:100%;border:1px solid #92b2c7;border-radius:8px;padding:8px;background:white;color:#193956;font:inherit;font-weight:400}
+textarea{min-height:70px;resize:vertical}
+fieldset{min-width:0;margin:0 0 16px;padding:14px;border:1px solid #cddfeb;border-radius:13px}
+legend{font-weight:750;padding-inline:5px}
+.row-fields{margin:8px 0}
+.row-fields .row-toolbar{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.editor-row{background:#f8fbff}
+#minutes{margin:.5em 0;color:#526782}
+#notice{min-height:1.6em;margin-top:8px}
+#document .table-wrap{overflow:auto}
+#document table{width:100%;border-collapse:collapse;font-size:.88rem}
+#document th,#document td{border:1px solid #aebfce;padding:6px;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+#document th{background:#e8f4ff;text-align:left}
+#document p{white-space:pre-wrap}
+#document h3{margin-top:20px}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  html,body{background:white}
+  .atelier-resource main{max-width:none;padding:0}
+  #document{border:0;box-shadow:none;padding:0;margin:0}
+  #document table{font-size:9pt}
+  #document thead{display:table-header-group}
+  #document tr{break-inside:avoid}
+  #document h2,#document h3{break-after:avoid}
+  #document .table-wrap{overflow:visible}
+}
+</style>
+<script src="../date/obiective-lectii.js?v=2" defer></script>
+<script src="proiect-lectie-modele.js" defer></script>
+<script src="proiect-lectie-docx.js" defer></script>
+<script src="generator-proiect-lectie.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../scenarii-de-predare.html">Scenarii de predare</a></nav></header>
+<main>
+<section class="atelier-cover atelier-no-print">
+<h1>Generator de proiecte de lecție</h1>
+<p>Alege modelul, completează lecția și descarcă proiectul editabil. Poți porni de la o lecție din Atelier.</p>
+<div class="editor-grid">
+<label class="field">Model<select id="format"><option value="clasic">Clasic · reper Gradul didactic I</option><option value="teach">Teach for Romania</option></select></label>
+<label class="field">Organizare<select id="organization"><option value="single">O singură clasă</option><option value="simultan">Clase simultane</option></select></label>
+<label class="field">Lecție din Atelier<select id="example"><option value="">Alege o lecție</option></select></label>
+</div>
+<div class="atelier-actions" style="margin-top:12px"><button type="button" class="atelier-button" id="load-example">Completează din lecția aleasă</button></div>
+<p class="atelier-note" id="layout-description"></p>
+</section>
+<form class="atelier-panel atelier-no-print" id="project">
+<h2>Datele lecției</h2><div class="editor-grid" id="info"></div>
+<div id="classes"></div>
+<h2>Desfășurarea lecției</h2>
+<p id="minutes" role="status"></p>
+<div id="steps"></div>
+<div class="atelier-actions"><button type="button" class="atelier-button" id="add-step">Adaugă etapă</button></div>
+<div class="editor-grid" id="end-fields" style="margin:16px 0"></div>
+<div class="atelier-actions">
+<button type="submit" class="atelier-button primary">Generează proiectul</button>
+<button type="button" id="word" class="atelier-button">Descarcă Word</button>
+<button type="button" id="print" class="atelier-button">Tipărește / salvează PDF</button>
+</div>
+<p id="notice" role="status"></p>
+</form>
+<article class="atelier-panel" id="document" aria-label="Proiectul generat" tabindex="-1" hidden></article>
+</main>
+</body>
+</html>

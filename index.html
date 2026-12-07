@@ -196,6 +196,7 @@ main{max-width:1320px;padding-top:23px}
 <details class="organ-more" id="organMore"><summary class="organ-a">Mai mult ▾</summary><div class="organ-dropdown">
 <a class="organ-a" href="povestea-atelierului.html">Povestea Atelierului</a>
 <a class="organ-a" href="scenarii-de-predare.html">Scenarii de predare</a>
+<a class="organ-a" href="aplicatii/generator-proiect-lectie.html">Generator de proiecte de lecție</a>
 <a class="organ-a" href="resurse-pentru-predare.html">Resurse pentru predare</a>
 <a class="organ-a" href="clasa-zambaretilor.html">Clasa Zâmbăreților</a>
 <a class="organ-a" href="aplicatii/atelierul-problemelor.html">Atelierul problemelor</a>
@@ -307,7 +308,7 @@ b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secț
  "Matematică":["Numere naturale 0–100","Compararea și ordonarea","Adunarea și scăderea","Compunerea și descompunerea numerelor","Probleme","Figuri și corpuri geometrice","Măsurări și explorarea mediului"]
  }
 };
-const subjectForGrade=()=>grade==="CP"||grade==="I"?subject==="Română"?"Comunicare în limba română":subject==="Matematică"?"Matematică și explorarea mediului":subject:null;
+const subjectForGrade=()=>["CP","I","II"].includes(grade)?subject==="Română"?"Comunicare în limba română":subject==="Matematică"?"Matematică și explorarea mediului":subject:null;
 function relatedToTopic(x,t){
  const all=normalized([x.title,x.description,...(x.topics||[]),...(x.tags||[])].join(" "));
  const n=normalized(t);
@@ -642,6 +643,12 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    }
    if (actions.children.length) root.append(actions);
    if (plan && mode !== "fise") root.append(objectivePanel(plan));
+   if (mode === "predare") {
+     const project = create("div",null,"lp-actions");
+     action(project,"Generează proiectul lecției","aplicatii/generator-proiect-lectie.html?" +
+       new URLSearchParams({clasa:grade,materie:subjectForGrade() || worksheetSubject(),lectie:lesson}));
+     root.append(project);
+   }
 
    const game = item => /joc|simulare|interactiv/.test(normalized([item.type, item.group, item.title].join(" ")));
    const worksheet = item => /fisa|printabil|barem/.test(normalized([item.type, item.group, item.title].join(" ")));
@@ -699,8 +706,8 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
          icon.style.setProperty("--lptint", tint);
          icon.style.setProperty("--lpcolor", color);
        }
-       const label = grade && id === "Română" ? (["CP", "I"].includes(grade) ? "Comunicare în limba română" : "Limba și literatura română")
-         : grade && id === "Matematică" && ["CP", "I"].includes(grade) ? "Matematică și explorarea mediului" : title;
+       const label = grade && id === "Română" ? (["CP", "I", "II"].includes(grade) ? "Comunicare în limba română" : "Limba și literatura română")
+         : grade && id === "Matematică" && ["CP", "I", "II"].includes(grade) ? "Matematică și explorarea mediului" : title;
        button.append(icon, create("strong", label));
        button.onclick = () => grade ? setStep(grade, id) : setStep(id);
        grid.append(button);
