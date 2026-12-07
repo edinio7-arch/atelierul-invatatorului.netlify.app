@@ -1,3 +1,5 @@
+@import url("../atelier-theme.css");
+
 .eps-v{display:inline-flex;width:1.25em;height:1.25em;vertical-align:-.23em;align-items:center;justify-content:center;position:relative;color:#315c45;line-height:1;flex-shrink:0}
 .eps-v-icon,.eps-v-picture{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;max-width:none!important;vertical-align:middle}
 .eps-v-original{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;font-size:1px!important}

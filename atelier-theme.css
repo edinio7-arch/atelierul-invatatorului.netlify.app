@@ -1,18 +1,20 @@
+@import url("vendor/fonts.css");
+
 :root {
-  --atelier-ink: #193956;
-  --atelier-muted: #526782;
-  --atelier-blue: #1d679e;
-  --atelier-line: #cddfeb;
+  --atelier-ink: #183c2e;
+  --atelier-muted: #486156;
+  --atelier-blue: #206144;
+  --atelier-line: #cbdcca;
   --atelier-paper: #fff;
   --atelier-radius: 20px;
 }
-.atelier-resource { margin: 0; color: var(--atelier-ink); background: #f7fafd; font: 16px/1.6 system-ui, sans-serif; }
+.atelier-resource { margin: 0; color: var(--atelier-ink); background: #eaf1e7; font: 16px/1.6 system-ui, sans-serif; }
 .atelier-resource *, .atelier-header * { box-sizing: border-box; }
 .atelier-header { background: white; border-bottom: 1px solid var(--atelier-line); font: 700 15px/1.4 system-ui, sans-serif; color: var(--atelier-ink); }
 .atelier-header nav { max-width: 1152px; margin: auto; padding: 14px 22px; display: flex; gap: 12px 24px; align-items: center; flex-wrap: wrap; }
 .atelier-header a { color: inherit; text-decoration: none; }
 .atelier-header a:hover { text-decoration: underline; }
-.atelier-mark { background: #ffde83; color: #634408; border-radius: 10px; padding: 3px 8px; margin-right: 5px; }
+.atelier-mark { background: #f1cb73; color: #634408; border-radius: 10px; padding: 3px 8px; margin-right: 5px; }
 .atelier-resource main { max-width: 1040px; margin: auto; padding: 24px 20px 56px; }
 .atelier-cover, .atelier-panel { border: 1.5px solid var(--atelier-line); border-radius: var(--atelier-radius); padding: clamp(18px, 4vw, 36px); margin: 0 0 20px; }
 .atelier-cover { background: linear-gradient(120deg, #fff4d9, #eaf5ff 75%); }
@@ -25,7 +27,7 @@
 .atelier-resource a { color: var(--atelier-blue); }
 .atelier-resource .atelier-header a { color: inherit; }
 .atelier-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-.atelier-button { display: inline-flex; align-items: center; border: 1px solid #b8d3e6; border-radius: 12px; padding: 9px 13px; font: 700 15px/1.4 system-ui, sans-serif; background: #edf7ff; color: #164366; text-decoration: none; cursor: pointer; }
+.atelier-button { display: inline-flex; align-items: center; border: 1px solid #b8cebb; border-radius: 12px; padding: 9px 13px; font: 700 15px/1.4 system-ui, sans-serif; background: #edf5e9; color: #184832; text-decoration: none; cursor: pointer; }
 .atelier-button.primary { background: #1b659b; border-color: #1b659b; color: white; }
 .atelier-button:disabled { opacity: .48; cursor: default; }
 .atelier-resource :focus-visible { outline: 3px solid #99600c; outline-offset: 3px; }
@@ -41,7 +43,7 @@
 }
 
 /* Shared framing for the existing teaching pages and classroom tools. */
-.atelier-framing { background: #f7fafd; color: var(--atelier-ink); }
+.atelier-framing { background: #eaf1e7; color: var(--atelier-ink); }
 .atelier-framing main :is(h1, h2), .atelier-framing header h1 { font-family: system-ui, sans-serif; color: var(--atelier-ink); }
 .atelier-framing > :is(header, nav) a { color: var(--atelier-blue); }
 .atelier-framing .top .brand, .atelier-framing .top .back { color: inherit; }
@@ -99,3 +101,91 @@
 .lp-teaching-sequence { padding-inline-start:24px; }
 .lp-teaching-sequence li { margin-block:12px; }
 .lp-teaching-sequence p { margin:3px 0 0; }
+
+:root {
+  --atelier-forest: #153f31;
+  --atelier-forest-light: #245c43;
+  --atelier-meadow: #eaf1e7;
+  --atelier-mustard: #f1cb73;
+  --atelier-headings: "Baloo 2", system-ui, sans-serif;
+  --atelier-h1: clamp(2.05rem, 3.2vw + 1rem, 3.6rem);
+  --atelier-h2: clamp(1.48rem, 2vw + .65rem, 2.45rem);
+  --atelier-h3: clamp(1.12rem, 1.2vw + .52rem, 1.56rem);
+}
+body { background:var(--atelier-meadow)!important; }
+body h1 { font-family:var(--atelier-headings)!important; font-size:var(--atelier-h1)!important; line-height:1.04!important; letter-spacing:-.022em; }
+body h2 { font-family:var(--atelier-headings)!important; font-size:var(--atelier-h2)!important; line-height:1.12!important; }
+body h3 { font-family:var(--atelier-headings)!important; font-size:var(--atelier-h3)!important; line-height:1.16!important; }
+body > header:not(.legacy-header), body > nav:first-child {
+  background:linear-gradient(112deg,var(--atelier-forest),var(--atelier-forest-light))!important;
+  color:#fff!important;
+  border-bottom:3px solid var(--atelier-mustard)!important;
+}
+body > header:not(.legacy-header) :is(.brand,.back,a,h1,h2), body > nav:first-child a {
+  color:inherit!important;
+}
+body > header:not(.legacy-header) .organ-logo, .atelier-mark {
+  background:var(--atelier-mustard); color:#453312!important;
+}
+.atelier-header, .organ-header { box-shadow:0 6px 18px #163c2a22!important; }
+.atelier-header nav { gap:8px 18px; }
+.atelier-header a { padding:5px 8px; border-radius:11px; }
+.atelier-header a:hover { background:#ffffff20; text-decoration:none; }
+.atelier-resource .atelier-cover,
+.atelier-framing main > :is(.cover,.intro,.story,.hero,.atelier19-cover) {
+  background:linear-gradient(120deg,#f7efd4,#e8f4e3 78%);
+  border-color:var(--atelier-line);
+}
+.atelier-panel { box-shadow:0 5px 16px #163c2a0a; }
+.atelier-button.primary { background:#216348; border-color:#216348; color:white; }
+.atelier-button.primary:hover { background:#164e37; }
+.atelier-resource details { border-color:var(--atelier-line); }
+
+.organ-header .organ-brand { font-family:var(--atelier-headings); font-weight:800; font-size:clamp(1.15rem,2vw,1.65rem); }
+.organ-header .organ-main { gap:6px; }
+.organ-header .organ-a { border-radius:999px; color:#fff; background:#ffffff12; }
+.organ-header .organ-a:hover { background:#ffffff26; color:white; }
+.organ-header .organ-grade { background:var(--atelier-mustard)!important; border-color:var(--atelier-mustard)!important; color:#253824; }
+.organ-header .organ-dropdown { background:#f9fcf7; border-color:var(--atelier-line); }
+.organ-header .organ-dropdown .organ-a { color:#1e4733!important; background:transparent; }
+.organ-header .organ-dropdown .organ-a:hover { background:#e5efdf; }
+.organ-header #organClasses { color:#e7f2e8; }
+.organ-header .organ-class { box-shadow:none; }
+#learningPath, #pentruInvatatori {
+  background:#f9fcf7!important;
+  border-color:#c3d6c1!important;
+  border-radius:22px!important;
+  box-shadow:0 7px 22px #1c493218!important;
+}
+#learningPath h2, #pentruInvatatori h2, #pentruInvatatori .prof-card h3,
+body > main > .hero h1, .section-head h2 { color:var(--atelier-ink)!important; }
+body > main > .hero {
+  background:linear-gradient(112deg,#f5f8ee,#fff5d8 75%)!important;
+  border-color:var(--atelier-line)!important;
+  border-radius:24px!important;
+  box-shadow:0 8px 22px #1c493216!important;
+}
+.hero > .atelier-hero-preview { background:linear-gradient(145deg,#f5e1a3,#d2e8cc 78%); }
+.hero .ahp-paper { box-shadow:0 7px 0 #80a78c35,0 13px 22px #193b2826; }
+#learningPath .lp-sub, #pentruInvatatori .prof-card p { color:var(--atelier-muted)!important; }
+#learningPath .lp-card, #pentruInvatatori .prof-card, .quick a {
+  background:#fff!important;
+  border-color:var(--atelier-line)!important;
+  box-shadow:0 3px 0 #dce8d9!important;
+  border-radius:17px!important;
+}
+#learningPath .lp-card:hover, #pentruInvatatori .prof-card:hover, .quick a:hover { border-color:#85af8d!important; }
+#learningPath .lp-card strong, .quick strong { color:var(--atelier-ink); }
+#learningPath .lp-resource-box, #learningPath .lp-lesson button { border-color:var(--atelier-line); }
+#learningPath .lp-step { background:#e5efdf; color:#244638; }
+#learningPath .lp-step[aria-pressed="true"] { background:#226247;color:#fff; }
+#learningPath .btn.primary, body .btn.primary { background:#216348; border-color:#216348;color:white; }
+
+@media (max-width:640px) {
+  :root { --atelier-h1:clamp(1.85rem,8vw,2.95rem); --atelier-h2:clamp(1.32rem,6vw,2rem); --atelier-h3:clamp(1.04rem,4.7vw,1.35rem); }
+}
+@media print {
+  :root { --atelier-h1:25pt; --atelier-h2:18pt; --atelier-h3:14pt; }
+  body { background:#fff!important; }
+  body > main > .hero { background:#fff!important; box-shadow:none!important; }
+}

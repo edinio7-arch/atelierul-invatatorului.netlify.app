@@ -84,7 +84,37 @@ function field(key,label,type,values,onEdit) {
     save();
   });
   wrapper.append(input);
-  return wrapper;
+  const ideas = window.atelierProjectIdeas;
+  if (type !== "area" || !ideas?.fields.includes(key)) return wrapper;
+  const block = node("div",null,"idea-field full");
+  const help = node("details",null,"project-ideas");
+  const summary = node("summary","Idei pentru această rubrică");
+  const list = node("ul",null,"idea-list");
+  help.append(summary,list);
+  help.addEventListener("toggle",() => {
+    if (!help.open) return;
+    const draft = active();
+    const context = draft.classes.includes(values) ? values : key === "other" ? draft.classes[1] : draft.classes[0];
+    const suggestions = ideas.suggest(key,{topic:context.topic,discipline:context.discipline,stage:values.name,mode:values.mode});
+    list.replaceChildren(...suggestions.map(idea => {
+      const item = node("li");
+      const add = node("button","Adaugă ideea","atelier-button");
+      add.type = "button";
+      add.setAttribute("aria-label","Adaugă ideea: " + idea);
+      add.onclick = () => {
+        if (!input.value.split(/\n/).some(line => line.trim() === idea)) {
+          input.value += (input.value.trim() ? "\n" : "") + idea;
+          input.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+        changeStatus("Ideea a fost adăugată. O poți edita în rubrică.");
+        input.focus();
+      };
+      item.append(node("p",idea),add);
+      return item;
+    }));
+  });
+  block.append(wrapper,help);
+  return block;
 }
 function fillFields(container,fields,values,onEdit) {
   container.replaceChildren(...fields.map(([key,label,type]) => field(key,label,type,values,onEdit)));

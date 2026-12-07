@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheamă liftul · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css?v=padure1">
+<style>
+.lift-workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:20px;align-items:start}
+.division{display:grid;grid-template-columns:minmax(0,1fr) minmax(5ch,.5fr);width:min(100%,520px);border:1px solid var(--atelier-line);border-radius:14px;background:#f8fbf6;padding:14px;font:700 clamp(20px,4vw,36px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.digits{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.12em;padding-right:.3em}
+.digits span{min-width:.65em;text-align:center}
+.digits .pending{background:#f9dd96;border-radius:.2em;color:#3e2d03}
+.result{border-left:2px solid currentColor;padding-left:.3em}
+.result>span{display:block}
+#quotient{border-top:2px solid currentColor}
+#partial{margin-top:14px;font-size:1.13em}
+#steps{margin-top:12px;padding-left:22px}
+.shaft{position:relative;min-height:238px;overflow:hidden;border:2px solid #536e5d;border-radius:16px;background:linear-gradient(90deg,#dce8df,#ecf3eb 35%,#ecf3eb 65%,#dce8df);color:#244a38}
+.shaft:before,.shaft:after{content:"";position:absolute;left:8px;right:8px;border-block-start:2px dashed #92aba0}
+.shaft:before{top:73px}.shaft:after{bottom:38px}
+.floor{position:absolute;left:10px;font-size:12px;font-weight:700}
+.start-floor{top:5px}.end-floor{bottom:5px}
+.car{z-index:1;position:absolute;top:24px;left:50%;width:92px;height:68px;display:grid;place-items:center;transform:translateX(-50%);border:3px solid #264f3c;border-radius:12px 12px 6px 6px;background:#f1cb73;box-shadow:0 4px 0 #31504245;font-size:29px;font-weight:800;line-height:1}
+.car::before{content:"";position:absolute;bottom:0;top:0;width:1px;background:#31504244}
+.car span{z-index:1;background:#fff2cb;padding:4px 14px;border-radius:6px}
+.car.arrived{transform:translate(-50%,122px)}
+.car.arrived.in-motion{animation:ride 1.1s cubic-bezier(.27,.65,.42,1) both}
+@keyframes ride{from{transform:translate(-50%,0)}to{transform:translate(-50%,122px)}}
+@media (prefers-reduced-motion:reduce){.car.arrived.in-motion{animation:none}}
+#call-lift{min-width:72px;min-height:58px;background:#f1cb73;color:#392d10;font-size:1.3rem;justify-content:center}
+#message{min-height:3em;margin-top:12px}
+#choose-example{font:inherit;padding:8px;border:1px solid var(--atelier-line);border-radius:10px;background:white;color:var(--atelier-ink);max-width:100%}
+@media(max-width:640px){.lift-workspace{grid-template-columns:1fr}}
+</style>
+<script src="liftul-impartirii.js" defer></script>
+</head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../index.html?clasa=III&amp;materie=Matematic%C4%83&amp;lectie=%C3%8Emp%C4%83r%C8%9Birea+unui+num%C4%83r+de+trei+cifre+la+un+num%C4%83r+de+o+cifr%C4%83#learningPath">Înapoi la lecție</a></nav></header>
+<main>
+<section class="atelier-cover">
+<p class="atelier-note">Matematică · Împărțirea în scris</p>
+<h1>Cheamă liftul</h1>
+<p>Ai început să scrii câtul. Dacă numărul format este mai mic decât împărțitorul și mai ai o cifră de coborât, apasă <strong>0</strong>. Zero-ul ocupă locul lui în cât, iar liftul coboară cu cifra următoare.</p>
+<label for="choose-example">Alege exemplul</label>
+<select id="choose-example"><option value="caiet">468 387 : 9 · Din caiet</option><option value="scurt">816 : 4 · Trei cifre</option><option value="final">841 : 4 · Zero la final și rest</option></select>
+</section>
+<section class="atelier-panel">
+<div class="lift-workspace">
+<div>
+<h2>Împărțirea în scris</h2>
+<div class="division" aria-label="Calculul în lucru"><div class="digits" id="dividend"></div><div class="result"><span id="divisor"></span><span id="quotient" aria-label="Câtul">—</span></div></div>
+<p id="partial"></p>
+<div class="atelier-actions" id="controls">
+<button class="atelier-button primary" type="button" id="next-digit">Continuă</button>
+<button class="atelier-button" type="button" id="call-lift" aria-label="Apasă 0 și cheamă liftul" hidden>0 ↓</button>
+<button class="atelier-button" type="button" id="restart">Reia exemplul</button>
+</div>
+<p id="message" role="status"></p>
+</div>
+<div>
+<h2>Liftul cifrelor</h2>
+<div class="shaft" aria-hidden="true"><span class="floor start-floor">Cifra de sus</span><div class="car" id="car"><span id="passenger">–</span></div><span class="floor end-floor">La numărul parțial</span></div>
+</div>
+</div>
+<details><summary>Vezi calculele pas cu pas</summary><ol id="steps"></ol></details>
+</section>
+<section class="atelier-panel">
+<h2>Ce verificăm după demonstrație</h2>
+<p>Întreabă „De ce ai scris zero în cât?” și „Ce număr s-a format după ce a coborât cifra?”. La final, cere proba prin înmulțire, cu restul adăugat dacă există.</p>
+<p class="atelier-note">Tehnică de predare de Eduard Plăvițu. Dacă sunt deja scrise cifre în cât și numărul ultimei împărțiri este mai mic decât împărțitorul, scriem zero la finalul câtului și citim restul.</p>
+</section>
+</main>
+</body>
+</html>

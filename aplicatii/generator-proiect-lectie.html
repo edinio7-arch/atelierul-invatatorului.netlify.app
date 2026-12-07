@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generator de proiecte de lecție · Atelierul Învățătorului</title>
-<link rel="stylesheet" href="../atelier-theme.css">
+<link rel="stylesheet" href="../atelier-theme.css?v=padure1">
 <style>
 .editor-grid,.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .field{display:grid;align-content:start;gap:4px;font-weight:650}
@@ -35,18 +35,27 @@ legend{font-weight:750;padding-inline:5px}
   #document h2,#document h3{break-after:avoid}
   #document .table-wrap{overflow:visible}
 }
+.idea-field { min-width:0; }
+.idea-field > .field { width:100%; }
+.project-ideas { margin-top:5px; padding:6px 0!important; border:0!important; }
+.project-ideas summary { font-size:.88rem; color:var(--atelier-blue); }
+.idea-list { margin:8px 0 0; display:grid; gap:7px; padding:0; list-style:none; }
+.idea-list li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:start; gap:8px; padding:9px 11px; border:1px solid var(--atelier-line); border-radius:10px; background:var(--atelier-paper); }
+.idea-list p { flex:1 1 230px; margin:0; font-size:.9rem; }
+.idea-list button { font-size:.85rem; }
 </style>
 <script src="../date/obiective-lectii.js?v=2" defer></script>
 <script src="proiect-lectie-modele.js" defer></script>
 <script src="proiect-lectie-docx.js" defer></script>
-<script src="generator-proiect-lectie.js" defer></script>
+<script src="proiect-lectie-idei.js" defer></script>
+<script src="generator-proiect-lectie.js?v=2" defer></script>
 </head>
 <body class="atelier-resource">
 <header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../scenarii-de-predare.html">Scenarii de predare</a></nav></header>
 <main>
 <section class="atelier-cover atelier-no-print">
 <h1>Generator de proiecte de lecție</h1>
-<p>Alege modelul, completează lecția și descarcă proiectul editabil. Poți porni de la o lecție din Atelier.</p>
+<p>Scrie ideile tale în rubrici. Deschide sugestiile dacă ai nevoie de un punct de pornire. Poți porni și de la o lecție din Atelier.</p>
 <div class="editor-grid">
 <label class="field">Model<select id="format"><option value="clasic">Clasic · reper Gradul didactic I</option><option value="teach">Teach for Romania</option></select></label>
 <label class="field">Organizare<select id="organization"><option value="single">O singură clasă</option><option value="simultan">Clase simultane</option></select></label>
