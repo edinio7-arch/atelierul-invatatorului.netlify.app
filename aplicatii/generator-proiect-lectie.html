@@ -11,6 +11,13 @@
 .field.full{grid-column:1/-1}
 .field :is(input,textarea,select){width:100%;border:1px solid #92b2c7;border-radius:8px;padding:8px;background:white;color:#193956;font:inherit;font-weight:400}
 textarea{min-height:70px;resize:vertical}
+#outline{min-height:145px;line-height:1.55;padding:12px}
+#outline-help{margin:0 0 8px}
+.outline-options{margin:14px 0}
+#project-edit{padding:clamp(16px,3vw,28px)}
+#project-edit>summary{cursor:pointer;font-weight:700}
+#project-actions{margin-top:12px}
+[hidden]{display:none!important}
 fieldset{min-width:0;margin:0 0 16px;padding:14px;border:1px solid #cddfeb;border-radius:13px}
 legend{font-weight:750;padding-inline:5px}
 .row-fields{margin:8px 0}
@@ -48,40 +55,51 @@ legend{font-weight:750;padding-inline:5px}
 <script src="proiect-lectie-modele.js" defer></script>
 <script src="proiect-lectie-docx.js" defer></script>
 <script src="proiect-lectie-idei.js" defer></script>
-<script src="generator-proiect-lectie.js?v=2" defer></script>
+<script src="proiect-din-demers.js?v=1" defer></script>
+<script src="generator-proiect-lectie.js?v=demers1" defer></script>
 </head>
 <body class="atelier-resource">
 <header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../scenarii-de-predare.html">Scenarii de predare</a></nav></header>
 <main>
 <section class="atelier-cover atelier-no-print">
-<h1>Generator de proiecte de lecție</h1>
-<p>Scrie ideile tale în rubrici. Deschide sugestiile dacă ai nevoie de un punct de pornire. Poți porni și de la o lecție din Atelier.</p>
-<p><a class="atelier-button primary" href="cum-predau.html">Alege o tehnică de predare sau scrie schița lecției →</a></p>
-<div class="editor-grid">
-<label class="field">Model<select id="format"><option value="clasic">Clasic · reper Gradul didactic I</option><option value="teach">Teach for Romania</option></select></label>
+<h1 id="demers-didactic" tabindex="-1">Scrie demersul didactic</h1>
+<p id="lesson-context" class="atelier-note" hidden></p>
+<p id="outline-help">Scrie pe scurt ce faci tu și ce fac elevii. Pune fiecare activitate pe un rând. Poți adăuga durata dacă o știi.</p>
+<label class="field" for="outline">Schița lecției<textarea id="outline" aria-describedby="outline-help" maxlength="16000" placeholder="Profesor: Pun un fragment muzical. | Elevi: Marchează pulsul din palme.&#10;Elevii reproduc un model ritmic după demonstrație.&#10;La final, elevii creează în perechi un ritm de patru bătăi."></textarea></label>
+<div class="editor-grid outline-options">
+<label class="field">Model<select id="format"><option value="clasic">Gradul didactic I</option><option value="teach">TEACH for Romania</option></select></label>
 <label class="field">Organizare<select id="organization"><option value="single">O singură clasă</option><option value="simultan">Clase simultane</option></select></label>
+</div>
+<p class="atelier-note" id="layout-description"></p>
+<div class="atelier-actions"><button type="button" class="atelier-button primary" id="generate-outline">Generează proiectul din demers</button><button type="button" class="atelier-button" id="outline-example" hidden>Încarcă exemplul „Ritmul”</button></div>
+<p id="outline-status" role="status"></p>
+<div id="project-actions" class="atelier-actions" hidden>
+<button type="button" id="edit-produced" class="atelier-button">Editează proiectul</button>
+<button type="button" id="word" class="atelier-button">Descarcă Word</button>
+<button type="button" id="print" class="atelier-button">Tipărește / salvează PDF</button>
+</div>
+</section>
+<article class="atelier-panel" id="document" aria-label="Proiectul generat" tabindex="-1" hidden></article>
+<details class="atelier-panel atelier-no-print" id="project-edit">
+<summary>Datele lecției și editarea proiectului</summary>
+<form id="project">
+<div class="editor-grid outline-options">
 <label class="field">Lecție din Atelier<select id="example"><option value="">Alege o lecție</option></select></label>
 </div>
-<div class="atelier-actions" style="margin-top:12px"><button type="button" class="atelier-button" id="load-example">Completează din lecția aleasă</button></div>
-<p class="atelier-note" id="layout-description"></p>
-<p><a href="#demers-didactic">Mergi la demersul didactic</a></p>
-</section>
-<form class="atelier-panel atelier-no-print" id="project">
+<div class="atelier-actions"><button type="button" class="atelier-button" id="load-example">Completează din lecția aleasă</button></div>
 <h2>Datele lecției</h2><div class="editor-grid" id="info"></div>
 <div id="classes"></div>
-<h2 id="demers-didactic" tabindex="-1">Demersul didactic</h2>
+<h2>Etapele demersului didactic</h2>
 <p id="minutes" role="status"></p>
 <div id="steps"></div>
 <div class="atelier-actions"><button type="button" class="atelier-button" id="add-step">Adaugă etapă</button></div>
 <div class="editor-grid" id="end-fields" style="margin:16px 0"></div>
 <div class="atelier-actions">
-<button type="submit" class="atelier-button primary">Generează proiectul</button>
-<button type="button" id="word" class="atelier-button">Descarcă Word</button>
-<button type="button" id="print" class="atelier-button">Tipărește / salvează PDF</button>
+<button type="submit" class="atelier-button primary">Vezi proiectul</button>
 </div>
 <p id="notice" role="status"></p>
 </form>
-<article class="atelier-panel" id="document" aria-label="Proiectul generat" tabindex="-1" hidden></article>
+</details>
 </main>
 </body>
 </html>

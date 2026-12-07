@@ -21,6 +21,10 @@ const formatControl = byId("format");
 const organizationControl = byId("organization");
 const exampleControl = byId("example");
 const notice = byId("notice");
+const outline = byId("outline");
+const outlineStatus = byId("outline-status");
+const projectEdit = byId("project-edit");
+const projectActions = byId("project-actions");
 const infoFields = [["teacherName","Cadru didactic"],["school","Unitatea de învățământ"],["date","Data","date"],["duration","Durata totală (minute)","number"]];
 const finalFields = [["resources","Resurse, inclusiv jocul sau fișa folosită","area"],["annexes","Anexe și bilet de ieșire","area"]];
 const stepFields = [["name","Etapa"],["minutes","Minute","number"],["objectives","Obiective (de exemplu O1, O2)"],["mode","Activitatea clasei","mode"],["teacher","Ce face învățătorul","area"],["students","Ce fac elevii","area"],["methods","Metode, forme de organizare și resurse","area"],["evaluation","Verificare și evaluare","area"]];
@@ -32,6 +36,31 @@ let state;
 try { state = JSON.parse(localStorage.getItem(storageKey) || "null"); } catch {}
 if (!state?.drafts) state = {format:"clasic",drafts:{}};
 if (!Object.hasOwn(lessonProjectModels,state.format)) state.format = "clasic";
+outline.value = state.outline || "";
+outline.oninput = () => {
+  state.outline = outline.value;
+  outlineStatus.textContent = "";
+  save();
+};
+const lessonContext = [grades[query.get("clasa")],query.get("materie"),query.get("lectie")].filter(Boolean);
+if (lessonContext.length) {
+  byId("lesson-context").textContent = lessonContext.join(" · ");
+  byId("lesson-context").hidden = false;
+}
+if (query.get("lectie")?.trim().toLowerCase() === "ritmul") {
+  byId("outline-example").hidden = false;
+  byId("outline-example").onclick = () => {
+    if (outline.value.trim() && !window.confirm("Încarci exemplul în locul schiței din acest câmp?")) return;
+    outline.value = [
+      "Audiție (5 minute): Profesor: Pun un fragment muzical cu puls clar. | Elevi: Marchează pulsul în palme.",
+      "Ecou ritmic (10 minute): Profesor: Demonstrez două modele ritmice. | Elevi: Reproduc modelul ritmic din palme, după demonstrație.",
+      "Ritmul perechii (20 minute): Profesor: Ofer cartonașe cu patru poziții. | Elevi: Creează în perechi un ritm de patru bătăi.",
+      "Bilet de ieșire (10 minute): Profesor: Ascult fiecare elev pe rând. | Elevi: Reproduc individual un model ritmic de patru bătăi."
+    ].join("\n");
+    outline.oninput();
+    outline.focus();
+  };
+}
 
 for (const [id,plan] of Object.entries(plans)) {
   exampleControl.add(new Option(grades[plan.grade] + " · " + plan.title,id));
@@ -271,7 +300,7 @@ function buildPreview(focus = false) {
     return false;
   }
   preview.replaceChildren(node("h2","Proiect didactic" + (draft.simultaneous ? " · Învățământ simultan" : "")),
-    node("p",classic ? "Model clasic · Proiectare didactică" : "Format Teach for Romania","atelier-note"));
+    node("p",classic ? "Model Gradul didactic I" : "Model TEACH for Romania","atelier-note"));
   for (const [key,label] of infoFields) {
     let value = draft.info[key];
     if (key === "date" && value) value = value.split("-").reverse().join(".");
@@ -318,11 +347,62 @@ function buildPreview(focus = false) {
   }
   for (const [key,label] of finalFields) labeled(preview,label,draft.end[key]);
   preview.hidden = false;
+  projectActions.hidden = false;
   if (focus) { preview.focus({preventScroll:true}); preview.scrollIntoView({block:"start"}); }
   changeStatus("Proiectul este gata de verificat.");
   return true;
 }
-formatControl.onchange = () => { state.format = formatControl.value; render(); changed(); };
+function generateFromOutline() {
+  const text = outline.value.trim();
+  if (!text) {
+    outlineStatus.textContent = "Scrie cel puțin o activitate din lecție.";
+    outline.focus();
+    return;
+  }
+  const draft = active();
+  const first = draft.classes[0];
+  const result = projectFromOutline.create(text,state.format,draft.info.duration,first.topic);
+  if (!result.steps.length) {
+    outlineStatus.textContent = "Adaugă o activitate după numele etapei sau al participantului.";
+    outline.focus();
+    return;
+  }
+  const signature = JSON.stringify([draft.steps,first.objectives]);
+  const hasWork = draft.steps.some(step => Object.keys(step).some(key => key !== "name" && step[key])) || first.objectives;
+  if (hasWork && signature !== draft.generatedSignature &&
+      !window.confirm("Înlocuiești etapele și obiectivele din modelul ales cu propunerile din demers? Datele lecției rămân salvate.")) return;
+  draft.steps = result.steps;
+  first.objectives = result.objectives.join("\n");
+  for (const [key,value] of Object.entries(result.details)) first[key] ||= value;
+  draft.generatedSignature = JSON.stringify([draft.steps,first.objectives]);
+  if (draft.steps.some(step => step.other)) draft.simultaneous = true;
+  render();
+  changed();
+  const message = result.objectives.length
+    ? "Verifică obiectivele propuse, criteriile de reușită și competențele din programă."
+    : "Etapele sunt gata. Pentru propuneri de obiective, precizează în schiță ce fac concret elevii.";
+  const hasTopic = first.topic?.trim();
+  const timing = result.steps.some(step => !step.minutes) ||
+    result.steps.reduce((sum,step) => sum + Number(step.minutes || 0),0) > Number(draft.info.duration);
+  const review = timing ? message + " Verifică și repartizarea minutelor." : message;
+  outlineStatus.textContent = hasTopic ? review : "Completează subiectul lecției, apoi apasă «Vezi proiectul». " + review;
+  if (!hasTopic) return openEditor();
+  projectEdit.open = false;
+  buildPreview();
+}
+function openEditor() {
+  projectEdit.open = true;
+  projectEdit.querySelector("summary").focus();
+}
+byId("generate-outline").onclick = generateFromOutline;
+byId("edit-produced").onclick = openEditor;
+formatControl.onchange = () => {
+  state.format = formatControl.value;
+  projectActions.hidden = true;
+  outlineStatus.textContent = "";
+  render();
+  changed();
+};
 organizationControl.onchange = () => { active().simultaneous = organizationControl.value === "simultan"; render(); changed(); };
 byId("load-example").onclick = pickExample;
 byId("add-step").onclick = () => { active().steps.push({name:""}); renderSteps(); changed(); };
@@ -332,3 +412,4 @@ byId("word").onclick = () => {
   if (buildPreview()) downloadLessonProject(preview,active().classes[0].topic);
 };
 render();
+if (active().generatedSignature && active().classes[0].topic?.trim()) buildPreview();
