@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fizica în imagini pentru primar · Vinerea STEAM</title>
+  <link rel="stylesheet" href="../atelier-theme.css">
+  <style>
+    *{box-sizing:border-box}
+    html{zoom:1}
+    body{margin:0;color:#16352b;background:#eaf1e7;font:17px/1.5 system-ui,sans-serif}
+    main{max-width:68rem;margin:auto;padding:1.25rem}
+    a{color:#14563f}
+    .hero,.lesson,.picker{padding:clamp(1rem,3vw,2rem);border:1px solid #c9dbcc;border-radius:20px;background:#fffdf6;margin-bottom:1rem}
+    h1,h2,h3{line-height:1.13;color:#174536}
+    h1{font-size:clamp(2rem,4vw,3rem);margin:.55rem 0}
+    h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:.35rem 0 .6rem}
+    h3{margin:0 0 .4rem}
+    p{margin:.35rem 0 1rem}
+    .picker{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+    .picker > div{display:grid;gap:4px;flex:1 1 14rem;font-weight:700}
+    .atelier-topics{margin-bottom:1rem}
+    .atelier-topics summary{cursor:pointer;color:#14563f;font-weight:750}
+    .atelier-topics .chips{margin-top:.6rem}
+    select,input,button{font:inherit;padding:.5rem .75rem;border-radius:10px;border:1px solid #8da99c;background:white;color:#16352b;max-width:100%}
+    button{cursor:pointer;background:#215b44;color:white}
+    .stage button{margin-top:.75rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;list-style:none;margin:0 0 1rem}
+    .chips a{display:block;padding:.42rem .67rem;border-radius:12px;background:#e2eee3;font-weight:650}
+    .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr));gap:.65rem}
+    .stage{border:1px solid #d5e0d7;border-radius:13px;padding:1rem;background:#fff}
+    .stage p{margin-bottom:0}
+    .practice{background:#e8f4eb}
+    .check{background:#fff0c8}
+    .materials{font-size:.95rem;color:#355749}
+    .visual{margin-top:1rem}
+    .visual summary{cursor:pointer;font-weight:700}
+    .visual img{display:block;height:auto;max-width:min(100%,28rem);border-radius:12px;margin:1rem 0}
+    :focus-visible{outline:3px solid #286bb3;outline-offset:3px}
+    article{scroll-margin:1rem}
+    @media print {
+      body{background:#fff;zoom:1}
+      .picker,.atelier-topics,.hero,.visual{display:none!important}
+      main{padding:0}
+      .lesson{break-inside:avoid}
+    }
+  </style>
+  <script defer src="steam-fizica-primar.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <a href="vinerea-steam.html">← Vinerea STEAM</a>
+      <h1>Fizica în imagini pentru primar</h1>
+      <p>Experimente pentru clasele pregătitoare–IV. Alege clasa ca să vezi sarcina elevilor și biletul de ieșire.</p>
+    </header>
+    <div class="picker">
+      <div>
+        <label for="grade">Clasa</label>
+        <select id="grade">
+          <option value="0">Pregătitoare</option><option value="1">Clasa I</option><option value="2">Clasa a II-a</option>
+          <option value="3">Clasa a III-a</option><option value="4">Clasa a IV-a</option>
+        </select>
+      </div>
+      <div>
+        <label for="search">Caută un fenomen</label>
+        <input id="search" type="search" placeholder="Ex. lumină, magneți, frecare">
+      </div>
+      <button id="print" type="button">Tipărește atelierele afișate</button>
+    </div>
+    <details class="atelier-topics">
+      <summary>Lista atelierelor</summary>
+      <nav aria-label="Ateliere"><ul class="chips" id="topics"></ul></nav>
+    </details>
+    <p id="count" role="status"></p>
+    <div id="lessons"></div>
+  </main>
+</body>
+</html>
