@@ -64,7 +64,7 @@ const projectFromOutline = (() => {
     const objectiveByAction = new Map();
     const steps = readActivities(outline).map(activity => {
       const time = activity.match(/(?:^|\s|\()([1-9]\d{0,2})\s*(?:min\.?|minute)(?=\s|$|\)|[,;–-])/iu);
-      const content = clean(activity.replace(/\(?\b[1-9]\d{0,2}\s*(?:minute|min\.?)\b\.?\)?\s*[:–-]?/iu,""));
+      const content = clean(activity.replace(/\(?\b[1-9]\d{0,2}\s*(?:minute|min\.?)\b\.?\)?\s*/iu,""));
       const heading = content.match(/^([^:|]{2,45}):\s*(.+)$/u);
       const hasHeading = heading && !/^(?:profesor|invatator|elev|clasa)/.test(normalize(heading[1]));
       const notes = hasHeading ? heading[2] : content;
@@ -72,16 +72,17 @@ const projectFromOutline = (() => {
       const phase = phases.find(item => item.match.test(normalize(content))) || phases.at(-1);
       const input = participants.students || notes;
       const step = {
-        name:activityName(phase,classic,hasHeading ? heading[1] : ""),
+        name:activityName(phase,classic,hasHeading ? heading[1].trim() : ""),
         ...participants,
         minutes:time?.[1] || "",
         mode:/independent|individual/i.test(input) ? "independent" : "direct",
+        otherMode:participants.other ? (/independent|individual/i.test(participants.other) ? "independent" : "direct") : "",
         weight:phase.weight
       };
       const studentTask = participants.students || notes.match(/(?:le cer|le propun|îi invit) să (.+)$/iu)?.[1];
       const target = normalize(studentTask || (participants.teacher && /^\s*(?:profesor|învățător|eu |demonstrez|explic|arăt|modelez|prezint|verific|pun)\b/iu.test(notes) ? "" : notes));
       const matches = actions.filter(([pattern]) => pattern.test(target));
-      const beats = (studentTask || notes).match(/\b(\d+|două|trei|patru|cinci|șase|șapte|opt|nouă|zece)\s+bătăi\b/iu)?.[0].toLowerCase();
+      const beats = (studentTask || notes).match(/(?<![\p{L}\d])(\d+|două|trei|patru|cinci|șase|șapte|opt|nouă|zece)\s+bătăi\b/iu)?.[0].toLowerCase();
       const selected = matches.some(([, ,verb]) => verb === "creeze")
         ? matches.filter(([, ,verb]) => verb !== "realizeze")
         : matches;
