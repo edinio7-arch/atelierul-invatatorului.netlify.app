@@ -13,7 +13,8 @@
       if(a.dataset.nav===script.dataset.active) a.setAttribute("aria-current","page");
     }
     const previous=document.body.querySelector(":scope > header, :scope > nav:first-child");
-    if(previous&&previous.querySelectorAll("a").length===1&&!previous.querySelector("h1,h2,button,form")) previous.replaceWith(bar);
+    const back=previous?.querySelector("a");
+    if(back&&new URL(back.href).pathname===new URL("index.html",root).pathname&&!new URL(back.href).search&&previous.querySelectorAll("a").length===1&&!previous.querySelector("h1,h2,button,form")) previous.replaceWith(bar);
     else document.body.prepend(bar);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();

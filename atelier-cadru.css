@@ -65,3 +65,24 @@ header.ah .ah-cls{background:#fff4d2!important;color:#5a3d06!important}
 @media print{.atelier-shared-header{display:none!important}}
 .atelier-fise-unificate main > .atelier19-cover{display:none}
 .atelier-fise-unificate main > .hero{margin-top:0}
+
+@media screen{
+.atelier-fise-unificate main{max-width:1280px;padding-inline:clamp(14px,2vw,24px)}
+.atelier-fise-unificate main > .hero{border-radius:18px!important}
+.atelier-fise-unificate :is(.layout>aside,.layout>.panel){border-radius:18px;border-color:#e6dfcf}
+.atelier-fise-unificate :is(select,input){border-radius:12px}
+}
+
+@media screen{
+.atelier-evaluari-unificate main{max-width:1280px;padding-inline:clamp(14px,2vw,24px)}
+.atelier-evaluari-unificate main > .atelier19-cover{display:none}
+.atelier-evaluari-unificate main > header{margin:0 0 16px;padding:clamp(18px,3vw,30px)}
+.atelier-evaluari-unificate .panel{border:1px solid #e6dfcf;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(29,36,51,.06)}
+.atelier-evaluari-unificate .toolbar label{font-weight:700}
+.atelier-evaluari-unificate .toolbar :is(select,button){border:1px solid #e6dfcf;border-radius:999px}
+}
+@media screen{
+.atelier-predare-unificata main{max-width:1280px;padding-inline:clamp(14px,2vw,24px)}
+.atelier-predare-unificata main > header,.atelier-predare-unificata main > .hero{border:1px solid #e6dfcf;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(29,36,51,.06);margin-bottom:16px}
+.atelier-predare-unificata :is(select,input){border:1px solid #e6dfcf;border-radius:12px}
+}

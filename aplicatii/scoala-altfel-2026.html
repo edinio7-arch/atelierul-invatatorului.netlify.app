@@ -58,7 +58,7 @@ details.ob summary{cursor:pointer;font-weight:700;color:var(--mov)}
   @page{size:A4;margin:10mm}
 }
 </style>
-</head>
+<link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script></head>
 <body>
 <div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="schita-saptamanii.html?s=14">🗓️ Schița săptămânii</a><a class="pill" href="scoala-altfel.html">✦ Idei Școala Altfel</a></span></div>
 <main>
@@ -94,7 +94,7 @@ function draw(){
   /* de pregătit înainte */
   const P=S.prep||{};
   $("prep").innerHTML='<h2>🎒 De pregătit înainte de luni</h2><p style="margin:0 0 4px;font-size:14px;color:#56606e">Bifează pe măsură ce pregătești. Se păstrează pe acest calculator.</p>'+
-    '<h3>Acte și programări</h3>'+[["acord-mar","Tablele și piesele de șah pentru marți"],["acord-mie","Acordurile scrise ale părinților pentru miercuri (teatru)"],["ora-ariel","Ora exactă a spectacolului Teatrului Ariel (16 dec.)"],["bunici","Filmul de Crăciun potrivit pentru vineri"],["voluntari","Părinți voluntari pentru luni"],["foto","Acordul pentru fotografii (vineri)"],["film","Filmul „Soul” și quizul Kahoot pregătite"]].map(x=>'<label><input type="checkbox" data-p="'+x[0]+'"'+(P[x[0]]?" checked":"")+"> "+x[1]+"</label>").join("")+
+    '<h3>Acte și programări</h3>'+[["acord-mar","Tablele și piesele de șah pentru marți"],["acord-mie","Acordurile scrise ale părinților pentru miercuri (teatru)"],["ora-ariel","Ora exactă a spectacolului Teatrului Ariel (16 dec.)"],["bunici","Alege filmul de Crăciun pentru vineri"],["voluntari","Părinți voluntari pentru luni"],["foto","Acordul pentru fotografii (vineri)"],["film","Verifică proiecția și sunetul"]].map(x=>'<label><input type="checkbox" data-p="'+x[0]+'"'+(P[x[0]]?" checked":"")+"> "+x[1]+"</label>").join("")+
     A.zile.map((z,i)=>"<h3>"+z.zi+"</h3>"+z.materiale.map((m,j)=>'<label><input type="checkbox" data-p="m'+i+"-"+j+'"'+(P["m"+i+"-"+j]?" checked":"")+"> "+esc(m)+"</label>").join("")).join("");
   $("prep").querySelectorAll("[data-p]").forEach(c=>c.onchange=()=>{const S=get();S.prep=S.prep||{};S.prep[c.dataset.p]=c.checked;set(S)});
   /* zilele */

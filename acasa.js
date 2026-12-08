@@ -222,6 +222,8 @@ function drawSide(){
     else h+='<p class="ac-sub">Azi nu e o zi specială. Iată ce urmează:</p>';
     h+='<ul class="ac-next" style="margin-top:8px">';
     const ev=u.map(x=>({d:x.data,e:x.e,n:x.n,s:Z.tipuri[x.t]}));
+    const altfel=window.ATELIER_ALTFEL?.zile[0];
+    if(altfel&&iso(altfel.data)>AZI)ev.push({d:iso(altfel.data),e:"✨",n:"Școala Altfel · Primar",s:"14–18 decembrie"});
     if(P){P.vacante.forEach(v=>{const a=iso(v[1]);if(a>AZI)ev.push({d:a,e:"🏖️",n:v[0],s:"până pe "+iso(v[2]).getDate()+" "+LUNI[iso(v[2]).getMonth()]})});
       Object.entries(P.speciale).forEach(([s,sp])=>{const a=iso(P.saptamani[s-1][0]);if(a>AZI)ev.push({d:a,e:"✨",n:sp.n,s:"toată săptămâna"})})}
     ev.sort((a,b)=>a.d-b.d).slice(0,4).forEach(x=>{h+='<li><span class="d"><b>'+x.d.getDate()+"</b>"+LUNI[x.d.getMonth()]+"</span><span><b>"+x.e+" "+esc(x.n)+"</b><br><small>"+esc(x.s)+"</small></span></li>"});
@@ -289,7 +291,7 @@ function mount(){
   hero.before(top);
   const school=document.createElement("script");
   school.src="date/scoala-altfel-2026.js?v=primar";
-  school.onload=()=>{if(wi)drawWeek();};
+  school.onload=()=>{if(wi)drawWeek();drawSide();};
   document.head.append(school);
   /* jos, după „Resurse pentru clasă” */
   const dir=document.querySelector('.directory[data-directory="acasa"]');
