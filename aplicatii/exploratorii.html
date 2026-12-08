@@ -114,12 +114,13 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;padding:26px 16px}
 @media print{header,.tabs,.lnav,footer,.say{display:none}.pane{display:block!important}}
 </style>
 <link rel="stylesheet" href="realistic-images.css">
-<script src="realistic-images.js"></script>
+<script src="../date/literatie-la-lectie.js"></script><script src="realistic-images.js"></script>
 <link rel="stylesheet" href="visual-assets.css">
 <script src="visual-legacy-map.js" defer></script>
 <script src="visual-assets.js" defer></script>
 <link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
-<style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#294c40;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5a7765;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#32785d;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style></head>
+<style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#294c40;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5a7765;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#32785d;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style><link rel="stylesheet" href="../atelier-theme.css">
+</head>
 <body>
 <header><div class="hw">
  <a class="logo" href="#acasa">🔭 <span>Exploratorii<small>Științe ale naturii · clasele a III-a și a IV-a</small></span></a>
@@ -1045,11 +1046,13 @@ function lesson(id){
  const L=byId[id]; if(!L){location.hash='acasa';return}
  document.body.className=L.c==4?'k4':'';
  const U=D.units[L.c].find(u=>u[0]===L.u);
+ const lit=atelierLiteratie('Științe',L.title);
  const tabs=[['afla','📖 Aflăm'],...(L.sim.length?[['sim','🎮 Simulare']]:[]),...(L.exp?[['exp','🧪 Experiment']]:[]),['joc','🧩 Joc'],['test','✅ Test']];
  const same=LS.filter(x=>x.c===L.c), i=same.indexOf(L), prev=same[i-1], next=same[i+1];
  app.innerHTML=`<p><a class="btn" href="#clasa/${L.c}">← Clasa a ${L.c==3?'III':'IV'}-a</a></p>
  <div class="lh"><span class="ic">${L.icon}</span><div><h2>${esc(L.title)}</h2><div class="dim sm">${U[2]} ${esc(U[1])} · Manual p. ${L.pag}</div>
  <div class="chipline">${L.comp.map(c=>`<span class="chip" title="${esc(D.comp[L.c][c]||'')}">CS ${c}</span>`).join('')}<span class="chip" id="stz">${stars(L.id)}</span></div></div></div>
+ <section class="card"><strong>${esc(lit.metoda)}</strong><p>${esc(lit.misiune)}</p><p><strong>În caiet (3 min)</strong> ${esc(lit.scris)}</p>${lit.dezbatere?'<p><strong>Mini-dezbatere</strong> '+esc(lit.dezbatere)+'</p>':''}</section>
  <div class="tabs">${tabs.map((t,k)=>`<button data-t="${t[0]}" class="${k?'':'on'}">${t[1]}</button>`).join('')}</div>
  <div id="panes">${tabs.map((t,k)=>`<div class="pane ${k?'':'on'}" id="p-${t[0]}"></div>`).join('')}</div>
  <div class="lnav">${prev?`<a class="btn" href="#lectie/${prev.id}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn pr" href="#lectie/${next.id}">${esc(next.title)} →</a>`:''}</div>`;

@@ -47,7 +47,7 @@ if(step===6){area.append(node("p","Scriem răspunsul complet și verificăm folo
 $("problemSelect").replaceChildren();problems.forEach((p,i)=>$("problemSelect").add(new Option(p.title,String(i))));
 $("problemSelect").onchange=e=>chooseProblem(+e.target.value);$("restart").onclick=()=>chooseProblem(problem);$("prev").onclick=()=>{step=Math.max(0,step-1);render()};$("next").onclick=()=>{step=step===6?0:step+1;render()};$("print").onclick=()=>window.print();
 const relations=[
-["a este de 2 ori mai mare decât b",2,1],["a este de 4 ori mai mare decât b",4,1],["b este de 3 ori mai mare decât a",1,3],["b este dublul lui a",1,2],["a este cu 5 mai mare decât b",1,1,"a",5],["a este de 6 ori mai mic decât b",1,6],["b este cu 10 mai mare decât a",1,1,"b",10],["b este de 3 ori mai mare decât a",1,3],["b este un sfert din a",4,1],["a și b sunt numere consecutive",1,1,"b",1],["a și b sunt numere consecutive impare",1,1,"b",2]];
+["a este de 2 ori mai mare decât b",2,1],["a este de 4 ori mai mare decât b",4,1],["b este de 3 ori mai mare decât a",1,3],["b este dublul lui a",1,2],["a este jumătate din b",1,2],["a este cu 5 mai mare decât b",1,1,"a",5],["a este de 6 ori mai mic decât b",1,6],["b este cu 10 mai mare decât a",1,1,"b",10],["b este de 3 ori mai mare decât a",1,3],["b este un sfert din a",4,1],["a și b sunt numere consecutive",1,1,"b",1],["a și b sunt numere consecutive impare",1,1,"b",2]];
 let graph=0,selected=-1;
 function signature(n){return n.join("/")}
 function drawPieces(q,alternative){

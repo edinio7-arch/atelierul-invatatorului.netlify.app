@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schița săptămânii · Atelierul Învățătorului</title>
+<meta name="description" content="Schița săptămânii pe zile și pe ore: alegi clasa sau clasele, completezi orarul o singură dată și primești propuneri din planificare, pe care le modifici cum vrei.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf;--crem:#fbf8f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crem);color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1200px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1200px;margin:auto;padding:0 18px 56px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 14px;color:#56606e;max-width:860px}
+.pill{min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true],.pill.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(29,36,51,.05)}
+.card h2{margin:0 0 6px;font:800 22px/1.2 "Baloo 2",system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;position:sticky;top:0;background:var(--crem);padding:8px 0;z-index:3}
+.wkbar .s{font:800 20px "Baloo 2",system-ui,sans-serif;margin:0 6px}
+.orar{width:100%;border-collapse:collapse;font-size:15px}
+.orar th,.orar td{border:1px solid var(--hart);padding:4px 6px;text-align:center}
+.orar th{background:#f4efe3;font:800 14px "Baloo 2",system-ui,sans-serif}
+.orar select{width:100%;min-height:34px;border:1px solid var(--hart);border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.orar td.h{font-weight:700;color:#56606e;width:60px}
+.day{background:#fff;border:1px solid var(--hart);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.day>h3{margin:0;padding:10px 16px;background:#f4efe3;font:800 21px/1.2 "Baloo 2",system-ui,sans-serif;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day>h3 small{font:700 14px "Andika",sans-serif;color:#56606e}
+.day .free{padding:12px 16px;color:#56606e}
+.hrs{display:grid;gap:0}
+.hr{display:grid;grid-template-columns:70px repeat(var(--n),1fr);border-top:1px solid var(--hart)}
+.hr:first-child{border-top:0}
+.hr .n{padding:10px 8px;font:800 15px "Baloo 2",system-ui,sans-serif;color:#56606e;text-align:center;background:#fbf8f1}
+.cell{padding:8px 12px;border-left:1px solid var(--hart)}
+.cell b{display:flex;gap:6px;align-items:center;font:800 15px "Baloo 2",system-ui,sans-serif}
+.cell b i{font-style:normal;display:inline-grid;place-items:center;min-width:28px;height:22px;border-radius:7px;color:#fff;font-size:12px;padding:0 5px}
+.cell textarea{width:100%;border:1px solid transparent;border-radius:10px;padding:4px 6px;font:inherit;font-size:15px;line-height:1.4;background:transparent;resize:vertical;min-height:44px}
+.cell textarea:hover,.cell textarea:focus{border-color:var(--hart);background:#fffdf7}
+.cell textarea.edited{background:#fff8e6}
+.cell .sg{font-size:12px;color:#8a8f98}
+.cell .sg button{border:0;background:none;color:#1f5c48;font-weight:700;cursor:pointer;font-size:12px;padding:0}
+.cell a{font-size:13px;font-weight:700}
+.so{margin-top:6px}.so summary{cursor:pointer;font:800 13px 'Baloo 2',sans-serif;color:#1f5c48}.so label{display:grid;grid-template-columns:130px 1fr;gap:6px;align-items:start;font-size:13px;margin-top:4px}.so label span{font-weight:700;color:#56606e;padding-top:5px}.so label i{font-style:normal;color:#a8641c}.so textarea{min-height:30px;font-size:14px}
+@media print{.so{display:block}.so[open] summary{display:none}.so:not([open]){display:none}}
+.fri{padding:10px 16px;border-top:1px solid var(--hart);background:#f4f8f2;font-size:15px}
+.empty{color:#8a8f98;font-style:italic}
+.legend{font-size:14px;color:#56606e}
+@media (max-width:760px){.hr{grid-template-columns:44px 1fr}.hr .cell:nth-child(n+3){grid-column:2}}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top,.noprint,.wkbar .pill{display:none!important}
+  .wkbar{position:static}
+  main{max-width:none;padding:0}
+  .day{break-inside:avoid;border-radius:0;margin-bottom:6px}
+  .cell textarea{border:0;background:none!important;resize:none;min-height:0;font-size:10pt}
+  .cell .sg{display:none}
+  @page{size:A4 landscape;margin:8mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><span class="row"><a class="pill" href="planificarea-mea.html">🗓️ Planificarea mea</a><a class="pill" href="trusa-lectiei.html">🧰 Trusa lecției</a></span></div>
+<main>
+<h1>Schița săptămânii</h1>
+<p class="sub">Ce faci în fiecare zi, la fiecare oră. Alegi clasa (sau clasele, dacă predai simultan) și completezi orarul o singură dată. Platforma propune pentru fiecare oră ce urmează din planificare. <b>Tu decizi:</b> scrii peste orice propunere, iar ce ai scris rămâne salvat pe acest calculator.</p>
+
+<section class="card noprint" id="setup">
+  <h2>1. Clasele mele</h2>
+  <div class="row" id="clase"></div>
+  <p class="legend" id="planInfo"></p>
+  <details id="orarBox"><summary style="cursor:pointer;font:800 20px 'Baloo 2',sans-serif;margin-top:8px">2. Orarul (se completează o singură dată)</summary>
+    <p class="legend">Alege materia pentru fiecare oră. Lasă gol unde nu ai oră.</p>
+    <div id="orar"></div>
+    <div class="row" style="margin-top:8px"><label>Ore pe zi: <select id="nrOre"><option>4</option><option>5</option><option>6</option></select></label></div>
+  </details>
+</section>
+
+<div class="wkbar"><button class="pill" id="prev">‹</button><span class="s" id="wkT"></span><button class="pill" id="next">›</button><button class="pill" id="today">Săptămâna curentă</button><span style="flex:1"></span><button class="pill noprint" id="reset">↺ Revino la propuneri</button><button class="pill pri" onclick="window.print()">🖨️ Tipărește schița</button></div>
+<div id="week"></div>
+</main>
+<script src="../date/planificare-2026-2027.js"></script>
+<script src="../date/literatie-la-lectie.js"></script>
+<script src="../date/steam-vineri.js"></script>
+<script src="../date/scoala-altfel-2026.js"></script>
+<script>
+(function(){
+"use strict";
+const P=window.ATELIER_PLANIFICARE,ST=window.ATELIER_STEAM||[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const iso=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const LUNI=["ian.","feb.","mar.","apr.","mai","iun.","iul.","aug.","sept.","oct.","nov.","dec."];
+const ZILE=["Luni","Marți","Miercuri","Joi","Vineri"];
+const CL={CP:["CP","#257760"],I:["I","#386b9e"],II:["II","#77539d"],III:["III","#a66a2e"],IV:["IV","#a34c67"]};
+const MAT={
+ CP:["CLR","MEM","DP","AVAP","MM","EFS","Religie","Engleză","Engleză (opțional)","Oră remedială","Opțional"],
+ I:["CLR","MEM","DP","AVAP","MM","EFS","Religie","Engleză","Oră remedială","Opțional"],
+ II:["CLR","MEM","DP","AVAP","MM","EFS","Religie","Engleză","Oră remedială","Opțional"],
+ III:["LLR","Matematică","Științe","Educație civică","AVAP","MM","JM","EFS","Religie","Engleză","Oră remedială","Opțional"],
+ IV:["LLR","Matematică","Științe","Istorie","Geografie","Educație civică","AVAP","MM","EFS","Religie","Engleză","Oră remedială","Opțional"]};
+/* Orarul Clasei Zâmbăreților (CP + a III-a, simultan), 2026–2027 – pornire implicită; fiecare profesor îl schimbă din pasul 2 */
+const ORAR_IMPLICIT={CP:{0:["MM","MEM","CLR","AVAP","Oră remedială"],1:["CLR","MEM","Religie","Engleză",""],2:["DP","MEM","CLR","EFS","Oră remedială"],3:["DP","MEM","CLR","AVAP",""],4:["CLR","MM","EFS","Engleză (opțional)",""]},
+ III:{0:["JM","Matematică","LLR","AVAP","Oră remedială"],1:["LLR","Matematică","Religie","Engleză",""],2:["LLR","Matematică","Științe","EFS","Oră remedială"],3:["Educație civică","Matematică","LLR","AVAP",""],4:["LLR","MM","EFS","Engleză",""]}};
+const ORE=["8:00–8:50","9:00–9:50","10:00–10:50","11:00–11:50","12:00–12:50","13:00–13:50"];
+/* Pe ce clase avem planificarea încărcată */
+const AREPLAN={CP:true,III:true};
+const III_MAP={"LLR":"Română","Matematică":"Matematică","Științe":"Științe","Educație civică":"Educație civică","AVAP":"AVAP","MM":"Muzică și mișcare","JM":"Joc și mișcare"};
+const CP_MAP={"CLR":"CLR","MEM":"MEM","DP":"DP","AVAP":"AVAP","MM":"MM","EFS":"EF"};
+/* Trusa lecției, pe pași, unde există: propunere pe ore */
+const TRUSE={13:{CP:{key:"cp-a",CLR:["Povestea „Mara, mica gospodină” și jocul de rol „De-a gospodina”; propoziția „Mara mătură.”","Cuvântul „mătură”: silabe, cercurile sunetelor; litera Ă, ă (fișa de predare)","Citim silabe și cuvinte cu literele învățate: mamă, cană, tată, ramă","Jocul „Unde auzi ă?” la tablă; consolidare pe trei niveluri","Observare: fișa de observare pentru sunetul ă; recuperare cu cine are nevoie"]},
+ III:{key:"iii-zuxu",Matematică:["Povestea „Târgul de iarnă al clasei” și jocul de rol „Magazinul târgului”; desfacem numărul (23 × 4)","Scriem în coloană: „scriu…, rețin…”; când unitățile trec de 10 (47 × 5)","Exersare: „Casierul rapid” la tablă și „Înmulțirea cu Chessy”; consolidare pe trei niveluri","Evaluare: fișa cu descriptori FB/B/S/I"]}}};
+const DEC_IMPLICIT={CP:-1};
+const dec=c=>{const v=store.get("atelier.decalaj."+c,null);return v==null?(DEC_IMPLICIT[c]||0):(Number(v)||0)};
+let clase=store.get("atelier.schita.clase",["CP","III"]);
+let orar=store.get("atelier.schita.orar",null)||JSON.parse(JSON.stringify(ORAR_IMPLICIT));
+let nrOre=store.get("atelier.schita.nrOre",5);
+const eImplicit=()=>!localStorage.getItem("atelier.schita.orar");
+function weekNow(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const W=P.saptamani;for(let i=0;i<W.length;i++){if(t<=iso(W[i][1]))return i}return W.length-1}
+let wi=weekNow(),D_CUR=null,O_CUR=null;
+/* ---------------- propuneri ---------------- */
+function segs(t){return String(t||"").split(" · ").map(x=>x.trim()).filter(Boolean)}
+function propune(c,mat,s,k,tot){
+  /* k = a câta oră din săptămână are materia (0..), tot = câte ore are materia în săptămână */
+  const sp=P.speciale[s];
+  if(s===14&&window.ATELIER_ALTFEL&&D_CUR!=null){const z=window.ATELIER_ALTFEL.zile[D_CUR],h=z&&z.ore[O_CUR];if(h)return "Școala altfel · "+h.t+(h[c==="CP"?"cp":"iii"]?" – "+h[c==="CP"?"cp":"iii"]:"")}
+  if(sp)return sp.n+": activitățile din planificare";
+  const C=(store.get("atelier.planificari.v1",{})||{})[c+"|"+mat];
+  if(C&&C.length){const u=C.find(x=>s>=x.de&&s<=x.pana);if(!u)return "";
+    const L=String(u.cont||"").split(/\s*·\s*|\n+/).map(x=>x.trim()).filter(Boolean);if(!L.length)return u.u;
+    const nW=u.pana-u.de+1,idx=Math.floor(((s-u.de)*tot+k)*L.length/(nW*Math.max(1,tot)));
+    return (u.u.length<60?u.u+": ":"")+L[Math.min(idx,L.length-1)]}
+  const T=TRUSE[s]&&TRUSE[s][c];
+  if(T&&T[mat])return T[mat][Math.min(k,T[mat].length-1)];
+  if(c==="CP"){const w=P.cp.find(x=>x.s===s);if(!w)return "";const key=CP_MAP[mat];if(!key||!w.disc[key])return "";
+    let L=segs(w.disc[key]);if(L.length>1)L=L.slice(1);
+    if(key==="CLR"){const lit=/Sunetul (\S+) și literele/.exec(w.disc[key]);const titlu=L[L.length-1];const pasi=lit?["Sunetul „"+lit[1]+"”: povestea și jocul de rol; propoziția, cuvintele, silabele","Sunetul „"+lit[1]+"”: cercurile sunetelor și literele de tipar","Citim silabe și cuvinte cu literele învățate","Textul săptămânii: "+titlu,"Consolidare și observare: sunetul „"+lit[1]+"”"]:L;return pasi[Math.min(k,pasi.length-1)]}
+    return L[k%L.length]}
+  if(c==="III"){const m=III_MAP[mat];if(!m)return "";if(s===15)return "Recapitulare și evaluare de final de modul";
+    const u=P.iii.find(x=>x.m===m&&s>=x.de&&s<=x.pana);if(!u)return "";
+    const L=segs(String(u.cont).split(/Auxiliar|Lecțiile propuse|Audiții/)[0]).filter(x=>!/^Auxiliar|^\(pp|^Lecțiile propuse|^Exemple|^Portofoliu|^Audiții/.test(x));
+    const nW=u.pana-u.de+1,idx=Math.floor(((s-u.de)*tot+k)*L.length/(nW*Math.max(1,tot)));
+    return u.u.replace(/^Unitatea\s+/,"U")+": "+(L[Math.min(idx,L.length-1)]||"")}
+  return "";
+}
+/* schița orei: aceleași momente pe care le notează învățătorii în caiet */
+const MOM=[["cap","Captarea atenției","5'"],["ob","Obiective",""],["act","Activități (cu minute)",""],["joc","Joc / lucru în perechi",""],["exit","Exit ticket","5'"],["ref","Reflecție (după oră)",""]];
+function schitaOrei(key,ED,T,m){
+  const has=MOM.some(x=>ED[key+"|"+x[0]]);
+  const pre={cap:T?"Povestea și jocul de rol din Trusa lecției":"",exit:"",ref:""};
+  return '<details class="so"'+(has?" open":"")+'><summary>✎ Schița orei</summary>'+MOM.map(x=>'<label><span>'+x[1]+(x[2]?" <i>("+x[2]+")</i>":"")+'</span><textarea rows="'+(x[0]==="act"?3:1)+'" data-k="'+key+"|"+x[0]+'" placeholder="'+(x[0]==="act"?"Ex.: Lectura textului (10\u2032) · Exerciții din manual (10\u2032)":"…")+'">'+esc(ED[key+"|"+x[0]]!=null?ED[key+"|"+x[0]]:(pre[x[0]]||""))+"</textarea></label>").join("")+"</details>";
+}
+/* ---------------- desen ---------------- */
+function drawSetup(){
+  $("clase").innerHTML=Object.keys(CL).map(c=>'<button class="pill" data-c="'+c+'" aria-pressed="'+clase.includes(c)+'">'+(c==="CP"?"Clasa pregătitoare":"Clasa a "+c+"-a").replace("a I-a","I")+"</button>").join("")+'<span class="legend">Poți alege două clase, dacă predai simultan.</span>';
+  $("clase").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;clase=clase.includes(c)?clase.filter(x=>x!==c):clase.concat(c).slice(-2);clase.sort((a,b)=>Object.keys(CL).indexOf(a)-Object.keys(CL).indexOf(b));store.set("atelier.schita.clase",clase);drawAll()});
+  const PL=store.get("atelier.planificari.v1",{})||{};const are=c=>AREPLAN[c]||Object.keys(PL).some(k=>k.startsWith(c+"|"));const fara=clase.filter(c=>!are(c));
+  $("planInfo").innerHTML=clase.length?(fara.length?"Pentru "+fara.map(c=>c==="CP"?"CP":"clasa a "+c+"-a").join(", ")+" nu ai încă planificarea încărcată: <a href=\"planificarile-mele.html\">încarc-o în Planificările mele</a> sau completează tu fiecare oră. ":"")+'<a class="pill" href="planificarile-mele.html" style="min-height:30px">📥 Planificările mele (încarcă / modifică)</a> '+(clase.some(c=>AREPLAN[c])?"Propunerile vin din planificarea 2026–2027 a Școlii Gimnaziale Milcoiu (CP și a III-a).":""):"Alege cel puțin o clasă.";
+  $("nrOre").value=nrOre;
+  let h='<table class="orar"><tr><th>Ora</th>'+ZILE.map(z=>"<th colspan=\""+clase.length+"\">"+z+"</th>").join("")+"</tr>";
+  if(clase.length>1)h+='<tr><th></th>'+ZILE.map(()=>clase.map(c=>"<th>"+CL[c][0]+"</th>").join("")).join("")+"</tr>";
+  for(let o=0;o<nrOre;o++){h+='<tr><td class="h">'+(o+1)+'<br><small>'+(ORE[o]||"")+"</small></td>";ZILE.forEach((z,d)=>clase.forEach(c=>{const v=((orar[c]||{})[d]||[])[o]||"";h+='<td><select data-o="'+c+"|"+d+"|"+o+'"><option value="">–</option>'+MAT[c].map(m=>"<option"+(m===v?" selected":"")+">"+esc(m)+"</option>").join("")+"</select></td>"}));h+="</tr>"}
+  $("orar").innerHTML=(eImplicit()?'<p class="legend">📌 Am pornit cu orarul Clasei Zâmbăreților (CP + a III-a). Schimbă orice căsuță: de atunci, orarul tău rămâne salvat pe acest calculator. <button class="pill" id="golOrar" style="min-height:30px">Pornesc de la un orar gol</button></p>':'<p class="legend"><button class="pill" id="impOrar" style="min-height:30px">↺ Orarul Clasei Zâmbăreților</button></p>')+h+"</table>";
+  const g=$("golOrar");if(g)g.onclick=()=>{orar={};store.set("atelier.schita.orar",orar);drawAll()};
+  const im=$("impOrar");if(im)im.onclick=()=>{orar=JSON.parse(JSON.stringify(ORAR_IMPLICIT));localStorage.removeItem("atelier.schita.orar");drawAll()};
+  $("orar").querySelectorAll("select").forEach(s=>s.onchange=()=>{const [c,d,o]=s.dataset.o.split("|");orar[c]=orar[c]||{};orar[c][d]=orar[c][d]||[];orar[c][d][o]=s.value;store.set("atelier.schita.orar",orar);drawWeek()});
+  const gol=clase.every(c=>!orar[c]||!Object.values(orar[c]).some(a=>a&&a.some(Boolean)));
+  $("orarBox").open=gol||clase.some(c=>!orar[c]);
+}
+function drawWeek(){
+  const W=P.saptamani[wi],a=iso(W[0]),b=iso(W[1]);
+  $("wkT").textContent="S"+(wi+1)+" · "+a.getDate()+" "+LUNI[a.getMonth()]+" – "+b.getDate()+" "+LUNI[b.getMonth()];
+  const ED=store.get("atelier.schita.S"+(wi+1),{});
+  /* câte ore are fiecare materie în săptămână și a câta e fiecare */
+  const cnt={},tot={};
+  ZILE.forEach((z,d)=>{for(let o=0;o<nrOre;o++)clase.forEach(c=>{const m=((orar[c]||{})[d]||[])[o];if(m)tot[c+m]=(tot[c+m]||0)+1})});
+  let h="";
+  ZILE.forEach((z,d)=>{
+    const dt=new Date(a);dt.setDate(a.getDate()+ (d-((a.getDay()+6)%7)));
+    const inWeek=dt>=a&&dt<=b;
+    const lib=P.libere.find(l=>+iso(l[0])===+dt);
+    h+='<section class="day"><h3>'+z+' <small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+(lib?" · "+esc(lib[1]):"")+"</small></h3>";
+    if(!inWeek||lib){h+='<div class="free">'+(lib?"Zi liberă.":"Nu e zi de curs în această săptămână.")+"</div></section>";return}
+    const vineri=d===4,stm=ST.find(x=>x.s===wi+1),act=stm&&stm.a.find(x=>+iso(x.d)===+dt);
+    h+='<div class="hrs" style="--n:'+Math.max(1,clase.length)+'">';
+    for(let o=0;o<nrOre;o++){
+      const any=clase.some(c=>((orar[c]||{})[d]||[])[o]);
+      h+='<div class="hr"><div class="n">'+(o+1)+'<br><small style="font:600 11px Andika,sans-serif">'+(ORE[o]||"")+"</small></div>";
+      clase.forEach(c=>{
+        const m=((orar[c]||{})[d]||[])[o]||"";const s=Math.max(1,Math.min(36,wi+1+dec(c)));
+        let k=0;if(m){k=cnt[c+m]||0;cnt[c+m]=k+1}
+        D_CUR=d;O_CUR=o;const key=c+"|"+d+"|"+o,sug=m||s===14?propune(c,m,s,k,tot[c+m]||1):"";
+        const val=ED[key]!=null?ED[key]:sug;
+        const lit=val && !P.speciale[s] && s!==14 ? window.atelierLiteratie(m,val) : null;
+        const T=TRUSE[s]&&TRUSE[s][c]&&TRUSE[s][c][m];
+        h+='<div class="cell">'+(m?'<b><i style="background:'+CL[c][1]+'">'+CL[c][0]+"</i>"+esc(m)+(dec(c)?' <span class="sg">(S'+s+")</span>":"")+"</b>":'<b><i style="background:'+CL[c][1]+'">'+CL[c][0]+'</i><span class="empty">fără oră în orar</span></b>')+
+          (m||ED[key]?'<textarea data-k="'+key+'" class="'+(ED[key]!=null&&ED[key]!==sug?"edited":"")+'" placeholder="Ce faci la această oră…">'+esc(val)+"</textarea>":"")+
+          (m&&ED[key]!=null&&ED[key]!==sug?'<div class="sg">Ai modificat propunerea. <button data-u="'+key+'">Vezi propunerea</button></div>':m&&sug?'<div class="sg">Propunere din planificare – scrie peste ea dacă faci altceva.</div>':"")+
+          (lit?'<div class="sg"><strong>'+esc(lit.metoda)+'</strong><br>'+esc(lit.misiune)+'<br><b>În caiet (3 min):</b> '+esc(lit.scris)+(lit.dezbatere?'<br><b>Mini-dezbatere:</b> '+esc(lit.dezbatere):'')+'<br><a href="'+lit.pagina+'?lectie='+encodeURIComponent(val)+'">Deschide resursele disciplinei →</a></div>':"")+
+          (T?'<a href="trusa-lectiei.html?trusa='+TRUSE[s][c].key+'&pas=predare">🧰 Trusa lecției →</a>':"")+
+          (m&&!/Religie|Engleză|Opțional/.test(m)?schitaOrei(key,ED,T,m):"")+"</div>";
+      });
+      h+="</div>";
+      if(!any&&o===0&&clase.length)h+='<div class="free noprint">Orarul pentru '+z.toLowerCase()+' e gol. Completează-l la pasul 2.</div>';
+    }
+    h+="</div>";
+    if(vineri&&stm&&stm.a.length===1)h+='<div class="fri">🔬 <b>Vineri: literație + experimentul STEAM</b> – '+stm.a[0].i+' <a href="vinerea-steam.html#ghid/'+stm.a[0].k+'">'+esc(stm.a[0].t)+"</a>"+(stm.a[0].m?"<br>🧺 "+esc(stm.a[0].m):"")+"</div>";
+    else if(act)h+='<div class="fri">🔬 <b>Atelierul STEAM al zilei</b> – '+act.i+' <a href="vinerea-steam.html#ghid/'+act.k+'">'+esc(act.t)+"</a>"+(act.m?"<br>🧺 "+esc(act.m):"")+"</div>";
+    const JK=(wi+1)+"|"+d,J=store.get("atelier.jurnal",{})[JK]||"";
+    h+='<div class="fri" style="background:#fffdf7"><b>📓 Cum a mers?</b> <textarea class="jr" data-j="'+JK+'" rows="2" placeholder="Ce a funcționat, ce reiau mâine, ce au spus copiii…" style="width:100%;border:1px solid #e6dfcf;border-radius:10px;padding:6px 8px;font:inherit;font-size:15px">'+esc(J)+'</textarea></div>';
+    h+="</section>";
+  });
+  $("week").innerHTML=h;
+  $("week").querySelectorAll("textarea").forEach(t=>t.oninput=()=>{const E=store.get("atelier.schita.S"+(wi+1),{});E[t.dataset.k]=t.value;store.set("atelier.schita.S"+(wi+1),E);t.classList.add("edited")});
+  $("week").querySelectorAll(".jr").forEach(t=>t.oninput=()=>{const J=store.get("atelier.jurnal",{});J[t.dataset.j]=t.value;store.set("atelier.jurnal",J)});
+  $("week").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const E=store.get("atelier.schita.S"+(wi+1),{});delete E[b.dataset.u];store.set("atelier.schita.S"+(wi+1),E);drawWeek()});
+}
+function drawAll(){drawSetup();drawWeek()}
+$("nrOre").onchange=()=>{nrOre=Number($("nrOre").value);store.set("atelier.schita.nrOre",nrOre);drawAll()};
+$("prev").onclick=()=>{wi=Math.max(0,wi-1);drawWeek()};
+$("next").onclick=()=>{wi=Math.min(P.saptamani.length-1,wi+1);drawWeek()};
+$("today").onclick=()=>{wi=weekNow();drawWeek()};
+$("reset").onclick=()=>{if(confirm("Ștergi modificările tale din săptămâna aceasta și revii la propuneri?")){store.set("atelier.schita.S"+(wi+1),{});drawWeek()}};
+const q=new URLSearchParams(location.search);if(q.get("s"))wi=Math.max(0,Math.min(35,Number(q.get("s"))-1));
+drawAll();
+})();
+</script>
+</body>
+</html>

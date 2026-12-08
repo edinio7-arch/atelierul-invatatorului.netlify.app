@@ -197,3 +197,96 @@ html{zoom:1.18}
 @media (max-width:600px){html{zoom:1.08}}
 @media print{html{zoom:1}}
 @media (max-width:600px){body > header:not(.legacy-header) .back{font-size:14px;padding:6px 10px}body > header:not(.legacy-header) > *{flex-wrap:wrap}select{max-width:100%}}
+
+/* ===== Varianta A: caiet colorat, în stilul „pastile + carduri” (ales de învățător, 7 dec.) ===== */
+:root{--a-fond:#fbf8f1;--a-cerneala:#1d2433;--a-estompat:#5b6472;--a-margine:#e6dfcf;--a-verde:#1f5c48;--a-portocaliu:#e8622c;--a-soare:#f4c20d;--a-albastru:#0b5fa8}
+:where(body){font-family:"Andika",system-ui,sans-serif;color:var(--a-cerneala)}
+html body{background:var(--a-fond)!important}
+body h1,body h2,body h3{letter-spacing:-.01em}
+/* bara de sus */
+body > header:not(.legacy-header):not(.ah), body > nav:first-child{
+  background:#fff!important;background-image:none!important;color:var(--a-cerneala)!important;
+  border-bottom:1px solid var(--a-margine)!important;box-shadow:0 2px 12px rgba(29,36,51,.05)!important}
+body > header:not(.legacy-header):not(.ah) :is(.brand,a,h1,h2), body > nav:first-child a{color:var(--a-cerneala)!important;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.atelier-header a{border-radius:999px!important;padding:6px 14px!important}
+.atelier-header a:hover{background:#f3eee2!important}
+body > header:not(.legacy-header) .back{background:#fff!important;border:2px solid var(--a-margine)!important;color:var(--a-cerneala)!important;border-radius:999px!important}
+/* carduri */
+.atelier-resource .atelier-cover,.atelier-cover,.atelier-panel,
+.atelier-framing main > :is(.cover,.intro,.story,.hero,.atelier19-cover,.panel,article,.box,.step,.stage),
+#learningPath,#pentruInvatatori,body > main > .hero,main > header:not(.ah){
+  background:#fff!important;background-image:none!important;border:1px solid var(--a-margine)!important;border-radius:18px!important;
+  box-shadow:0 8px 22px rgba(29,36,51,.06)!important}
+main > header:not(.ah){color:var(--a-cerneala)!important}
+main > header:not(.ah) :is(h1,h2,small,span,.eyebrow,.kicker){color:inherit!important}
+main > header:not(.ah) p{color:var(--a-estompat)!important}
+main > header:not(.ah) a{color:var(--a-albastru)!important}
+#learningPath .lp-card,#pentruInvatatori .prof-card,.quick a,.tool,.card,.lesson,.idea,.gm-card,.lp-card{
+  border-color:var(--a-margine)!important;border-radius:18px!important;transition:transform .15s,box-shadow .15s}
+:is(#learningPath .lp-card,#pentruInvatatori .prof-card,.quick a,a.tool,a.card,.gm-card):hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(29,36,51,.1)!important}
+/* butoane și filtre ca pastile */
+.atelier-button,body .btn,body :is(.chip,.pill,.tab,.mode,.lp-step):is(button,a){
+  border-radius:999px!important;border:2px solid var(--a-margine)!important;background:#fff!important;color:var(--a-cerneala)!important;
+  font-family:"Baloo 2",system-ui,sans-serif!important;font-weight:800!important;font-size:16px;padding:7px 16px;text-decoration:none}
+.atelier-button:not(.primary):not([aria-pressed=true]):hover,body .btn:not(.primary):not([aria-pressed=true]):hover,body :is(.chip,.pill,.tab,.mode,.lp-step):is(button,a):not([aria-pressed=true]):not([aria-selected=true]):hover{border-color:#cfc4a8!important;background:#fffaf0!important}
+body :is(.chip,.pill,.tab,.mode,.lp-step,.btn,.atelier-button):is([aria-pressed=true],[aria-selected=true],.active,.on,.is-active),
+.atelier-button.primary,body .btn.primary{
+  background:var(--a-cerneala)!important;border-color:var(--a-cerneala)!important;color:#fff!important}
+.atelier-button.primary:hover,body .btn.primary:hover{background:#2e3850!important}
+/* câmpuri */
+.atelier-resource :is(input,select,textarea),body main :is(select,input[type=search],input[type=text]){border:2px solid var(--a-margine);border-radius:12px}
+.atelier-resource details{border-color:var(--a-margine)}
+@media print{html body{background:#fff!important}.atelier-cover,.atelier-panel,main > header{box-shadow:none!important}}
+@media (max-width:600px){label:has(> select){display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%;white-space:normal}label > select{max-width:100%;min-width:0}}
+
+/* Cadru comun pentru paginile din catalog, fișe și jocuri. */
+:root {
+  --atelier-surface: #fff;
+  --atelier-page: #fbf8f1;
+  --atelier-text: #1d2433;
+  --atelier-outline: #e6dfcf;
+  --atelier-action: #1f5c48;
+}
+body { font-family: Andika, system-ui, sans-serif !important; color: var(--atelier-text); }
+body :is(button,input,select,textarea) { font-family: inherit; }
+body > :is(header:not(.ah):not(.legacy-header),nav:first-child) {
+  background: var(--atelier-surface) !important;
+  color: var(--atelier-text) !important;
+  border-bottom: 1px solid var(--atelier-outline) !important;
+}
+body > :is(header:not(.ah):not(.legacy-header),nav:first-child) :is(a,button) {
+  border-radius: 999px;
+}
+body > :is(header:not(.ah):not(.legacy-header),nav:first-child) a:focus-visible,
+body :is(a,button,input,select,textarea):focus-visible {
+  outline: 3px solid #a34a15;
+  outline-offset: 3px;
+}
+body :is(.toolbar,.atelier-actions,.tabs,.nav-actions) { gap: .5rem; }
+body :is(.toolbar,.atelier-actions,.nav-actions) button,
+body button.primary {
+  border-radius: 999px;
+}
+body :is(.toolbar,.atelier-actions,.nav-actions) button.primary,
+body .atelier-button.primary, body .btn.primary {
+  background: var(--atelier-action) !important;
+  color: #fff !important;
+  border-color: var(--atelier-action) !important;
+}
+@media print {
+  html body { background: white !important; }
+}
+.atelier-global-nav {
+  position: relative; z-index: 20; display: flex; flex-wrap: wrap;
+  align-items: center; gap: .25rem .55rem; padding: .55rem clamp(.8rem, 3vw, 2rem);
+  margin: 0; width: 100%; background: #fff; color: var(--atelier-text);
+  border-bottom: 1px solid var(--atelier-outline); box-sizing: border-box;
+}
+.atelier-global-nav a {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: .25rem .7rem;
+  color: var(--atelier-text) !important; background: transparent; border-radius: 999px;
+  font: 700 .88rem/1.2 Andika, system-ui, sans-serif !important; text-decoration: none;
+}
+.atelier-global-nav a:first-child { margin-right: .25rem; color: var(--atelier-action) !important; }
+.atelier-global-nav a:hover { background: #f3eee2; }
+@media print { .atelier-global-nav { display: none !important; } }

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusa lecției · Atelierul Învățătorului</title>
+<meta name="description" content="Tot ce îți trebuie pentru o lecție, într-un singur loc: povestea și jocul de rol, fișa folosită în timpul predării, jocul la tablă, consolidarea pe trei niveluri și evaluarea.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf;--crem:#fbf8f1;--acc:#a8641c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crem);color:var(--ink);font:18px/1.55 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1100px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1100px;margin:auto;padding:0 18px 56px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 14px;color:#56606e;max-width:820px}
+.pill{min-height:42px;padding:6px 15px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true],.pill.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.kits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.head{background:#fff;border:1px solid var(--hart);border-radius:20px;padding:16px 20px;box-shadow:0 8px 22px rgba(29,36,51,.06);margin-bottom:14px}
+.head h2{margin:0;font:800 clamp(24px,3vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:#56606e;margin-top:4px}
+.meta b{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;position:sticky;top:0;background:var(--crem);padding:8px 0;z-index:3}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:18px 22px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font:800 23px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--verde)}
+.card h4{margin:14px 0 4px;font:800 18px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--acc)}
+.story p{font-size:clamp(19px,2vw,23px);line-height:1.6;margin:0 0 10px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.role{background:var(--crem);border-radius:14px;padding:10px 14px}
+.role b{display:block;font:800 18px "Baloo 2",system-ui,sans-serif}
+.steps{counter-reset:p;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:p;position:relative;padding:12px 14px 12px 58px;border:1px solid var(--hart);border-radius:14px;margin-bottom:10px;background:#fff}
+.steps>li:before{content:counter(p);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font:800 18px "Baloo 2",system-ui,sans-serif}
+.steps b.t{display:block;font:800 19px/1.2 "Baloo 2",system-ui,sans-serif;margin-bottom:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.who div{background:var(--crem);border-radius:10px;padding:6px 10px;font-size:16px}
+.who em{display:block;font-style:normal;font:800 13px "Baloo 2",sans-serif;color:#56606e;text-transform:uppercase;letter-spacing:.03em}
+@media (max-width:640px){.who{grid-template-columns:1fr}}
+.note{color:#56606e;font-size:15px}
+.board{font:800 clamp(30px,5vw,56px)/1.25 "Baloo 2",system-ui,sans-serif;text-align:center;margin:8px 0}
+/* joc */
+.game{text-align:center}
+.game .pic{font-size:clamp(90px,14vw,150px);line-height:1}
+.game .w{font:800 clamp(28px,4vw,44px)/1.2 "Baloo 2",system-ui,sans-serif;min-height:1.3em}
+.game .opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.game .opts button{min-height:70px;min-width:180px;border-radius:18px;border:3px solid var(--hart);background:#fff;font:800 22px "Baloo 2",system-ui,sans-serif;cursor:pointer;padding:6px 16px}
+.game .opts button.ok{border-color:#2e8b4f;background:#e6f5ea}
+.game .opts button.no{border-color:#d9822b;background:#fff1e3}
+.score{font:800 20px "Baloo 2",system-ui,sans-serif;color:var(--verde)}
+.msg{font:800 24px "Baloo 2",system-ui,sans-serif;min-height:34px}
+/* fișe */
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sheet{background:#fff;border:1px solid var(--hart);border-radius:6px;padding:26px 30px;max-width:820px;margin:0 auto 14px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;font-size:15px}
+.sheet h3{font:800 26px/1.15 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;color:var(--ink)}
+.sheet ol{padding-left:22px;margin:0}
+.sheet ol>li{margin:0 0 18px}
+.sheet .ex{font-size:20px}
+.line{display:inline-block;min-width:110px;border-bottom:2px dotted #777;height:1.2em;vertical-align:-3px}
+.line.s{min-width:46px}
+.circles{display:inline-flex;gap:8px;vertical-align:middle}
+.circles i{width:34px;height:34px;border:2px solid #333;border-radius:50%;display:inline-block}
+.arcs{display:inline-flex;gap:6px;vertical-align:middle}
+.arcs i{width:54px;height:22px;border:2px solid #333;border-top:0;border-radius:0 0 40px 40px;display:inline-block}
+.picrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.picrow span{width:96px;height:96px;border:2px solid #bbb;border-radius:12px;display:grid;place-items:center;font-size:52px}
+.trace{font:400 64px/1.1 "Andika",sans-serif;letter-spacing:.3em;color:#c9c9c9}
+.col{display:inline-grid;grid-template-columns:repeat(3,38px);font:800 30px/1.25 "Baloo 2",monospace;text-align:center;margin:0 22px 10px 0;vertical-align:top}
+.col .r{grid-column:1/-1;border-top:2px solid #333}
+.col .ret{font-size:16px;color:#888;height:20px}
+.col.big{grid-template-columns:repeat(3,64px);font-size:56px;margin:0}
+.col.big .ret{font-size:26px;height:32px;color:#b8322f}
+.desc{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.desc th,.desc td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}
+.desc th{background:#f1ede2}
+.obs td:nth-child(n+2){text-align:center;width:70px}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .top,.kits,.tabs,.head,.noprint,.levels{display:none!important}
+  main{padding:0;max-width:none}
+  .panel{display:none!important}
+  .panel.printme{display:block!important}
+  .panel.printme .card{border:0;padding:0}
+  .sheet{box-shadow:none;border:0;padding:0;max-width:none;break-after:page}
+  .sheet:not(.on){display:none}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><a class="pill" href="planificarea-mea.html">🗓️ Planificarea mea</a></div>
+<main>
+<h1>Trusa lecției</h1>
+<p class="sub">Tot ce îți trebuie pentru o lecție, în același loc: povestea și jocul de rol din care pornim, predarea pas cu pas (ce face învățătorul, ce fac copiii) cu fișa pe care copiii lucrează în timpul orei, jocul la tablă, consolidarea pe trei niveluri și evaluarea.</p>
+<div class="kits" id="kits" role="group" aria-label="Alege lecția"></div>
+<section class="head" id="head"></section>
+<div class="tabs" role="tablist">
+  <button class="pill" data-tab="poveste" aria-pressed="true">📖 Povestea și jocul de rol</button>
+  <button class="pill" data-tab="predare" aria-pressed="false">🪜 Predarea și fișa de predare</button>
+  <button class="pill" data-tab="joc" aria-pressed="false">🎲 Jocul la tablă</button>
+  <button class="pill" data-tab="consolidare" aria-pressed="false">🖨️ Consolidare</button>
+  <button class="pill" data-tab="evaluare" aria-pressed="false">✅ Evaluare</button>
+</div>
+<section class="panel" id="p-poveste"></section>
+<section class="panel" id="p-predare"></section>
+<section class="panel" id="p-joc"></section>
+<section class="panel" id="p-consolidare"></section>
+<section class="panel" id="p-evaluare"></section>
+</main>
+<script>
+(function(){
+"use strict";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const HDR='<div class="hd"><span>Numele: ____________________________</span><span>Data: ______________</span></div>';
+/* ------------------------------------------------------------------ */
+const KITS={
+/* ================= CP · sunetul ă ================= */
+"cp-a":{
+ clasa:"Clasa pregătitoare",cls:"CP",materie:"Comunicare în limba română",s:13,tema:"O mică gospodină",
+ titlu:"Sunetul ă și literele Ă, ă",
+ metoda:"Metoda fonetică, analitico-sintetică, cu pașii din Atelierul literelor: propoziție → cuvinte → silabe → cercurile sunetelor → literă.",
+ litere:"a, m, i, u, r, e, n, t, o, c, ă",
+ leg:[["Atelierul literelor (litera Ă)","atelierul-literelor.html"],["Toboganul silabelor","toboganul-silabelor.html"],["Dictări","dictari.html"]],
+ poveste:{titlu:"Mara, mica gospodină",p:[
+  "Bunica Ana a plecat la piață. Înainte să plece, i-a spus Marei: „Te rog să ai grijă de căsuța noastră!”",
+  "Mara s-a uitat în jur. Pe masă era o cană cu ceai, rămasă de la micul dejun. Pe jos, lângă ușă, erau câteva frunze aduse de vânt. Iar rama cu fotografia bunicului stătea strâmb pe perete.",
+  "Mara a luat mătura și a măturat frunzele. A dus cana la chiuveta din bucătărie și a spălat-o. Apoi a îndreptat rama, încetișor.",
+  "Când s-a întors, bunica a zâmbit: „Ce casă curată! Ai fost o adevărată gospodină!” Mara a râs: „Am învățat de la tine, bunico!”"],
+  intrebari:["Cine a plecat la piață?","Ce a găsit Mara pe masă? Dar lângă ușă?","Cu ce a măturat Mara frunzele?","Voi cum ajutați acasă?"],
+  rol:{titlu:"De-a gospodina",intro:"Pe catedră punem obiecte (sau imagini): o cană, o mătură mică, o ramă, o căsuță din carton, o pernă, un pahar. Copiii joacă scena din poveste.",
+   roluri:[["Mara","Alege un obiect, spune ce face cu el: „Eu mătur cu mătura.”"],["Bunica","Se întoarce și îi mulțumește Marei pentru fiecare treabă."],["Ascultătorii","Ascultă cuvântul spus de Mara. Dacă aud sunetul ă, ridică palma deschisă."]],
+   final:"La sfârșit, punem obiectele în două coșuri: în coșul cu ă (cană, mătură, ramă, căsuță, pernă) și în coșul fără ă (pahar). Observăm: unde se aude ă – în interiorul cuvântului sau la sfârșit?"}},
+ pasi:[
+  {t:"Ascultăm povestea",inv:"Citește povestea „Mara, mica gospodină”, cu imagini. Pune cele patru întrebări.",cop:"Ascultă, răspund la întrebări, povestesc cum ajută acasă.",tabla:""},
+  {t:"Jocul de rol „De-a gospodina”",inv:"Organizează scena cu obiectele. Rostește clar numele fiecărui obiect.",cop:"Joacă rolurile, ridică palma când aud sunetul ă, sortează obiectele în cele două coșuri.",tabla:""},
+  {t:"Propoziția",inv:"Scrie pe tablă linii pentru propoziția „Mara mătură.” (fără cuvinte). Întreabă: câte cuvinte are propoziția?",cop:"Rostesc propoziția, bat din palme pentru fiecare cuvânt: două cuvinte. La fișă, exercițiul 1: colorează două linii.",tabla:"Mara mătură."},
+  {t:"Cuvântul ales: mătură",inv:"Alege cuvântul „mătură”. Desparte-l în silabe, cu mâna sub bărbie.",cop:"Despart: mă-tu-ră, trei silabe. La fișă, exercițiul 2: desenează trei arcuri.",tabla:"mă – tu – ră"},
+  {t:"Cercurile sunetelor",inv:"Pentru fiecare silabă, rostește prelungit sunetele. Desenează câte un cerc pentru fiecare sunet.",cop:"Rostesc: m-ă / t-u / r-ă, șase sunete. La fișă, exercițiul 3: colorează cercurile sunetului ă (al doilea și al șaselea).",tabla:"○○ ○○ ○○"},
+  {t:"Litera Ă, ă",inv:"Prezintă literele de tipar Ă și ă. Comparați cu a: „Ă are căciuliță.”",cop:"Recunosc litera, o scriu în aer, apoi la fișă, exercițiul 4.",tabla:"Ă ă"},
+  {t:"Citim cu literele învățate",inv:"Scrie silabe și cuvinte doar cu literele învățate: a, m, i, u, r, e, n, t, o, c, ă.",cop:"Citesc silabele mă, nă, tă, ră, că, apoi cuvintele: mamă, cană, tată, ramă, mătură. La fișă, exercițiul 5.",tabla:"mă · nă · tă · ră · că<br>mamă · cană · tată · ramă"}
+ ],
+ fisaPredare:function(){return HDR+'<h3>Sunetul ă · fișa de predare</h3><p class="note">Se lucrează în timpul lecției, pas cu pas, împreună cu învățătorul.</p><ol class="ex">'+
+  '<li>Câte cuvinte are propoziția? Colorează câte o linie pentru fiecare cuvânt.<br><span class="line"></span> <span class="line"></span> <span class="line"></span></li>'+
+  '<li>Câte silabe are cuvântul „mătură”? Colorează câte un arc pentru fiecare silabă.<br><span class="arcs"><i></i><i></i><i></i><i></i></span></li>'+
+  '<li>Colorează cercurile unde auzi sunetul ă în cuvântul „mătură”.<br><span class="circles"><i></i><i></i></span> &nbsp; <span class="circles"><i></i><i></i></span> &nbsp; <span class="circles"><i></i><i></i></span></li>'+
+  '<li>Urmărește literele cu creionul, apoi scrie-le singur.<div class="trace">Ă Ă Ă ă ă ă</div><span class="line"></span> <span class="line"></span> <span class="line"></span></li>'+
+  '<li>Citește. Încercuiește silaba cu ă din fiecare cuvânt.<div style="font:800 30px/1.6 \'Baloo 2\',sans-serif">mamă &nbsp; cană &nbsp; tată &nbsp; ramă &nbsp; mătură</div></li></ol>'},
+ joc:{titlu:"Unde auzi ă?",intro:"Copilul spune cuvântul cu voce tare, apoi alege: se aude ă în interiorul cuvântului, la sfârșit sau deloc. Cuvintele nu sunt scrise – lucrăm după auz.",
+  opts:["în interior","la sfârșit","nu se aude"],
+  items:[["🍎","măr",0],["☕","cană",1],["🏠","casă",1],["🐟","pește",2],["🌙","lună",1],["🐱","pisică",1],["📚","cărți",0],["🐻","urs",2],["🌰","nucă",1],["⭐","stea",2],["🍐","pară",1],["🥚","ou",2],["🦆","rață",1],["⏰","ceas",2],["🌳","copac",2],["🧺","coș",2]]},
+ niveluri:[
+  {n:"Nivelul 1 · Sprijin",h:function(){return HDR+'<h3>Sunetul ă · nivelul 1</h3><ol class="ex"><li>Spune numele fiecărui desen. Colorează desenele în al căror nume auzi sunetul ă.<div class="picrow"><span>☕</span><span>🐟</span><span>🏠</span><span>🐻</span><span>🌙</span><span>⭐</span><span>🍐</span><span>🥚</span></div></li><li>Urmărește și scrie literele.<div class="trace">Ă Ă ă ă ă</div><span class="line"></span> <span class="line"></span></li></ol>'}},
+  {n:"Nivelul 2 · Exersare",h:function(){return HDR+'<h3>Sunetul ă · nivelul 2</h3><ol class="ex"><li>Completează cu litera ă. Citește cuvântul.<div style="font:800 30px/1.9 \'Baloo 2\',sans-serif">cas<span class="line s"></span> &nbsp; can<span class="line s"></span> &nbsp; mam<span class="line s"></span> &nbsp; tat<span class="line s"></span> &nbsp; m<span class="line s"></span>tur<span class="line s"></span></div></li><li>Desparte în silabe și desenează cercurile sunetelor. Colorează cercurile sunetului ă.<div style="font:800 26px/2 \'Baloo 2\',sans-serif">cană → <span class="line"></span><br>ramă → <span class="line"></span></div></li></ol>'}},
+  {n:"Nivelul 3 · Provocare",h:function(){return HDR+'<h3>Sunetul ă · nivelul 3</h3><ol class="ex"><li>Citește propozițiile. Desenează ce ai citit.<div style="font:800 28px/1.8 \'Baloo 2\',sans-serif">Mama are o cană.<br>Tata mătură.</div><div style="height:180px;border:2px dashed #bbb;border-radius:12px;margin-top:6px"></div></li><li>Găsește tu un cuvânt cu ă la sfârșit și unul cu ă în interior. Spune-le colegului.</li></ol>'}}
+ ],
+ evaluare:{tip:"obs",titlu:"Fișă de observare · sunetul ă",nota:"La clasa pregătitoare evaluăm prin observare. Bifează pentru fiecare copil: ✓ reușește singur, ~ reușește cu sprijin, ○ încă nu.",
+  itemi:["Recunoaște sunetul ă în cuvinte rostite","Precizează locul sunetului ă (în interior / la sfârșit)","Desparte în silabe cuvinte cu ă","Recunoaște literele Ă, ă printre alte litere","Citește silabe cu ă (mă, nă, tă, ră, că)","Citește cuvinte cu literele învățate (mamă, cană, ramă)","Scrie literele de tipar Ă, ă"]}
+},
+/* ================= a III-a · ZU × U ================= */
+"iii-zuxu":{
+ clasa:"Clasa a III-a",cls:"III",materie:"Matematică",s:13,tema:"Unitatea IV · Înmulțirea numerelor naturale – Bucuriile iernii",
+ titlu:"Înmulțirea unui număr de două cifre cu un număr de o cifră (ZU × U)",
+ metoda:"Desfacem numărul în zeci și unități (23 × 4 = 20 × 4 + 3 × 4), apoi lucrăm în coloană: întâi unitățile, apoi zecile – „scriu…, rețin…”. Aceeași metodă ca în „Înmulțirea cu Chessy”.",
+ leg:[["Înmulțirea cu Chessy","inmultirea.html"],["Cum predau","cum-predau.html"]],
+ poveste:{titlu:"Târgul de iarnă al clasei",p:[
+  "Clasa a III-a pregătește un târg de iarnă pentru școală. Fiecare echipă face câte un lucru: globuri de hârtie, steluțe, felicitări.",
+  "Echipa lui Andrei a umplut 4 cutii. În fiecare cutie au pus câte 23 de globuri. „Câte globuri avem în total?” a întrebat Ioana.",
+  "Andrei a început să numere globurile unul câte unul, dar s-a încurcat pe la 50. Matei a avut o idee: „Să nu le numărăm pe toate! Fiecare cutie are 2 pachete de câte 10 globuri și încă 3 globuri. Numărăm întâi pachetele, apoi globurile rămase.”",
+  "Copiii au socotit: 4 cutii cu câte 2 pachete de 10 înseamnă 80 de globuri. 4 cutii cu câte 3 globuri înseamnă 12. Împreună: 92 de globuri. Doamna învățătoare a zâmbit: „Ați descoperit cum înmulțim un număr mare: îl desfacem!”"],
+  intrebari:["Câte cutii a umplut echipa lui Andrei? Câte globuri erau în fiecare?","De ce s-a încurcat Andrei?","Cum a desfăcut Matei numărul 23?","Cum am putea verifica rezultatul?"],
+  rol:{titlu:"Magazinul târgului",intro:"Facem un magazin în clasă. Pe catedră stau „cutii” (plicuri) cu globuri de hârtie: în fiecare plic sunt pachete de câte 10 (legate cu elastic) și globuri separate – exact ca zecile și unitățile.",
+   roluri:[["Cumpărătorul","Cere: „Vreau 3 cutii cu câte 24 de globuri.”"],["Vânzătorul","Așază cutiile pe catedră și desface: „Fiecare cutie are 2 zeci și 4 unități.”"],["Casierul","Socotește la tablă: 3 × 20 = 60, 3 × 4 = 12, 60 + 12 = 72."],["Controlorul","Verifică prin adunare: 24 + 24 + 24 = 72."]],
+   final:"Rolurile se schimbă după fiecare cumpărătură. Cumpărătorul alege numere tot mai mari: 3 × 31, 4 × 23, apoi 5 × 17 (aici unitățile trec de 10 – casierul observă ce se întâmplă)."}},
+ pasi:[
+  {t:"Povestea și problema",inv:"Citește „Târgul de iarnă al clasei” până la întrebarea Ioanei. Scrie la tablă: 4 cutii, câte 23 de globuri.",cop:"Ascultă, propun cum am afla: adunare repetată sau înmulțire (23 × 4).",tabla:"23 × 4 = ?"},
+  {t:"Jocul de rol „Magazinul târgului”",inv:"Organizează magazinul cu plicuri: pachete de 10 și globuri separate.",cop:"Joacă rolurile; desfac numerele în zeci și unități cu obiectele în mână.",tabla:""},
+  {t:"Desfacem numărul",inv:"Scrie: 23 = 20 + 3. Întreabă: de câte ori luăm 20? de câte ori luăm 3?",cop:"Calculează la fișă, exercițiul 1: 20 × 4 = 80, 3 × 4 = 12, 80 + 12 = 92.",tabla:"23 × 4 = 20 × 4 + 3 × 4<br>= 80 + 12 = 92"},
+  {t:"Verificăm prin adunare",inv:"Cere verificarea: 23 + 23 + 23 + 23.",cop:"Adună și compară cu rezultatul înmulțirii (exercițiul 2).",tabla:"23 + 23 + 23 + 23 = 92"},
+  {t:"Scriem în coloană",inv:"Arată așezarea în coloană: înmulțim întâi unitățile, apoi zecile.",cop:"Spun cu voce tare: „3 × 4 = 12, scriu 2, rețin 1; 2 × 4 = 8, 8 + 1 = 9.” Exercițiul 3.",tabla:colR("23","4","92","1")},
+  {t:"Când unitățile trec de 10",inv:"Propune 47 × 5. Lasă copiii să desfacă întâi, apoi lucrați în coloană.",cop:"Desfac: 40 × 5 + 7 × 5 = 200 + 35 = 235. În coloană: „7 × 5 = 35, scriu 5, rețin 3; 4 × 5 = 20, 20 + 3 = 23.” Exercițiul 4.",tabla:"47 × 5 = 235<br>"+colR("47","5","235","3")},
+  {t:"Exersăm cu Chessy",inv:"Deschide „Înmulțirea cu Chessy”, nivelul ZU × U, la „Pas cu pas”.",cop:"Pe rând, la tablă, spun fiecare pas cu voce tare.",tabla:""}
+ ],
+ fisaPredare:function(){return HDR+'<h3>Înmulțirea ZU × U · fișa de predare</h3><p class="note">Se lucrează în timpul lecției, pas cu pas, împreună cu învățătorul.</p><ol class="ex">'+
+  '<li>Desfacem numărul. Completează.<div style="font:800 26px/2 \'Baloo 2\',sans-serif">23 × 4 = <span class="line s"></span> × 4 + <span class="line s"></span> × 4 = <span class="line s"></span> + <span class="line s"></span> = <span class="line s"></span></div></li>'+
+  '<li>Verifică prin adunare.<div style="font:800 26px/2 \'Baloo 2\',sans-serif">23 + 23 + 23 + 23 = <span class="line s"></span></div></li>'+
+  '<li>Scrie în coloană și calculează. Spune: „scriu…, rețin…”.<br>'+col("23","4")+col("31","3")+col("12","4")+'</li>'+
+  '<li>Când unitățile trec de 10: desface, apoi scrie în coloană.<div style="font:800 24px/2 \'Baloo 2\',sans-serif">47 × 5 = <span class="line s"></span> × 5 + <span class="line s"></span> × 5 = <span class="line s"></span> + <span class="line s"></span> = <span class="line s"></span></div>'+col("47","5")+col("36","2")+'</li>'+
+  '<li>O problemă de la târg: 5 echipe au făcut câte 18 steluțe. Câte steluțe au făcut în total?<br><span class="line" style="min-width:90%"></span><br><span class="line" style="min-width:90%"></span></li></ol>'},
+ joc:{titlu:"Casierul rapid",intro:"Pe ecran apare o comandă de la târg. Clasa desface numărul, apoi alege rezultatul corect. Spuneți pașii cu voce tare: „… × … = …, … × … = …, … + … = …”.",gen:true},
+ niveluri:[
+  {n:"Nivelul 1 · Sprijin",h:function(){return HDR+'<h3>Înmulțirea ZU × U · nivelul 1</h3><ol class="ex"><li>Desface și calculează (fără trecere peste ordin).<div style="font:800 24px/2.1 \'Baloo 2\',sans-serif">'+["21 × 4","32 × 3","13 × 3","42 × 2","11 × 6","24 × 2"].map(e=>{const [a,b]=e.split(" × ");return e+" = "+(a[0])+"0 × "+b+" + "+a[1]+" × "+b+" = <span class=\"line s\"></span> + <span class=\"line s\"></span> = <span class=\"line s\"></span>"}).join("<br>")+'</div></li></ol>'}},
+  {n:"Nivelul 2 · Exersare",h:function(){return HDR+'<h3>Înmulțirea ZU × U · nivelul 2</h3><ol class="ex"><li>Calculează în coloană. Spune pașii: „scriu…, rețin…”.<br>'+["26 4","38 2","15 6","47 3","29 3","16 5"].map(x=>{const [a,b]=x.split(" ");return col(a,b)}).join("")+'</li><li>Verifică două dintre rezultate prin adunare repetată.<br><span class="line" style="min-width:90%"></span><br><span class="line" style="min-width:90%"></span></li></ol>'}},
+  {n:"Nivelul 3 · Provocare",h:function(){return HDR+'<h3>Înmulțirea ZU × U · nivelul 3</h3><ol class="ex"><li>La târg, o felicitare costă 7 lei. Clasa a vândut 38 de felicitări. Câți lei a strâns clasa?<br><span class="line" style="min-width:90%"></span></li><li>Compune tu o problemă după exercițiul 24 × 6 și rezolv-o.<br><span class="line" style="min-width:90%"></span><br><span class="line" style="min-width:90%"></span></li><li>Completează numărul care lipsește: <span style="font:800 24px \'Baloo 2\'">2<span class="line s"></span> × 4 = 96 &nbsp; · &nbsp; <span class="line s"></span>5 × 3 = 105</span></li></ol>'}}
+ ],
+ evaluare:{tip:"desc",titlu:"Evaluare · Înmulțirea ZU × U",
+  fisa:function(){return HDR+'<h3>Evaluare · Înmulțirea ZU × U</h3><ol class="ex"><li>Desface și calculează: 34 × 2 = ______ ; 23 × 3 = ______</li><li>Calculează în coloană:<br>'+col("42","3")+col("28","3")+col("19","5")+'</li><li>Un pachet are 24 de foi. Câte foi sunt în 4 pachete?<br><span class="line" style="min-width:90%"></span></li></ol>'},
+  desc:[["FB","Rezolvă corect toate cele 3 sarcini: desface corect, calculează în coloană cu trecere peste ordin și rezolvă problema."],["B","Rezolvă corect 2 sarcini; greșește cel mult un calcul cu trecere peste ordin."],["S","Rezolvă corect sarcina 1 și cel puțin un exercițiu din sarcina 2."],["I","Rezolvă cel mult un exercițiu, cu sprijin."]]}
+}
+};
+function colR(a,b,r,ret){r=r.padStart(3," ");return '<span class="col big"><span></span><span class="ret">'+(ret||"")+'</span><span></span><span></span><span>'+a[0]+'</span><span>'+a[1]+'</span><span>×</span><span></span><span>'+b+'</span><span class="r"></span>'+r.split("").map(c=>"<span>"+(c===" "?"&nbsp;":c)+"</span>").join("")+'</span>'}
+function col(a,b){return '<span class="col"><span class="ret"></span><span class="ret"></span><span class="ret"></span><span></span><span>'+a[0]+'</span><span>'+a[1]+'</span><span>×</span><span></span><span>'+b+'</span><span class="r"></span><span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span></span>'}
+/* ------------------------------------------------------------------ */
+const ORDER=["cp-a","iii-zuxu"];
+const q=new URLSearchParams(location.search);
+let cur=KITS[q.get("trusa")]?q.get("trusa"):ORDER[0],tab=q.get("pas")||"poveste",lvl=0;
+const $=id=>document.getElementById(id);
+function drawKits(){$("kits").innerHTML=ORDER.map(k=>'<button class="pill" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+KITS[k].cls+" · "+esc(KITS[k].titlu.split(" (")[0])+"</button>").join("")+'<span class="pill" style="border-style:dashed;cursor:default">În curând: Școala altfel · lecțiile din ianuarie</span>';
+  $("kits").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{cur=b.dataset.k;lvl=0;history.replaceState(null,"","?trusa="+cur);draw()})}
+function draw(){
+  const K=KITS[cur];drawKits();
+  $("head").innerHTML='<h2>'+esc(K.titlu)+'</h2><div class="meta"><span><b>'+K.clasa+"</b> · "+esc(K.materie)+"</span><span>Săptămâna S"+K.s+" · "+esc(K.tema)+"</span></div><p class=\"note\" style=\"margin:6px 0 0\"><b>Metoda:</b> "+esc(K.metoda)+(K.litere?" <br><b>Litere învățate până acum:</b> "+esc(K.litere):"")+'</p><div class="kits" style="margin:10px 0 0">'+K.leg.map(l=>'<a class="pill" href="'+l[1]+'">'+esc(l[0])+" →</a>").join("")+"</div>";
+  const P=K.poveste;
+  $("p-poveste").innerHTML='<div class="card story"><h3>📖 '+esc(P.titlu)+'</h3><p class="note">Poveste scrisă pentru Atelier. Se citește copiilor (sau o citesc ei, la clasele mari).</p>'+P.p.map(x=>"<p>"+esc(x)+"</p>").join("")+'<h4>Întrebări după poveste</h4><ol>'+P.intrebari.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ol></div><div class="card"><h3>🎭 Jocul de rol: '+esc(P.rol.titlu)+'</h3><p>'+esc(P.rol.intro)+'</p><div class="roles">'+P.rol.roluri.map(r=>'<div class="role"><b>'+esc(r[0])+"</b>"+esc(r[1])+"</div>").join("")+'</div><p><b>Încheiere:</b> '+esc(P.rol.final)+"</p></div>";
+  $("p-predare").innerHTML='<div class="card"><h3>🪜 Predarea pas cu pas</h3><ol class="steps">'+K.pasi.map(p=>'<li><b class="t">'+esc(p.t)+'</b><div class="who"><div><em>Învățătorul</em>'+esc(p.inv)+"</div><div><em>Copiii</em>"+esc(p.cop)+"</div></div>"+(p.tabla?'<div class="board">'+p.tabla+"</div>":"")+"</li>").join("")+'</ol></div><div class="card"><div class="noprint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">📝 Fișa de predare</h3><button class="pill pri" data-print="p-predare">🖨️ Tipărește fișa de predare</button></div><div class="sheet on" style="margin-top:12px">'+K.fisaPredare()+"</div></div>";
+  drawGame();
+  $("p-consolidare").innerHTML='<div class="card"><div class="noprint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">🖨️ Consolidare pe trei niveluri</h3><span><button class="pill" data-print="p-consolidare">Tipărește nivelul ales</button> <button class="pill pri" data-printall>Tipărește toate trei</button></span></div><p class="note">Fiecare copil primește nivelul potrivit. Nivelurile lucrează aceeași idee, cu sprijin diferit.</p><div class="levels">'+K.niveluri.map((n,i)=>'<button class="pill" data-l="'+i+'" aria-pressed="'+(i===lvl)+'">'+esc(n.n)+"</button>").join("")+"</div>"+K.niveluri.map((n,i)=>'<div class="sheet'+(i===lvl?" on":"")+'" data-sheet="'+i+'"'+(i===lvl?"":" hidden")+">"+n.h()+"</div>").join("")+"</div>";
+  const E=K.evaluare;
+  let ev='<div class="card"><div class="noprint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">✅ '+esc(E.titlu)+'</h3><button class="pill pri" data-print="p-evaluare">🖨️ Tipărește</button></div>';
+  if(E.tip==="obs"){ev+='<div class="sheet on" style="margin-top:12px"><h3>'+esc(E.titlu)+'</h3><p class="note">'+esc(E.nota)+'</p><table class="desc obs"><tr><th>Ce observ</th><th>✓</th><th>~</th><th>○</th></tr>'+E.itemi.map(x=>"<tr><td>"+esc(x)+"</td><td></td><td></td><td></td></tr>").join("")+'</table><p class="note" style="margin-top:10px">Numele copilului: ______________________ &nbsp; Data: __________</p></div>'}
+  else{ev+='<div class="sheet on" style="margin-top:12px">'+E.fisa()+'<h4 style="font:800 18px \'Baloo 2\';margin:16px 0 4px">Descriptori de performanță</h4><table class="desc"><tr><th style="width:60px">Calificativ</th><th>Descriptor</th></tr>'+E.desc.map(d=>"<tr><td><b>"+d[0]+"</b></td><td>"+esc(d[1])+"</td></tr>").join("")+"</table></div>"}
+  $("p-evaluare").innerHTML=ev+"</div>";
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=Number(b.dataset.l);document.querySelectorAll("[data-l]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll("[data-sheet]").forEach(s=>{const on=Number(s.dataset.sheet)===lvl;s.hidden=!on;s.classList.toggle("on",on)})});
+  document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>printPanel(b.dataset.print));
+  document.querySelectorAll("[data-printall]").forEach(b=>b.onclick=()=>{document.querySelectorAll("#p-consolidare .sheet").forEach(s=>{s.hidden=false;s.classList.add("on")});printPanel("p-consolidare");document.querySelectorAll("#p-consolidare .sheet").forEach(s=>{const on=Number(s.dataset.sheet)===lvl;s.hidden=!on;s.classList.toggle("on",on)})});
+  showTab();
+}
+function printPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("printme",p.id===id));window.print();document.querySelectorAll(".panel").forEach(p=>p.classList.remove("printme"))}
+function showTab(){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===tab)));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+tab))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showTab()});
+/* ---------------- jocul ---------------- */
+function drawGame(){
+  const G=KITS[cur].joc,box=$("p-joc");
+  box.innerHTML='<div class="card game"><h3>🎲 '+esc(G.titlu)+'</h3><p class="note" style="max-width:720px;margin:0 auto 10px">'+esc(G.intro)+'</p><div class="score" id="gS"></div><div class="pic" id="gP"></div><div class="w" id="gW"></div><div class="opts" id="gO"></div><div class="msg" id="gM" aria-live="polite"></div><button class="pill" id="gN">Mai departe →</button></div>';
+  let i=0,ok=0,tot=0,list;
+  if(G.gen){list=[];const seen=new Set();while(list.length<10){const a=10+Math.floor(Math.random()*39),b=2+Math.floor(Math.random()*7);if(a%10===0||a*b>400||seen.has(a+"x"+b))continue;seen.add(a+"x"+b);list.push([a,b])}}
+  else list=G.items.slice().sort(()=>Math.random()-.5);
+  function show(){
+    $("gM").textContent="";$("gS").textContent="Corecte: "+ok+" din "+tot;
+    if(i>=list.length){$("gP").textContent="🏆";$("gW").textContent="Gata! "+ok+" din "+tot+" corecte.";$("gO").innerHTML='<button id="gR">Încă o tură</button>';$("gR").onclick=()=>drawGame();$("gN").hidden=true;return}
+    $("gN").hidden=true;
+    if(G.gen){const [a,b]=list[i],z=Math.floor(a/10)*10,u=a%10,r=a*b;const W=[r,z*b+u,r+10,r-(u*b>=10?10:1),z*b+u*b+1].filter((v,k,s)=>v>0&&s.indexOf(v)===k).slice(0,4).sort(()=>Math.random()-.5);if(!W.includes(r))W[0]=r;
+      $("gP").textContent="🎄";$("gW").innerHTML=b+" cutii cu câte "+a+" globuri<br><span style=\"color:#56606e;font-size:.8em\">"+a+" × "+b+" = "+z+" × "+b+" + "+u+" × "+b+" = ?</span>";
+      $("gO").innerHTML=W.sort((x,y)=>x-y).map(v=>'<button data-v="'+v+'">'+v+"</button>").join("");
+      $("gO").querySelectorAll("button").forEach(x=>x.onclick=()=>answer(x,Number(x.dataset.v)===r,z+" × "+b+" = "+z*b+", "+u+" × "+b+" = "+u*b+", "+z*b+" + "+u*b+" = "+r))}
+    else{const it=list[i];$("gP").textContent=it[0];$("gW").textContent="";$("gO").innerHTML=G.opts.map((o,k)=>'<button data-k="'+k+'">'+esc(o)+"</button>").join("");
+      $("gO").querySelectorAll("button").forEach(x=>x.onclick=()=>answer(x,Number(x.dataset.k)===it[2],"Cuvântul: „"+it[1]+"” – "+G.opts[it[2]]+"."));
+      $("gW").innerHTML='<button class="pill" id="gSay">👂 Arată cuvântul</button>';$("gSay").onclick=()=>{$("gW").textContent=it[1]}}
+  }
+  function answer(btn,good,expl){if($("gO").dataset.done==="1")return;$("gO").dataset.done="1";tot++;if(good)ok++;btn.classList.add(good?"ok":"no");$("gM").textContent=(good?"Bravo! ":"Nu chiar. ")+expl;$("gS").textContent="Corecte: "+ok+" din "+tot;$("gN").hidden=false}
+  $("gN").onclick=()=>{i++;$("gO").dataset.done="0";show()};
+  show();
+}
+draw();
+})();
+</script>
+</body>
+</html>

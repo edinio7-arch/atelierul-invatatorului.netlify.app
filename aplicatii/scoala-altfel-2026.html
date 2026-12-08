@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Școala altfel 2026 · Atelierul Învățătorului</title>
+<meta name="description" content="Programul săptămânii Școala altfel, 14–18 decembrie 2026, oră cu oră, pentru CP și clasa a III-a: activități, ateliere STEAM, jocuri, materiale de pregătit.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf;--crem:#fbf8f1;--mov:#6b4a8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crem);color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1150px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1150px;margin:auto;padding:0 18px 56px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--mov)}
+.sub{margin:0 0 10px;color:#56606e;max-width:880px}
+.pill{min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true],.pill.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;position:sticky;top:0;background:var(--crem);padding:8px 0;z-index:3}
+.fir{background:#f1e8f7;border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(29,36,51,.05)}
+.card h2{margin:0 0 6px;font:800 22px/1.2 "Baloo 2",system-ui,sans-serif}
+.prep label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:15px}
+.prep input{width:20px;height:20px;margin-top:2px;flex:none}
+.prep h3{margin:10px 0 2px;font:800 16px "Baloo 2",sans-serif;color:var(--mov)}
+.day{background:#fff;border:1px solid var(--hart);border-radius:20px;margin-bottom:16px;overflow:hidden;scroll-margin-top:70px}
+.day>header{background:#f1e8f7;padding:12px 18px}
+.day>header h2{margin:0;font:800 24px/1.15 "Baloo 2",system-ui,sans-serif}
+.day>header .d{font:800 14px "Baloo 2",sans-serif;color:var(--mov)}
+.meta{font-size:14px;color:#56606e;margin-top:4px}
+.obs{background:#fff8e6;border-radius:10px;padding:6px 10px;font-size:14px;margin-top:6px}
+.hr{display:grid;grid-template-columns:78px 1fr;border-top:1px solid var(--hart)}
+.hr .o{padding:12px 6px;text-align:center;font:800 17px "Baloo 2",sans-serif;color:var(--mov);background:#fbf8f1}
+.hr .c{padding:10px 16px}
+.hr h3{margin:0 0 2px;font:800 18px/1.25 "Baloo 2",system-ui,sans-serif}
+.hr p{margin:0 0 6px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.diff div{background:#f4f8f2;border-radius:10px;padding:4px 10px;font-size:14px}
+.diff b{font:800 12px "Baloo 2",sans-serif;color:#1f5c48;display:block}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:13px;font-weight:700;border:1px solid var(--hart);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--ink);background:#fff}
+.edit [contenteditable=true]{outline:2px dashed #c9bfa6;border-radius:6px;padding:0 4px;background:#fffdf7}
+.edited{background:#fff8e6;border-radius:6px}
+details.ob{padding:8px 18px;border-top:1px solid var(--hart);font-size:15px}
+details.ob summary{cursor:pointer;font-weight:700;color:var(--mov)}
+.prod{padding:8px 18px;border-top:1px solid var(--hart);background:#f4f8f2;font-size:15px}
+.notes{width:100%;border:1px solid var(--hart);border-radius:10px;padding:6px 8px;font:inherit;font-size:15px}
+@media (max-width:640px){.diff{grid-template-columns:1fr}.hr{grid-template-columns:56px 1fr}}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top,.bar,.noprint{display:none!important}
+  main{max-width:none;padding:0}
+  .day{break-inside:auto;border-radius:0;margin-bottom:8px}
+  .hr{break-inside:avoid}
+  .links{display:none}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="schita-saptamanii.html?s=14">🗓️ Schița săptămânii</a><a class="pill" href="scoala-altfel.html">✦ Idei Școala Altfel</a></span></div>
+<main>
+<h1 id="t"></h1>
+<p class="sub" id="tema"></p>
+<div class="fir" id="fir"></div>
+<div class="bar">
+  <span id="zileNav" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button class="pill" id="edit" aria-pressed="false">✎ Modific programul</button>
+  <button class="pill noprint" id="reset">↺ Programul inițial</button>
+  <button class="pill pri" onclick="window.print()">🖨️ Tipărește</button>
+</div>
+<section class="card prep noprint" id="prep"></section>
+<div id="zile"></div>
+</main>
+<script src="../date/scoala-altfel-2026.js"></script>
+<script>
+(function(){
+"use strict";
+const A=window.ATELIER_ALTFEL,$=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const K="atelier.altfel2026",get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},set=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+const LUNI=["ian.","feb.","mar.","apr.","mai","iun.","iul.","aug.","sept.","oct.","nov.","dec."];
+const href=h=>/^https:/.test(h)?h:"../"+h;
+let edit=false;
+function val(S,k,def){return S[k]!=null?S[k]:def}
+function draw(){
+  const S=get();
+  $("t").textContent=A.titlu;$("tema").innerHTML="Tema săptămânii: <b>„"+esc(A.tema)+"”</b>. Echipă: "+esc(A.colaboratori);
+  $("fir").innerHTML="🧵 "+esc(A.fir);
+  $("zileNav").innerHTML=A.zile.map((z,i)=>'<a class="pill" href="#z'+i+'">'+z.zi+"</a>").join("");
+  /* de pregătit înainte */
+  const P=S.prep||{};
+  $("prep").innerHTML='<h2>🎒 De pregătit înainte de luni</h2><p style="margin:0 0 4px;font-size:14px;color:#56606e">Bifează pe măsură ce pregătești. Se păstrează pe acest calculator.</p>'+
+    '<h3>Acte și programări</h3>'+[["acord-mar","Acordurile scrise ale părinților pentru marți (bibliotecă)"],["acord-mie","Acordurile scrise ale părinților pentru miercuri (teatru)"],["ora-ariel","Ora exactă a spectacolului Teatrului Ariel (16 dec.)"],["bunici","Bunici / invitați pentru „Colindăm împreună” (miercuri)"],["voluntari","Părinți voluntari pentru luni"],["foto","Acordul pentru fotografii (vineri)"],["film","Filmul „Soul” și quizul Kahoot pregătite"]].map(x=>'<label><input type="checkbox" data-p="'+x[0]+'"'+(P[x[0]]?" checked":"")+"> "+x[1]+"</label>").join("")+
+    A.zile.map((z,i)=>"<h3>"+z.zi+"</h3>"+z.materiale.map((m,j)=>'<label><input type="checkbox" data-p="m'+i+"-"+j+'"'+(P["m"+i+"-"+j]?" checked":"")+"> "+esc(m)+"</label>").join("")).join("");
+  $("prep").querySelectorAll("[data-p]").forEach(c=>c.onchange=()=>{const S=get();S.prep=S.prep||{};S.prep[c.dataset.p]=c.checked;set(S)});
+  /* zilele */
+  $("zile").className=edit?"edit":"";
+  $("zile").innerHTML=A.zile.map((z,i)=>{const [y,m,d]=z.data.split("-").map(Number);
+    return '<section class="day" id="z'+i+'"><header><span class="d">'+z.zi+" · "+d+" "+LUNI[m-1]+'</span><h2>'+esc(z.titlu)+'</h2><div class="meta">📍 '+esc(z.loc)+" · 👥 "+esc(z.cu)+"</div>"+(z.obs?'<div class="obs">⚠️ '+esc(z.obs)+"</div>":"")+"</header>"+
+    z.ore.map((o,j)=>{const kt="t"+i+"-"+j,kd="d"+i+"-"+j;
+      return '<div class="hr"><div class="o">'+o.o+'</div><div class="c"><h3 data-k="'+kt+'" class="'+(S[kt]!=null?"edited":"")+'" contenteditable="'+edit+'">'+esc(val(S,kt,o.t))+'</h3><p data-k="'+kd+'" class="'+(S[kd]!=null?"edited":"")+'" contenteditable="'+edit+'">'+esc(val(S,kd,o.d))+"</p>"+
+      (o.cp||o.iii?'<div class="diff"><div><b>CP</b>'+esc(o.cp||"Împreună cu toată clasa.")+'</div><div><b>a III-a</b>'+esc(o.iii||"Împreună cu toată clasa.")+"</div></div>":"")+
+      (o.leg&&o.leg.length?'<div class="links">'+o.leg.map(l=>'<a href="'+href(l[1])+'">'+esc(l[0])+" →</a>").join("")+"</div>":"")+"</div></div>"}).join("")+
+    '<div class="prod">🧵 <b>Ce iese azi pentru vineri:</b> '+esc(z.produs)+"</div>"+
+    '<details class="ob"><summary>Obiective și legături cu programa</summary><ul>'+z.obiective.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul><p style=\"margin:0\"><b>Legătură:</b> "+esc(z.legatura)+'</p></details>'+
+    '<details class="ob noprint"'+(S["n"+i]?" open":"")+'><summary>📓 Cum a mers?</summary><textarea class="notes" data-n="n'+i+'" rows="2" placeholder="Ce a mers, ce schimb data viitoare…">'+esc(S["n"+i]||"")+"</textarea></details></section>"}).join("");
+  $("zile").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{const S=get();S[el.dataset.k]=el.innerText;set(S);el.classList.add("edited")});
+  $("zile").querySelectorAll("[data-n]").forEach(t=>t.oninput=()=>{const S=get();S[t.dataset.n]=t.value;set(S)});
+  $("edit").setAttribute("aria-pressed",String(edit));$("edit").textContent=edit?"✓ Gata cu modificările":"✎ Modific programul";
+}
+$("edit").onclick=()=>{edit=!edit;draw()};
+$("reset").onclick=()=>{if(confirm("Ștergi modificările tale din program (bifele și notițele rămân)?")){const S=get(),N={prep:S.prep};Object.keys(S).filter(k=>/^n\d/.test(k)).forEach(k=>N[k]=S[k]);set(N);draw()}};
+draw();
+})();
+</script>
+</body>
+</html>

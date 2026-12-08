@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zilele anului · Atelierul Învățătorului</title>
+<meta name="description" content="Zile internaționale, naționale și școlare din tot anul școlar, fiecare cu o activitate scurtă pentru clasele pregătitoare–II și III–IV.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbf8f1;color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1100px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1100px;margin:auto;padding:0 18px 48px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 16px;color:#56606e;max-width:760px}
+.today{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--hart);border-radius:22px;padding:18px 20px;box-shadow:0 8px 22px rgba(29,36,51,.06);margin-bottom:18px}
+.today .big{font-size:64px;line-height:1}
+.today h2{margin:0;font:800 clamp(24px,3vw,32px)/1.15 "Baloo 2",system-ui,sans-serif}
+.today p{margin:4px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;position:sticky;top:0;background:#fbf8f1;padding:8px 0;z-index:2}
+.pill{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.month{margin:26px 0 10px;font:800 26px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--verde);scroll-margin-top:70px}
+.day{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#fff;border:1px solid var(--hart);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.day.now{outline:4px solid #e8b04a;outline-offset:2px}
+.day.past{opacity:.62}
+.date{text-align:center;font:800 15px/1.1 "Baloo 2",system-ui,sans-serif;color:#56606e}
+.date b{display:block;font-size:36px;color:var(--ink)}
+.date i{display:block;font-style:normal;font-size:34px;margin-top:4px}
+.day h3{margin:0 0 2px;font:800 21px/1.2 "Baloo 2",system-ui,sans-serif}
+.kind{font-size:13px;font-weight:700;color:#56606e}
+.day .de{margin:4px 0 8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{background:#f6f2e8;border-radius:12px;padding:8px 12px}
+.act b{display:block;font:800 14px "Baloo 2",system-ui,sans-serif;color:var(--verde)}
+.hide{display:none!important}
+.go{margin-top:8px}
+@media (max-width:640px){.acts{grid-template-columns:1fr}.day{grid-template-columns:64px 1fr;padding:12px}.date b{font-size:28px}.today{grid-template-columns:1fr}}
+@media print{.top,.bar,.today{display:none}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><a class="pill" href="calendarul-de-advent.html">🎄 Calendarul de Advent</a></div>
+<main>
+<h1>Zilele anului</h1>
+<p class="sub">Zile internaționale, naționale și școlare din tot anul școlar. Fiecare are câteva cuvinte pe înțelesul copiilor și o activitate de 5–15 minute, pentru cei mici (CP–II) și pentru cei mari (III–IV). Activitățile sunt propuneri: le adaptezi clasei tale.</p>
+<section class="today" id="today" aria-live="polite"></section>
+<div class="bar" role="group" aria-label="Filtre">
+  <button class="pill" data-niv="toate" aria-pressed="true">Ambele niveluri</button>
+  <button class="pill" data-niv="mici" aria-pressed="false">CP – II</button>
+  <button class="pill" data-niv="mari" aria-pressed="false">III – IV</button>
+  <span style="width:10px"></span>
+  <button class="pill" data-t="toate" aria-pressed="true">Toate</button>
+  <button class="pill" data-t="int" aria-pressed="false">Internaționale</button>
+  <button class="pill" data-t="ro" aria-pressed="false">Naționale</button>
+  <button class="pill" data-t="sc" aria-pressed="false">Școlare</button>
+  <a class="pill" href="#acum">↓ Luna aceasta</a>
+</div>
+<div id="list"></div>
+</main>
+<script src="../date/zile-anului.js"></script>
+<script>
+(function(){
+const Z=window.ATELIER_ZILE,L=Z.lista(new Date());
+const LUNI=["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"];
+const ZS=["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const d0=new Date();const azi=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate());
+let niv="toate",tip="toate";
+function zi(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate())}
+function card(x){
+  const past=zi(x.data)<azi,now=+zi(x.data)===+azi;
+  return '<article class="day'+(now?" now":past?" past":"")+'" data-t="'+x.t+'"><div class="date"><b>'+x.data.getDate()+'</b>'+LUNI[x.data.getMonth()].slice(0,3)+'<br>'+ZS[x.data.getDay()]+'<i aria-hidden="true">'+x.e+'</i></div><div><span class="kind">'+Z.tipuri[x.t]+(now?" · AZI":"")+'</span><h3>'+esc(x.n)+'</h3><p class="de">'+esc(x.de)+'</p><div class="acts"><div class="act" data-l="mici"><b>CP – II</b>'+esc(x.mici)+'</div><div class="act" data-l="mari"><b>III – IV</b>'+esc(x.mari)+'</div></div>'+(x.leg?'<a class="pill go" href="../'+x.leg+'">Deschide în Atelier →</a>':"")+'</div></article>';
+}
+function draw(){
+  let h="",m=-1;
+  L.forEach(x=>{if(tip!=="toate"&&x.t!==tip)return;const mm=x.data.getMonth();if(mm!==m){m=mm;const here=mm===azi.getMonth();h+='<h2 class="month"'+(here?' id="acum"':"")+'>'+LUNI[mm][0].toUpperCase()+LUNI[mm].slice(1)+" "+x.data.getFullYear()+"</h2>"}h+=card(x)});
+  document.getElementById("list").innerHTML=h;
+  document.querySelectorAll(".act").forEach(a=>a.classList.toggle("hide",niv!=="toate"&&a.dataset.l!==niv));
+  document.querySelectorAll("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.niv===niv)));
+  document.querySelectorAll("[data-t]").forEach(b=>b.tagName==="BUTTON"&&b.setAttribute("aria-pressed",String(b.dataset.t===tip)));
+}
+const t=Z.azi(azi),u=Z.urmatoarele(3,azi);
+const T=document.getElementById("today");
+if(t.length)T.innerHTML='<div class="big">'+t[0].e+'</div><div><span class="kind">Azi</span><h2>'+esc(t.map(x=>x.n).join(" · "))+'</h2><p>'+esc(t[0].de)+'</p></div>';
+else T.innerHTML='<div class="big">⭐</div><div><span class="kind">Azi nu e o zi specială în calendar. Urmează:</span><h2>'+u.map(x=>x.e+" "+esc(x.n)+" <small style=\"font-size:.6em;color:#56606e\">("+x.data.getDate()+" "+LUNI[x.data.getMonth()]+")</small>").join("<br>")+'</h2></div>';
+document.querySelectorAll("[data-niv]").forEach(b=>b.onclick=()=>{niv=b.dataset.niv;draw()});
+document.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{tip=b.dataset.t;draw()});
+draw();
+})();
+</script>
+</body>
+</html>

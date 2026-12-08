@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificarea mea · Atelierul Învățătorului</title>
+<meta name="description" content="Planificarea calendaristică 2026–2027 pe săptămâni: clasa pregătitoare (teme și conținuturi pe discipline) și clasa a III-a (unități de învățare).">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbf8f1;color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1150px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1150px;margin:auto;padding:0 18px 48px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 14px;color:#56606e;max-width:800px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;position:sticky;top:0;background:#fbf8f1;padding:8px 0;z-index:2}
+.pill{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mod{margin:24px 0 8px;font:800 22px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--verde)}
+.vac{background:#e4f1e7;border-radius:14px;padding:8px 14px;margin:10px 0;font-weight:700;color:var(--verde)}
+.wk{display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;background:#fff;border:1px solid var(--hart);border-radius:16px;padding:12px 14px;margin-bottom:8px;scroll-margin-top:70px}
+.wk.now{outline:4px solid #e8b04a;outline-offset:2px}
+.wk.past{opacity:.7}
+.s{font:800 26px/1 "Baloo 2",system-ui,sans-serif}
+.s small{display:block;font:700 13px/1.3 "Andika",sans-serif;color:#56606e;margin-top:4px}
+.c h3{margin:0 0 4px;font:800 17px/1.2 "Baloo 2",system-ui,sans-serif;color:#a8641c}
+.c ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4}
+.c li{margin:2px 0}
+.c b{font-family:"Baloo 2",system-ui,sans-serif}
+.hide{display:none!important}
+.one .wk{grid-template-columns:110px 1fr}
+@media (max-width:760px){.wk,.one .wk{grid-template-columns:1fr}}
+@media print{.top,.bar{display:none}.wk{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><a class="pill" href="zilele-anului.html">🌍 Zilele anului</a></div>
+<main>
+<h1>Planificarea mea · 2026–2027</h1>
+<p class="sub">Toate cele 36 de săptămâni, după planificările calendaristice de la clasă: la clasa pregătitoare, tema săptămânii și conținuturile pe discipline; la clasa a III-a, unitățile de învățare care se parcurg în săptămâna respectivă.</p>
+<div class="bar" role="group" aria-label="Clasa">
+  <button class="pill" data-c="ambele" aria-pressed="true">Ambele clase</button>
+  <button class="pill" data-c="cp" aria-pressed="false">Clasa pregătitoare</button>
+  <button class="pill" data-c="iii" aria-pressed="false">Clasa a III-a</button>
+  <a class="pill" href="#acum">↓ Săptămâna aceasta</a>
+  <button class="pill" onclick="window.print()">🖨️ Tipărește</button>
+</div>
+<div id="list"></div>
+</main>
+<script src="../date/planificare-2026-2027.js"></script>
+<script>
+(function(){
+const P=window.ATELIER_PLANIFICARE;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const iso=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const d0=new Date(),azi=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate());
+const L=["ian.","feb.","mar.","apr.","mai","iun.","iul.","aug.","sept.","oct.","nov.","dec."];
+const fw=w=>{const a=iso(w[0]),b=iso(w[1]);return a.getDate()+" "+L[a.getMonth()]+" – "+b.getDate()+" "+L[b.getMonth()]};
+const NUME={CLR:"CLR",MEM:"MEM",AVAP:"AVAP",MM:"MM",DP:"DP",EF:"EF"};
+const MOD=[[1,"Modulul 1"],[8,"Modulul 2"],[16,"Modulul 3"],[22,"Modulul 4"],[30,"Modulul 5"]];
+let cls="ambele";const ORD=["Română","Matematică","Științe","Educație civică","Muzică și mișcare","AVAP","Joc și mișcare"];
+function draw(){
+  let h="";let nowSet=false;
+  P.saptamani.forEach((w,i)=>{
+    const s=i+1,m=MOD.find(x=>x[0]===s);
+    if(m){if(s>1){const v=P.vacante.find(v=>iso(v[1])<iso(w[0])&&iso(v[2])>=iso(P.saptamani[i-1][1]));if(v)h+='<div class="vac">🏖️ '+esc(v[0])+": "+iso(v[1]).getDate()+" "+L[iso(v[1]).getMonth()]+" – "+iso(v[2]).getDate()+" "+L[iso(v[2]).getMonth()]+"</div>"}h+='<h2 class="mod">'+m[1]+"</h2>"}
+    const a=iso(w[0]),b=iso(w[1]),past=b<azi,now=azi>=a&&azi<=b||(!nowSet&&a>azi);
+    let id="";if(now&&!nowSet){nowSet=true;id=' id="acum"'}
+    const sp=P.speciale[s];
+    const cp=P.cp.find(x=>x.s===s);
+    let c1='<div class="c" data-c="cp"><h3>CP · '+esc(sp?sp.n:cp?cp.tema:"")+"</h3>";
+    if(sp)c1+="<ul>"+sp.zile.map(z=>"<li><b>"+esc(z[0])+":</b> "+esc(z[1])+"</li>").join("")+"</ul>";
+    else if(cp)c1+="<ul>"+Object.entries(cp.disc).map(([k,v])=>"<li><b>"+(NUME[k]||k)+":</b> "+esc(v)+"</li>").join("")+"</ul>";
+    c1+="</div>";
+    let c2='<div class="c" data-c="iii"><h3>a III-a'+(sp?" · "+esc(sp.n):s===15?" · Recapitulare și evaluare de modul":"")+"</h3>";
+    if(sp)c2+="<ul><li>Tema: „"+esc(sp.tema)+"” – activitățile din capitolul 9 al planificării</li></ul>";
+    else if(s!==15)c2+="<ul>"+P.iii.filter(u=>s>=u.de&&s<=u.pana).sort((a,b)=>ORD.indexOf(a.m)-ORD.indexOf(b.m)).map(u=>"<li><b>"+esc(u.m)+":</b> "+esc(u.u)+(u.de===s?" <i>(începe)</i>":"")+"</li>").join("")+"</ul>";
+    c2+="</div>";
+    h+='<article class="wk'+(now&&id?" now":past?" past":"")+'"'+id+'><div class="s">S'+s+"<small>"+fw(w)+"</small></div>"+c1+c2+"</article>";
+  });
+  const el=document.getElementById("list");el.innerHTML=h;
+  el.classList.toggle("one",cls!=="ambele");
+  el.querySelectorAll(".c").forEach(c=>c.classList.toggle("hide",cls!=="ambele"&&c.dataset.c!==cls));
+  document.querySelectorAll("[data-c]").forEach(b=>b.tagName==="BUTTON"&&b.setAttribute("aria-pressed",String(b.dataset.c===cls)));
+}
+document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{cls=b.dataset.c;draw()});
+draw();
+})();
+</script>
+</body>
+</html>

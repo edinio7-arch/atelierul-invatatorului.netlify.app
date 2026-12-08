@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendarul de Advent · Atelierul Învățătorului</title>
+<meta name="description" content="Calendar de Advent pentru tabla interactivă: 24 de căsuțe, câte o surpriză pe zi – ghicitoare, exerciții, provocare, faptă bună sau activitate – pe trei niveluri, de la clasa pregătitoare la clasa a IV-a.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+/* VOICE: cald, de clasă, pentru tabla interactivă; IDEA: o căsuță de turtă dulce cu 24 de ferestre; COLOUR: roșu de iarnă, verde brad, crem; LAYOUT: căsuțe mari, surpriza pe tot ecranul */
+:root{--ink:#21344d;--brad:#1f5c48;--rosu:#b8322f;--crem:#fffaf0;--auriu:#e8b04a;--hart:#e6dfcf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6f1e6;color:var(--ink);font:18px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1180px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1180px;margin:auto;padding:0 18px 48px}
+h1{font:800 clamp(32px,5vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--rosu)}
+.sub{margin:0 0 14px;color:#56606e;max-width:760px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.bar .lbl{font-weight:700;margin-right:4px}
+.pill{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.ghost{background:transparent}
+.sp{flex:1}
+.status{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status b{font-family:"Baloo 2",system-ui,sans-serif;font-size:20px}
+.house{position:relative;background:linear-gradient(#fff8ea,#fdf0d8);border:3px solid #d9b98a;border-radius:28px 28px 22px 22px;padding:22px;box-shadow:0 10px 26px rgba(80,50,20,.12)}
+.house:before{content:"";position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:36px solid #d9b98a;opacity:.0}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}.house{padding:12px}}
+.door{position:relative;aspect-ratio:1/1.08;border-radius:18px;border:3px solid rgba(0,0,0,.08);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 clamp(30px,4.4vw,54px)/1 "Baloo 2",system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .15s}
+.door:hover{transform:translateY(-3px) rotate(-1deg)}
+.door small{font:700 13px/1.2 "Andika",system-ui,sans-serif;text-shadow:none;opacity:.95}
+.door .ico{font-size:.62em;line-height:1}
+.door.c0{background:#b8322f}.door.c1{background:#1f5c48}.door.c2{background:#2c5d8f}.door.c3{background:#a8641c}.door.c4{background:#6b4a8e}.door.c5{background:#2f7a6a}
+.door.lock{filter:saturate(.35) brightness(1.05);cursor:not-allowed}
+.door.lock:hover{transform:none}
+.door.lock:after{content:"🔒";position:absolute;right:8px;top:6px;font-size:18px}
+.door.home:before{content:"🏠";position:absolute;left:8px;top:6px;font-size:16px}
+.door.today{outline:5px solid var(--auriu);outline-offset:3px;animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{outline-color:#fff3c4}}
+.door.done{background-image:radial-gradient(circle at 80% 85%,rgba(255,255,255,.35) 0 18px,transparent 19px)}
+.door.done:after{content:"✓";position:absolute;right:10px;bottom:6px;font-size:26px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;color:#56606e;font-size:15px}
+/* fereastra zilei */
+.ov{position:fixed;inset:0;background:rgba(20,28,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.on{display:flex}
+.card{background:var(--crem)!important;border-radius:26px;max-width:980px;width:100%;max-height:92vh;overflow:auto;padding:26px clamp(18px,3vw,38px) 30px;box-shadow:0 20px 50px rgba(0,0,0,.3);border-top:14px solid var(--c,#b8322f)!important}
+.card h2{font:800 clamp(28px,4vw,44px)/1.1 "Baloo 2",system-ui,sans-serif;margin:4px 0 10px;color:var(--c,#b8322f)}
+.tag{display:inline-flex;gap:6px;align-items:center;font-weight:800;background:#fff;border:2px solid var(--hart);border-radius:999px;padding:4px 12px;font-size:15px}
+.big{font-size:clamp(22px,2.6vw,32px);line-height:1.45;margin:8px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}
+.opt{min-height:110px;border-radius:20px;border:3px solid var(--hart);background:#fff;font:800 clamp(22px,2.4vw,30px)/1.2 "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px}
+.opt span{font-size:44px;line-height:1}
+.opt.ok{border-color:#2e8b4f;background:#e6f5ea}
+.opt.no{border-color:#d9822b;background:#fff1e3;opacity:.75}
+.msg{font:800 24px "Baloo 2",system-ui,sans-serif;min-height:36px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 14px}
+.ex button{min-height:84px;border-radius:18px;border:2px solid var(--hart);background:#fff;font:800 clamp(24px,2.8vw,34px)/1.2 "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:8px 12px}
+.ex button .r{color:#2e8b4f}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.tbig{font:800 clamp(48px,7vw,84px)/1 "Baloo 2",system-ui,sans-serif;min-width:2.4ch;text-align:center}
+.chain{font:800 clamp(56px,9vw,110px)/1 "Baloo 2",system-ui,sans-serif;color:var(--c)}
+.home-note{background:#fff;border:2px dashed #d9b98a;border-radius:16px;padding:10px 14px;margin:8px 0 14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
+.close{float:right;font-size:28px;line-height:1;border:0;background:#fff;border-radius:50%;width:48px;height:48px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.letters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.letters i{font:800 40px/1 "Baloo 2",system-ui,sans-serif;font-style:normal;background:#fff;border:2px solid var(--hart);border-radius:12px;padding:8px 14px}
+.note{color:#56606e;font-size:15px}
+/* tipărire: bilețelele zilelor */
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .top,main,.ov{display:none!important}
+  #print{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}
+  #print .b{border:1.5px dashed #888;border-radius:4mm;padding:4mm 5mm;break-inside:avoid;font-size:12pt;min-height:60mm}
+  #print .b h3{margin:0 0 2mm;font:800 18pt/1.1 "Baloo 2",sans-serif}
+  #print .b p{margin:1mm 0}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><span class="note">Pentru tabla interactivă · fără cont · se salvează doar pe acest calculator</span></div>
+<main>
+<h1>Calendarul de Advent al Atelierului</h1>
+<p class="sub">De la 1 la 24 decembrie, clasa deschide în fiecare dimineață o căsuță. În spatele ei e o surpriză: o ghicitoare, exerciții, o provocare, o faptă bună sau o activitate. Căsuțele cu 🏠 cad în weekend sau în vacanță și au o surpriză pentru acasă.</p>
+<div class="bar" role="group" aria-label="Nivelul clasei">
+  <span class="lbl">Nivelul:</span>
+  <button class="pill" data-niv="mici" aria-pressed="false">CP – clasa I</button>
+  <button class="pill" data-niv="mijlocii" aria-pressed="false">Clasa a II-a</button>
+  <button class="pill" data-niv="mari" aria-pressed="false">Clasele III – IV</button>
+  <span class="sp"></span>
+  <button class="pill ghost" id="prevBtn" aria-pressed="false" title="Pentru profesor: vezi din timp toate surprizele">👀 Previzualizare</button>
+  <button class="pill ghost" id="prnBtn">🖨️ Bilețele de tipărit</button>
+  <button class="pill ghost" id="fsBtn">⛶ Ecran întreg</button>
+</div>
+<div class="status" id="status"></div>
+<div class="house"><div class="grid" id="grid"></div></div>
+<div class="legend"><span>🏠 surpriză pentru acasă</span><span>🔒 se deschide în ziua ei</span><span>✓ am făcut-o</span><span><button class="pill ghost" id="resetBtn" style="min-height:34px;font-size:14px">Șterge bifele</button></span></div>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="card" id="card"></div></div>
+<div id="print" aria-hidden="true"></div>
+<script>
+(function(){
+"use strict";
+const TIP={
+ ghicitoare:{n:"Ghicitoarea zilei",i:"❓",c:"#6b4a8e"},
+ exercitii:{n:"Exercițiile zilei",i:"🔢",c:"#2c5d8f"},
+ provocare:{n:"Provocarea zilei",i:"⏱️",c:"#a8641c"},
+ fapta:{n:"Fapta bună a zilei",i:"💛",c:"#b8322f"},
+ activitate:{n:"Activitatea zilei",i:"✂️",c:"#1f5c48"}
+};
+/* Conținut original. La ghicitori, răspunsul corect e primul; pe ecran ordinea se amestecă. */
+const Z={
+1:{tip:"ghicitoare",mici:{t:"Sunt țara în care te-ai născut. Am munți, dealuri, câmpii și mare, iar azi, pe 1 Decembrie, îmi sărbătorești ziua. Cum mă numesc?",a:[["România","🇷🇴"],["Italia","🍕"],["Franța","🥖"]]},
+  mijlocii:{t:"Sunt cel mai lung fluviu care trece prin România. Ajung la Marea Neagră printr-o deltă plină de păsări. Cine sunt?",a:[["Dunărea","🌊"],["Oltul","🏞️"],["Mureșul","💧"]]},
+  mari:{t:"Trec prin mijlocul României ca o potcoavă uriașă. Pe crestele mele iarna e zăpadă mare, iar vara înfloresc rododendronii. Ce sunt?",a:[["Munții Carpați","⛰️"],["Munții Alpi","🏔️"],["Câmpia Română","🌾"]]}},
+2:{tip:"activitate",mici:{h:"Fulgul meu",t:"Împăturim o foaie de hârtie și o tăiem pe margini, ca să iasă un fulg. În mijloc desenăm ceva ce ne place la noi. Lipim toți fulgii pe un șnur: ghirlanda clasei."},
+  mijlocii:{h:"Fulgul meu",t:"Fiecare decupează un fulg de hârtie și scrie pe el o calitate a sa: „Sunt răbdător”, „Ajut”, „Râd des”. Nu există doi fulgi la fel, la fel ca noi. Facem ghirlanda clasei."},
+  mari:{h:"Fulgul meu și al colegului",t:"Decupați un fulg. Pe o parte scrieți o calitate a voastră, pe cealaltă o calitate a colegului de bancă. Citim câțiva fulgi și îi agățăm la fereastră."}},
+3:{tip:"provocare",mici:{h:"Statuile de gheață",t:"Pornim muzica și dansăm. Când muzica se oprește, devenim statui de gheață și nu ne mișcăm deloc! Cine se mișcă, se „topește” și ne ajută să urmărim statuile.",timer:90},
+  mijlocii:{h:"Lanțul din 2 în 2",t:"Pe rând, fiecare spune următorul număr: 2, 4, 6, 8… Dacă cineva greșește, lanțul începe din nou de la 2. Ajungem la 40?",chain:2,goal:40},
+  mari:{h:"Lanțul tablei cu 6",t:"Pe rând, fiecare spune următorul rezultat din tabla înmulțirii cu 6: 6, 12, 18… Dacă cineva greșește, lanțul începe din nou de la 6. Ajungem la 60?",chain:6,goal:60}},
+4:{tip:"ghicitoare",mici:{t:"Port haină verde și vara, și iarna. În decembrie mă împodobiți cu globuri și beteală. Cine sunt?",a:[["bradul","🎄"],["mărul","🍎"],["floarea-soarelui","🌻"]]},
+  mijlocii:{t:"Sunt înalt și am vârful ca o săgeată. În Ajun mi se pune o stea în vârf și daruri la rădăcină. Cine sunt?",a:[["bradul de Crăciun","🎄"],["plopul","🌳"],["cireșul","🍒"]]},
+  mari:{t:"N-am frunze late, ci ace scurte și ascuțite. Cresc pe munte, în păduri dese, iar lemnul meu miroase a rășină. Cine sunt?",a:[["molidul","🌲"],["stejarul","🌳"],["salcia","🌿"]]}},
+5:{tip:"fapta",mici:{h:"Ghetuțele familiei",t:"Mâine vine Moș Nicolae! Ajută-i pe cei mari să curețe și să așeze frumos la ușă ghetuțele tuturor din casă, nu doar pe ale tale."},
+  mijlocii:{h:"Ghetuțele familiei",t:"Pregătește ghetuțele întregii familii pentru Moș Nicolae: curăță-le, așază-le în pereche și pune-le la ușă. Numără câte perechi ai pregătit."},
+  mari:{h:"O surpriză în ghetuță",t:"Pune în secret, în ghetuța cuiva din familie, un bilet scris de tine: un lucru pentru care îi mulțumești. Moș Nicolae nu e singurul care face daruri!"}},
+6:{tip:"activitate",mici:{h:"Ziua lui Moș Nicolae",t:"Desenează ce ai găsit azi în ghetuță. Mâine, la școală, ne arătăm desenele."},
+  mijlocii:{h:"Ziua lui Moș Nicolae",t:"Desenează ghetuța ta și scrie sub desen o propoziție: ce ai găsit în ea și cum te-ai simțit."},
+  mari:{h:"Scrisoarea de mulțumire",t:"Scrie un bilet de mulțumire de 3–4 propoziții pentru cineva care ți-a făcut un dar anul acesta. Darul poate fi și o faptă, nu doar un obiect."}},
+7:{tip:"exercitii"},
+8:{tip:"ghicitoare",mici:{t:"Am cinci căsuțe pentru cinci degețele. Iarna stau pe mâinile tale ca să nu înghețe. Ce sunt?",a:[["mănușa","🧤"],["șoseta","🧦"],["căciula","🧢"]]},
+  mijlocii:{t:"Sunt lung și moale și mă înfășor în jurul gâtului ca un șarpe cald. Ce sunt?",a:[["fularul","🧣"],["cureaua","👖"],["funda","🎀"]]},
+  mari:{t:"Pictez flori pe geamuri, dar nu am pensulă. Înțep obrajii, dar nu am ace. Vin noaptea, când e foarte frig. Cine sunt?",a:[["gerul","🥶"],["vântul","🌬️"],["ploaia","🌧️"]]}},
+9:{tip:"provocare",mici:{h:"Cuvinte cu „m”",t:"Într-un minut, spuneți cât mai multe cuvinte care încep cu sunetul „m”: mamă, mare, măr… La fiecare cuvânt bun apăsăm +1.",timer:60,count:true},
+  mijlocii:{h:"Rime de iarnă",t:"Pe rând, spuneți câte un cuvânt care rimează cu „nea”: stea, cafea… La fiecare rimă bună apăsăm +1. Ajungem la 8?",timer:120,count:true,goal:8},
+  mari:{h:"Cuvinte din IARNA",t:"În echipe, în 3 minute, scrieți cât mai multe cuvinte cu literele de mai jos. Fiecare literă se folosește o singură dată în același cuvânt. De exemplu: rana.",timer:180,letters:"IARNA"}},
+10:{tip:"fapta",mici:{h:"Trenul vorbelor bune",t:"Ne așezăm în cerc. Fiecare îi spune colegului din dreapta un lucru frumos despre el. Trenul merge până ajunge înapoi la primul copil."},
+  mijlocii:{h:"Trenul vorbelor bune",t:"Azi e Ziua Drepturilor Omului. Fiecare are dreptul să fie tratat frumos! Scrieți pe un bilet un lucru bun despre colegul din dreapta și i-l dați."},
+  mari:{h:"Drepturi și fapte",t:"Azi e Ziua Drepturilor Omului. Alegeți o regulă a clasei și spuneți ce drept apără ea. Apoi faceți azi o faptă care respectă acel drept."}},
+11:{tip:"activitate",mici:{h:"Muntele de hârtie",t:"Azi e Ziua Internațională a Munților. Mototolim o foaie, o lipim pe carton ca pe un munte și punem pe el vata – zăpada. Ce animale trăiesc pe munte?"},
+  mijlocii:{h:"Pe harta României",t:"Azi e Ziua Internațională a Munților. Găsiți pe hartă Munții Carpați și colorați-i pe o hartă mută. Care munte e cel mai aproape de școala noastră?"},
+  mari:{h:"Ghidul muntelui",t:"Azi e Ziua Internațională a Munților. În grupe, faceți un mic ghid: un munte din România, cel mai înalt vârf al lui, un animal și o regulă de siguranță pe munte."}},
+12:{tip:"ghicitoare",mici:{t:"N-am roți, dar alunec repede la vale. Copiii mă trag în deal și apoi strigă „Uraaa!”. Ce sunt?",a:[["sania","🛷"],["bicicleta","🚲"],["trotineta","🛴"]]},
+  mijlocii:{t:"Am lame strălucitoare în loc de tălpi și dansez pe gheață. Ce sunt?",a:[["patinele","⛸️"],["schiurile","🎿"],["cizmele","🥾"]]},
+  mari:{t:"Cădem din cer câte milioane, fiecare cu șase colțuri, și niciunul nu seamănă cu altul. Ce suntem?",a:[["fulgii de zăpadă","❄️"],["stelele","⭐"],["picăturile de ploaie","💧"]]}},
+13:{tip:"fapta",mici:{h:"Un desen pentru bunici",t:"Fă un desen de iarnă pentru bunici sau pentru o persoană dragă și dă-i-l (sau trimite-i o fotografie cu el)."},
+  mijlocii:{h:"Un telefon drag",t:"Sună-i pe bunici sau pe o rudă pe care n-ai mai văzut-o de mult și povestește-le ce ai făcut la școală săptămâna aceasta."},
+  mari:{h:"Ajutorul de duminică",t:"Alege o treabă din casă pe care de obicei o face altcineva și fă-o tu azi, fără să ți se ceară."}},
+14:{tip:"exercitii"},
+15:{tip:"ghicitoare",mici:{t:"Am nasul din morcov și ochii din cărbune. Stau în curte toată iarna, iar soarele de primăvară mă topește. Cine sunt?",a:[["omul de zăpadă","⛄"],["sperietoarea","🎃"],["ursulețul","🧸"]]},
+  mijlocii:{t:"Toată iarna dorm în bârlog și nu mănânc nimic. Mă trezesc primăvara, flămând. Cine sunt?",a:[["ursul","🐻"],["vulpea","🦊"],["lupul","🐺"]]},
+  mari:{t:"Toamna strâng alune și ghinde și le ascund prin scorburi, ca să am ce mânca iarna. Am coada stufoasă. Cine sunt?",a:[["veverița","🐿️"],["ariciul","🦔"],["cerbul","🦌"]]}},
+16:{tip:"provocare",mici:{h:"Batem silabele",t:"Doamna/domnul învățător spune un cuvânt de iarnă, iar noi batem din palme de câte ori are silabe: brad (o dată), za-pa-dă (de trei ori)… Apăsăm +1 la fiecare cuvânt bătut corect de toată clasa.",timer:120,count:true},
+  mijlocii:{h:"Colindul în ritm",t:"Cântăm primul vers dintr-un colind și batem ritmul cu palmele. Apoi îl cântăm încet, apoi tare. Reușim să-l cântăm toți deodată, fără să ne grăbim?",timer:120},
+  mari:{h:"Ghicitoarea noastră",t:"În echipe, în 4 minute, compuneți o ghicitoare despre un lucru de iarnă. Celelalte echipe încearcă să o ghicească. Apăsăm +1 pentru fiecare ghicitoare ghicită.",timer:240,count:true}},
+17:{tip:"fapta",mici:{h:"Mulțumim, oameni buni!",t:"Facem împreună o felicitare mare pentru cei care au grijă de școala noastră: îngrijitoarea, paznicul, bucătăreasa. Fiecare copil desenează ceva pe ea."},
+  mijlocii:{h:"Mulțumim, oameni buni!",t:"Scrieți câte un bilet de mulțumire pentru oamenii care au grijă de școală. Le duceți împreună în pauză."},
+  mari:{h:"Mulțumim, oameni buni!",t:"Faceți o felicitare pentru fiecare om care lucrează în școală. Scrieți în ea un lucru concret pentru care îi mulțumiți."}},
+18:{tip:"activitate",mici:{h:"Galeria iernii",t:"Alegem fiecare lucrarea noastră preferată din săptămâna aceasta și o așezăm pe bancă. Facem turul galeriei și spunem ce ne place la lucrarea unui coleg."},
+  mijlocii:{h:"Galeria iernii",t:"Fiecare își prezintă lucrarea preferată din această săptămână în două propoziții: ce am făcut și ce mi-a plăcut cel mai mult."},
+  mari:{h:"Galeria iernii",t:"Organizați o mică expoziție. Fiecare scrie o etichetă pentru lucrarea lui: titlul, tehnica folosită și ce a învățat lucrând."}},
+19:{tip:"provocare",mici:{h:"Bucătarul ajutor",t:"Ajută la pregătirea unei prăjituri sau a unei mâncări. Numără câte linguri, câte ouă sau câte căni de făină se pun."},
+  mijlocii:{h:"Bucătarul ajutor",t:"Ajută la o rețetă de sărbători. Citește tu rețeta cu voce tare și măsoară ingredientele: câte grame, câte căni, câte linguri."},
+  mari:{h:"Rețeta pentru dublu",t:"Alege o rețetă de acasă și scrie cât din fiecare ingredient ar trebui dacă am face porția de două ori mai mare."}},
+20:{tip:"activitate",mici:{h:"Scrisoarea către Moș Crăciun",t:"Desenează-ți scrisoarea către Moș Crăciun. Pe lângă darul tău, desenează și un dar pentru cineva drag."},
+  mijlocii:{h:"Scrisoarea către Moș Crăciun",t:"Scrie o scrisoare scurtă către Moș Crăciun. Cere în ea și un dar pentru altcineva, nu doar pentru tine."},
+  mari:{h:"Scrisoarea către Moș Crăciun",t:"Scrie o scrisoare cu formulă de adresare și de încheiere. Povestește în ea un lucru bun pe care l-ai făcut anul acesta și cere un dar pentru altcineva."}},
+21:{tip:"exercitii"},
+22:{tip:"ghicitoare",mici:{t:"Vin după ultima zi de școală. Atunci nu ai ghiozdan, dar ai sanie, colinde și cozonac. Ce sunt?",a:[["vacanța de iarnă","🎄"],["ziua de luni","🎒"],["ora de sport","⚽"]]},
+  mijlocii:{t:"Sunt ultima lună a anului. În mine e Crăciunul și ziua României. Cum mă numesc?",a:[["decembrie","📅"],["ianuarie","❄️"],["martie","🌷"]]},
+  mari:{t:"Am 12 luni, 52 de săptămâni și 365 de zile (uneori 366). Mâine-poimâine mă schimb cu unul nou. Ce sunt?",a:[["anul","🗓️"],["secolul","💯"],["anotimpul","🍂"]]}},
+23:{tip:"fapta",mici:{h:"Ajutorul de sărbători",t:"Ajută la împodobirea bradului sau la strânsul jucăriilor ca să facem loc pentru sărbători."},
+  mijlocii:{h:"Ajutorul de sărbători",t:"Ajută la curățenie și la împodobit. Alege tu o sarcină și du-o până la capăt."},
+  mari:{h:"Darul timpului",t:"Petrece o oră cu cineva din familie făcând ce vrea el: un joc, o plimbare, o poveste. Acesta e un dar care nu costă nimic."}},
+24:{tip:"activitate",mici:{h:"Colindul pentru familie",t:"Cântă-le celor de acasă colindul pe care l-am învățat la școală. Ce colind îți cântă ei ție?"},
+  mijlocii:{h:"Colindul pentru familie",t:"Colindă-ți familia. Apoi spune-le care a fost surpriza ta preferată din calendar."},
+  mari:{h:"Calendarul meu",t:"Colindă-ți familia. Apoi scrie trei rânduri: care a fost căsuța preferată din calendar și de ce. Ne povestești după vacanță."}}
+};
+/* exerciții generate, aceleași pentru aceeași zi */
+function rng(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+function exercitii(zi,niv){
+  const r=rng(zi*31+(niv==="mici"?1:niv==="mijlocii"?2:3)),n=(a,b)=>a+Math.floor(r()*(b-a+1)),L=[];
+  const ob=["❄️","🎄","⛄","🧤","🍪","⭐"];
+  const seen=new Set();for(let i=0,g=0;L.length<6&&g<60;g++){
+    if(niv==="mici"){const e=ob[n(0,ob.length-1)];if(r()<.6){const a=n(1,6),b=n(1,10-a);L.push({q:e.repeat(a)+" + "+e.repeat(b),t:a+" + "+b,r:a+b})}else{const a=n(3,10),b=n(1,a-1);L.push({q:a+" − "+b,t:a+" − "+b,r:a-b})}}
+    else if(niv==="mijlocii"){const k=n(0,2);if(k===0){const a=n(12,68),b=n(11,99-a);L.push({q:a+" + "+b,r:a+b})}else if(k===1){const a=n(40,99),b=n(11,a-5);L.push({q:a+" − "+b,r:a-b})}else{const a=n(2,5),b=n(2,10);L.push({q:a+" × "+b,r:a*b})}}
+    else{const k=n(0,2);if(k===0){const a=n(6,9),b=n(3,10);L.push({q:a+" × "+b,r:a*b})}else if(k===1){const a=n(12,48),b=n(2,5);L.push({q:a+" × "+b,r:a*b})}else{const a=n(3,9)*10,b=n(2,9);L.push({q:a+" × "+b,r:a*b})}}
+    const k2=L[L.length-1].q;if(seen.has(k2))L.pop();else seen.add(k2);
+  }
+  return L;
+}
+/* starea */
+const KEY="atelier.advent.v1";let S={niv:null,done:{},prev:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const now=new Date(),M=now.getMonth(),D=now.getDate();
+const AN=M===0?now.getFullYear()-1:now.getFullYear();
+const AZI=M===11?Math.min(D,24):(M===0?24:0);
+const ZS=["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const zs=z=>new Date(AN,11,z).getDay();
+const acasa=z=>{const w=zs(z);return w===0||w===6||z===1||z>=23};
+const poate=z=>S.prev||z<=AZI;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function niv(){return S.niv||"mici"}
+function paint(){
+  document.querySelectorAll("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.niv===niv())));
+  $("prevBtn").setAttribute("aria-pressed",String(!!S.prev));
+  const done=S.done[niv()]||{};
+  const g=$("grid");g.innerHTML="";
+  for(let z=1;z<=24;z++){
+    const t=TIP[Z[z].tip],b=document.createElement("button");
+    b.type="button";b.className="door c"+(z*5%6)+(acasa(z)?" home":"")+(poate(z)?"":" lock")+(z===AZI&&M===11?" today":"")+(done[z]?" done":"");
+    b.innerHTML=(poate(z)&&done[z]?'<span class="ico">'+t.i+'</span>':"")+z+"<small>"+ZS[zs(z)]+"</small>";
+    b.setAttribute("aria-label",z+" decembrie, "+ZS[zs(z)]+(acasa(z)?", pentru acasă":"")+(poate(z)?"":", încă închisă"));
+    b.onclick=()=>poate(z)?open(z):lockMsg(z);
+    g.append(b);
+  }
+  const st=$("status");
+  if(M===11)st.innerHTML="<b>Azi e "+ZS[now.getDay()]+", "+D+" decembrie.</b> "+(D<=24?"Deschideți căsuța "+D+(acasa(D)?" (e pentru acasă).":"."):"Toate căsuțele sunt deschise. Sărbători fericite!");
+  else if(M===0)st.innerHTML="<b>Calendarul s-a încheiat.</b> Toate căsuțele sunt deschise pentru recapitulare.";
+  else{const zile=Math.round((new Date(now.getFullYear(),11,1)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);st.innerHTML="<b>Mai sunt "+zile+" zile până la 1 decembrie.</b> Căsuțele se deschid din decembrie. Profesorul poate vedea toate surprizele cu „👀 Previzualizare”."}
+}
+function lockMsg(z){const st=$("status");st.innerHTML="<b>Răbdare!</b> Căsuța "+z+" se deschide pe "+ZS[zs(z)]+", "+z+" decembrie.";st.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let timerId=null;
+function open(z){
+  const d=Z[z],t=TIP[d.tip],n=niv(),c=d[n]||{};
+  const card=$("card");card.style.setProperty("--c",t.c);
+  let h='<button class="close" data-x aria-label="Închide">×</button><span class="tag">'+t.i+" "+t.n+"</span> <span class=\"tag\">"+z+" decembrie · "+ZS[zs(z)]+"</span>";
+  if(acasa(z))h+='<div class="home-note">🏠 <b>Pentru acasă.</b> Azi nu suntem la școală: faceți surpriza împreună cu familia și povestiți-ne la prima oră.</div>';
+  if(d.tip==="ghicitoare"){
+    h+='<h2 id="ovT">Ghicește!</h2><p class="big">'+esc(c.t)+'</p><div class="opts" id="opts">'+shuffle(c.a.map((x,i)=>({x,i}))).map(o=>'<button class="opt" data-i="'+o.i+'"><span>'+o.x[1]+'</span>'+esc(o.x[0])+'</button>').join("")+'</div><div class="msg" id="msg" aria-live="polite"></div>';
+  }else if(d.tip==="exercitii"){
+    const L=exercitii(z,n);
+    h+='<h2 id="ovT">Exercițiile zilei</h2><p class="note">Rezolvați pe caiet sau la tablă. Apăsați pe un exercițiu ca să vedeți rezultatul.</p><div class="ex" id="ex">'+L.map(e=>'<button data-r="'+e.r+'">'+e.q+' = <span class="r" hidden>'+e.r+'</span><span class="q">?</span></button>').join("")+'</div><div class="tools"><button class="pill" id="allR">Arată toate rezultatele</button></div>';
+  }else{
+    h+='<h2 id="ovT">'+esc(c.h||t.n)+'</h2><p class="big">'+esc(c.t)+"</p>";
+    if(c.letters)h+='<div class="letters">'+c.letters.split("").map(l=>"<i>"+l+"</i>").join("")+"</div>";
+    if(c.chain)h+='<div class="tools"><div class="chain" id="ch">'+c.chain+'</div><button class="pill" id="chOk">✓ Corect, mai departe</button><button class="pill" id="chNo">✗ Greșit, de la capăt</button><span class="msg" id="msg"></span></div>';
+    if(c.timer)h+='<div class="tools"><div class="tbig" id="tm">'+fmt(c.timer)+'</div><button class="pill" id="tmGo">▶ Pornește</button><button class="pill" id="tmRe">↺ De la capăt</button>'+(c.count?'<span class="tbig" id="cnt">0</span><button class="pill" id="plus" style="font-size:22px">+1</button>':"")+'<span class="msg" id="msg"></span></div>';
+  }
+  h+='<div class="foot"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="doneCk" style="width:24px;height:24px"'+((S.done[n]||{})[z]?" checked":"")+'> Am făcut surpriza zilei</label><span><button class="pill" data-nav="-1">‹ Ziua '+(z-1||"")+'</button> <button class="pill" data-nav="1">Ziua '+(z<24?z+1:"")+' ›</button></span></div>';
+  card.innerHTML=h;$("ov").classList.add("on");card.querySelector(".close").focus();
+  card.querySelectorAll("[data-nav]").forEach(b=>{const k=z+Number(b.dataset.nav);if(k<1||k>24||!poate(k))b.disabled=true;b.onclick=()=>open(k)});
+  $("doneCk").onchange=e=>{S.done[n]=S.done[n]||{};S.done[n][z]=e.target.checked;save();paint()};
+  if(d.tip==="ghicitoare")card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.i==="0";b.classList.add(ok?"ok":"no");$("msg").textContent=ok?"Bravo! Ați ghicit: "+c.a[0][0]+"!":"Nu e asta. Mai încercați!";if(ok){S.done[n]=S.done[n]||{};S.done[n][z]=true;save();$("doneCk").checked=true;paint()}});
+  if(d.tip==="exercitii"){card.querySelectorAll("#ex button").forEach(b=>b.onclick=()=>{b.querySelector(".r").hidden=false;b.querySelector(".q").hidden=true});$("allR").onclick=()=>card.querySelectorAll("#ex button").forEach(b=>b.click())}
+  if(c.chain){let v=c.chain;$("chOk").onclick=()=>{v+=c.chain;if(v>c.goal){$("msg").textContent="🎉 Ați ajuns la "+c.goal+"!";v=c.goal}$("ch").textContent=v};$("chNo").onclick=()=>{v=c.chain;$("ch").textContent=v;$("msg").textContent="De la capăt!"}}
+  if(c.timer){let left=c.timer,run=false,cnt=0;clearInterval(timerId);
+    const tick=()=>{left--;$("tm").textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(timerId);run=false;$("tmGo").textContent="▶ Pornește";$("msg").textContent="⏰ Timpul a expirat!"+(c.count?" Ați strâns "+cnt+(c.goal?(cnt>=c.goal?" – ați atins ținta!":" din "+c.goal+"."):"."):"")}};
+    $("tmGo").onclick=()=>{if(left<=0)return;run=!run;$("tmGo").textContent=run?"⏸ Pauză":"▶ Continuă";clearInterval(timerId);if(run)timerId=setInterval(tick,1000)};
+    $("tmRe").onclick=()=>{clearInterval(timerId);run=false;left=c.timer;cnt=0;$("tm").textContent=fmt(left);$("tmGo").textContent="▶ Pornește";$("msg").textContent="";if($("cnt"))$("cnt").textContent=0};
+    if(c.count)$("plus").onclick=()=>{cnt++;$("cnt").textContent=cnt}}
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function closeOv(){clearInterval(timerId);$("ov").classList.remove("on")}
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.closest("[data-x]"))closeOv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});
+document.querySelectorAll("[data-niv]").forEach(b=>b.onclick=()=>{S.niv=b.dataset.niv;save();paint()});
+$("prevBtn").onclick=()=>{S.prev=!S.prev;save();paint()};
+$("resetBtn").onclick=()=>{S.done[niv()]={};save();paint()};
+$("fsBtn").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$("prnBtn").onclick=()=>{
+  const n=niv(),names={mici:"CP – clasa I",mijlocii:"clasa a II-a",mari:"clasele III–IV"};
+  $("print").innerHTML=Array.from({length:24},(_,i)=>i+1).map(z=>{const d=Z[z],t=TIP[d.tip],c=d[n]||{};let body;
+    if(d.tip==="exercitii")body="<p>"+exercitii(z,n).map(e=>(e.t||e.q).replace(/[❄️🎄⛄🧤🍪⭐]/gu,"")+" = ___").join(" &nbsp; ")+"</p>";
+    else if(d.tip==="ghicitoare")body="<p>"+esc(c.t)+"</p><p><i>Răspuns: "+esc(c.a[0][0])+"</i></p>";
+    else body="<p><b>"+esc(c.h||"")+"</b></p><p>"+esc(c.t)+"</p>";
+    return '<div class="b"><h3>'+z+" decembrie "+(acasa(z)?"🏠":"")+"</h3><p>"+t.i+" "+t.n+" · "+names[n]+"</p>"+body+"</div>"}).join("");
+  window.print();
+};
+paint();
+})();
+</script>
+</body>
+</html>

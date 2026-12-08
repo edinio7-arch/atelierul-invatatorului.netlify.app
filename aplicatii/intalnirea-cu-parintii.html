@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Întâlnirea cu părinții · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+@page{size:A4;margin:16mm}
+.sheet{scroll-margin-top:12px}
+.sheet blockquote{margin:12px 0;padding:12px 18px;border-left:4px solid #297557;background:#eef5ed}
+@media print{body[data-print] .sheet{display:none}body[data-print="obiceiuri"] #obiceiuri,body[data-print="conflicte"] #conflicte,body[data-print="atentie"] #atentie{display:block}main{padding:0!important}.sheet{padding:0!important;border:0!important}}
+</style></head>
+<body class="atelier-resource">
+<header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html">Atelierul Învățătorului</a><a href="../index.html?sectiune=instrumente">Instrumente pentru profesori</a></nav></header>
+<main><section class="atelier-cover atelier-no-print"><h1>Întâlnirea cu părinții</h1><nav aria-label="Fișe pentru întâlnire"><a href="#obiceiuri">Obiceiurile de acasă</a> · <a href="#conflicte">Gestionarea conflictelor</a> · <a href="#atentie">Sprijin pentru atenție</a></nav></section>
+<article class="atelier-panel sheet" id="obiceiuri"><h2>Ce facem acasă ca să-i fie mai ușor copilului la școală?</h2>
+<blockquote>Copilul vine la școală cu obiceiurile pe care le exersează zi de zi. La clasă învățăm să citim, să lucrăm împreună și să ducem o sarcină la capăt. Familia sprijină aceste deprinderi prin odihnă, reguli clare și timp pentru lectură.</blockquote>
+<h3>Un acord pentru două săptămâni</h3><ul><li>Acasă alegem o oră pentru închiderea ecranelor seara și găsim zece minute pentru citit împreună.</li><li>La clasă, învățătorul spune concret ce a observat și propune o sarcină scurtă, potrivită copilului.</li><li>După două săptămâni, discutăm ce a mers și ce ajustăm.</li></ul>
+<p>Pasul pe care îl alegem ______________________________</p><p>Când revenim la discuție ______________________________</p>
+<button type="button" class="atelier-button atelier-no-print" data-sheet="obiceiuri">Tipărește fișa</button></article>
+<article class="atelier-panel sheet" id="conflicte"><h2>Când apare un conflict între copii, ce facem fiecare?</h2>
+<blockquote>Ascultăm și luăm în serios ce ne spune copilul. Aflăm ce s-a întâmplat, ascultăm copiii implicați și aplicăm aceleași reguli tuturor. Dacă propriul copil a greșit, îl ajutăm să își asume fapta și să repare ce poate.</blockquote>
+<h3>Un caz de discutat</h3><p>Seara, un copil este ironizat într-un grup de mesaje. A doua zi, glumele continuă în clasă. Ce face părintele seara? Ce face învățătorul dimineața? Ce facem dacă propriul copil a distribuit mesajul?</p>
+<h3>Ce convenim</h3><ol><li>Cui îi semnalăm incidentul ______________________________</li><li>Cum discutăm discret, protejând intimitatea copiilor ______________________________</li><li>Când verificăm dacă situația s-a oprit ______________________________</li></ol>
+<button type="button" class="atelier-button atelier-no-print" data-sheet="conflicte">Tipărește fișa</button></article>
+<article class="atelier-panel sheet" id="atentie"><h2>Când copilului îi este greu să se concentreze</h2>
+<p>Oboseala, îngrijorările și dificultățile de învățare pot afecta concentrarea și pot avea manifestări asemănătoare cu ADHD. Observăm când apare dificultatea, cum se vede și ce îl ajută pe copil.</p>
+<h3>Ce încercăm într-o săptămână</h3><ul><li>Acasă alegem un moment liniștit pentru teme și oferim câte o instrucțiune pe rând.</li><li>La școală scriem primii doi pași, verificăm dacă elevul știe cu ce să înceapă și îi spunem concret ce a reușit.</li><li>La următoarea discuție comparăm câte o observație. De exemplu, „A început singur când i-am arătat primul pas”.</li></ul>
+<p>Dacă dificultățile se repetă și afectează învățarea sau relațiile, părinții pot discuta cu medicul de familie sau pediatrul când apar îngrijorările.</p>
+<p>Text de plecare: Jurnal de învățătoare. <a href="https://www.cdc.gov/adhd/diagnosis/">CDC · Evaluarea ADHD</a>.</p>
+<button type="button" class="atelier-button atelier-no-print" data-sheet="atentie">Tipărește fișa</button></article></main>
+<script>
+for(const button of document.querySelectorAll("[data-sheet]")){
+  button.addEventListener("click",()=>{document.body.dataset.print=button.dataset.sheet;window.print();});
+}
+window.addEventListener("afterprint",()=>{delete document.body.dataset.print;});
+</script></body></html>

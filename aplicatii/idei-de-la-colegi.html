@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idei de la colegi · Atelierul Învățătorului</title>
+<meta name="description" content="Practici de clasă povestite de alți învățători, rezumate pe scurt, cu numele autorului și linkul spre postarea originală. Separat de metodele Atelierului.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf;--crem:#fbf8f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crem);color:var(--ink);font:17px/1.55 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1100px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1100px;margin:auto;padding:0 18px 56px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 12px;color:#56606e;max-width:860px}
+.note{background:#fff8e6;border:1px solid #f0d58a;border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.pill{min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 14px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.idea{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(29,36,51,.05);display:flex;flex-direction:column;gap:6px}
+.idea h2{margin:0;font:800 21px/1.2 "Baloo 2",system-ui,sans-serif}
+.meta{font-size:13px;color:#56606e;display:flex;flex-wrap:wrap;gap:4px 12px}
+.meta a{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#f1ede2;border-radius:999px;padding:1px 10px;font:700 12px "Baloo 2",sans-serif;color:#56606e}
+.idea ul{margin:4px 0 0;padding-left:20px;font-size:16px}
+.use{background:#f4f8f2;border-radius:12px;padding:8px 12px;font-size:15px;margin-top:auto}
+.use b{color:var(--verde)}
+form.add{background:#fff;border:1px dashed #c9bfa6;border-radius:18px;padding:14px 18px;margin-top:18px;display:grid;gap:8px}
+form.add input,form.add textarea{border:2px solid var(--hart);border-radius:12px;padding:6px 10px;font:inherit;font-size:15px;width:100%}
+.mine .tag.own{background:#e4f1e7;color:#1f5c48}
+.fit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#56606e;border-top:1px dashed var(--hart);padding-top:8px}.fit button{border:2px solid var(--hart);background:#fff;border-radius:999px;padding:2px 10px;font:800 12px 'Baloo 2',sans-serif;cursor:pointer}.fit button[aria-pressed=true]{background:#1f5c48;border-color:#1f5c48;color:#fff}.fit em{font-style:normal;font-size:12px;color:#8a8f98}
+.del{border:0;background:none;color:#b8322f;cursor:pointer;font-weight:700;font-size:13px;align-self:flex-start;padding:0}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><a class="pill" href="schita-saptamanii.html">🗓️ Schița săptămânii</a></div>
+<main>
+<h1>Idei de la colegi</h1>
+<p class="sub">Practici de clasă povestite de alți învățători. Le rezumăm pe scurt, cu cuvintele noastre, și trimitem mereu la postarea originală. Sub fiecare idee scrie cum s-ar putea lega de uneltele din Atelier.</p>
+<div class="note">📌 Ideile de aici <b>nu sunt metodele Atelierului</b> și nici ale lui Eduard Plăvițu: sunt ale autorilor menționați. Le păstrăm separat, ca inspirație. Dacă ești autorul unei idei și vrei să o scoatem, scrie-ne.</div>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<form class="add" id="add">
+  <b style="font:800 19px 'Baloo 2',sans-serif">+ Adaugă o idee văzută la un coleg</b>
+  <input name="t" required placeholder="Titlul ideii (ex.: Ziarul clasei)">
+  <input name="a" placeholder="Autorul (numele colegului sau al paginii)">
+  <input name="l" placeholder="Linkul spre postare (opțional, https://…)">
+  <textarea name="d" rows="3" required placeholder="Pe scurt, cu cuvintele tale: ce face, cum, cu ce clasă."></textarea>
+  <button class="pill" style="justify-self:start">Salvează (doar pe acest calculator)</button>
+</form>
+</main>
+<script>
+(function(){
+"use strict";
+const EMA={a:"Ema la Școală",l:"https://www.facebook.com/EmaLaScoala"};
+const IDEI=[
+ {t:"Compunerea de probleme",d:"2026-12-07",src:EMA,tag:["Matematică","Probleme"],p:[
+  "Pornește de la probleme deja date și le „strânge” într-un singur exercițiu.",
+  "Copiii compun întâi oral, cu obiecte, din date primite; apoi pornind de la un exercițiu.",
+  "Întâi probleme cu o singură aflare, apoi cu două, pe grupe de nivel.",
+  "„Problema e ca o poveste”: alegem contextul (jucării, bani, copaci, animale), scriem cu literă mare, alineat și punctuație.",
+  "Căutăm cuvintele care ne arată operația (în total, primește, strânge / pierde, vinde, dă) și învățăm să fim conciși."],
+  use:["Atelierul problemelor","atelierul-problemelor.html","Se potrivește cu planul de rezolvare pas cu pas din Atelierul problemelor."]},
+ {t:"Exerciții cu terminologie: subliniem cuvintele-cheie",d:"2026-11-15",src:EMA,tag:["Matematică","Terminologie"],p:[
+  "Cinci exerciții de tipul „la suma numerelor… adaugă…”, rezolvate și explicate împreună.",
+  "Subliniem cuvintele care ne spun ce facem (sumă, mărește, adaugă) și încercuim numerele.",
+  "Stabilim ordinea: ce calculăm întâi și dacă scriem unul sau două exerciții.",
+  "O colegă, în comentarii: numerotează pașii deasupra fiecărei expresii subliniate.",
+  "La final, joc pe tablă în care copiii caută rezultatele."],
+  use:["Metoda grafică","metoda-grafica.html","Bună ca încălzire înainte de problemele cu mai mulți pași."]},
+ {t:"„Ce ți s-a lipit în minte?” – rutină de gândire",d:"2026-11-10",src:EMA,tag:["Reflecție","Final de oră"],p:[
+  "La sfârșitul lecției, fiecare copil spune sau scrie pe un bilețel lipicios un lucru care i-a rămas în minte.",
+  "Bilețelele se lipesc pe tablă; se văd dintr-o privire ce a rămas și ce trebuie reluat."],
+  use:["Schița săptămânii","schita-saptamanii.html","Poate fi chiar „exit ticket”-ul din Schița orei."]},
+ {t:"Prezentarea cărții citite, zilnic",d:"2026-11-03",src:EMA,tag:["Literație","Comunicare orală"],p:[
+  "În fiecare zi, 2–3 copii prezintă o carte citită, după o planificare cunoscută de toți.",
+  "Spun despre ce e vorba, ce le-a plăcut și de ce o recomandă; completează o hartă, fac un desen, scriu câteva propoziții.",
+  "Se exersează acasă; învățătoarea îi filmează și le trimite filmul, ca să vadă la ce mai au de lucrat.",
+  "Hărțile ajung în colțul de lectură."],
+  use:["Vinerea: literație","schita-saptamanii.html","Se poate pune în slotul de literație de vineri, pentru clasele mari."]},
+ {t:"Diorame și ziua feedbackului",d:"2026-11-27",src:EMA,tag:["Proiect","Evaluare colegială","Geografie"],p:[
+  "Proiect pe echipe: diorame cu formele de relief, cu postere, curiozități și ghicitori despre plante și animale.",
+  "Criterii de performanță anunțate din timp.",
+  "Feedback din mai multe direcții: învățătoarea, echipele între ele (pe criterii: toate formele de relief, claritate, informații corecte, materiale diverse) și copii din alte clase, cu punctaj.",
+  "Expoziție pe hol."],
+  use:["Trusa lecției – Evaluare","trusa-lectiei.html","Criteriile se pot scrie ca descriptori FB/B/S/I, ca în trusele noastre."]},
+ {t:"Cum își face săptămâna în caiet",d:"2026-11-22",src:EMA,tag:["Planificare","Schiță"],p:[
+  "Uneori pe bilețele, alteori pe 2–3 pagini; uneori detaliat, alteori ca schemă.",
+  "Lucrează cu manualele, caietele și programa în față.",
+  "Amestecă scrisul, oralul, lucrul în perechi și în echipă, un joc, mișcare și socializare.",
+  "Cere idei unui asistent AI (jocuri, liste de cuvinte), dar le folosește doar ca punct de pornire."],
+  use:["Schița săptămânii","schita-saptamanii.html","Exact pentru asta am făcut Schița săptămânii și „Schița orei”."]},
+ {t:"Antrenament pentru atenție, 3–5 minute",d:"2026-11-25",src:EMA,tag:["Atenție","Jocuri logice"],p:[
+  "Într-o zi pe săptămână: jocuri logice, antrenament cognitiv și citire rapidă, din caiete speciale (recomandă caietele Infospeed, de Alexandru Bordea).",
+  "Fiecare activitate are un timp: 3–5 minute. Se face liniște; copiii văd în poze „cum arată concentrarea”.",
+  "La final discută strategia: cum s-au gândit. Frustrările mici fac parte din învățare."],
+  use:["Pauza cu surprize","pauza-cu-surprize.html","Merge alternată cu pauzele active."]},
+ {t:"Poezia cu cuvinte care se mișcă",d:"2026-11-24",src:EMA,tag:["Limba română","Vocabular"],p:[
+  "Poezia din manual pusă pe slide-uri, cu animații pentru cuvinte.",
+  "Copiii primesc poezia cu spații libere și ghicesc întâi ce cuvinte lipsesc (aici: cuvinte cu sens opus)."],
+  use:["Detectivii adjectivului","detectivii-adjectivului.html","Aceeași idee: completăm, apoi verificăm la tablă."]},
+ {t:"Rețeaua prieteniei: scrisori între clase",d:"2026-11-19",src:EMA,tag:["Comunicare","Proiect"],p:[
+  "Clasa corespondează cu o clasă din alt oraș (proiectul „Rețeaua prieteniei”).",
+  "Copiii au primit rețetele preferate ale corespondenților și abia așteaptă să le gătească."],
+  use:["Zilele anului","zilele-anului.html","Bună de legat de Ziua Internațională a Familiei sau de Ziua Mondială a Alimentației."]},
+ {t:"Ziarul clasei din „știrile zilei”",d:"2026-11-09",src:EMA,tag:["Comunicare","Scriere"],p:[
+  "Copiii scriu pe bilețele știrile zilei.",
+  "Din bilețele iese ziarul clasei pe ziua respectivă, așezat cu ajutorul unui asistent AI."],
+  use:["Asistentul Atelierului (în curând)","../index.html","O putem face și noi, din jurnalul „Cum a mers?”."]},
+ {t:"Colțul cu știri",d:"2026-10-03",src:EMA,tag:["Scriere","Comunicare"],p:[
+  "Un colț al clasei unde copiii lipesc bilețele cu știrile lor.",
+  "Învățătoarea insistă ca fiecare să scrie ceva: o întâmplare de ieri sau de săptămâna trecută, un plan, o urare, un sfat.",
+  "Scriind, copiii caută cuvinte, așază propozițiile și aleg ce e important; apoi sunt curioși ce au scris ceilalți și încep să discute.",
+  "Și cei care la început evită se alătură, prinși de energia grupului."],
+  use:["Schița săptămânii – „Cum a mers?”","schita-saptamanii.html","Bilețelele pot deveni, o dată pe săptămână, ziarul clasei."]},
+ {t:"De la copac la peisaj, la desen",d:"2026-10-11",src:EMA,tag:["AVAP"],p:[
+  "Întâi copiii învață să deseneze copaci, pas cu pas.",
+  "Apoi primesc tema mare: un peisaj. Copiii care spuneau „nu știu să desenez” ajung să lucreze cu încredere."],
+  use:["Atelierul de artă","atelier-avap.html","Același principiu: un element exersat, apoi compoziția."]},
+ {t:"Lista zilnică de sinonime și antonime",d:"2026-09-22",src:EMA,tag:["Limba română","Vocabular"],p:[
+  "Exercițiu de dimineață la clasa a II-a, apărut dintr-o nevoie: copiii nu găseau cuvinte cu sens asemănător și opus.",
+  "Cuvintele vin din textele și exercițiile din zilele acelea; lista rămâne aceeași câteva zile, până când tehnica e stăpânită.",
+  "Învățătoarea spune un cuvânt, clasa spune în cor cuvântul cu sens asemănător; apoi la fel, pe cel cu sens opus. Mai târziu îl și scriu.",
+  "Se sprijină pe ideea repetiției din cărțile despre învățare (dă exemplul „Învață să înveți”, Peter C. Brown).",
+  "Observația ei: copiii cărora li s-a citit mult găsesc mai ușor; când nu le vine cuvântul, încep să explice – și asta e bine."],
+  use:["Detectivii adjectivului","detectivii-adjectivului.html","Lista poate porni din cuvintele lecției; o variantă fără cor: copiii explică sensul cu cuvintele lor."]},
+ {t:"Bilețele adezive tipărite",d:"2026-09-27",src:EMA,tag:["Organizare"],p:[
+  "Sarcinile sau cuvintele lecției, tipărite direct pe bilețele adezive (le așază pe o pagină în PowerPoint, după un model, și lipesc bilețelele pe foaie înainte de tipărire)."],
+  use:["Trusa lecției","trusa-lectiei.html","Util pentru jocurile cu bilețele și pentru exit ticket."]},
+ {t:"Notițe de la o conferință (Oana Moraru, „Eu și copilul”)",d:"2026-09-27",src:EMA,tag:["Lectură pentru profesori","Părinți"],p:[
+  "Rezumatul ei, cu ce se leagă de clasă: conflictele sunt ocazii de învățare; copiii mici ascultă mai ușor după ce simt conexiunea (joc, ascultare, interes pentru ce au făcut).",
+  "Mișcarea înainte de concentrare: unii copii au nevoie să alerge și să sară ca apoi să poată sta atenți.",
+  "Dramatizările și jocul de rol îi ajută pe cei timizi să exerseze o energie care le lipsește.",
+  "Prea multă stimulare obosește; și la școală e nevoie de perioade de „platou”, fără să grăbim conținuturile."],
+  use:["Întâlnirea cu părinții","intalnirea-cu-parintii.html","Bun ca temă pentru o ședință cu părinții."]},
+ {t:"Evaluarea exprimării orale prin joc de rol",d:"2026-10-08",src:EMA,tag:["Comunicare orală","Evaluare colegială"],p:[
+  "Tema: a cere și a da informații, în dialog și joc de rol, cu autoevaluare și evaluare între colegi.",
+  "După câteva zile, copiii urmăresc singuri: formula de salut și de deschidere, răspunsul în propoziții, cererea sau oferirea de detalii, întrebările, formula de încheiere.",
+  "Regula clasei: la școală răspundem întotdeauna în propoziții, nu dintr-un cuvânt."],
+  use:["Trusa lecției – jocul de rol","trusa-lectiei.html","Criteriile pot deveni o listă de observare, ca cea de la CP."]},
+ {t:"Îndemnurile de dimineață, conduse de un copil",d:"2026-10-10",src:EMA,tag:["Rutine","Întâlnirea de dimineață"],p:[
+  "La rutina de dimineață, clasa are o „poezie” făcută din îndemnuri scurte (de exemplu despre răbdare sau despre a fi pregătit să înveți), spuse în cor.",
+  "În fiecare zi, un copil alege un cartonaș cu un îndemn, spune ce înseamnă pentru el și îi întreabă pe colegi ce înseamnă pentru ei.",
+  "Înainte, învățătoarea repetă cu el: ce vrea să spună, cum îi conduce pe colegi, ce întrebări pune.",
+  "Cu timpul, copiii le spun singuri și și le amintesc unii altora în timpul zilei („am zis că avem răbdare!”)."],
+  use:["Clasa Zâmbăreților","clasa-zambaretilor.html","Se potrivește cu întâlnirea de dimineață; cartonașele pot fi regulile clasei voastre."]},
+ {t:"Captarea atenției: ce au în comun numerele?",d:"2026-10-12",src:EMA,tag:["Matematică","Captarea atenției"],p:[
+  "Pe tablă, câteva numere consecutive de trei cifre, din jurul lui 850. Întrebarea: ce legătură vedeți între ele?",
+  "Copiii observă: aceeași cifră a sutelor, sunt consecutive, unele au aceeași cifră a zecilor, sunt aproape de 850.",
+  "De aici pornește lecția despre rotunjirea la zeci; abia la final se încercuiește 850.",
+  "O colegă (LaMona LaClasă), în comentarii, propune și jocul „Ghicește numărul!”: un copil alege în gând un număr și le dă colegilor indicii."],
+  use:["Ne-a prins ploaia! – Rotunjirea","rotunjirea-ploaia.html","Bună ca deschidere înaintea axei acasă–școală."]},
+ {t:"Aflarea numărului necunoscut: rutină, pizza și poezii",d:"2026-11-06",src:EMA,tag:["Matematică","Termenul necunoscut"],p:[
+  "Conceptul e abstract, așa că se reia de multe ori, cu aceeași rutină de întrebări: ce operație e? ce număr lipsește? cum se numește? cum îl aflăm? cum te verifici?",
+  "O pizza desenată lângă fiecare exercițiu, ca sprijin vizual; bețișoare și riglete la tablă.",
+  "Poezii scurte pentru fiecare caz, spuse la fiecare exercițiu; copiii le știu și le repetă în pauze.",
+  "După un timp, o pauză de la subiect („ca lucrurile să se așeze”), apoi revenire."],
+  use:["Aflarea termenului necunoscut","termen-necunoscut.html","Aici avem balanța și versurile din aplicația noastră."]},
+ {t:"Bilețele colorate cu cuvintele lecției",d:"2026-11-08",src:EMA,tag:["Limba română","Mișcare"],p:[
+  "Toate cuvintele din exercițiile manualului, scrise pe bilețele colorate.",
+  "Întâi joc cu bilețelele, în mișcare și în grup; abia apoi se scrie, pe unul singur dintre ele."],
+  use:["Toboganul silabelor","toboganul-silabelor.html","Bun pentru CP–I, cu cuvintele din literele învățate."]},
+ {t:"Jurnalul emoțiilor cu buline",d:"2026-11-01",src:EMA,tag:["Emoții","Rutine"],p:[
+  "Un jurnal al emoțiilor clasei, cu buline colorate pentru fiecare emoție.",
+  "La începutul modulului 2 a adăugat buline noi: recunoscător, mândru, calm, stresat, creativ."],
+  use:["Clasa Zâmbăreților","clasa-zambaretilor.html","Se potrivește cu întâlnirea de dimineață."]},
+ {t:"O oră, un singur joc muzical",d:"2026-10-16",src:EMA,tag:["Muzică și mișcare"],p:[
+  "Întâi își amintesc versurile și melodia; apoi cântă cu clopoței, pe rânduri; apoi jocul propriu-zis.",
+  "Pornește de la un cântec din manualul digital de muzică (cu imagine și melodie); pe tablă pune doar imaginea."],
+  use:["Orchestra clasei","atelier-muzica.html","Aceeași idee: cântec, acompaniament, apoi joc."]},
+ {t:"Trăistuțele cu cărți",d:"2026-10-14",src:EMA,tag:["Literație"],p:[
+  "Cărți pentru copii adunate în trăistuțe, pe care copiii le iau acasă pe rând."],
+  use:["Vinerea: literație","schita-saptamanii.html","Un mod simplu de a pune cărți în mâinile copiilor."]},
+ {t:"Pe tărâmurile fricii: literație și emoții",d:"2026-10-15",src:EMA,tag:["Literație","Emoții"],p:[
+  "Două cărți citite copiilor: „The Lion Inside” (Rachel Bright, ilustrații de Jim Field) și „Hărți ale emoțiilor mele” (Bimba Landmann, Editura Signatura).",
+  "După prima carte: lista fricilor clasei; „în fiecare dintre noi e și un leu, și un șoricel”.",
+  "Fiecare frică primește o culoare. Copiii citesc numele ținuturilor din „țara fricilor” și discută ce înseamnă panica, anxietatea, oroarea și când le simțim.",
+  "Patru ghicitori: copiii găsesc despre ce ținut e vorba.",
+  "Cu plastilină modelează un obiect care i-ar ajuta să treacă peste frică (un elicopter, o barcă, un burghiu, ventuze de cățărat) și explică de ce."],
+  use:["Vinerea: literație","schita-saptamanii.html","O lectură pentru slotul de literație de vineri, legată de DP la CP și de Atelierul SEL."]},
+ {t:"Organizarea pe caiet",d:"2026-10-22",src:EMA,tag:["Organizare","Scriere"],p:[
+  "Copiii învață că felul în care așază pe caiet le organizează și gândirea.",
+  "Înainte să scrie, își fac un plan: unde scriu, cum așez, ce am scris mai sus; aliniază numerele și șirurile."],
+  use:["Trusa lecției – fișa de predare","trusa-lectiei.html","Calculul în coloană din trusa de la a III-a cere exact această așezare."]},
+ {t:"Ce motivează copiii (din „De la 10 la 25”, David Yeager)",d:"2026-12-06",src:EMA,tag:["Lectură pentru profesori","Feedback"],p:[
+  "Rezumatul ei: e greu să motivezi pe cineva pe care îl critici; „sandvișul cu complimente” nu ține pe termen lung.",
+  "Feedback exigent, dar cu încredere că elevul poate. Copiii vor statut și respect, și să se poată mândri cu ce fac.",
+  "Copiii sunt resurse de cultivat, nu probleme de gestionat."],
+  use:["Pedagogie bazată pe dovezi","pedagogie.html","Bună pentru ședința cu părinții sau pentru cercul pedagogic."]}
+];
+const FIT={"Compunerea de probleme": "da", "Captarea atenției: ce au în comun numerele?": "da", "Pe tărâmurile fricii: literație și emoții": "da", "Evaluarea exprimării orale prin joc de rol": "da", "Colțul cu știri": "da", "Diorame și ziua feedbackului": "da", "Bilețele colorate cu cuvintele lecției": "da", "Îndemnurile de dimineață, conduse de un copil": "da", "Prezentarea cărții citite, zilnic": "da", "„Ce ți s-a lipit în minte?” – rutină de gândire": "da", "Lista zilnică de sinonime și antonime": "poate", "Aflarea numărului necunoscut: rutină, pizza și poezii": "poate", "Exerciții cu terminologie: subliniem cuvintele-cheie": "poate", "Antrenament pentru atenție, 3–5 minute": "poate", "Poezia cu cuvinte care se mișcă": "poate"};
+const FK="atelier.idei.potrivire";const getF=()=>{try{return JSON.parse(localStorage.getItem(FK))||{}}catch(e){return {}}};
+const K="atelier.idei.colegi.v1";
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return []}};
+const set=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const LUNI=["ian.","feb.","mar.","apr.","mai","iun.","iul.","aug.","sept.","oct.","nov.","dec."];
+let f=new URLSearchParams(location.search).get("tag")||"Toate",doarMele=false;
+function all(){return IDEI.concat(get().map((x,i)=>({t:x.t,d:x.d,src:{a:x.a||"un coleg",l:x.l},tag:["Ideile mele"],p:[x.text],own:i})))}
+function draw(){
+  const A=all(),tags=["Toate"].concat([...new Set(A.map(x=>x.tag[0]))]);
+  document.getElementById("bar").innerHTML=tags.map(t=>'<button class="pill" data-t aria-pressed="'+(t===f)+'">'+esc(t)+"</button>").join("")+'<button class="pill" id="mele" aria-pressed="'+doarMele+'" style="border-color:#1f5c48">✓ Doar cele care mi se potrivesc</button>';
+  document.querySelectorAll("#bar [data-t]").forEach(b=>b.onclick=()=>{f=b.textContent;draw()});
+  document.getElementById("mele").onclick=()=>{doarMele=!doarMele;draw()};
+  const UF=getF(),fitOf=x=>UF[x.t]||FIT[x.t]||"";
+  document.getElementById("grid").innerHTML=A.filter(x=>(f==="Toate"||x.tag[0]===f)&&(!doarMele||fitOf(x)==="da")).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>{const [y,m,d]=x.d.split("-").map(Number);
+    return '<article class="idea'+(x.own!=null?" mine":"")+'"><div class="tags">'+x.tag.map(t=>'<span class="tag'+(t==="Ideile mele"?" own":"")+'">'+esc(t)+"</span>").join("")+'</div><h2>'+esc(x.t)+'</h2><div class="meta"><span>de <b>'+esc(x.src.a)+"</b></span><span>"+d+" "+LUNI[m-1]+" "+y+"</span>"+(x.src.l&&/^https:\/\//.test(x.src.l)?'<a href="'+esc(x.src.l)+'" target="_blank" rel="noopener">Postarea originală ↗</a>':"")+"</div><ul>"+x.p.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>"+(x.use?'<div class="use"><b>În Atelier:</b> '+esc(x.use[2])+' <a href="'+x.use[1]+'">'+esc(x.use[0])+" →</a></div>":"") +'<div class="fit"><span>Se potrivește cu felul meu de a preda?</span>'+[["da","Da"],["poate","Poate, adaptat"],["nu","Nu"]].map(o=>'<button data-fit="'+esc(x.t)+'" data-v="'+o[0]+'" aria-pressed="'+(fitOf(x)===o[0])+'">'+o[1]+'</button>').join("")+(!UF[x.t]&&FIT[x.t]?'<em>(propunerea mea – alege tu)</em>':"")+'</div>'+(x.own!=null?'<button class="del" data-del="'+x.own+'">Șterge ideea</button>':"")+"</article>"}).join("");
+  document.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>{const F=getF();F[b.dataset.fit]=b.dataset.v;try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}draw()});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const L=get();L.splice(Number(b.dataset.del),1);set(L);draw()});
+}
+document.getElementById("add").onsubmit=e=>{e.preventDefault();const F=e.target,L=get(),d=new Date();L.push({t:F.t.value.trim(),a:F.a.value.trim(),l:F.l.value.trim(),text:F.d.value.trim(),d:d.toISOString().slice(0,10)});set(L);F.reset();f="Ideile mele";draw()};
+draw();
+})();
+</script>
+</body>
+</html>

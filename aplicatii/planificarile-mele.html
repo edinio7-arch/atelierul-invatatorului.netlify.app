@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificările mele · Atelierul Învățătorului</title>
+<meta name="description" content="Încarci planificarea calendaristică a editurii (Word sau tabel copiat), o modifici cum vrei, iar Schița săptămânii și pagina principală o folosesc.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+:root{--ink:#1d2433;--verde:#1f5c48;--hart:#e6dfcf;--crem:#fbf8f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crem);color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1150px)/2))}
+.top a.back{font-weight:800}
+main{max-width:1150px;margin:auto;padding:0 18px 56px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6px 0 4px;color:var(--verde)}
+.sub{margin:0 0 14px;color:#56606e;max-width:860px}
+.pill{min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--hart);background:#fff;font:800 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true],.pill.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border:1px solid var(--hart);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(29,36,51,.05)}
+.card h2{margin:0 0 8px;font:800 22px/1.2 "Baloo 2",system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.legend{font-size:14px;color:#56606e}
+.st{display:inline-block;border-radius:999px;padding:1px 10px;font:800 13px "Baloo 2",sans-serif}
+.st.mine{background:#e4f1e7;color:#1f5c48}.st.imp{background:#fff1d6;color:#8a5a12}.st.no{background:#f1ede2;color:#56606e}
+textarea.paste{width:100%;min-height:120px;border:2px dashed var(--hart);border-radius:12px;padding:10px;font:inherit;font-size:14px}
+.drop{border:2px dashed #c9bfa6;border-radius:14px;padding:18px;text-align:center;background:#fffdf7}
+table.u{width:100%;border-collapse:collapse;font-size:15px}
+table.u th,table.u td{border:1px solid var(--hart);padding:4px 6px;vertical-align:top}
+table.u th{background:#f4efe3;font:800 14px "Baloo 2",sans-serif;text-align:left}
+table.u input,table.u textarea{width:100%;border:1px solid transparent;border-radius:6px;padding:4px 6px;font:inherit;font-size:14px;background:transparent}
+table.u input:hover,table.u textarea:hover,table.u input:focus,table.u textarea:focus{border-color:var(--hart);background:#fffdf7}
+table.u td.w input{width:58px;text-align:center}
+table.u .x{border:0;background:none;cursor:pointer;font-size:18px;color:#b8322f}
+table.u tr.now td{background:#fff8e6}
+.msg{font-weight:700;color:#1f5c48;min-height:24px}
+@media (max-width:760px){table.u{font-size:13px}table.u td.c{min-width:180px}.wrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../index.html">← Înapoi la platformă</a><span class="row"><a class="pill" href="schita-saptamanii.html">🗓️ Schița săptămânii</a><a class="pill" href="planificarea-mea.html">📅 Tot anul</a></span></div>
+<main>
+<h1>Planificările mele</h1>
+<p class="sub">La început de an: alegi clasa și materia, încarci planificarea calendaristică (de la editură sau a ta) și o potrivești cum vrei. Schița săptămânii și pagina principală folosesc apoi exact planificarea de aici. Totul se păstrează pe acest calculator.</p>
+
+<section class="card">
+  <h2>1. Clasa și materia</h2>
+  <div class="row" id="clase"></div>
+  <div class="row" id="materii" style="margin-top:8px"></div>
+  <p class="legend" id="stare" style="margin:8px 0 0"></p>
+</section>
+
+<section class="card">
+  <h2>2. Încarcă planificarea</h2>
+  <div class="drop" id="drop"><b>Trage aici fișierul Word (.docx)</b> sau <label class="pill" style="cursor:pointer">📂 Alege fișierul<input type="file" id="file" accept=".docx" hidden></label><br><span class="legend">Pagina citește tabelele din document: unitatea, conținuturile și săptămânile (S1–S36 sau datele calendaristice).</span></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">…sau copiază tabelul din Word și lipește-l aici</summary>
+    <textarea class="paste" id="paste" placeholder="Selectează în Word rândurile tabelului (Ctrl+C) și lipește-le aici (Ctrl+V)."></textarea>
+    <button class="pill" id="pasteGo">Citește tabelul lipit</button>
+  </details>
+  <div id="pick"></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</section>
+
+<section class="card">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">3. Verifică și modifică</h2><span class="row"><button class="pill" id="add">+ Adaugă o unitate</button><button class="pill" id="reset">↺ Revino la planificarea inițială</button></span></div>
+  <p class="legend">Scrie direct în tabel. „De la” și „până la” sunt săptămânile S1–S36 ale anului școlar. Conținuturile (lecțiile) le desparți prin „ · ” sau pe rânduri separate: Schița săptămânii le împarte pe ore, în ordine.</p>
+  <div class="wrap"><table class="u" id="tab"></table></div>
+</section>
+</main>
+<script src="../date/planificare-2026-2027.js"></script>
+<script>
+(function(){
+"use strict";
+const P=window.ATELIER_PLANIFICARE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const KEY="atelier.planificari.v1";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const MAT={CP:["CLR","MEM","DP","AVAP","MM","EFS"],I:["CLR","MEM","DP","AVAP","MM","EFS"],II:["CLR","MEM","DP","AVAP","MM","EFS"],III:["LLR","Matematică","Științe","Educație civică","AVAP","MM","JM"],IV:["LLR","Matematică","Științe","Istorie","Geografie","Educație civică","AVAP","MM","EFS"]};
+const III_MAP={"LLR":"Română","Matematică":"Matematică","Științe":"Științe","Educație civică":"Educație civică","AVAP":"AVAP","MM":"Muzică și mișcare","JM":"Joc și mișcare"};
+const CP_MAP={"CLR":"CLR","MEM":"MEM","DP":"DP","AVAP":"AVAP","MM":"MM","EFS":"EF"};
+let cls=new URLSearchParams(location.search).get("clasa")||"III",mat=MAT[cls][0],rows=[];
+/* planificarea inițială (a Clasei Zâmbăreților) */
+function initiala(c,m){
+  if(c==="III"&&III_MAP[m])return P.iii.filter(u=>u.m===III_MAP[m]).map(u=>({u:u.u,de:u.de,pana:u.pana,cont:u.cont}));
+  if(c==="CP"&&CP_MAP[m])return P.cp.filter(w=>w.disc[CP_MAP[m]]).map(w=>({u:"S"+w.s+" · "+w.tema,de:w.s,pana:w.s,cont:w.disc[CP_MAP[m]]}));
+  return [];
+}
+function load(){const S=store.get(),k=cls+"|"+mat;rows=S[k]?JSON.parse(JSON.stringify(S[k])):initiala(cls,mat)}
+function save(){const S=store.get();S[cls+"|"+mat]=rows;store.set(S);stare()}
+function stare(){const S=store.get(),k=cls+"|"+mat;$("stare").innerHTML=S[k]?'<span class="st mine">Planificarea ta (modificată sau încărcată)</span>':initiala(cls,mat).length?'<span class="st imp">Planificarea Clasei Zâmbăreților 2026–2027</span> – o poți păstra, modifica sau înlocui.':'<span class="st no">Nicio planificare încă</span> – încarc-o la pasul 2 sau adaug-o de mână la pasul 3.'}
+function drawSel(){
+  $("clase").innerHTML=Object.keys(MAT).map(c=>'<button class="pill" data-c="'+c+'" aria-pressed="'+(c===cls)+'">'+(c==="CP"?"CP":"Clasa "+c)+"</button>").join("");
+  $("materii").innerHTML=MAT[cls].map(m=>'<button class="pill" data-m="'+esc(m)+'" aria-pressed="'+(m===mat)+'">'+esc(m)+"</button>").join("");
+  $("clase").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cls=b.dataset.c;mat=MAT[cls][0];load();drawAll()});
+  $("materii").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mat=b.dataset.m;load();drawAll()});
+}
+function curWeek(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(let i=0;i<P.saptamani.length;i++){const [y,m,dd]=P.saptamani[i][1].split("-").map(Number);if(t<=new Date(y,m-1,dd))return i+1}return 36}
+function drawTab(){
+  const now=curWeek();
+  $("tab").innerHTML='<tr><th style="width:24%">Unitatea / tema</th><th>Conținuturi (lecții)</th><th style="width:70px">De la S</th><th style="width:70px">Până la S</th><th style="width:30px"></th></tr>'+
+   rows.map((r,i)=>'<tr'+(now>=r.de&&now<=r.pana?' class="now" title="Săptămâna curentă"':"")+'><td><textarea rows="2" data-i="'+i+'" data-f="u">'+esc(r.u)+'</textarea></td><td class="c"><textarea rows="3" data-i="'+i+'" data-f="cont">'+esc(r.cont)+'</textarea></td><td class="w"><input type="number" min="1" max="36" data-i="'+i+'" data-f="de" value="'+r.de+'"></td><td class="w"><input type="number" min="1" max="36" data-i="'+i+'" data-f="pana" value="'+r.pana+'"></td><td><button class="x" data-del="'+i+'" title="Șterge rândul">×</button></td></tr>').join("");
+  $("tab").querySelectorAll("[data-f]").forEach(el=>el.oninput=()=>{const r=rows[el.dataset.i],f=el.dataset.f;r[f]=f==="de"||f==="pana"?Math.max(1,Math.min(36,Number(el.value)||1)):el.value;save()});
+  $("tab").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{rows.splice(Number(b.dataset.del),1);save();drawTab()});
+}
+function drawAll(){drawSel();stare();drawTab();$("pick").innerHTML="";$("msg").textContent=""}
+$("add").onclick=()=>{const last=rows[rows.length-1];rows.push({u:"Unitate nouă",de:last?Math.min(36,last.pana+1):1,pana:last?Math.min(36,last.pana+1):1,cont:""});save();drawTab()};
+$("reset").onclick=()=>{const S=store.get();delete S[cls+"|"+mat];store.set(S);load();drawAll()};
+/* ---------- citirea săptămânilor ---------- */
+const LN={sept:9,sep:9,oct:10,nov:11,dec:12,ian:1,feb:2,febr:2,mar:3,mart:3,apr:4,mai:5,iun:6};
+function weekOf(day,mon){const y=mon>=9?2026:2027,d=new Date(y,mon-1,day);for(let i=0;i<P.saptamani.length;i++){const a=P.saptamani[i][0].split("-").map(Number),b=P.saptamani[i][1].split("-").map(Number);if(d>=new Date(a[0],a[1]-1,a[2])-2*864e5&&d<=new Date(b[0],b[1]-1,b[2]))return i+1}return 0}
+function saptamani(t){
+  t=String(t);
+  let m=t.match(/S\s?(\d{1,2})\s*[–-]\s*S\s?(\d+)/);
+  if(m){let b=m[2];if(b.length>2||Number(b)>36){const two=Number(b.slice(0,2));b=two<=36&&b.length>2&&Number(b.slice(2,4))<=31?two:Number(b[0])}return [Number(m[1]),Number(b)]}
+  m=t.match(/\bS\s?(\d{1,2})\b/);if(m)return [Number(m[1]),Number(m[1])];
+  const D=[];
+  for(const x of t.matchAll(/(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s*(sept|sep|oct|nov|dec|ian|febr|feb|mart|mar|apr|mai|iun)/gi)){const mo=LN[x[3].toLowerCase()];D.push(weekOf(Number(x[1]),mo));if(x[2])D.push(weekOf(Number(x[2]),mo))}
+  for(let i=D.length-1;i>=0;i--)if(!D[i])D.splice(i,1);
+  const D2=[...t.matchAll(/(\d{1,2})[.\/](\d{1,2})(?:[.\/]\d{2,4})?/g)].map(x=>weekOf(Number(x[1]),Number(x[2]))).filter(Boolean);
+  const all=D.concat(D2);if(all.length)return [Math.min(...all),Math.max(...all)];
+  return null;
+}
+/* ---------- tabel -> unități ---------- */
+function dinTabele(tables){
+  const out=[];
+  tables.forEach(T=>T.forEach(r=>{
+    const cells=r.map(c=>c.trim()).filter(Boolean);if(cells.length<2)return;
+    const j=cells.join(" | ");
+    if(/^(modulul|vacan|unitatea de învățare|nr\.? crt|competen)/i.test(cells[0])&&cells.length<3)return;
+    const w=saptamani(cells.slice(1).join(" "));if(!w)return;
+    const cont=cells.slice(1).filter(c=>!saptamani(c)&&!/^(\d+(\.\d+)?\.?,?\s*)+$/.test(c)&&c.length>8).sort((a,b)=>b.length-a.length)[0]||"";
+    out.push({u:cells[0].replace(/\s+/g," ").slice(0,140),cont:cont.replace(/\n+/g," · "),de:w[0],pana:Math.max(w[0],w[1])});
+  }));
+  return out;
+}
+function arata(lista,sursa){
+  if(!lista.length){$("msg").textContent="N-am găsit în "+sursa+" rânduri cu săptămâni (S1–S36 sau date). Încearcă să lipești doar tabelul materiei.";return}
+  $("pick").innerHTML='<p><b>Am găsit '+lista.length+" unități în "+esc(sursa)+'.</b> Le pun la '+esc(mat)+", clasa "+cls+'?</p><div class="wrap"><table class="u"><tr><th>Unitatea</th><th>Conținuturi</th><th>S</th></tr>'+lista.slice(0,40).map(r=>"<tr><td>"+esc(r.u)+"</td><td>"+esc(r.cont.slice(0,160))+"</td><td>S"+r.de+(r.pana!==r.de?"–S"+r.pana:"")+"</td></tr>").join("")+'</table></div><div class="row" style="margin-top:8px"><button class="pill pri" id="ok">✓ Folosește-le (înlocuiesc ce era)</button><button class="pill" id="no">Renunț</button></div>';
+  $("ok").onclick=()=>{rows=lista;save();drawAll();$("msg").textContent="Gata: planificarea pentru "+mat+" a fost încărcată. O poți modifica mai jos."};
+  $("no").onclick=()=>{$("pick").innerHTML=""};
+}
+$("pasteGo").onclick=()=>{const t=$("paste").value;const rowsT=t.split(/\r?\n/).map(l=>l.split("\t"));arata(dinTabele([rowsT]),"textul lipit")};
+/* ---------- citirea .docx (fără biblioteci) ---------- */
+async function unzipEntry(buf,name){
+  const dv=new DataView(buf);let e=buf.byteLength-22;while(e>0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const fn=new TextDecoder().decode(new Uint8Array(buf,p+46,fl));
+    if(fn===name){const lfl=dv.getUint16(off+26,true),lxl=dv.getUint16(off+28,true),data=new Uint8Array(buf,off+30+lfl+lxl,csz);
+      if(meth===0)return new TextDecoder().decode(data);
+      const ds=new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")));return await ds.text()}
+    p+=46+fl+xl+cl;
+  }
+  throw new Error("Nu e un document Word (.docx).");
+}
+async function citesteDocx(f){
+  try{
+    $("msg").textContent="Citesc „"+f.name+"”…";
+    const xml=await unzipEntry(await f.arrayBuffer(),"word/document.xml");
+    const doc=new DOMParser().parseFromString(xml,"application/xml"),W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const tables=[...doc.getElementsByTagNameNS(W,"tbl")].map(t=>[...t.getElementsByTagNameNS(W,"tr")].map(tr=>[...tr.getElementsByTagNameNS(W,"tc")].map(tc=>[...tc.getElementsByTagNameNS(W,"p")].map(p=>[...p.getElementsByTagNameNS(W,"*")].map(x=>x.localName==="t"?x.textContent:(x.localName==="br"||x.localName==="cr")?"\n":x.localName==="tab"?" ":"").join("")).filter(Boolean).join("\n"))));
+    $("msg").textContent="";
+    arata(dinTabele(tables),"„"+f.name+"”");
+  }catch(err){$("msg").textContent="N-am putut citi fișierul: "+err.message+" Poți copia tabelul din Word și să-l lipești mai jos."}
+}
+$("file").onchange=e=>{const f=e.target.files[0];if(f)citesteDocx(f)};
+const dr=$("drop");dr.ondragover=e=>{e.preventDefault();dr.style.background="#e4f1e7"};dr.ondragleave=()=>dr.style.background="";
+dr.ondrop=e=>{e.preventDefault();dr.style.background="";const f=e.dataTransfer.files[0];if(f)citesteDocx(f)};
+load();drawAll();
+})();
+</script>
+</body>
+</html>
