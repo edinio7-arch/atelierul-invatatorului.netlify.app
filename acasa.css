@@ -15,7 +15,7 @@ body:not([data-directory="acasa"]) .ac-only,body.ac-ascuns .ac-only{display:none
 .ac-promise span:before{content:"✓ ";color:#2e8b4f}
 /* rândul de sus: săptămâna + coloana din dreapta */
 .ac-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin:18px 0}
-@media (max-width:1060px){.ac-top{grid-template-columns:1fr}}
+@media (max-width:900px){.ac-top{grid-template-columns:1fr}}
 .ac-week-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
 .ac-week-head .ac-h{margin:0}
 .ac-week-head .sp{flex:1}
@@ -96,3 +96,5 @@ body:not([data-directory="acasa"]) .ac-only,body.ac-ascuns .ac-only{display:none
 .ac-add{display:flex;gap:6px;margin-top:6px}
 .ac-add input{flex:1;min-height:36px;border:2px solid var(--hart);border-radius:999px;padding:4px 12px;font:inherit;font-size:15px}
 .ac-notes{width:100%;margin-top:6px;border:2px solid var(--hart);border-radius:12px;padding:8px 10px;font:inherit;font-size:15px}
+
+.ac-agenda{margin:8px 0 12px}.ac-agenda>h3{margin:12px 0 8px;text-transform:capitalize}.ac-agenda nav{margin:0;gap:6px}.ac-agenda .ac-row b{min-width:0;overflow-wrap:anywhere}.ac-agenda .ac-col li{margin:.25rem 0}.ac-span-week{margin:12px 0}.ac-span-week>.ac-cols{margin-top:8px}

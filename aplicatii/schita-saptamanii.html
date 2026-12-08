@@ -86,7 +86,7 @@ h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6p
 <script src="../date/planificare-2026-2027.js"></script>
 <script src="../date/literatie-la-lectie.js"></script>
 <script src="../date/steam-vineri.js"></script>
-<script src="../date/scoala-altfel-2026.js"></script>
+<script src="../date/scoala-altfel-2026.js?v=primar"></script>
 <script>
 (function(){
 "use strict";
@@ -215,6 +215,12 @@ function drawWeek(){
           (c==="CP"?"Clasa pregătitoare":"Clasa a III-a")+'</strong><ul>'+
           Object.entries(plan).map(([m,t])=>'<li><strong>'+esc(m)+'</strong> · '+esc(t)+'</li>').join("")+
           "</ul></section>").join("")+"</div>";
+    }
+    const ziAltfel=window.ATELIER_ALTFEL?.zile.find(x=>+iso(x.data)===+dt);
+    if(ziAltfel){
+      h+='<div class="fri"><b>'+esc(ziAltfel.titlu)+'</b><ul>'+ziAltfel.ore.map(x=>'<li>'+esc(x.t)+' · '+esc(x.d)+'</li>').join("")+
+        '</ul><a href="scoala-altfel-2026.html#z'+d+'">Vezi materialele și obiectivele →</a></div></section>';
+      return;
     }
     const vineri=d===4,stm=ST.find(x=>x.s===wi+1),act=stm&&stm.a.find(x=>+iso(x.d)===+dt);
     h+='<div class="hrs" style="--n:'+Math.max(1,clase.length)+'">';

@@ -75,26 +75,26 @@ details.ob summary{cursor:pointer;font-weight:700;color:var(--mov)}
 <section class="card prep noprint" id="prep"></section>
 <div id="zile"></div>
 </main>
-<script src="../date/scoala-altfel-2026.js"></script>
+<script src="../date/scoala-altfel-2026.js?v=primar"></script>
 <script>
 (function(){
 "use strict";
 const A=window.ATELIER_ALTFEL,$=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-const K="atelier.altfel2026",get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},set=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+const K="atelier.altfel2026.primar",get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},set=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
 const LUNI=["ian.","feb.","mar.","apr.","mai","iun.","iul.","aug.","sept.","oct.","nov.","dec."];
 const href=h=>/^https:/.test(h)?h:"../"+h;
 let edit=false;
 function val(S,k,def){return S[k]!=null?S[k]:def}
 function draw(){
   const S=get();
-  $("t").textContent=A.titlu;$("tema").innerHTML="Tema săptămânii: <b>„"+esc(A.tema)+"”</b>. Echipă: "+esc(A.colaboratori);
+  $("t").textContent=A.titlu;$("tema").innerHTML="Tema săptămânii: <b>„"+esc(A.tema)+"”</b>";
   $("fir").innerHTML="🧵 "+esc(A.fir);
   $("zileNav").innerHTML=A.zile.map((z,i)=>'<a class="pill" href="#z'+i+'">'+z.zi+"</a>").join("");
   /* de pregătit înainte */
   const P=S.prep||{};
   $("prep").innerHTML='<h2>🎒 De pregătit înainte de luni</h2><p style="margin:0 0 4px;font-size:14px;color:#56606e">Bifează pe măsură ce pregătești. Se păstrează pe acest calculator.</p>'+
-    '<h3>Acte și programări</h3>'+[["acord-mar","Acordurile scrise ale părinților pentru marți (bibliotecă)"],["acord-mie","Acordurile scrise ale părinților pentru miercuri (teatru)"],["ora-ariel","Ora exactă a spectacolului Teatrului Ariel (16 dec.)"],["bunici","Bunici / invitați pentru „Colindăm împreună” (miercuri)"],["voluntari","Părinți voluntari pentru luni"],["foto","Acordul pentru fotografii (vineri)"],["film","Filmul „Soul” și quizul Kahoot pregătite"]].map(x=>'<label><input type="checkbox" data-p="'+x[0]+'"'+(P[x[0]]?" checked":"")+"> "+x[1]+"</label>").join("")+
+    '<h3>Acte și programări</h3>'+[["acord-mar","Tablele și piesele de șah pentru marți"],["acord-mie","Acordurile scrise ale părinților pentru miercuri (teatru)"],["ora-ariel","Ora exactă a spectacolului Teatrului Ariel (16 dec.)"],["bunici","Filmul de Crăciun potrivit pentru vineri"],["voluntari","Părinți voluntari pentru luni"],["foto","Acordul pentru fotografii (vineri)"],["film","Filmul „Soul” și quizul Kahoot pregătite"]].map(x=>'<label><input type="checkbox" data-p="'+x[0]+'"'+(P[x[0]]?" checked":"")+"> "+x[1]+"</label>").join("")+
     A.zile.map((z,i)=>"<h3>"+z.zi+"</h3>"+z.materiale.map((m,j)=>'<label><input type="checkbox" data-p="m'+i+"-"+j+'"'+(P["m"+i+"-"+j]?" checked":"")+"> "+esc(m)+"</label>").join("")).join("");
   $("prep").querySelectorAll("[data-p]").forEach(c=>c.onchange=()=>{const S=get();S.prep=S.prep||{};S.prep[c.dataset.p]=c.checked;set(S)});
   /* zilele */
@@ -105,7 +105,7 @@ function draw(){
       return '<div class="hr"><div class="o">'+o.o+'</div><div class="c"><h3 data-k="'+kt+'" class="'+(S[kt]!=null?"edited":"")+'" contenteditable="'+edit+'">'+esc(val(S,kt,o.t))+'</h3><p data-k="'+kd+'" class="'+(S[kd]!=null?"edited":"")+'" contenteditable="'+edit+'">'+esc(val(S,kd,o.d))+"</p>"+
       (o.cp||o.iii?'<div class="diff"><div><b>CP</b>'+esc(o.cp||"Împreună cu toată clasa.")+'</div><div><b>a III-a</b>'+esc(o.iii||"Împreună cu toată clasa.")+"</div></div>":"")+
       (o.leg&&o.leg.length?'<div class="links">'+o.leg.map(l=>'<a href="'+href(l[1])+'">'+esc(l[0])+" →</a>").join("")+"</div>":"")+"</div></div>"}).join("")+
-    '<div class="prod">🧵 <b>Ce iese azi pentru vineri:</b> '+esc(z.produs)+"</div>"+
+    '<div class="prod">🧵 <b>Rezultatul zilei</b> '+esc(z.produs)+"</div>"+
     '<details class="ob"><summary>Obiective și legături cu programa</summary><ul>'+z.obiective.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul><p style=\"margin:0\"><b>Legătură:</b> "+esc(z.legatura)+'</p></details>'+
     '<details class="ob noprint"'+(S["n"+i]?" open":"")+'><summary>📓 Cum a mers?</summary><textarea class="notes" data-n="n'+i+'" rows="2" placeholder="Ce a mers, ce schimb data viitoare…">'+esc(S["n"+i]||"")+"</textarea></details></section>"}).join("");
   $("zile").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{const S=get();S[el.dataset.k]=el.innerText;set(S);el.classList.add("edited")});
