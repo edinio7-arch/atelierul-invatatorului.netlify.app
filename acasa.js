@@ -58,12 +58,19 @@ function decCtl(c){
 }
 function colCP(wk){
   const i=Math.max(0,Math.min(35,wk+dec("CP"))),s=i+1;
-  const w=P.cp.find(x=>x.s===s);if(!w)return "";
+  const plans=store.get("atelier.planificari.v1",{})||{};
+  const w=P.cp.find(x=>x.s===s)||{tema:"",disc:{}};
+  const disc={...w.disc};
+  for(const [materie,cheie] of Object.entries({"CLR":"CLR","MEM":"MEM","Română":"CLR","Matematică":"MEM","AVAP":"AVAP","MM":"MM","DP":"DP","EFS":"EF"})){
+    const unit=plans["CP|"+materie]?.find(u=>s>=u.de&&s<=u.pana);
+    if(unit)disc[cheie]=unit.cont||unit.u;
+  }
   const sp=P.speciale[s];
   let h='<div class="ac-col"><h3><i style="background:#257760">CP</i>Clasa pregătitoare'+(dec("CP")?' <span class="ac-s">S'+s+"</span>":"")+'</h3>';
   if(sp)return h+special(sp)+decCtl("CP")+"</div>";
-  const {L,rest,lit}=rowsCP(w);
+  const {L,rest,lit}=rowsCP({...w,disc});
   h+='<div class="ac-tema">'+esc(w.tema)+"</div>"+L.map(row).join("");
+  if(!L.length&&!rest.length)h+='<p><a href="aplicatii/planificarile-mele.html">Importă planificarea clasei pregătitoare</a></p>';
   if(rest.length)h+='<details class="ac-more"><summary>AVAP, MM, DP, EF</summary>'+rest.map(row).join("")+"</details>";
   h+='<div class="ac-links">'+(TRUSE[s]&&TRUSE[s].CP?'<a class="ac-pill pri" href="aplicatii/trusa-lectiei.html?trusa='+TRUSE[s].CP+'">🧰 Trusa lecției</a>':"")+(lit?'<a class="ac-pill" href="aplicatii/atelierul-literelor.html">✏️ Atelierul literelor</a>':"")+'<a class="ac-pill" href="aplicatii/toboganul-silabelor.html">🛝 Toboganul silabelor</a><a class="ac-pill" href="aplicatii/aventura-numerelor.html">🔢 Aventura numerelor</a></div>';
   return h+decCtl("CP")+"</div>";
@@ -81,6 +88,7 @@ function colIII(wk){
   const ro=main.find(u=>u.m==="Română"),ma=main.find(u=>u.m==="Matematică");
   h+='<div class="ac-tema">'+esc(ma?ma.u.split(" – ").slice(-1)[0]:(ro?ro.u.split(" · ").slice(-1)[0]:""))+"</div>";
   h+=main.map(u=>row(r(u))).join("");
+  if(!U.length)h+='<p><a href="aplicatii/planificarile-mele.html">Importă planificarea clasei a III-a</a></p>';
   if(rest.length)h+='<details class="ac-more"><summary>Științe, civică, arte, mișcare</summary>'+rest.map(u=>row(r(u))).join("")+"</details>";
   h+='<div class="ac-links">'+(TRUSE[s]&&TRUSE[s].III?'<a class="ac-pill pri" href="aplicatii/trusa-lectiei.html?trusa='+TRUSE[s].III+'">🧰 Trusa lecției</a>':"")+'<a class="ac-pill" href="aplicatii/inmultirea.html">✖️ Înmulțirea cu Chessy</a><a class="ac-pill" href="aplicatii/cum-predau.html">📘 Cum predau</a></div>';
   return h+decCtl("III")+"</div>";
