@@ -234,7 +234,12 @@ header.ah .ah-more{background:#eef4ef!important;color:#1f5c48!important}
 header.ah .ah-cls{background:#fff4d2!important;color:#5a3d06!important}
 @media(max-width:1060px){header.ah .ah-nav{background:#fffdf7!important}}
 </style><link rel="stylesheet" href="atelier-organizare.css">
-<link rel="stylesheet" href="acasa.css?v=8dec"></head><body><header class="ah" id="organTop"><div class="ah-in">
+<link rel="stylesheet" href="acasa.css?v=8dec"><style>
+body main > .hero h1, body > #organTop .ah-brand span, body > #organTop .ah-brand b {
+  font-family: "Baloo 2", system-ui, sans-serif !important;
+  font-weight: 800 !important;
+}
+</style></head><body><header class="ah" id="organTop"><div class="ah-in">
 <a href="./" class="ah-brand" aria-label="Atelierul Învățătorului – prima pagină"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="4" width="44" height="40" rx="12" fill="#1f5c48"/><path d="M10 15c5-2 9-1.5 14 1.5v19c-5-3-9-3.5-14-1.5z" fill="#fff6dc"/><path d="M38 15c-5-2-9-1.5-14 1.5v19c5-3 9-3.5 14-1.5z" fill="#ffd25a"/><path d="M33 7l1.4 3 3.2.4-2.3 2.2.6 3.2-2.9-1.6-2.9 1.6.6-3.2-2.3-2.2 3.2-.4z" fill="#ffd25a"/></svg><span>Atelierul <b>Învățătorului</b></span></a>
 <nav class="ah-nav" aria-label="Meniul principal">
 <a class="ah-a" href="./" data-nav="acasa"><span class="ah-i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Acasă</span></a>
@@ -994,5 +999,5 @@ try{label(localStorage.getItem("atelier.clasa-aleasa"))}catch(e){}
 $("ahSearch").addEventListener("submit",e=>{e.preventDefault();const q=$("ahQ").value.trim(),inp=$("q"),btn=$("searchBtn");
  if(!q){document.body.classList.add("show-search");inp&&inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>inp&&inp.focus(),400);return}
  if(inp&&btn){document.body.classList.add("show-search");inp.value=q;btn.click()}});
-})();</script><script src="date/planificare-2026-2027.js?v=2"></script><script src="date/zile-anului.js?v=1"></script><script src="date/steam-vineri.js?v=1"></script><script src="acasa.js?v=8"></script>
+})();</script><script src="date/planificare-2026-2027.js?v=2"></script><script src="date/zile-anului.js?v=1"></script><script src="date/steam-vineri.js?v=1"></script><script src="date/agenda-decembrie.js?v=10dec"></script><script src="acasa.js?v=10dec-agenda"></script>
 </body></html>

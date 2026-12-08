@@ -86,3 +86,8 @@ header.ah .ah-cls{background:#fff4d2!important;color:#5a3d06!important}
 .atelier-predare-unificata main > header,.atelier-predare-unificata main > .hero{border:1px solid #e6dfcf;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(29,36,51,.06);margin-bottom:16px}
 .atelier-predare-unificata :is(select,input){border:1px solid #e6dfcf;border-radius:12px}
 }
+body > #organTop .ah-brand span,
+body > #organTop .ah-brand b {
+  font-family: "Baloo 2", system-ui, sans-serif !important;
+  font-weight: 800 !important;
+}
