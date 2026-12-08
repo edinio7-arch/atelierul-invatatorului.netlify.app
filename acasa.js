@@ -114,12 +114,7 @@ function row(r){return '<div class="ac-row"><b>'+r[0]+'</b><span>'+r[1]+(r[2]?' 
 function special(sp){
   return '<div class="ac-special"><b>'+esc(sp.n)+"</b><br><span style=\"font-size:15px\">Tema: „"+esc(sp.tema)+"”</span><ol>"+sp.zile.map(z=>"<li><b>"+esc(z[0])+":</b> "+esc(z[1])+"</li>").join("")+'</ol></div><a class="ac-pill" href="'+esc(sp.leg)+'">Deschide activitățile →</a>';
 }
-const planConfirmat = {
-  "2026-12-09": {
-    CP:{CLR:"Sunetul «c» și litera C",MEM:"Numărul și cifra 9"},
-    III:{LLR:"Invitația",Matematică:"Probleme cu înmulțiri SZU × ZU",Științe:"Evaluare la Științe ale naturii"}
-  }
-};
+const planConfirmat = window.ATELIER_AGENDA_DECEMBRIE || {};
 const claseAgenda = {CP:["Clasa pregătitoare","#257760"],III:["Clasa a III-a","#a66a2e"]};
 const formatAgenda = new Intl.DateTimeFormat("ro-RO",{weekday:"long",day:"numeric",month:"long"});
 function ziCheie(d){
@@ -146,6 +141,7 @@ function agenda(w,k){
   }
   const buttons=zile.map((d,i)=>'<button type="button" class="ac-pill" data-agenda="'+ziCheie(d)+'" aria-pressed="'+(i===index)+'">'+ZS[d.getDay()].charAt(0).toUpperCase()+ZS[d.getDay()].slice(1)+'</button>').join("");
   const date=zile[index], key=ziCheie(date), indexZi=(date.getDay()+6)%7;
+  const propunere=key==="2026-12-10"||key==="2026-12-11";
   const altfel=window.ATELIER_ALTFEL?.zile.find(x=>x.data===key);
   const localOrar=store.get("atelier.schita.orar",{})||{};
   const edit=store.get("atelier.schita.S"+(k+1),{})||{};
@@ -168,7 +164,7 @@ function agenda(w,k){
     return '<div class="ac-col"><h3><i style="background:'+tone+'">'+c+'</i>'+name+'</h3>'+
       (rows.length?rows.map(([m,t])=>row([esc(m),esc(t),""])).join(""):'<p class="ac-sub">Consultă sau completează schița zilei.</p>')+'</div>';
   }).join("");
-  return '<div class="ac-agenda"><nav aria-label="Zilele săptămânii" class="ac-links">'+buttons+'</nav><h3>'+esc(formatAgenda.format(date))+'</h3>'+
+  return '<div class="ac-agenda"><nav aria-label="Zilele săptămânii" class="ac-links">'+buttons+'</nav><h3>'+esc(formatAgenda.format(date))+'</h3>'+(propunere?'<p class="ac-sub">Ce urmează de la lecțiile confirmate la clasă</p>':"")+
     (altfel?'<div class="ac-col"><h3>Școala Altfel · Primar</h3><p><strong>'+esc(altfel.titlu)+'</strong></p><ul>'+altfel.ore.map(a=>'<li>'+esc(a.t)+'</li>').join("")+'</ul><a href="aplicatii/scoala-altfel-2026.html#z'+indexZi+'">Vezi activitățile și materialele →</a></div>':'<div class="ac-cols">'+cards+'</div>')+
     (key==="2026-12-11"?'<p class="ac-sub">Literație · Miko și metodele VOLENS.</p>':"")+"</div>";
 }
@@ -315,13 +311,27 @@ function mount(){
    '<section class="ac-stats" id="acStats"></section>';
   (dir||document.getElementById("home")||hero).after(bot);
   drawBanner();
-  if(P){wi=weekIndex(AZI);drawWeek()}else $("acWeek").hidden=true;
+  if(P){
+    const zi=route.get("zi");
+    const i=zi && /^\d{4}-\d{2}-\d{2}$/.test(zi) ? P.saptamani.findIndex(([a,b])=>zi>=a&&zi<=b) : -1;
+    if(i>=0){ziAleasa=zi;wi={i,cand:"x",manual:true};}else wi=weekIndex(AZI);
+    drawWeek();
+  }else $("acWeek").hidden=true;
   drawSide();drawRecent();drawNoi();drawStats();
   track();
   countCards();
   const lp=document.getElementById("lpContent");if(lp)new MutationObserver(countCards).observe(lp,{childList:true,subtree:true});
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+function bootAgenda(){
+  const script=document.createElement("script");
+  script.src="date/agenda-decembrie.js?v=s13";
+  script.onload=script.onerror=()=>{
+    Object.assign(planConfirmat,window.ATELIER_AGENDA_DECEMBRIE||{});
+    mount();
+  };
+  document.head.append(script);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootAgenda);else bootAgenda();
 })();
 
 // Linkurile de Drive se construiesc din catalogul importat în browser.

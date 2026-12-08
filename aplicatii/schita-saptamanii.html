@@ -84,6 +84,7 @@ h1{font:800 clamp(30px,4.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:6p
 <div id="week"></div>
 </main>
 <script src="../date/planificare-2026-2027.js"></script>
+<script src="../date/agenda-decembrie.js?v=s13"></script>
 <script src="../date/literatie-la-lectie.js"></script>
 <script src="../date/steam-vineri.js"></script>
 <script src="../date/scoala-altfel-2026.js?v=primar"></script>
@@ -124,17 +125,7 @@ const eImplicit=()=>!localStorage.getItem("atelier.schita.orar");
 function weekNow(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const W=P.saptamani;for(let i=0;i<W.length;i++){if(t<=iso(W[i][1]))return i}return W.length-1}
 const requestedWeek=Number(new URLSearchParams(location.search).get("s"));
 let wi=Number.isInteger(requestedWeek)&&requestedWeek>=1&&requestedWeek<=P.saptamani.length ? requestedWeek-1 : weekNow(),D_CUR=null,O_CUR=null;
-const planMiercuri = {
-  CP: {
-    "CLR": "Sunetul «c» și litera C.",
-    "MEM": "Numărul și cifra 9."
-  },
-  III: {
-    "LLR": "Invitația — observăm elementele unei invitații și redactăm una.",
-    "Științe": "Evaluare la Științe ale naturii.",
-    "Matematică": "Probleme cu înmulțiri de tip SZU × ZU."
-  }
-};
+const planDecembrie=window.ATELIER_AGENDA_DECEMBRIE||{};
 
 /* ---------------- propuneri ---------------- */
 function segs(t){return String(t||"").split(" · ").map(x=>x.trim()).filter(Boolean)}
@@ -208,9 +199,10 @@ function drawWeek(){
     const lib=P.libere.find(l=>+iso(l[0])===+dt);
     h+='<section class="day"><h3>'+z+' <small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+(lib?" · "+esc(lib[1]):"")+"</small></h3>";
     if(!inWeek||lib){h+='<div class="free">'+(lib?"Zi liberă.":"Nu e zi de curs în această săptămână.")+"</div></section>";return}
-    const planZilnic=+dt===+iso("2026-12-09") ? planMiercuri : null;
+    const ziCheie=[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,"0"),String(dt.getDate()).padStart(2,"0")].join("-");
+    const planZilnic=planDecembrie[ziCheie];
     if(planZilnic){
-      h+='<div class="fri"><b>Ce facem astăzi</b>'+
+      h+='<div class="fri"><b>'+(ziCheie==="2026-12-09"?"Ce facem astăzi":"Ce urmează de la lecțiile confirmate la clasă")+'</b>'+
         Object.entries(planZilnic).map(([c,plan])=>'<section aria-label="'+esc(CL[c][0])+'"><strong>'+
           (c==="CP"?"Clasa pregătitoare":"Clasa a III-a")+'</strong><ul>'+
           Object.entries(plan).map(([m,t])=>'<li><strong>'+esc(m)+'</strong> · '+esc(t)+'</li>').join("")+
