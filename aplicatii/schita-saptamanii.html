@@ -122,7 +122,14 @@ let orar=store.get("atelier.schita.orar",null)||JSON.parse(JSON.stringify(ORAR_I
 let nrOre=store.get("atelier.schita.nrOre",5);
 const eImplicit=()=>!localStorage.getItem("atelier.schita.orar");
 function weekNow(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const W=P.saptamani;for(let i=0;i<W.length;i++){if(t<=iso(W[i][1]))return i}return W.length-1}
-let wi=weekNow(),D_CUR=null,O_CUR=null;
+const requestedWeek=Number(new URLSearchParams(location.search).get("s"));
+let wi=Number.isInteger(requestedWeek)&&requestedWeek>=1&&requestedWeek<=P.saptamani.length ? requestedWeek-1 : weekNow(),D_CUR=null,O_CUR=null;
+const planMiercuri = {
+  "LLR": "Invitația — observăm elementele unei invitații și redactăm una.",
+  "Științe": "Evaluare la Științe ale naturii.",
+  "Matematică": "Probleme cu înmulțiri de tip SZU × ZU."
+};
+
 /* ---------------- propuneri ---------------- */
 function segs(t){return String(t||"").split(" · ").map(x=>x.trim()).filter(Boolean)}
 function propune(c,mat,s,k,tot){
@@ -186,6 +193,11 @@ function drawWeek(){
     const lib=P.libere.find(l=>+iso(l[0])===+dt);
     h+='<section class="day"><h3>'+z+' <small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+(lib?" · "+esc(lib[1]):"")+"</small></h3>";
     if(!inWeek||lib){h+='<div class="free">'+(lib?"Zi liberă.":"Nu e zi de curs în această săptămână.")+"</div></section>";return}
+    const planZilnic=+dt===+iso("2026-12-09") ? planMiercuri : null;
+    if(planZilnic){
+      h+='<div class="fri"><b>Clasa a III-a · Ce facem astăzi</b><ul>'+
+        Object.entries(planZilnic).map(([m,t])=>'<li><strong>'+esc(m)+'</strong> · '+esc(t)+'</li>').join("")+"</ul></div>";
+    }
     const vineri=d===4,stm=ST.find(x=>x.s===wi+1),act=stm&&stm.a.find(x=>+iso(x.d)===+dt);
     h+='<div class="hrs" style="--n:'+Math.max(1,clase.length)+'">';
     for(let o=0;o<nrOre;o++){
@@ -194,9 +206,11 @@ function drawWeek(){
       clase.forEach(c=>{
         const m=((orar[c]||{})[d]||[])[o]||"";const s=Math.max(1,Math.min(36,wi+1+dec(c)));
         let k=0;if(m){k=cnt[c+m]||0;cnt[c+m]=k+1}
-        D_CUR=d;O_CUR=o;const key=c+"|"+d+"|"+o,sug=m||s===14?propune(c,m,s,k,tot[c+m]||1):"";
+        D_CUR=d;O_CUR=o;
+        const actualizare=c==="III"&&planZilnic?.[m];
+        const key=c+"|"+d+"|"+o,sug=actualizare||((m||s===14)?propune(c,m,s,k,tot[c+m]||1):"");
         const val=ED[key]!=null?ED[key]:sug;
-        const lit=val && !P.speciale[s] && s!==14 ? window.atelierLiteratie(m,val) : null;
+        const lit=val && !(actualizare&&m==="Științe") && !P.speciale[s] && s!==14 ? window.atelierLiteratie(m,val) : null;
         const T=TRUSE[s]&&TRUSE[s][c]&&TRUSE[s][c][m];
         h+='<div class="cell">'+(m?'<b><i style="background:'+CL[c][1]+'">'+CL[c][0]+"</i>"+esc(m)+(dec(c)?' <span class="sg">(S'+s+")</span>":"")+"</b>":'<b><i style="background:'+CL[c][1]+'">'+CL[c][0]+'</i><span class="empty">fără oră în orar</span></b>')+
           (m||ED[key]?'<textarea data-k="'+key+'" class="'+(ED[key]!=null&&ED[key]!==sug?"edited":"")+'" placeholder="Ce faci la această oră…">'+esc(val)+"</textarea>":"")+
