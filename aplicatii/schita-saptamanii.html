@@ -125,9 +125,15 @@ function weekNow(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.
 const requestedWeek=Number(new URLSearchParams(location.search).get("s"));
 let wi=Number.isInteger(requestedWeek)&&requestedWeek>=1&&requestedWeek<=P.saptamani.length ? requestedWeek-1 : weekNow(),D_CUR=null,O_CUR=null;
 const planMiercuri = {
-  "LLR": "Invitația — observăm elementele unei invitații și redactăm una.",
-  "Științe": "Evaluare la Științe ale naturii.",
-  "Matematică": "Probleme cu înmulțiri de tip SZU × ZU."
+  CP: {
+    "CLR": "Sunetul «c» și litera C.",
+    "MEM": "Numărul și cifra 9."
+  },
+  III: {
+    "LLR": "Invitația — observăm elementele unei invitații și redactăm una.",
+    "Științe": "Evaluare la Științe ale naturii.",
+    "Matematică": "Probleme cu înmulțiri de tip SZU × ZU."
+  }
 };
 
 /* ---------------- propuneri ---------------- */
@@ -187,6 +193,15 @@ function drawWeek(){
   const cnt={},tot={};
   ZILE.forEach((z,d)=>{for(let o=0;o<nrOre;o++)clase.forEach(c=>{const m=((orar[c]||{})[d]||[])[o];if(m)tot[c+m]=(tot[c+m]||0)+1})});
   let h="";
+  if(W[0]==="2026-12-14"){
+    h+='<div class="fri"><b>Școala Altfel · 14–18 decembrie</b> · <a href="scoala-altfel-2026.html">Deschide programul activităților</a></div>';
+  }
+  if(W[0]==="2027-01-11"){
+    h+='<div class="fri"><b>De unde reluăm în ianuarie</b>'+
+      '<p><strong>Clasa pregătitoare</strong> · Ultimele repere notate: sunetul «c» și litera C, numărul și cifra 9. Verifică printr-un joc de recunoaștere a sunetului și prin formarea unei mulțimi de 9 obiecte.</p>'+
+      '<p><strong>Clasa a III-a</strong> · LLR: invitația. Matematică: probleme cu înmulțiri SZU × ZU. Științe: folosește rezultatele evaluării pentru a alege ce reiei.</p>'+
+      '<a href="?s=13">Vezi activitățile notate în decembrie</a></div>';
+  }
   ZILE.forEach((z,d)=>{
     const dt=new Date(a);dt.setDate(a.getDate()+ (d-((a.getDay()+6)%7)));
     const inWeek=dt>=a&&dt<=b;
@@ -195,8 +210,11 @@ function drawWeek(){
     if(!inWeek||lib){h+='<div class="free">'+(lib?"Zi liberă.":"Nu e zi de curs în această săptămână.")+"</div></section>";return}
     const planZilnic=+dt===+iso("2026-12-09") ? planMiercuri : null;
     if(planZilnic){
-      h+='<div class="fri"><b>Clasa a III-a · Ce facem astăzi</b><ul>'+
-        Object.entries(planZilnic).map(([m,t])=>'<li><strong>'+esc(m)+'</strong> · '+esc(t)+'</li>').join("")+"</ul></div>";
+      h+='<div class="fri"><b>Ce facem astăzi</b>'+
+        Object.entries(planZilnic).map(([c,plan])=>'<section aria-label="'+esc(CL[c][0])+'"><strong>'+
+          (c==="CP"?"Clasa pregătitoare":"Clasa a III-a")+'</strong><ul>'+
+          Object.entries(plan).map(([m,t])=>'<li><strong>'+esc(m)+'</strong> · '+esc(t)+'</li>').join("")+
+          "</ul></section>").join("")+"</div>";
     }
     const vineri=d===4,stm=ST.find(x=>x.s===wi+1),act=stm&&stm.a.find(x=>+iso(x.d)===+dt);
     h+='<div class="hrs" style="--n:'+Math.max(1,clase.length)+'">';
@@ -207,7 +225,7 @@ function drawWeek(){
         const m=((orar[c]||{})[d]||[])[o]||"";const s=Math.max(1,Math.min(36,wi+1+dec(c)));
         let k=0;if(m){k=cnt[c+m]||0;cnt[c+m]=k+1}
         D_CUR=d;O_CUR=o;
-        const actualizare=c==="III"&&planZilnic?.[m];
+        const actualizare=planZilnic?.[c]?.[m];
         const key=c+"|"+d+"|"+o,sug=actualizare||((m||s===14)?propune(c,m,s,k,tot[c+m]||1):"");
         const val=ED[key]!=null?ED[key]:sug;
         const lit=val && !(actualizare&&m==="Științe") && !P.speciale[s] && s!==14 ? window.atelierLiteratie(m,val) : null;
