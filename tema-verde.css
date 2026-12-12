@@ -1,0 +1,25 @@
+/* Tema Atelierului: verde viu, crem, cartonașe albe rotunjite, iconițe pe pastel. Se aplică pe toate paginile. */
+:root:root{--atelier-forest:#1b4d1e;--atelier-forest-light:#2e7d32;--atelier-action:#2e7d32;--atelier-blue:#2e7d32;--atelier-meadow:#e8f4e2;--atelier-page:#f6f4ee;--atelier-ink:#1d2a1a;--atelier-muted:#55654f;--atelier-line:#d6e6cc;--atelier-outline:#e7e3d8;--atelier-mustard:#fbe7a8;--atelier-text:#1d1f2b;--atelier-radius:24px}
+html body{background-color:#f6f4ee}
+/* butoane active: verde deschis, text verde închis */
+.az-b.on,.az-b.pri,.du-tabs .az-b.on{background:#6cc063!important;color:#123d0f!important;border-color:#3f8f36!important}
+.az-b.pri:hover,.az-b.on:hover{background:#5fb556!important}
+/* bara din stânga */
+.zn{background:#f6f4ee!important}.zn-head b{color:#2e7d32!important}
+.zn-a span{background:#e8f4e2!important;color:#2e7d32}.zn-a.on{background:#e3f3db!important}.zn-a.on span{background:#143d14!important;color:#fff}
+/* cardul mare de pe prima pagină */
+.az-mgmt{background:linear-gradient(135deg,#6cc063,#4fa646)!important;color:#fff!important;border:0!important;box-shadow:0 10px 26px rgba(79,166,70,.28)!important}
+.az-mgmt *{color:#fff!important}
+/* scurtăturile: fiecare pe alt pastel */
+.z-tile span{border-radius:22px!important}
+.z-tile:nth-child(8n+1) span{background:#e1f0fb!important}.z-tile:nth-child(8n+2) span{background:#fde4d7!important}
+.z-tile:nth-child(8n+3) span{background:#fce1ea!important}.z-tile:nth-child(8n+4) span{background:#e1f0fb!important}
+.z-tile:nth-child(8n+5) span{background:#fbe1de!important}.z-tile:nth-child(8n+6) span{background:#e5f1dc!important}
+.z-tile:nth-child(8n+7) span{background:#fdf1c9!important}.z-tile:nth-child(8n) span{background:#dff3f1!important}
+.z-tile[href="#asistent"] span{background:linear-gradient(135deg,#8e63d6,#5e35b1)!important}
+.z-tile[href="#ces"] span{background:#fce1e4!important}
+/* „Unde am ajuns?” */
+.az-aj{background:#fdf0c4!important;border-color:#f3d77e!important;color:#7a4a12!important}
+/* titluri */
+.z-hello h1,.z-h{color:#1d1f2b!important}
+html,body{overflow-x:clip!important}

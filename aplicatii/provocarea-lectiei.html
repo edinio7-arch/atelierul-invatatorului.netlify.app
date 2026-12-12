@@ -25,6 +25,40 @@ function draw(){if(!round)return;const box=$("arena");box.replaceChildren(card(1
 function answerFor(side,value){if(!round||round.finished)return;const p=round[side];if(value===p.row[1]){p.points++;p.feedback="Corect! +1 punct";if(p.points>=goal()){round.finished=true;round.winner=side}else ask(side)}else p.feedback="Mai încearcă!";draw()}
 function start(){const bank=current();if(!bank||!bank.length){$("customMsg").textContent="Adaugă cel puțin o întrebare completă.";return}round={bank,names:[$("name1").value.trim()||"Albaștrii",$("name2").value.trim()||"Roșiii"],1:{points:0,feedback:""},2:{points:0,feedback:""},finished:false};ask(1);ask(2);$("game").hidden=false;draw();$("game").scrollIntoView({behavior:"smooth",block:"start"})}
 $("save").onclick=()=>{try{localStorage.setItem("atelier.lesson-questions.v1",$("custom").value);$("customMsg").textContent="Salvat în acest browser."}catch{$("customMsg").textContent="Nu s-a putut salva."}};
-$("apply").onclick=()=>{let b=parseCustom();if(!b.length){$("customMsg").textContent="Trebuie o întrebare și minimum trei răspunsuri pe fiecare linie.";return}customBank=b;$("customMsg").textContent=b.length+" întrebări proprii active.";start()};
-$("start").onclick=start;$("again").onclick=start;try{$("custom").value=localStorage.getItem("atelier.lesson-questions.v1")||""}catch{}setSubjects();models();const p=new URLSearchParams(location.search);const requestedSubject=p.get("subject"),requestedLesson=p.get("lesson");if(requestedSubject&&Object.keys(banks).includes(requestedSubject)){$("subject").value=requestedSubject;lessons()}if(requestedLesson&&Object.keys(banks[$("subject").value]).includes(requestedLesson))$("lesson").value=requestedLesson;
-</script></body></html>
+$("apply").onclick=()=>{let b=parseCustom();if(!b.length){$("customMsg").textContent="Trebuie o întrebare și minimum trei răspunsuri pe fiecare linie.";return}customBank=b;$("again").disabled=false;$("start").disabled=false;$("customMsg").textContent=b.length+" întrebări proprii active.";start()};
+const p=new URLSearchParams(location.search);
+const requestedSubject=p.get("subject"),requestedLesson=p.get("lesson");
+const n=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+setSubjects();
+models();
+if(Object.hasOwn(banks,requestedSubject)){
+  $("subject").value=requestedSubject;
+  lessons();
+}
+const choices=Object.hasOwn(banks,requestedSubject)?Object.keys(banks[requestedSubject]):[];
+const topic=choices.find(t=>n(t)===n(requestedLesson))||
+  choices.find(t=>n(requestedLesson).startsWith(n(t)+" "));
+if(topic)$("lesson").value=topic;
+if(requestedLesson){
+  const storageKey="atelier.lesson-questions.v1:"+JSON.stringify([p.get("clasa"),requestedSubject,requestedLesson]);
+  const context=document.createElement("p");
+  context.textContent="Lecția selectată · "+requestedLesson;
+  $("subject").parentElement.before(context);
+  if(!topic){
+    $("start").disabled=true;
+    $("again").disabled=true;
+    $("customMsg").textContent="Adaugă întrebările pentru această lecție sau alege o temă din bibliotecă.";
+    for(const id of ["subject","lesson"])$(id).addEventListener("change",()=>{
+      $("start").disabled=false;
+      $("again").disabled=false;
+      $("customMsg").textContent="Ai ales o temă din bibliotecă.";
+    });
+  }
+  $("save").onclick=()=>{try{localStorage.setItem(storageKey,$("custom").value);$("customMsg").textContent="Salvat pentru această lecție."}catch{$("customMsg").textContent="Nu s-a putut salva."}};
+  try{$("custom").value=localStorage.getItem(storageKey)||""}catch{}
+}else{
+  try{$("custom").value=localStorage.getItem("atelier.lesson-questions.v1")||""}catch{}
+}
+$("start").onclick=start;
+$("again").onclick=start;
+</script><link rel="stylesheet" href="../tema-verde.css"></body></html>

@@ -30,6 +30,7 @@
 
   function forLesson(grade, subject, title) {
     const key = normalize(title);
+    if (!key) return [];
     const grammar = ["substantivul", "adjectivul", "pronumele", "verbul"];
     const firstWord = normalize(String(title || "").split(/[^\p{L}]+/u)[0]);
     return entries.filter(entry => {
@@ -37,6 +38,10 @@
       const steamSubject = ["CP", "I", "II"].includes(grade) ? "Matematică" : "Științe";
       if (entry.subject !== subject && !(entry.subject === "Vinerea STEAM" && subject === steamSubject)) return false;
       if ([entry.lesson, entry.titleAlias, ...(entry.aliases || [])].some(alias => alias && normalize(alias) === key)) return true;
+      if (entry.id === "capsuni") return /metoda(grafica|figurativa|reprezentariigrafice)/.test(key);
+      if (entry.id === "curte") return /perimetr/.test(key);
+      if (entry.id === "pod") return /pod(ul)?dehartie/.test(key);
+      if (entry.id === "zăpadă") return /zapadaartificiala|facemzapada|putemfacezapada/.test(key);
       if (entry.id === "culori-gramatica") return grammar.includes(firstWord);
       if (entry.id === "lift") return /impartirea.+ocifra/.test(key) && !key.endsWith("dedouacifre");
       return false;

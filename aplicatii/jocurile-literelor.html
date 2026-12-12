@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jocurile literelor · CP</title>
+<style>
+:root{--v:#2e7d32;--v2:#6cc063;--vd:#123d0f;--f:#fbfaf6;--c:#fff;--l:#e3eadc;--t:#1f2a1c;--m:#5b6b55;--r:#d84315;--g:#f9a825}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--f);color:var(--t);font:17px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:#e8f4e2;border-bottom:1px solid var(--l)}
+header h1{font-size:20px;margin:0 8px 0 0;color:var(--vd)}
+select,button{font:inherit}
+.sel{padding:8px 10px;border-radius:12px;border:1px solid #c9d8c0;background:#fff;font-weight:600}
+.lit{font-size:34px;font-weight:800;color:var(--v);letter-spacing:2px;margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.jocuri{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.jb{display:flex;gap:10px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--l);background:#fff;cursor:pointer;box-shadow:0 1px 0 #0001}
+.jb:hover{border-color:var(--v2)}
+.jb span{font-size:30px}
+.jb b{display:block}.jb small{color:var(--m)}
+.jb[disabled]{opacity:.45;cursor:not-allowed}
+.joc{background:#fff;border:1px solid var(--l);border-radius:18px;padding:16px;margin-top:10px}
+.cer{font-size:20px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--m);margin:0 0 12px}
+.bara{display:flex;gap:6px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.st{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:130px;padding:10px;border-radius:16px;border:2px solid var(--l);background:#fff;cursor:pointer;user-select:none}
+.card .e{font-size:58px;line-height:1}
+.card .w{font-size:16px;color:var(--m);min-height:22px}
+.card.on{border-color:var(--v);background:#eef8ea}
+.card.bine{border-color:var(--v);background:#e3f6dc}
+.card.rau{border-color:var(--r);background:#fdeee8;animation:tr .3s}
+.card .ok{position:absolute;top:6px;right:8px;font-size:20px}
+@keyframes tr{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mare{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 14px}
+.mare .e{font-size:96px;line-height:1}
+.mare .w{font-size:24px;color:var(--m)}
+.opt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ob{min-width:64px;padding:12px 18px;border-radius:14px;border:2px solid var(--l);background:#fff;font-size:24px;font-weight:700;cursor:pointer}
+.ob.bine{border-color:var(--v);background:#e3f6dc}.ob.rau{border-color:var(--r);background:#fdeee8;animation:tr .3s}
+.sil{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sb{padding:12px 16px;border-radius:12px;border:2px dashed #b9c9b0;background:#fff;font-size:26px;font-weight:700;cursor:pointer;min-width:70px}
+.sb.bine{border-style:solid;border-color:var(--v);background:#e3f6dc}.sb.rau{border-color:var(--r);background:#fdeee8}
+.ascuns .sb{color:transparent;text-shadow:none}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.lb{height:62px;border-radius:12px;border:2px solid var(--l);background:#fff;font-size:34px;font-weight:700;cursor:pointer}
+.lb.bine{border-color:var(--v);background:#e3f6dc;color:var(--v)}.lb.rau{border-color:var(--r);background:#fdeee8}
+.prop{font-size:30px;font-weight:700;text-align:center;margin:6px 0 14px;color:var(--vd)}
+.cuv{font-size:34px;font-weight:800;letter-spacing:1px;text-align:center;margin:4px 0 12px;color:var(--vd)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid #c9d8c0;background:#fff;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--v2);border-color:var(--v2);color:var(--vd)}
+.fin{text-align:center;padding:20px}
+.fin .big{font-size:60px}
+.note{color:var(--m);font-size:14px}
+.sp{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--l);background:#fff;cursor:pointer;font-size:16px}
+.card .sp{position:absolute;top:6px;left:6px;width:28px;height:28px;font-size:13px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.card .e{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔤 Jocurile literelor</h1>
+  <select class="sel" id="selL" aria-label="Litera"></select>
+  <label class="note"><input type="checkbox" id="arata"> arată cuvintele sub imagini</label>
+  <span class="lit" id="lit"></span>
+</header>
+<main>
+  <p class="note" id="intro">Jocuri după tipurile de exerciții din fișele de la clasa pregătitoare: sunetul în cuvânt, silabe, litera mare și mică, citim și potrivim. Imaginile și cuvintele sunt ale noastre; 🔊 spune cuvântul cu voce tare.</p>
+  <div class="jocuri" id="jocuri"></div>
+  <div id="zona"></div>
+</main>
+<script>
+"use strict";
+/* ordinea literelor la CP (manualul EDU) și săptămâna din planificare în care se învață */
+const ORD=["a","m","i","u","r","e","n","t","o","c","ă","p","l","s","î","v","ț","ș","f","g","b","d","h","j","z","x","â","k","q","w","y"];
+const SAPT={a:3,m:4,i:5,u:6,r:7,e:8,n:9,t:10,o:11,c:12,ă:13,p:16,l:17,s:18,î:19,v:20,ț:21,ș:22,f:23,g:24,b:25,d:26,h:27,j:28,z:30,x:31,â:32,k:33,q:33,w:33,y:33};
+/* cuvinte: cuvânt | imagine | silabe */
+const B=`albină|🐝|al-bi-nă
+avion|✈️|a-vi-on
+arici|🦔|a-ri-ci
+ananas|🍍|a-na-nas
+ac|🪡|ac
+ancoră|⚓|an-co-ră
+apă|💧|a-pă
+mama|👩|ma-ma
+măr|🍎|măr
+mașină|🚗|ma-și-nă
+minge|⚽|min-ge
+maimuță|🐒|mai-mu-ță
+morcov|🥕|mor-cov
+miere|🍯|mie-re
+munte|⛰️|mun-te
+mască|🎭|mas-că
+masă|🍽️|ma-să
+mătură|🧹|mă-tu-ră
+melc|🐌|melc
+inimă|❤️|i-ni-mă
+insulă|🏝️|in-su-lă
+inel|💍|i-nel
+ursuleț|🧸|ur-su-leț
+umbrelă|☂️|um-bre-lă
+urs|🐻|urs
+ureche|👂|u-re-che
+ușă|🚪|u-șă
+unu|1️⃣|u-nu
+rață|🦆|ra-ță
+rachetă|🚀|ra-che-tă
+robot|🤖|ro-bot
+roată|🛞|roa-tă
+rinocer|🦏|ri-no-cer
+rac|🦞|rac
+roșie|🍅|ro-și-e
+elefant|🐘|e-le-fant
+elicopter|🚁|e-li-cop-ter
+eșarfă|🧣|e-șar-fă
+nor|☁️|nor
+nas|👃|nas
+nucă|🌰|nu-că
+nasture|🔘|nas-tu-re
+noapte|🌙|noap-te
+navă|🛸|na-vă
+tren|🚂|tren
+tobă|🥁|to-bă
+telefon|📱|te-le-fon
+tigru|🐯|ti-gru
+trandafir|🌹|tran-da-fir
+tort|🎂|tort
+trompetă|🎺|trom-pe-tă
+ou|🥚|ou
+oaie|🐑|oa-ie
+ochi|👁️|ochi
+ochelari|👓|o-che-la-ri
+oglindă|🪞|o-glin-dă
+om|🧍|om
+cal|🐴|cal
+casă|🏠|ca-să
+cană|☕|ca-nă
+câine|🐕|câi-ne
+coroană|👑|co-roa-nă
+cartof|🥔|car-tof
+cub|🧊|cub
+canar|🐤|ca-nar
+cadou|🎁|ca-dou
+pește|🐟|peș-te
+pisică|🐱|pi-si-că
+pară|🍐|pa-ră
+pom|🌳|pom
+papuc|🩴|pa-puc
+pinguin|🐧|pin-guin
+pălărie|👒|pă-lă-ri-e
+pâine|🍞|pâi-ne
+pantof|👞|pan-tof
+lună|🌙|lu-nă
+lămâie|🍋|lă-mâ-ie
+leu|🦁|leu
+lapte|🥛|lap-te
+lalea|🌷|la-lea
+lingură|🥄|lin-gu-ră
+lacăt|🔒|la-căt
+lupă|🔍|lu-pă
+soare|☀️|soa-re
+sanie|🛷|sa-ni-e
+stea|⭐|stea
+struguri|🍇|stru-guri
+scaun|🪑|sca-un
+sare|🧂|sa-re
+sac|🎒|sac
+înghețată|🍦|în-ghe-ța-tă
+împărat|🤴|îm-pă-rat
+înger|👼|în-ger
+înot|🏊|î-not
+vulpe|🦊|vul-pe
+vapor|🚢|va-por
+vacă|🐄|va-că
+vioară|🎻|vi-oa-ră
+vulcan|🌋|vul-can
+vânt|🌬️|vânt
+țestoasă|🐢|țes-toa-să
+țânțar|🦟|țân-țar
+țintă|🎯|țin-tă
+pătuț|🛏️|pă-tuț
+șarpe|🐍|șar-pe
+șoarece|🐭|șoa-re-ce
+șosete|🧦|șo-se-te
+șapcă|🧢|șap-că
+șah|♟️|șah
+floare|🌸|floa-re
+fluture|🦋|flu-tu-re
+fular|🧣|fu-lar
+foc|🔥|foc
+fragă|🍓|fra-gă
+furnică|🐜|fur-ni-că
+gâscă|🪿|gâs-că
+gogoașă|🍩|go-goa-șă
+gură|👄|gu-ră
+gorilă|🦍|go-ri-lă
+gard|🚧|gard
+banană|🍌|ba-na-nă
+broască|🐸|broas-că
+balon|🎈|ba-lon
+bicicletă|🚲|bi-ci-cle-tă
+brad|🎄|brad
+barcă|🛶|bar-că
+bomboană|🍬|bom-boa-nă
+delfin|🐬|del-fin
+dinozaur|🦕|di-no-za-ur
+dovleac|🎃|dov-leac
+deget|☝️|de-get
+dulap|🗄️|du-lap
+hipopotam|🦛|hi-po-po-tam
+hamster|🐹|hams-ter
+hartă|🗺️|har-tă
+haină|🧥|hai-nă
+jucărie|🪀|ju-că-ri-e
+jaguar|🐆|ja-gu-ar
+jeleu|🍬|je-leu
+zebră|🦓|ze-bră
+zar|🎲|zar
+zmeu|🪁|zmeu
+zăpadă|❄️|ză-pa-dă
+zână|🧚|zâ-nă
+taxi|🚕|ta-xi
+saxofon|🎷|sa-xo-fon
+xilofon|🎵|xi-lo-fon
+mână|✋|mâ-nă
+kiwi|🥝|ki-wi
+koala|🐨|ko-a-la
+karate|🥋|ka-ra-te
+yoyo|🪀|yo-yo
+yoga|🧘|yo-ga
+sandviș|🥪|sand-viș
+ceas|⌚|ceas
+cireșe|🍒|ci-re-șe
+cerc|⭕|cerc
+ghiozdan|🎒|ghioz-dan
+nuc|🌳|nuc
+ramă|🖼️|ra-mă
+mere|🍎|me-re
+nouă|9️⃣|nouă
+tata|👨|ta-ta
+nani|😴|na-ni
+oală|🍲|oa-lă
+car|🛒|car
+corn|🥐|corn
+cutie|📦|cu-ti-e
+creion|✏️|cre-ion
+carte|📕|car-te
+lac|🏞️|lac
+pat|🛏️|pat
+pai|🌾|pai
+sat|🏘️|sat
+sol|🟫|sol
+pui|🐥|pui
+ramură|🌿|ra-mu-ră
+nume|🏷️|nu-me
+toamnă|🍂|toam-nă
+iarnă|☃️|iar-nă
+vară|🏖️|va-ră
+apus|🌇|a-pus`.split("\n").map(l=>{const [w,e,s]=l.split("|");return {w,e,s:s.split("-")}});
+const W=[...new Map(B.map(x=>[x.w,x])).values()];
+/* sunetele unui cuvânt: c/g urmate de e/i se aud altfel; î și â sunt același sunet */
+function sunete(w){const r=[];for(let i=0;i<w.length;i++){const ch=w[i],nx=w[i+1]||"";
+  if(ch==="c"||ch==="g"){if(nx==="h"){r.push(ch);i++;continue}if(nx==="e"||nx==="i"){r.push(ch+"'");continue}}
+  r.push(ch==="â"?"î":ch)}return r}
+const sunet=l=>l==="â"?"î":l;
+const areSunet=(w,l)=>sunete(w).includes(sunet(l));
+const areLitera=(w,l)=>w.includes(l);
+const silabaCu=(x,l)=>x.s.findIndex(s=>areSunet(s,l)||(l==="x"&&s.includes("x")));
+/* literele învățate până la litera aleasă (inclusiv) */
+const invatate=l=>new Set(ORD.slice(0,ORD.indexOf(l)+1).concat(ORD.indexOf(l)>=ORD.indexOf("î")?["â"]:[]));
+const seCiteste=(w,L)=>[...w].every(ch=>L.has(ch));
+const st={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const amesteca=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function spune(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ro-RO";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^ro/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* litera din săptămâna de azi, după planificarea CP (cu decalajul ales în Atelier) */
+const ZILE=[["2026-09-07"], ["2026-09-14"], ["2026-09-21"], ["2026-09-28"], ["2026-10-06"], ["2026-10-12"], ["2026-10-19"], ["2026-11-02"], ["2026-11-09"], ["2026-11-16"], ["2026-11-23"], ["2026-12-02"], ["2026-12-07"], ["2026-12-14"], ["2026-12-21"], ["2027-01-11"], ["2027-01-18"], ["2027-01-25"], ["2027-02-01"], ["2027-02-08"], ["2027-02-15"], ["2027-03-01"], ["2027-03-08"], ["2027-03-15"], ["2027-03-22"], ["2027-03-29"], ["2027-04-05"], ["2027-04-12"], ["2027-04-19"], ["2027-05-05"], ["2027-05-10"], ["2027-05-17"], ["2027-05-24"], ["2027-05-31"], ["2027-06-07"], ["2027-06-14"]];
+function literaAzi(){
+  const q=new URLSearchParams(location.search).get("litera");if(q&&ORD.includes(q.toLowerCase()))return q.toLowerCase();
+  const az=new Date();let s=0;ZILE.forEach((z,i)=>{if(az>=new Date(z[0]+"T00:00:00"))s=i+1});
+  const SP=[14,29],TW=[];for(let i=1;i<=36;i++)if(!SP.includes(i))TW.push(i);
+  let dec=st.get("atelier.decalaj.CP",null);dec=dec==null?-1:Number(dec)||0;
+  const p=TW.indexOf(s);const pw=p<0?s:TW[Math.max(0,Math.min(TW.length-1,p+dec))];
+  let best="a";ORD.forEach(l=>{if(SAPT[l]<=pw)best=l});return best}
+let L=literaAzi();
+const selL=document.getElementById("selL");
+selL.innerHTML=ORD.map(l=>'<option value="'+l+'">Litera '+l.toUpperCase()+", "+l+(SAPT[l]?" · săpt. "+SAPT[l]:"")+"</option>").join("");
+const arata=document.getElementById("arata");arata.checked=st.get("jl.arata",false);
+arata.onchange=()=>{st.set("jl.arata",arata.checked);if(joc)joc.draw()};
+function setL(l){L=l;selL.value=l;document.getElementById("lit").textContent=l.toUpperCase()+" "+l;meniu()}
+selL.onchange=()=>setL(selL.value);
+/* ---------- jocurile ---------- */
+const zona=document.getElementById("zona");let joc=null;
+const stele=n=>"⭐".repeat(n)+"☆".repeat(Math.max(0,6-n));
+const sp=w=>'<button class="sp" data-sp="'+esc(w)+'" aria-label="Ascultă">🔊</button>';
+function cadru(titlu,sub,corp,runda,total,bune){
+  zona.innerHTML='<div class="joc"><p class="cer">'+titlu+'</p><p class="sub">'+sub+'</p><div class="bara"><span class="st">'+stele(bune)+'</span><span class="note">Runda '+(runda+1)+" din "+total+'</span></div>'+corp+'<div class="ctl"><button class="btn" data-meniu>‹ Toate jocurile</button></div></div>';
+  zona.querySelectorAll("[data-sp]").forEach(b=>b.onclick=e=>{e.stopPropagation();spune(b.dataset.sp)});
+  zona.querySelector("[data-meniu]").onclick=()=>{joc=null;zona.innerHTML="";window.scrollTo(0,0)};
+}
+function final(bune,total,reia){
+  zona.innerHTML='<div class="joc fin"><div class="big">'+(bune>=total-1?"🏆":"🌟")+'</div><p class="cer">'+(bune>=total-1?"Bravo! Ai rezolvat tot!":"Bravo! Ai lucrat frumos!")+'</p><p class="st">'+stele(bune)+'</p><div class="ctl" style="justify-content:center"><button class="btn pri" data-r>Încă o dată</button><button class="btn" data-m>Alt joc</button></div></div>';
+  zona.querySelector("[data-r]").onclick=reia;zona.querySelector("[data-m]").onclick=()=>{joc=null;zona.innerHTML=""};
+}
+/* runda: o greșeală nu pierde steaua definitiv; copilul încearcă din nou */
+function serie(R,deseneaza){let i=0,bune=0,gresit=false;
+  const o={draw(){if(i>=R.length)return final(bune,R.length,()=>serie(R.map(x=>x),deseneaza));deseneaza(R[i],i,R.length,bune,(ok)=>{if(ok){if(!gresit)bune++;gresit=false;i++;setTimeout(()=>o.draw(),650)}else gresit=true})}};
+  joc=o;o.draw();zona.scrollIntoView({behavior:"smooth",block:"start"})}
+const cuSunet=l=>W.filter(x=>areSunet(x.w,l)&&x.s.length<=4);
+const faraSunet=l=>W.filter(x=>!areSunet(x.w,l)&&!areLitera(x.w,l));
+/* 1. Unde se aude sunetul? (colorează imaginile) */
+function jocAude(){const l=L,da=amesteca(cuSunet(l)),nu=amesteca(faraSunet(l));if(da.length<3)return;
+  const R=[];for(let r=0;r<4;r++){const k=2+(r%2),a=da.slice((r*3)%da.length).concat(da).slice(0,k),b=nu.slice(r*6,r*6+6-k);R.push(amesteca(a.concat(b)))}
+  serie(R,(set,i,n,bune,gata)=>{const ales=new Set();
+    cadru("🔊 Unde se aude sunetul „"+l+"”?","Atinge toate imaginile în care se aude sunetul "+l+". Apoi apasă „Gata”.",
+      '<div class="grid">'+set.map((x,j)=>'<div class="card" data-j="'+j+'">'+sp(x.w)+'<div class="e">'+x.e+'</div><div class="w">'+(arata.checked?esc(x.w):"")+"</div></div>").join("")+'</div><div class="ctl"><button class="btn pri" data-gata>Gata</button></div>',i,n,bune);
+    zona.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const j=+c.dataset.j;ales.has(j)?ales.delete(j):ales.add(j);c.classList.toggle("on");spune(set[j].w)});
+    zona.querySelector("[data-gata]").onclick=()=>{let ok=true;zona.querySelectorAll(".card").forEach(c=>{const x=set[+c.dataset.j],a=areSunet(x.w,l),s=ales.has(+c.dataset.j);c.classList.remove("on");
+        if(a&&s){c.classList.add("bine");c.insertAdjacentHTML("beforeend",'<span class="ok">✅</span>')}else if(a!==s){ok=false;c.classList.add("rau");c.querySelector(".w").textContent=x.w}});
+      if(!ok){zona.querySelector(".sub").textContent="Mai ascultă o dată imaginile roșii și încearcă din nou.";setTimeout(()=>{gata(false);zona.querySelectorAll(".card.rau").forEach(c=>c.classList.remove("rau"))},900)}else gata(true)}})}
+/* 2. Câte silabe? */
+function jocSilabe(){const l=L,P=amesteca(cuSunet(l)).slice(0,4).concat(amesteca(W.filter(x=>!cuSunet(l).includes(x))).slice(0,2));const R=amesteca(P).slice(0,6);
+  serie(R,(x,i,n,bune,gata)=>{cadru("👏 Câte silabe are cuvântul?","Spune cuvântul și bate din palme la fiecare silabă.",'<div class="mare">'+sp(x.w)+'<div class="e">'+x.e+'</div><div class="w">'+(arata.checked?esc(x.w):"")+'</div></div><div class="opt">'+[1,2,3,4].map(k=>'<button class="ob" data-k="'+k+'">'+"●".repeat(k)+" "+k+"</button>").join("")+"</div>",i,n,bune);
+    spune(x.w);zona.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===x.s.length;b.classList.add(ok?"bine":"rau");if(ok){zona.querySelector(".mare .w").textContent=x.s.join(" - ")}gata(ok)})})}
+/* 3. În ce silabă se aude sunetul? */
+function jocSilaba(){const l=L,P=amesteca(cuSunet(l).filter(x=>x.s.length>=2&&x.s.filter(s=>areSunet(s,l)).length===1)).slice(0,6);if(P.length<3)return;
+  serie(P,(x,i,n,bune,gata)=>{cadru("🎯 În ce silabă se aude sunetul „"+l+"”?","Ascultă cuvântul, silabă cu silabă, și atinge silaba în care auzi "+l+".",'<div class="mare">'+sp(x.s.join(" - "))+'<div class="e">'+x.e+'</div></div><div class="sil'+(arata.checked?"":" ascuns")+'">'+x.s.map((s,k)=>'<button class="sb" data-k="'+k+'" aria-label="silaba '+(k+1)+'">'+esc(s)+"</button>").join("")+"</div>",i,n,bune);
+    spune(x.s.join(", "));zona.querySelectorAll(".sb").forEach(b=>b.onclick=()=>{const ok=areSunet(x.s[+b.dataset.k],l);b.classList.add(ok?"bine":"rau");if(ok)zona.querySelector(".sil").classList.remove("ascuns");else setTimeout(()=>b.classList.remove("rau"),600);gata(ok)})})}
+/* 4. Litera mare, litera mică */
+function jocMare(){const l=L,U=l.toUpperCase(),alte=amesteca(ORD.filter(x=>x!==l&&x!=="q"&&x!=="w"&&x!=="y")).slice(0,8);
+  const R=[["mare",U],["mica",l],["mare",U],["mica",l]];
+  serie(R,([fel,tinta],i,n,bune,gata)=>{const k=3+(i%2),cel=[];for(let j=0;j<k;j++)cel.push(tinta);
+    const dist=amesteca(alte).slice(0,12-k).map((x,j)=>j%3===0?(fel==="mare"?l:U):(fel==="mare"?x.toUpperCase():x));const g=amesteca(cel.concat(dist));
+    cadru("🔤 Găsește litera "+(fel==="mare"?"mare "+U:"mică "+l),"Atinge toate literele "+(fel==="mare"?"mari „"+U+"”":"mici „"+l+"”")+".",'<div class="lgrid">'+g.map((x,j)=>'<button class="lb" data-j="'+j+'">'+esc(x)+"</button>").join("")+"</div>",i,n,bune);
+    let rest=k;zona.querySelectorAll(".lb").forEach(b=>b.onclick=()=>{if(b.classList.contains("bine"))return;const ok=b.textContent===tinta;b.classList.add(ok?"bine":"rau");if(!ok){gata(false);setTimeout(()=>b.classList.remove("rau"),500)}else if(--rest===0)gata(true)})})}
+/* 5. Citește și potrivește (doar cuvinte cu literele învățate) */
+function citibile(){const S=invatate(L);return W.filter(x=>seCiteste(x.w,S))}
+function jocCiteste(){const C=amesteca(citibile());if(C.length<3)return;const R=C.slice(0,6);
+  serie(R,(x,i,n,bune,gata)=>{const opt=amesteca([x].concat(amesteca(W.filter(y=>y.w!==x.w&&y.e!==x.e)).slice(0,2)));
+    cadru("📖 Citește și alege imaginea","Citește cuvântul, silabă cu silabă, apoi atinge imaginea potrivită.",'<div class="cuv">'+esc(x.s.join(" - "))+'</div><div class="grid">'+opt.map((y,j)=>'<div class="card" data-j="'+j+'"><div class="e">'+y.e+'</div><div class="w"></div></div>').join("")+"</div>",i,n,bune);
+    zona.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const ok=opt[+c.dataset.j].w===x.w;c.classList.add(ok?"bine":"rau");if(ok)c.querySelector(".w").textContent=x.w;else setTimeout(()=>c.classList.remove("rau"),600);gata(ok)})})}
+/* 6. Propoziția și imaginea */
+const NUME=["Ana","Mara","Ema","Nae","Toma","Rita","Lia","Tudor","Dan","Ina","Mimi","Oana","Puiu","Sami"];
+const MASC=new Set(["câine","munte","pește","șoarece","fluture","nasture","șarpe","soare","tata","leu","cub"]),PLUR=new Set(["struguri","ochelari","cireșe","șosete","mere","rime"]);
+const art=w=>MASC.has(w)?"un":/[ăae]$/.test(w)?"o":"un";
+function jocPropozitie(){const S=invatate(L),C=amesteca(citibile().filter(x=>x.s.length<=3&&!PLUR.has(x.w)&&!["mama","tata","nani","apus","unu","nouă"].includes(x.w)&&seCiteste(art(x.w),S))),N=NUME.filter(n=>seCiteste(n.toLowerCase(),S));
+  const verb=seCiteste("are",S)?"are":null;if(!verb||!N.length||C.length<3)return;
+  const R=C.slice(0,5).map(x=>({x,n:N[Math.random()*N.length|0]}));
+  serie(R,({x,n},i,nr,bune,gata)=>{const opt=amesteca([x].concat(amesteca(W.filter(y=>y.w!==x.w&&y.e!==x.e)).slice(0,2)));
+    cadru("🖼️ Ce are "+esc(n)+"?","Citește propoziția și atinge imaginea potrivită.",'<div class="prop">'+esc(n)+" are "+art(x.w)+" "+esc(x.w)+'.</div><div class="grid">'+opt.map((y,j)=>'<div class="card" data-j="'+j+'"><div class="e">'+y.e+'</div></div>').join("")+"</div>",i,nr,bune);
+    zona.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const ok=opt[+c.dataset.j].w===x.w;c.classList.add(ok?"bine":"rau");if(!ok)setTimeout(()=>c.classList.remove("rau"),600);gata(ok)})})}
+/* 7. Litera lipsă */
+function jocLipsa(){const l=L,C=amesteca(W.filter(x=>areLitera(x.w,l)&&x.w.length>=3&&x.w.length<=8)).slice(0,6);if(C.length<3)return;
+  serie(C,(x,i,n,bune,gata)=>{const p=x.w.indexOf(l),ar=x.w.slice(0,p)+"_"+x.w.slice(p+1),opt=amesteca([l].concat(amesteca(ORD.filter(y=>y!==l&&!["q","w","y","x","â","î"].includes(y))).slice(0,2)));
+    cadru("✏️ Ce literă lipsește?","Spune cuvântul și alege litera care lipsește.",'<div class="mare">'+sp(x.w)+'<div class="e">'+x.e+'</div></div><div class="cuv">'+esc(ar)+'</div><div class="opt">'+opt.map(y=>'<button class="ob" data-y="'+y+'">'+y+"</button>").join("")+"</div>",i,n,bune);
+    zona.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{const ok=b.dataset.y===l;b.classList.add(ok?"bine":"rau");if(ok)zona.querySelector(".cuv").textContent=x.w;else setTimeout(()=>b.classList.remove("rau"),600);gata(ok)})})}
+const JOCURI=[["🔊","Unde se aude sunetul?","Colorăm imaginile",jocAude,()=>cuSunet(L).length>=3],
+ ["👏","Câte silabe?","Bate din palme",jocSilabe,()=>true],
+ ["🎯","În ce silabă?","Silaba cu sunetul",jocSilaba,()=>cuSunet(L).filter(x=>x.s.length>=2).length>=3],
+ ["🔤","Litera mare, litera mică","Găsește litera",jocMare,()=>true],
+ ["✏️","Ce literă lipsește?","Completăm cuvântul",jocLipsa,()=>W.filter(x=>areLitera(x.w,L)).length>=3],
+ ["📖","Citește și potrivește","Doar literele învățate",jocCiteste,()=>citibile().length>=3],
+ ["🖼️","Propoziția și imaginea","Citim propoziția",jocPropozitie,()=>seCiteste("are",invatate(L))&&citibile().length>=3]];
+function meniu(){document.getElementById("jocuri").innerHTML=JOCURI.map(([e,t,s,f,ok],i)=>'<button class="jb" data-i="'+i+'"'+(ok()?"":" disabled title=\"Încă nu sunt destule cuvinte cu literele învățate\"")+'><span>'+e+"</span><div><b>"+t+"</b><small>"+(ok()?s:"Mai târziu în an")+"</small></div></button>").join("");
+  document.querySelectorAll(".jb").forEach(b=>b.onclick=()=>{if(!b.disabled)JOCURI[+b.dataset.i][3]()});zona.innerHTML="";joc=null}
+setL(L);
+</script>
+<link rel="stylesheet" href="../tema-verde.css">
+</body>
+</html>

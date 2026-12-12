@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cazul clopoțelului dispărut</title>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+<link rel="stylesheet" href="../atelier-theme.css">
+<link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+
+:root{--bg:#e8f7f4;--bg2:#fff1d6;--panel:#fff;--ink:#1f3433;--muted:#5b706e;--line:#cfe4e0;--primary:#0d7a6f;--primary-ink:#fff;--primary-edge:#09564e;--soft:#dcf2ee;--cream:#fff7e3;--cream-line:#e8c97a;--good:#1f8a4b;--good-bg:#d6f3e0;--bad:#cf2f3f;--bad-bg:#fcdcdf;--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",Verdana,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:18px;padding:20px 16px 40px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;text-align:center;margin:6px 0;color:var(--primary)}
+.subtitle{text-align:center;margin:0 0 14px;color:var(--muted);font-weight:700}
+.trepte,.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.tr{font:inherit;font-weight:800;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.tr.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.chessy{display:flex;gap:12px;align-items:center;max-width:680px;margin:0 auto 14px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+.chessy .av{font-size:34px;line-height:1}.chessy p{margin:0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line);margin:5px}
+.btn.pri{background:var(--primary);color:var(--primary-ink);box-shadow:0 4px 0 var(--primary-edge)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.regula{max-width:720px;margin:12px auto;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px 14px;text-align:left}
+.ind{max-width:680px;margin:10px auto;text-align:center;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+.note{color:var(--muted);font-size:15px;text-align:center;margin-top:14px}
+.sus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.su{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center;transition:.4s}
+.su .f{font-size:46px;line-height:1.1}.su b{display:block;font-family:var(--display);font-size:20px;color:var(--primary)}.su small{color:var(--muted);font-weight:700}
+.su.out{opacity:.35;filter:grayscale(1);transform:scale(.95)}.su.out b{text-decoration:line-through}
+.su.vin{border-color:var(--good);background:var(--good-bg)}
+.scena{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.mare{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,4vw,2rem);color:var(--primary);margin:4px 0 10px}
+.sub{color:var(--muted);font-weight:700;margin:0 0 12px}
+.prop{font-size:24px;margin:12px 0;line-height:1.7}
+.opt{display:inline-flex;gap:6px;vertical-align:middle;margin:0 6px}
+.o{font:inherit;font-weight:800;font-size:20px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);cursor:pointer}
+.o.bine{border-color:var(--good);background:var(--good-bg);color:var(--good)}.o.rau{border-color:var(--bad);background:var(--bad-bg);animation:tr .3s}
+@keyframes tr{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cuv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.col2>div{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:80px;cursor:pointer}.col2 h4{margin:0 0 6px;font-family:var(--display);color:var(--primary)}
+.pus{display:inline-block;margin:3px;padding:4px 10px;border-radius:10px;background:var(--good-bg);font-weight:800}
+.o.sel{border-color:var(--primary);background:var(--soft)}
+.cod{display:flex;gap:10px;justify-content:center;margin:14px 0}.cod span{width:54px;height:62px;border:3px solid var(--line);border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:34px;color:var(--primary);background:var(--cream)}
+.elim{background:var(--good-bg);border-radius:14px;padding:12px;font-weight:800;margin-top:14px}
+@media(max-width:620px){.sus{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>🔍 Cazul clopoțelului dispărut</h1>
+<p class="subtitle">Rezolvă indiciile, elimină suspecții și află unde e clopoțelul clasei.</p>
+<div class="trepte" id="trepte"></div>
+<div class="chessy"><div class="av">♞</div><p id="chessy"></p></div>
+<div class="sus" id="sus"></div>
+<div class="scena" id="sc"></div>
+<p class="note">Limba română, clasele a III-a și a IV-a: ortograme, substantiv și adjectiv (a IV-a: și pronume), sinonime, despărțirea în silabe. Idee de joc inspirată de fișa „Micii detectivi ai limbii române” (Școala fără filtru); cazul și personajele sunt noi.</p>
+</main>
+<script>
+"use strict";
+{
+const st={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const amesteca=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SUS=[["🧒","Matei","ochelari și căciulă roșie"],["👧","Ilinca","fular verde și ghiozdan galben"],["👦","Tudor","mănuși albastre și ghete maro"],["👧","Bianca","codițe și geacă mov"]];
+const C={
+ III:{orto:[["Zăpada","s-a","sa","topit în curte.","s-a = se + a (verb): „zăpada se topește”"],["Bunica","i-a","ia","dat o carte.","i-a = lui + a dat"],["Ilinca își","ia","i-a","ghiozdanul.","ia = verbul a lua"]],
+  cuv:["fular","verde","zăpadă","rece","clopoțel","mic"],adj:["verde","rece","mic"],
+  sin:[["vesel","bucuros"],["rece","friguros"],["a ascunde","a dosi"],["a privi","a se uita"]],silab:["bucuros","bu-cu-ros",3,"vesel"],
+  cod:[["bucurie","bu-cu-ri-e"],["rață","ra-ță"],["apă","a-pă"],["dulce","dul-ce"]]},
+ IV:{orto:[["Copiii","s-au","sau","jucat cu zăpadă.","s-au = se + au: „copiii se joacă”"],["Vrei ceai","sau","s-au","lapte?","sau = ori"],["Doamna","ne-a","nea","citit o poveste.","ne-a = nouă + a citit"]],
+  cuv:["ea","geacă","mov","noi","fulg","pufos"],adj:["mov","pufos"],pron:["ea","noi"],
+  sin:[["harnic","silitor"],["a observa","a remarca"],["liniște","tăcere"],["curajos","viteaz"]],silab:["silitor","si-li-tor",3,"harnic"],
+  cod:[["brumă","bru-mă"],["rândunică","rân-du-ni-că"],["aluat","a-lu-at"],["dragoste","dra-gos-te"]]}};
+let T=st.get("cc.treapta","III"),out=[],pas=0;
+const $=id=>document.getElementById(id),sc=$("sc"),chessy=t=>$("chessy").textContent=t;
+function trepte(){$("trepte").innerHTML=[["III","Clasa a III-a"],["IV","Clasa a IV-a"]].map(([k,n])=>'<button class="tr'+(k===T?" on":"")+'" data-t="'+k+'">'+n+"</button>").join("");document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T=b.dataset.t;st.set("cc.treapta",T);trepte();start()})}
+function sus(vin){$("sus").innerHTML=SUS.map(([f,n,d],i)=>'<div class="su'+(out.includes(i)?" out":"")+(vin===i?" vin":"")+'"><div class="f">'+f+'</div><b>'+n+'</b><small>'+d+'</small></div>').join("")}
+function start(){out=[];pas=0;sus();chessy("Clopoțelul clasei a dispărut de pe catedră! Patru copii au trecut pe acolo. Fiecare indiciu rezolvat elimină un suspect.");
+ sc.innerHTML='<p class="mare">Cazul clopoțelului dispărut</p><p class="sub">Dimineață, clopoțelul de Crăciun era pe catedră. După pauză, nu mai era. Cineva l-a mutat fără să spună.</p><button class="btn pri" id="go">🔍 Începem ancheta</button>';$("go").onclick=i1}
+function elimina(i,txt,next){out.push(i);sus();sc.insertAdjacentHTML("beforeend",'<div class="elim">'+txt+'<br>❌ '+SUS[i][1]+' nu este vinovat'+(i===1?"ă":"")+'.</div><button class="btn pri" id="nx">Următorul indiciu ›</button>');$("nx").onclick=next}
+function i1(){const D=C[T].orto;chessy("Indiciul 1. Alege forma corectă. Gândește-te: e un singur cuvânt sau două?");
+ sc.innerHTML='<p class="mare">Indiciul 1 · Ortogramele</p>'+D.map(([a,x,y,b],k)=>'<p class="prop">'+esc(a)+' <span class="opt">'+amesteca([x,y]).map(o=>'<button class="o" data-k="'+k+'" data-o="'+esc(o)+'">'+esc(o)+"</button>").join("")+'</span> '+esc(b)+"</p>").join("")+'<div id="ms"></div>';
+ let ok=new Set();sc.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ok.has(k))return;if(b.dataset.o===D[k][1]){b.classList.add("bine");ok.add(k);$("ms").innerHTML='<p class="ind">✔ De ce? '+esc(D[k][4])+'</p>';if(ok.size===D.length)elimina(0,"Toate corecte! Martorul își amintește: persoana căutată <b>nu poartă căciulă roșie</b>.",i2)}else{b.classList.add("rau");setTimeout(()=>b.classList.remove("rau"),500);$("ms").innerHTML='<p class="ind">Indiciu: încearcă să pui alt cuvânt în loc. Dacă merge „se” sau „lui”, se scrie cu cratimă.</p>'}})}
+function i2(){const D=C[T],cols=[["sub","Substantive"],["adj","Adjective"]].concat(D.pron?[["pron","Pronume"]]:[]);let sel=null,rest=amesteca(D.cuv);
+ chessy("Indiciul 2. Alege un cuvânt, apoi atinge coloana potrivită. Întreabă-te: numește ceva, arată cum e, sau ține locul unui nume?");
+ const tip=w=>D.adj.includes(w)?"adj":D.pron&&D.pron.includes(w)?"pron":"sub";
+ const desen=()=>{sc.innerHTML='<p class="mare">Indiciul 2 · '+(D.pron?"Substantiv, adjectiv, pronume":"Substantiv sau adjectiv?")+'</p><div class="cuv">'+rest.map(w=>'<button class="o'+(w===sel?" sel":"")+'" data-w="'+esc(w)+'">'+esc(w)+"</button>").join("")+'</div><div class="col2" style="grid-template-columns:repeat('+cols.length+',1fr)">'+cols.map(([k,n])=>'<div data-c="'+k+'"><h4>'+n+'</h4>'+D.cuv.filter(w=>!rest.includes(w)&&tip(w)===k).map(w=>'<span class="pus">'+esc(w)+"</span>").join("")+"</div>").join("")+'</div><div id="ms"></div>';
+  sc.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{sel=b.dataset.w;desen()});
+  sc.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>{if(!sel)return;if(tip(sel)===c.dataset.c){rest=rest.filter(w=>w!==sel);sel=null;desen();if(!rest.length){const a=D.adj[0];elimina(1,"Primul adjectiv găsit este <b>„"+a+"”</b>. Persoana căutată <b>nu poartă nimic "+a+"</b>.",i3)}}else{$("ms").innerHTML='<p class="ind">Nu chiar. Pune întrebarea: '+(c.dataset.c==="adj"?"„cum este?”":c.dataset.c==="pron"?"„ține locul unui nume?”":"„ce este?”")+' Se potrivește pentru „'+esc(sel)+'”?</p>'}})};desen()}
+function i3(){const D=C[T];let L=amesteca(D.sin.map(x=>x[0])),R=amesteca(D.sin.map(x=>x[1])),sel=null,legat=[];
+ chessy("Indiciul 3. Atinge un cuvânt din stânga, apoi sinonimul lui din dreapta: cuvântul care spune același lucru.");
+ const desen=()=>{sc.innerHTML='<p class="mare">Indiciul 3 · Sinonimele</p><div class="col2"><div style="cursor:default">'+L.map(w=>'<button class="o'+(legat.includes(w)?" bine":w===sel?" sel":"")+'" data-l="'+esc(w)+'" style="display:block;width:100%;margin:6px 0">'+esc(w)+"</button>").join("")+'</div><div style="cursor:default">'+R.map(w=>'<button class="o'+(D.sin.some(p=>p[1]===w&&legat.includes(p[0]))?" bine":"")+'" data-r="'+esc(w)+'" style="display:block;width:100%;margin:6px 0">'+esc(w)+"</button>").join("")+'</div></div><div id="ms"></div>';
+  sc.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(!legat.includes(b.dataset.l)){sel=b.dataset.l;desen()}});
+  sc.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(!sel)return;if(D.sin.find(p=>p[0]===sel)[1]===b.dataset.r){legat.push(sel);sel=null;desen();if(legat.length===D.sin.length)intreb()}else{b.classList.add("rau");setTimeout(()=>b.classList.remove("rau"),500);$("ms").innerHTML='<p class="ind">Pune-l pe „'+esc(b.dataset.r)+'” în propoziție în locul lui „'+esc(sel)+'”. Sensul rămâne același?</p>'}})};
+ const intreb=()=>{const [w,des,n,orig]=D.silab;sc.insertAdjacentHTML("beforeend",'<p class="prop">Câte silabe are sinonimul lui „'+esc(orig)+'”?</p><div class="cuv">'+[2,3,4].map(k=>'<button class="o" data-n="'+k+'">'+k+"</button>").join("")+"</div>");
+  sc.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(+b.dataset.n===n){b.classList.add("bine");elimina(2,"„"+esc(w)+"” = "+esc(des)+": <b>"+n+" silabe</b>. Persoana căutată <b>nu are mănuși albastre</b>.",i4)}else{b.classList.add("rau");setTimeout(()=>b.classList.remove("rau"),500);$("ms").innerHTML='<p class="ind">Bate din palme la fiecare silabă: „'+esc(w)+'”.</p>'}})};desen()}
+function i4(){const D=C[T].cod;let i=0;sus();
+ chessy("Am aflat cine! Dar unde e clopoțelul? Desparte în silabe și ia prima literă a fiecărui cuvânt.");
+ const desen=()=>{sc.innerHTML='<p class="mare">Indiciul 4 · Codul secret</p><div class="cod">'+D.map((x,k)=>'<span>'+(k<i?x[0][0].toUpperCase():"?")+"</span>").join("")+'</div>'+(i<D.length?'<p class="prop">Cum desparți în silabe cuvântul <b>„'+esc(D[i][0])+'”</b>?</p><div class="cuv">'+amesteca([D[i][1],gresit(D[i][1])]).map(o=>'<button class="o" data-s="'+esc(o)+'">'+esc(o)+"</button>").join("")+'</div><div id="ms"></div>':"");
+  sc.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(b.dataset.s===D[i][1]){i++;if(i<D.length)desen();else final()}else{b.classList.add("rau");setTimeout(()=>b.classList.remove("rau"),500);$("ms").innerHTML='<p class="ind">Fiecare silabă are o vocală. Spune cuvântul rar, bătând din palme.</p>'}})};desen()}
+function gresit(s){const p=s.split("-");return [p[0]+p[1][0],p[1].slice(1)].concat(p.slice(2)).filter(Boolean).join("-")}
+function final(){const loc=C[T].cod.map(x=>x[0][0]).join("").toUpperCase();sus(3);chessy("Caz rezolvat! Ești un detectiv adevărat.");
+ sc.innerHTML='<div class="cod">'+[...loc].map(c=>"<span>"+c+"</span>").join("")+'</div><p class="mare">🏆 Bianca a mutat clopoțelul. E lângă '+loc.toLowerCase()+'!</p><p class="sub">Voia să sune clopoțelul la serbare, sub brad.</p><div class="regula">🤔 <b>De ce?</b> Ce ar fi trebuit să facă Bianca înainte să ia clopoțelul? Ce i-ai spune tu?</div><button class="btn" id="re">Încă o dată</button>'+(T==="III"?'<button class="btn pri" id="sus4">Mai greu: clasa a IV-a ›</button>':"");
+ $("re").onclick=start;const u=$("sus4");if(u)u.onclick=()=>{T="IV";st.set("cc.treapta",T);trepte();start()};try{window.atelierFireworks&&window.atelierFireworks()}catch(e){}}
+trepte();start();
+}
+</script>
+<link rel="stylesheet" href="../tema-verde.css">
+</body>
+</html>

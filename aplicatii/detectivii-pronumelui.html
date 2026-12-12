@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detectivii pronumelui</title>
+<link rel="stylesheet" href="visual-assets.css">
+<script src="visual-legacy-map.js" defer></script>
+<script src="visual-assets.js" defer></script>
+<link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
+<link rel="stylesheet" href="../atelier-theme.css">
+<link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--bg:#e8f7f4;--bg2:#fff1d6;--panel:#fff;--ink:#1f3433;--muted:#5b706e;--line:#cfe4e0;--primary:#0d7a6f;--primary-ink:#fff;--primary-edge:#09564e;--soft:#dcf2ee;--cream:#fff7e3;--cream-line:#e8c97a;--good:#1f8a4b;--good-bg:#d6f3e0;--bad:#cf2f3f;--bad-bg:#fcdcdf;--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",Verdana,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:18px;padding:20px 16px 40px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;text-align:center;margin:6px 0;color:var(--primary)}
+.subtitle{text-align:center;margin:0 0 14px;color:var(--muted);font-weight:700}
+.trepte,.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.tr{font:inherit;font-weight:800;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.tr.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.chessy{display:flex;gap:12px;align-items:center;max-width:680px;margin:0 auto 14px;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+.chessy .av{font-size:34px;line-height:1}.chessy p{margin:0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line);margin:5px}
+.btn.pri{background:var(--primary);color:var(--primary-ink);box-shadow:0 4px 0 var(--primary-edge)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.regula{max-width:720px;margin:12px auto;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:10px 14px;text-align:left}
+.ind{max-width:680px;margin:10px auto;text-align:center;background:var(--cream);border:2px dashed var(--cream-line);border-radius:14px;padding:9px 14px;font-weight:700}
+.note{color:var(--muted);font-size:15px;text-align:center;margin-top:14px}
+.misiuni{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.mb{display:flex;gap:10px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;color:var(--ink)}
+.mb:hover{border-color:var(--primary)}.mb span{font-size:30px}.mb b{display:block;font-family:var(--display);font-weight:600;color:var(--primary)}.mb small{color:var(--muted)}.mb .gata{margin-left:auto;font-size:18px}
+.joc{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:22px;margin-top:10px}
+.cer{font-family:var(--display);font-size:24px;font-weight:600;color:var(--primary);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 10px;font-weight:700}
+.bara{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap;color:var(--muted);font-size:15px;font-weight:700}
+.st{font-size:20px}
+.prop{font-size:26px;line-height:2;margin:8px 0 14px}
+.cv{display:inline-block;padding:0 6px;margin:0 1px;border-radius:8px;cursor:pointer;border-bottom:3px solid transparent}
+.cv:hover{background:var(--soft)}.cv.bine{background:var(--good-bg);border-bottom-color:var(--good)}.cv.rau{background:var(--bad-bg);animation:tr .3s}.cv.subst{text-decoration:underline wavy var(--cream-line)}
+@keyframes tr{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.opt{display:flex;flex-wrap:wrap;gap:10px}
+.ob{font:inherit;font-size:20px;font-weight:800;padding:11px 16px;border-radius:14px;border:2px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink)}
+.ob.bine{border-color:var(--good);background:var(--good-bg)}.ob.rau{border-color:var(--bad);background:var(--bad-bg);animation:tr .3s}
+.dece{margin-top:12px;padding:12px;border:2px dashed var(--cream-line);border-radius:14px;background:var(--cream)}.dece p{margin:0 0 8px;font-weight:800}.dece .ob{font-size:16px;font-weight:700}
+.text{font-size:22px;line-height:1.8;background:var(--cream);border-radius:14px;padding:12px 14px;margin:8px 0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.coloane{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.col{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:90px;cursor:pointer;background:var(--panel)}.col h4{margin:0 0 6px;font-size:16px}
+.col .pus{display:inline-block;margin:3px;padding:3px 8px;border-radius:8px;background:var(--good-bg);font-weight:800}
+.jet{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.jt{font:inherit;font-size:20px;font-weight:800;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);cursor:pointer}.jt.sel{border-color:var(--primary);background:var(--soft)}
+.fin{text-align:center;padding:20px}.fin .big{font-size:60px}
+.regula{text-align:left}
+</style>
+</head>
+<body>
+
+<main class="wrap"><h1>🕵️ Detectivii pronumelui</h1><p class="subtitle">Cuvintele care țin locul unui nume.</p><div class="trepte" id="trepte"></div>
+  <div class="chessy"><div class="av">♞</div><div><p id="chessy"></p></div></div>
+  <div class="misiuni" id="misiuni"></div>
+  <div id="zona"></div>
+  <p class="note">Programa de limba română: clasa a III-a (pronumele personal, pronumele de politețe: recunoaștere), clasa a IV-a (persoana, numărul, genul la persoana a III-a; formele de politețe). „Spre gimnaziu” atinge formele scurte, care se studiază în clasa a V-a.</p>
+</main>
+<script>
+"use strict";
+const st={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const amesteca=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const TREPTE=[["III","Clasa a III-a"],["IV","Clasa a IV-a"],["G","Spre gimnaziu"]];
+let T=new URLSearchParams(location.search).get("treapta")||st.get("dp.treapta",null)||(/clasa=IV/.test(location.search)?"IV":"III");
+/* ---------- conținut: propoziții din viața copiilor ---------- */
+/* [cuvinte între acolade] = pronume; ținta „cine”: substantivul înlocuit */
+const GASESTE={
+ III:[["{Eu} merg la școală cu Ionuț.","eu = persoana care vorbește"],["Bunica face plăcinte. {Ea} ne cheamă la masă.","ea ține locul bunicii"],["Mihai are o minge nouă. {El} o arată colegilor.","el ține locul lui Mihai"],["{Noi} plantăm flori în curtea școlii.","noi = eu și alți copii"],["Tu ai adus frunze? {Tu} ești harnic!","tu = cel cu care vorbesc"],["Oile pasc pe deal. {Ele} sunt păzite de Azor.","ele ține locul oilor"],["Copiii au ieșit la săniuș. {Ei} râd și aleargă.","ei ține locul copiilor"],["{Voi} veniți la serbare?","voi = cei cu care vorbesc"]],
+ IV:[["Maria și Elena desenează. {Ele} lucrează împreună, iar {eu} le ajut.","ele = Maria și Elena; eu = cel care vorbește"],["Bunicul repară gardul. {Dumnealui} lucrează de dimineață.","dumnealui = formă de politețe pentru bunicul"],["{Noi} am citit povestea, iar {voi} ați desenat-o.","noi și voi: persoana I și a II-a, plural"],["Fratele meu e la oraș. {El} ne scrie în fiecare duminică.","el ține locul fratelui"],["{Dumneavoastră} ne veți însoți în excursie, doamna învățătoare?","formă de politețe pentru o persoană respectată"],["Câinele a lătrat. {El} a simțit vulpea.","el ține locul câinelui"]],
+ G:[["Mama {mă} cheamă la masă.","mă = pe mine (formă scurtă)"],["{Îi} dau bunicii un buchet de flori.","îi = bunicii (formă scurtă)"],["Pe Ana {o} așteptăm la poartă.","o = pe Ana"],["Doamna învățătoare {ne} citește o poveste.","ne = nouă"],["Pe tine {te} caută Mihai.","te = pe tine"],["Prietenilor {le} trimitem felicitări.","le = lor"]]};
+/* înlocuiește substantivul subliniat */
+const INLOC={
+ III:[["Ana citește. [Ana] are o carte nouă.","ea",["el","ea","ei"],"Ana e o fată, una singură"],["Bunicul taie lemne. [Bunicul] e harnic.","el",["el","ea","ele"],"bunicul e o persoană, de gen masculin"],["Fetele cântă. [Fetele] au voci frumoase.","ele",["ea","ei","ele"],"fetele: mai multe, feminin"],["Băieții joacă fotbal. [Băieții] aleargă.","ei",["el","ei","ele"],"băieții: mai mulți, masculin"],["Pisica doarme. [Pisica] stă la soare.","ea",["el","ea","ele"],"o pisică, feminin"]],
+ IV:[["Ionuț și Ana merg la bibliotecă. [Ionuț și Ana] împrumută cărți.","ei",["ei","ele","el"],"un băiat și o fată: folosim ei"],["Vacile se întorc de la păscut. [Vacile] sunt obosite.","ele",["ei","ele","ea"],"vacile: plural, feminin"],["Merele au căzut din pom. [Merele] sunt dulci.","ele",["ei","ele","el"],"merele: plural; în română spunem «ele»"],["Copacul a înflorit. [Copacul] e plin de albine.","el",["el","ea","ei"],"un copac: singular, masculin"],["Dumitru și tatăl lui repară bicicleta. [Dumitru și tatăl lui] lucrează în curte.","ei",["ei","ele","noi"],"doi băieți/bărbați: ei"]],
+ G:[["Văd [pe Ana] la magazin.","o",["o","îl","le"],"pe cine? pe Ana → o: „O văd la magazin.”"],["Dau [lui Mihai] o carte.","îi",["îi","îl","ne"],"cui? lui Mihai → îi: „Îi dau o carte.”"],["Ajutăm [pe colegi] la teme.","îi",["îi","le","o"],"pe cine? pe colegi → îi: „Îi ajutăm la teme.”"],["Spunem [fetelor] o ghicitoare.","le",["le","îi","o"],"cui? fetelor → le: „Le spunem o ghicitoare.”"]]};
+/* persoana: cine vorbește, cu cine se vorbește, despre cine */
+const PERS=[["eu",1,"s"],["tu",2,"s"],["el",3,"s","m"],["ea",3,"s","f"],["noi",1,"p"],["voi",2,"p"],["ei",3,"p","m"],["ele",3,"p","f"]];
+/* politețe */
+const POL={
+ III:[["Doamna învățătoare intră în clasă. Ce formă folosim când vorbim cu ea?","dumneavoastră",["tu","dumneavoastră"],"vorbim cu respect unui adult"],["Vorbești cu colegul tău de bancă.","tu",["tu","dumneavoastră"],"cu un coleg vorbim firesc"],["Îi spui bunicului: „___ ne-ați adus mere?”","dumneavoastră",["tu","dumneavoastră"],"bunicilor le arătăm respect"],["Vorbești cu fratele tău mai mic.","tu",["tu","dumneavoastră"],"cu fratele vorbim firesc"],["Îl întrebi pe domnul primar ceva.","dumneavoastră",["tu","dumneavoastră"],"unei persoane oficiale îi vorbim politicos"]],
+ IV:[["Despre domnul director: „___ a deschis serbarea.”","dumnealui",["dumnealui","dumneaei","dumneata"],"despre un bărbat, cu respect"],["Despre doamna doctor: „___ ne-a vaccinat.”","dumneaei",["dumnealui","dumneaei","dumnealor"],"despre o femeie, cu respect"],["Despre bunici: „___ ne așteaptă la poartă.”","dumnealor",["dumnealor","dumneaei","dumneavoastră"],"despre mai multe persoane"],["Îi vorbești unui vecin mai în vârstă, apropiat familiei: „___ ai văzut pisica?”","dumneata",["dumneata","dumnealui","dumnealor"],"politețe mai familiară, către o persoană"],["Despre preotul satului: „___ a binecuvântat școala.”","dânsul",["dânsul","dânsa","dânșii"],"despre un bărbat, cu respect"]],
+ G:[["Îi scrii o scrisoare doamnei directoare.","dumneavoastră",["dumneata","dumneavoastră","dânsa"],"în scris, unei persoane oficiale: cel mai politicos"],["Vorbești despre învățătoarea ta cu mama: „___ ne-a dat temă.”","dânsa",["dânsa","dânsul","dumneata"],"despre o femeie, cu respect"]]};
+/* ---------- starea ---------- */
+const prog=st.get("dp.prog",{});
+const MIS=[["descopera","🔍","Descoperă","Cine ține locul cui?"],["gaseste","🕵️","Găsește pronumele","Atinge pronumele din propoziție"],["inlocuieste","🔁","Pune pronumele","În locul substantivului"],["persoana","👥","Persoana și numărul","Eu, tu, el… unde stau?"],["politete","🎩","Politețe","Cum vorbim cu respect"]];
+const chessy=t=>document.getElementById("chessy").textContent=t;
+function trepte(){document.getElementById("trepte").innerHTML=TREPTE.map(([k,n])=>'<button class="tr'+(k===T?" on":"")+'" data-t="'+k+'">'+n+"</button>").join("");
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T=b.dataset.t;st.set("dp.treapta",T);trepte();meniu()})}
+function meniu(){
+  chessy(T==="III"?"Salut, detectivule! Azi căutăm cuvinte care țin locul altor cuvinte. Începe cu „Descoperă”.":T==="IV"?"Ai crescut, detectivule! Acum urmărim și persoana, numărul și genul pronumelui.":"Misiune grea: pronumele se ascund și în forme scurte, ca „mă”, „îi”, „le”. În clasa a V-a le vei învăța pe toate.");
+  document.getElementById("misiuni").innerHTML=MIS.map(([id,e,t,s])=>'<button class="mb" data-m="'+id+'"><span>'+e+"</span><div><b>"+t+"</b><small>"+s+"</small></div>"+(prog[T+id]?'<span class="gata">'+"⭐".repeat(Math.min(3,prog[T+id]))+"</span>":"")+"</button>").join("")+(T==="G"?'<a class="mb" href="../povestea-pronumelui.html" style="text-decoration:none;color:inherit"><span>📜</span><div><b>Povestea pronumelui</b><small>Formele pe întrebări (pentru învățător)</small></div></a>':"");
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>({descopera,gaseste,inlocuieste,persoana,politete})[b.dataset.m]());
+  document.getElementById("zona").innerHTML="";
+}
+const zona=document.getElementById("zona");
+function cadru(titlu,sub,corp,i,n,bune){zona.innerHTML='<div class="joc"><p class="cer">'+titlu+'</p><p class="sub">'+sub+'</p>'+(n?'<div class="bara"><span class="st">'+"⭐".repeat(bune)+"☆".repeat(Math.max(0,n-bune))+"</span><span>Runda "+(i+1)+" din "+n+"</span></div>":"")+corp+'<div class="ctl"><button class="btn" data-inapoi>‹ Misiunile</button></div></div>';
+  zona.querySelector("[data-inapoi]").onclick=meniu;zona.scrollIntoView({behavior:"smooth",block:"start"})}
+/* o serie de runde; prima încercare corectă = stea; la greșeală, indiciu și încă o încercare */
+function serie(id,R,desen){let i=0,bune=0,gr=false;
+  const next=()=>{if(i>=R.length)return final(id,bune,R.length);desen(R[i],i,R.length,bune,ok=>{if(ok){if(!gr)bune++;gr=false;i++;setTimeout(next,900)}else gr=true})};next()}
+function final(id,bune,n){const k=bune===n?3:bune>=n-1?2:1;prog[T+id]=Math.max(prog[T+id]||0,k);st.set("dp.prog",prog);
+  const urm=T==="III"?"IV":T==="IV"?"G":null;
+  zona.innerHTML='<div class="joc fin"><div class="big">'+(k===3?"🏆":"🌟")+'</div><p class="cer">'+(k===3?"Toate din prima! Ești un detectiv adevărat.":"Bravo! Ai dus misiunea la capăt.")+'</p><p class="st">'+"⭐".repeat(bune)+"☆".repeat(n-bune)+'</p><div class="ctl" style="justify-content:center"><button class="btn" data-r>Încă o dată</button><button class="btn" data-m>Alte misiuni</button>'+(k===3&&urm?'<button class="btn pri" data-u>Prea ușor? Treci la „'+TREPTE.find(x=>x[0]===urm)[1]+'”</button>':"")+"</div></div>";
+  zona.querySelector("[data-r]").onclick=()=>({descopera,gaseste,inlocuieste,persoana,politete})[id]();zona.querySelector("[data-m]").onclick=meniu;
+  const u=zona.querySelector("[data-u]");if(u)u.onclick=()=>{T=urm;st.set("dp.treapta",T);trepte();meniu()};trepte();}
+/* întrebarea „de ce?”: gândim, nu ghicim */
+function deCe(el,corect,gresite,gata){const o=amesteca([corect].concat(gresite));
+  el.insertAdjacentHTML("beforeend",'<div class="dece"><p>🤔 De ce?</p><div class="opt">'+o.map((x,j)=>'<button class="ob" data-d="'+j+'">'+esc(x)+"</button>").join("")+"</div></div>");
+  el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.d]===corect;b.classList.add(ok?"bine":"rau");if(ok)gata();else setTimeout(()=>b.classList.remove("rau"),600)})}
+/* ---------- 0. Descoperă: copilul găsește singur regula ---------- */
+function descopera(){
+  const A="Ana merge la fântână. Ana duce o găleată. Ana se întoarce repede.",B="Ana merge la fântână. Ea duce o găleată. Ea se întoarce repede.";
+  cadru("🔍 Descoperă","Citește cele două texte. Ce s-a schimbat?",'<div class="text">1. '+A+'</div><div class="text">2. '+B+'</div><p><b>Ce cuvânt ține locul cuvântului „Ana” în textul 2?</b></p><div class="opt">'+["Ea","fântână","găleată"].map(x=>'<button class="ob" data-x="'+x+'">'+x+"</button>").join("")+"</div><div id='d2'></div>");
+  chessy("Uită-te bine: în primul text, „Ana” se repetă de trei ori. Sună bine?");
+  zona.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const ok=b.dataset.x==="Ea";b.classList.add(ok?"bine":"rau");if(!ok){setTimeout(()=>b.classList.remove("rau"),600);zona.querySelector("#d2").innerHTML='<p class="ind">Indiciu: caută cuvântul care apare în textul 2 exact unde în textul 1 era „Ana”.</p>';return}
+    const d=zona.querySelector("#d2");d.innerHTML="";deCe(d,"ca să nu repetăm mereu „Ana”",["pentru că Ana e mică","pentru că așa e mai lung"],()=>{
+      d.insertAdjacentHTML("beforeend",'<div class="regula">🔑 <b>Pronumele personal</b> este cuvântul care <b>ține locul unui nume</b> (substantiv), ca să nu-l repetăm. Exemple: eu, tu, el, ea, noi, voi, ei, ele.'+(T!=="III"?" Pronumele are <b>persoană</b> (cine vorbește: I, cu cine se vorbește: a II-a, despre cine se vorbește: a III-a), <b>număr</b> (singular, plural) și, la persoana a III-a, <b>gen</b> (el, ei / ea, ele).":"")+(T==="G"?" Pronumele are și <b>forme scurte</b>: mă, te, îl, o, ne, vă, îi, le, mi, ți, i.":"")+'</div><div class="ctl"><button class="btn pri" data-go>Acum, misiunea „Găsește pronumele” ›</button></div>');
+      prog[T+"descopera"]=3;st.set("dp.prog",prog);chessy("Ai descoperit singur regula! Așa lucrează un detectiv.");
+      d.querySelector("[data-go]").onclick=gaseste})})}
+/* ---------- 1. Găsește pronumele ---------- */
+function gaseste(){const R=amesteca(GASESTE[T]).slice(0,5);
+  serie("gaseste",R,([p,expl],i,n,bune,gata)=>{
+    const tok=[];p.replace(/\{([^}]+)\}|([^\s{}]+)/g,(m,a,b)=>{tok.push(a?{w:a,p:1}:{w:b,p:0})});
+    const tinta=tok.filter(x=>x.p).length;
+    cadru("🕵️ Găsește pronumele","Atinge "+(tinta>1?"toate cele "+tinta+" pronume":"pronumele")+" din propoziție.",'<div class="prop">'+tok.map((x,j)=>'<span class="cv" data-j="'+j+'">'+esc(x.w)+"</span>").join(" ")+'</div><div id="dd"></div>',i,n,bune);
+    chessy(T==="G"?"Atenție: unele pronume sunt foarte scurte și se lipesc de verb.":"Caută cuvântul care ține locul unui nume sau arată cine vorbește.");
+    let rest=tinta,gresit=0;
+    zona.querySelectorAll(".cv").forEach(c=>c.onclick=()=>{if(c.classList.contains("bine")||!rest)return;const x=tok[+c.dataset.j];
+      if(x.p){c.classList.add("bine");if(--rest===0)deCe(zona.querySelector("#dd"),expl,amesteca(["arată o acțiune","arată cum este cineva","este un nume de lucru"]).slice(0,2),()=>gata(true))}
+      else{c.classList.add("rau");gata(false);gresit++;setTimeout(()=>c.classList.remove("rau"),500);
+        if(gresit===2)zona.querySelector("#dd").innerHTML='<p class="ind">Indiciu: pronumele sunt cuvinte ca '+(T==="G"?"mă, te, îl, o, ne, vă, îi, le":"eu, tu, el, ea, noi, voi, ei, ele"+(T==="IV"?", dumnealui, dumneavoastră":""))+".</p>"}})})}
+/* ---------- 2. Pune pronumele în locul substantivului ---------- */
+function inlocuieste(){const R=amesteca(INLOC[T]).slice(0,5);
+  serie("inlocuieste",R,([p,ok,opt,expl],i,n,bune,gata)=>{
+    const html=esc(p).replace(/\[([^\]]+)\]/,'<span class="cv subst">$1</span>');
+    cadru("🔁 Pune pronumele","Ce pronume poate ține locul cuvintelor subliniate?",'<div class="prop">'+html+'</div><div class="opt">'+amesteca(opt).map(x=>'<button class="ob" data-o="'+esc(x)+'">'+esc(x)+"</button>").join("")+'</div><div id="dd"></div>',i,n,bune);
+    chessy(T==="G"?"Întreabă: pe cine? sau cui?":"Gândește-te: e unul sau sunt mai mulți? E băiat sau fată?");
+    zona.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const k=b.dataset.o===ok;b.classList.add(k?"bine":"rau");
+      if(k){if(T!=="G")zona.querySelector(".subst").textContent=ok;zona.querySelector(".subst").classList.add("bine");deCe(zona.querySelector("#dd"),expl,amesteca(["sună mai frumos","așa am ales la întâmplare","e cel mai scurt cuvânt"]).slice(0,2),()=>gata(true))}
+      else{gata(false);setTimeout(()=>b.classList.remove("rau"),600);zona.querySelector("#dd").innerHTML='<p class="ind">Indiciu: '+(T==="G"?"pune întrebarea „pe cine?” sau „cui?”.":"numără câți sunt și gândește-te dacă sunt băieți sau fete.")+"</p>"}})})}
+/* ---------- 3. Persoana și numărul (sortare) ---------- */
+function persoana(){
+  const lista=T==="III"?PERS.map(x=>x[0]):T==="IV"?PERS.map(x=>x[0]).concat(["dumnealui","dumneaei","dumnealor"]):["mă","te","îl","ne","vă","le"];
+  const col=T==="III"?[["1","Persoana I · cine vorbește"],["2","Persoana a II-a · cu cine se vorbește"],["3","Persoana a III-a · despre cine se vorbește"]]
+    :T==="IV"?[["1s","Pers. I, singular"],["1p","Pers. I, plural"],["2s","Pers. a II-a, singular"],["2p","Pers. a II-a, plural"],["3s","Pers. a III-a, singular"],["3p","Pers. a III-a, plural"]]
+    :[["1","Persoana I"],["2","Persoana a II-a"],["3","Persoana a III-a"]];
+  const unde=w=>{const P={dumnealui:[3,"s"],dumneaei:[3,"s"],dumnealor:[3,"p"],"mă":[1,"s"],te:[2,"s"],"îl":[3,"s"],ne:[1,"p"],"vă":[2,"p"],le:[3,"p"]};const x=PERS.find(y=>y[0]===w);const r=x?[x[1],x[2]]:P[w];return T==="IV"?r[0]+r[1]:String(r[0])};
+  const ramase=amesteca(lista);let sel=null,gres=0;
+  cadru("👥 Persoana"+(T==="IV"?" și numărul":""),"Alege un pronume, apoi atinge căsuța în care se potrivește.",'<div class="jet"></div><div class="coloane">'+col.map(([k,n])=>'<div class="col" data-c="'+k+'"><h4>'+n+"</h4></div>").join("")+'</div><div id="dd"></div>');
+  chessy("Întreabă-te: e cel care vorbește, cel cu care vorbești sau cel despre care vorbești?");
+  const jet=zona.querySelector(".jet"),deseneaza=()=>{jet.innerHTML=ramase.map(w=>'<button class="jt'+(w===sel?" sel":"")+'" data-w="'+w+'">'+w+"</button>").join("");jet.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{sel=b.dataset.w;deseneaza()})};deseneaza();
+  zona.querySelectorAll(".col").forEach(c=>c.onclick=()=>{if(!sel)return;if(unde(sel)===c.dataset.c){c.insertAdjacentHTML("beforeend",'<span class="pus">'+sel+"</span>");ramase.splice(ramase.indexOf(sel),1);sel=null;deseneaza();
+      if(!ramase.length){const n=lista.length,b=Math.max(0,n-gres);prog[T+"persoana"]=Math.max(prog[T+"persoana"]||0,gres===0?3:gres<3?2:1);st.set("dp.prog",prog);
+        deCe(zona.querySelector("#dd"),"„noi” înseamnă „eu” împreună cu alții",["„noi” înseamnă „tu” și „el”","„noi” e la persoana a III-a"],()=>{zona.querySelector("#dd").insertAdjacentHTML("beforeend",'<div class="regula">'+(gres===0?"🏆 Fără nicio greșeală!":"🌟 Gata!")+" Persoana I = cine vorbește, a II-a = cu cine vorbim, a III-a = despre cine vorbim.</div>");trepte();})}}
+    else{c.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],{duration:300});gres++;
+      zona.querySelector("#dd").innerHTML='<p class="ind">Indiciu pentru „'+sel+'”: spune o propoziție cu el. Cine face acțiunea: tu, cel cu care vorbești sau altcineva?</p>'}})}
+/* ---------- 4. Politețe ---------- */
+function politete(){const R=amesteca(POL[T==="G"?"G":T]).concat(T==="G"?amesteca(POL.IV).slice(0,3):[]).slice(0,5);
+  serie("politete",R,([p,ok,opt,expl],i,n,bune,gata)=>{
+    cadru("🎩 Politețe","Alege forma potrivită.",'<div class="prop" style="font-size:22px">'+esc(p)+'</div><div class="opt">'+amesteca(opt).map(x=>'<button class="ob" data-o="'+esc(x)+'">'+esc(x)+"</button>").join("")+'</div><div id="dd"></div>',i,n,bune);
+    chessy("Cu cine vorbim? Despre cine vorbim? Un adult, o persoană oficială sau un prieten?");
+    zona.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const k=b.dataset.o===ok;b.classList.add(k?"bine":"rau");
+      if(k)deCe(zona.querySelector("#dd"),expl,amesteca(["e mai lung","așa vorbim cu toată lumea","nu contează"]).slice(0,2),()=>gata(true));
+      else{gata(false);setTimeout(()=>b.classList.remove("rau"),600);zona.querySelector("#dd").innerHTML='<p class="ind">Indiciu: unui adult sau unei persoane oficiale îi vorbim cu respect; despre un bărbat spunem „dumnealui”/„dânsul”, despre o femeie „dumneaei”/„dânsa”.</p>'}})})}
+trepte();meniu();
+</script>
+<link rel="stylesheet" href="../tema-verde.css">
+</body>
+</html>
