@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activitatea lecției · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../atelier-theme.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;color:#152e27;background:#f4f7ef;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:1.25rem}
+a{color:#18533e}
+h1{line-height:1.15}
+fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid #c8d6ca;border-radius:1rem;background:white}
+legend{font-weight:750;padding:0 .4rem}
+label{display:flex;align-items:flex-start;gap:.45rem;margin:.5rem 0}
+input[type=radio]{flex:none;margin-top:.35rem}
+button{border:0;border-radius:.65rem;background:#226247;color:white;padding:.65rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.score{font-weight:750}
+.feedback{margin:.5rem 0 0}
+.answer-space{border-bottom:1px solid #b1c2b9;min-height:1.9rem}
+@media print{body{background:white}main{max-width:none;padding:0}fieldset{break-inside:avoid}.screen-only{display:none!important}#answers:not([hidden]){break-before:page}}
+</style>
+<script src="../date/parcurs-lectie.js" defer></script>
+<script src="parcurs-lectie.js" defer></script>
+</head>
+<body>
+<main>
+<a id="back" class="screen-only" href="../index.html">Înapoi la lecție</a>
+<p id="context"></p>
+<h1 id="title">Activitatea lecției</h1>
+<p id="instructions"></p>
+<form id="activity"></form>
+<div class="screen-only">
+  <button id="submit" form="activity" hidden>Verifică răspunsurile</button>
+  <button id="print" type="button" hidden>Tipărește</button>
+  <label id="include" hidden><input id="showAnswers" type="checkbox"> Include pagina de răspunsuri</label>
+</div>
+<p id="score" class="score" role="status"></p>
+<section id="answers" hidden aria-labelledby="answers-title">
+<h2 id="answers-title">Răspunsuri</h2>
+<ol id="answerList"></ol>
+</section>
+</main>
+</body>
+</html>

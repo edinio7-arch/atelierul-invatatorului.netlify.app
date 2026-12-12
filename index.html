@@ -378,7 +378,7 @@ b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secț
 <script src="date/ordine-lectii-clasa-iii.js"></script>
 <script src="date/teme-fise.js"></script><script src="date/jocuri-din-drive.js"></script><script src="date/obiective-lectii.js?v=2"></script>
 <script src="aplicatii/lesson-bank.js"></script>
-<script src="date/tehnici-predare.js"></script><script id="atelier-parcurs-script">
+<script src="date/tehnici-predare.js"></script><script src="date/parcurs-lectie.js"></script><script id="atelier-parcurs-script">
 (function(){
  const grades=[["CP","Clasa pregătitoare","#e6f4ed","#287158"],["I","Clasa I","#e8f0fd","#386b9e"],["II","Clasa a II-a","#f3eafd","#77539d"],["III","Clasa a III-a","#fff0de","#a66a2e"],["IV","Clasa a IV-a","#fce9ec","#a34c67"]];
  const subjects=[
@@ -577,7 +577,9 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    const techniqueTopics = window.atelierTeaching.entries.filter(entry =>
      entry.grades.includes(forGrade) && entry.subject === forSubject && !entry.plan
    ).map(entry => entry.lesson);
-   const knownTopics = [...worksheetTopics(forGrade, forSubject), ...modelsForSubject(forGrade, forSubject).map(model => model.title), ...objectiveTopics, ...techniqueTopics];
+   const practiceTopics = window.atelierPractice.topics
+     .filter(topic => topic.grades.includes(forGrade) && topic.subject === forSubject).map(topic => topic.lesson);
+   const knownTopics = [...worksheetTopics(forGrade, forSubject), ...modelsForSubject(forGrade, forSubject).map(model => model.title), ...objectiveTopics, ...techniqueTopics, ...practiceTopics];
    const titles = units.length ? [...units.flatMap(unit => unit.lessons.map(([title]) => title)), ...knownTopics]
      : [...knownTopics, ...(gradeSpecificTopics[forGrade]?.[forSubject] || examples[forSubject] || []),
         ...pool.filter(item => !item.sourcePath).flatMap(item => item.topics || [])];
@@ -739,6 +741,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
 
  function lessonMaterials(pool) {
    const plan = window.atelierMatchObjective?.(grade,subject,lesson);
+   const practice = window.atelierPractice.match(grade, subject, lesson);
    const longDivision = ["III","IV"].includes(grade) && subject === "Matematică" &&
      (lesson === "Cazuri speciale de împărțire" ||
        (/împărțirea.+(?:o cifră|o singură cifră)/i.test(lesson) && !/număr de două cifre$/i.test(lesson)));
@@ -810,7 +813,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    if (mode === "predare") {
      const teaching = create("section", null, "lp-objectives lesson-teaching");
      const methods = window.atelierTeaching.forLesson(grade, subject, lesson).filter(entry => entry.steps.length);
-     teaching.append(create("h3", "Cum predau această lecție"));
+     teaching.append(create("h3", "Cum predau eu"));
      const linkedTools = new Set([...actions.querySelectorAll("a")].map(link => link.getAttribute("href")));
      for (const method of methods) {
        const details = create("details", null, "directory-fold");
@@ -843,6 +846,18 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        teaching.append(guided);
      }
      root.append(teaching);
+     if (practice?.steps?.length) {
+       const proposal = create("section", null, "lp-objectives lesson-teaching");
+       proposal.append(create("h3", "Propunere de predare · " + practice.title));
+       const sequence = create("ol", null, "lp-teaching-sequence");
+       for (const [label,instructions] of practice.steps) {
+         const step = create("li");
+         step.append(create("strong",label),create("p",instructions));
+         sequence.append(step);
+       }
+       proposal.append(sequence);
+       root.append(proposal);
+     }
    } else if (actions.children.length) root.append(actions);
    if (plan && mode !== "fise") root.append(objectivePanel(plan));
    if (mode === "predare") {
@@ -850,6 +865,25 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      action(project,"Generează proiectul lecției","aplicatii/generator-proiect-lectie.html?" +
        new URLSearchParams({clasa:grade,materie:subjectForGrade() || worksheetSubject(),lectie:lesson}));
      root.append(project);
+     if (["Matematică","Română"].includes(subject)) {
+       const sequence = create("section",null,"lp-objectives");
+       sequence.append(create("h3","Exersare, recapitulare și evaluare"));
+       const activity = create("div",null,"lp-actions");
+       const open = (label, stage) => action(activity,label,"aplicatii/parcurs-lectie.html?"+
+         new URLSearchParams({clasa:grade,materie:subject,lectie:lesson,etapa:stage}));
+       if (practice) {
+         open("Joc pentru înțelegere","intelegere");
+         open("Joc de recapitulare","joc-recapitulare");
+         open("Fișă de recapitulare","recapitulare");
+         open("Evaluare fără indicii","evaluare");
+       } else {
+         action(activity,"Jocurile lecției","?"+new URLSearchParams({mod:"jocuri",clasa:grade,materie:subject,lectie:lesson})+"#learningPath");
+       }
+       action(activity,"Fișa lecției","aplicatii/fise-zilnice.html?"+new URLSearchParams({clasa:grade,materie:worksheetSubject(),tema:lesson}));
+       sequence.append(activity);
+       if (!practice) sequence.append(create("p","Recapitularea și evaluarea dedicate acestei lecții urmează să fie adăugate.","lp-sub"));
+       root.append(sequence);
+     }
    }
 
    const game = item => /joc|simulare|interactiv/.test(normalized([item.type, item.group, item.title].join(" ")));
