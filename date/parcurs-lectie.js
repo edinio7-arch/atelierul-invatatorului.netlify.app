@@ -180,18 +180,19 @@
       const practicePanel = heritage.find(node=>node.firstElementChild?.textContent==="Exersare, recapitulare și evaluare");
       const pronouns = content.querySelector("[data-pronoun-games]");
       if (pronouns) games.append(pronouns);
-      const links = practicePanel?.querySelectorAll("a[href]") || [];
+      const destination = link => link.getAttribute("href") || link.dataset.ap || "";
+      const links = practicePanel?.querySelectorAll("a[href],a[data-ap]") || [];
       for (const link of links) {
-        const kind = new URL(link.href,location.href).searchParams.get("etapa");
+        const kind = new URL(destination(link),location.href).searchParams.get("etapa");
         (kind==="recapitulare"?review:kind==="evaluare"?assessment:games).append(link);
       }
       practicePanel?.remove();
-      const projectActions = heritage.find(node=>node.classList.contains("lp-actions")&&Array.from(node.querySelectorAll("a")).some(link=>/generator-proiect-lectie\.html/.test(link.href)));
-      if (projectActions) {
-        for (const link of Array.from(projectActions.querySelectorAll("a"))) {
-          if (/fise-zilnice\.html/.test(link.href)) worksheet.append(link);
-          else if (/mod=jocuri/.test(link.href)) {
-            if (!games.querySelector('a[href*="mod=jocuri"]')) games.append(link);
+      for (const node of heritage.filter(el=>el.classList.contains("lp-actions"))) {
+        for (const link of Array.from(node.querySelectorAll("a"))) {
+          const url = destination(link);
+          if (/fise-zilnice\.html/.test(url)) worksheet.append(link);
+          else if (/mod=jocuri/.test(url)) {
+            if (!Array.from(games.querySelectorAll("a")).some(item=>/mod=jocuri/.test(destination(item)))) games.append(link);
             else link.remove();
           }
         }
