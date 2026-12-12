@@ -113,9 +113,110 @@
       section.append(heading,actions);
       content.append(section);
     }
+    function organizeLesson() {
+      const content = document.getElementById("lpContent");
+      const heading = document.getElementById("lpTitle");
+      const params = new URLSearchParams(location.search);
+      const lesson = heading?.textContent.trim();
+      if (!content || !lesson || !params.get("lectie") ||
+          document.querySelector('[data-lp-mode="predare"]')?.getAttribute("aria-pressed") !== "true" ||
+          content.querySelector("[data-lesson-layout]") || content.querySelector(".lp-class-grid,.lp-subject-grid,.lp-filter")) return;
+
+      function element(tag,text) {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        return node;
+      }
+      function section(title) {
+        const node = element("section");
+        node.className = "lp-objectives";
+        node.append(element("h3",title));
+        return node;
+      }
+      function note(node,text) {
+        const p = element("p",text);
+        p.className = "lp-sub";
+        node.append(p);
+      }
+      const heritage = Array.from(content.children);
+      const overview = section("Conținutul orei");
+      overview.dataset.lessonLayout = "";
+      const curriculum = section("Încadrarea în programă");
+      const teaching = section("Cum predau eu");
+      const games = section("Jocuri");
+      const worksheet = section("Fișa de lucru");
+      const review = section("Recapitulare");
+      const assessment = section("Evaluare");
+      const groups = [overview,curriculum,teaching,games,worksheet,review,assessment];
+      const cpNumber = params.get("clasa")==="CP" && params.get("materie")==="Matematică" &&
+        /numerele naturale (de la|în concentrul) 0\s*(la|[-–])\s*20/i.test(lesson);
+      const objective = heritage.find(node=>node.classList.contains("lp-objective"));
+      note(overview,cpNumber ? "Formarea, citirea și scrierea numerelor de la 10 la 20." : lesson);
+      if (cpNumber) note(curriculum,"Numerele naturale 0–31 (Matematică și explorarea mediului, clasa pregătitoare).");
+      if (objective) curriculum.append(objective);
+      else if (!cpNumber) note(curriculum,"Competența specifică nu este încă asociată acestei lecții în Atelier.");
+      const previousTeaching = heritage.find(node=>node.classList.contains("lesson-teaching") && node.firstElementChild?.textContent==="Cum predau eu");
+      if (previousTeaching) {
+        for (const child of [...previousTeaching.children].slice(1)) {
+          if (cpNumber && child.matches(".lp-sub")) continue;
+          teaching.append(child);
+        }
+        previousTeaching.remove();
+      }
+      if (cpNumber) {
+        teaching.prepend(element("h4","Cutiile U și Z – bețișoarele care zboară spre zece"));
+        teaching.prepend(teaching.querySelector("h3"));
+        note(teaching,"Materiale: două cutii marcate U și Z, bețișoare și elastice.");
+        const steps=element("ol");
+        for (const text of [
+          "Pun câte un bețișor în cutia U, până la 9. Când ajung la 10, arăt cele zece degete. Leg bețișoarele cu un elastic și mut mănunchiul în cutia Z. U rămâne goală.",
+          "Fac un bețișor să zboare spre mănunchi. «Unu se duce spre zece. Unsprezece!» Bețișorul rămâne în U. Apoi două bețișoare zboară spre zece și obținem doisprezece. Continuăm până la 19.",
+          "La următorul bețișor se strâng din nou 10 în U. Le leg, mut al doilea mănunchi în Z și îi întreb ce văd: două zeci și nicio unitate. Scriem 20.",
+          "La final, arăt ce se întâmplă dacă mai vine un bețișor: două zeci și o unitate. Numim 21 ca anticipare pentru lecția următoare."
+        ]) steps.append(element("li",text));
+        teaching.append(steps);
+        note(games,"Joc fizic pentru înțelegere: «Mai vine un băț». Un elev pornește de la 9 sau de la 19. Altul adaugă bățul și explică de ce leagă mănunchiul și îl mută în Z.");
+      }
+      const practicePanel = heritage.find(node=>node.firstElementChild?.textContent==="Exersare, recapitulare și evaluare");
+      const pronouns = content.querySelector("[data-pronoun-games]");
+      if (pronouns) games.append(pronouns);
+      const links = practicePanel?.querySelectorAll("a[href]") || [];
+      for (const link of links) {
+        const kind = new URL(link.href,location.href).searchParams.get("etapa");
+        (kind==="recapitulare"?review:kind==="evaluare"?assessment:games).append(link);
+      }
+      practicePanel?.remove();
+      const projectActions = heritage.find(node=>node.classList.contains("lp-actions")&&Array.from(node.querySelectorAll("a")).some(link=>/generator-proiect-lectie\.html/.test(link.href)));
+      if (projectActions) {
+        for (const link of Array.from(projectActions.querySelectorAll("a"))) {
+          if (/fise-zilnice\.html/.test(link.href)) worksheet.append(link);
+          else if (/mod=jocuri/.test(link.href)) {
+            if (!games.querySelector('a[href*="mod=jocuri"]')) games.append(link);
+            else link.remove();
+          }
+        }
+      }
+      if (!games.querySelector("a") && params.get("clasa") && params.get("materie")) {
+        const link=element("a","Vezi jocurile asociate lecției");
+        const query=new URLSearchParams({mod:"jocuri",clasa:params.get("clasa"),materie:params.get("materie"),lectie:lesson});
+        link.href="?"+query+"#learningPath";
+        games.append(link);
+      }
+      if (teaching.children.length===1) note(teaching,"Tehnica personală nu este încă documentată.");
+      for (const node of [worksheet,review,assessment]) {
+        if (node.children.length===1) note(node,"Materialul dedicat nu este încă adăugat.");
+      }
+      for (const node of [games,worksheet,review,assessment]) {
+        const actions=element("div");actions.className="lp-actions";
+        for (const link of Array.from(node.children).filter(el=>el.tagName==="A"))actions.append(link);
+        if(actions.children.length)node.append(actions);
+      }
+      content.prepend(...groups);
+    }
     function addActivities() {
       showWorkshop();
       showPronounGames();
+      organizeLesson();
     }
     addActivities();
     new MutationObserver(addActivities).observe(main, {childList:true,subtree:true});
