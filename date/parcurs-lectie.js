@@ -90,7 +90,34 @@
       link.append(icon, document.createTextNode("Sania Moșului"), label);
       steam.after(link);
     }
-    showWorkshop();
-    new MutationObserver(showWorkshop).observe(main, {childList:true,subtree:true});
+    function showPronounGames() {
+      const title = document.getElementById("lpTitle");
+      const content = document.getElementById("lpContent");
+      const params = new URLSearchParams(location.search);
+      const lesson = title?.textContent.trim();
+      if (!content || !lesson || !/pronumel/i.test(lesson) || !params.get("clasa") || params.get("materie") !== "Română" || content.querySelector("[data-pronoun-games]")) return;
+      const section = document.createElement("section");
+      section.className = "lp-objectives";
+      section.dataset.pronounGames = "";
+      const heading = document.createElement("h3");
+      heading.textContent = "Jocuri de verificare la pronume";
+      const actions = document.createElement("div");
+      actions.className = "lp-actions";
+      for (const [joc,label] of [["numar","Numărul pronumelui · Adevărat sau fals"],["gen","Genul pronumelui · Sortează"]]) {
+        const link = document.createElement("a");
+        link.className = "btn";
+        link.href = "./aplicatii/jocuri-pronume.html?" + new URLSearchParams({joc,clasa:params.get("clasa"),lectie:lesson});
+        link.textContent = label;
+        actions.append(link);
+      }
+      section.append(heading,actions);
+      content.append(section);
+    }
+    function addActivities() {
+      showWorkshop();
+      showPronounGames();
+    }
+    addActivities();
+    new MutationObserver(addActivities).observe(main, {childList:true,subtree:true});
   });
 })();

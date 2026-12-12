@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocuri cu pronume · Atelierul Învățătorului</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5ee;color:#173b30;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,46rem);margin:auto;padding:1.25rem}h1{line-height:1.15}
+a{color:#185540}nav,.choices{display:flex;flex-wrap:wrap;gap:.65rem}
+button,select{font:inherit;border:1px solid #b9d1c3;border-radius:.65rem;padding:.65rem .9rem;background:white;color:#173b30}
+button{cursor:pointer}button[aria-pressed=true],button[type=submit]{background:#246650;color:white}
+fieldset{min-width:0;border:1px solid #c9dcd0;border-radius:.8rem;margin:1rem 0;padding:1rem;background:white}
+legend{font-weight:750}.choices label{padding:.35rem .65rem;background:#edf6f1;border-radius:.45rem}
+.sort-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #dde7df;padding:.55rem 0}
+.sort-row select{max-width:65%}#result{font-weight:750}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #246650;outline-offset:3px}
+</style></head>
+<body><main>
+<a id="back" href="../index.html?clasa=IV&amp;materie=Română&amp;lectie=Pronumele+personal#learningPath">Înapoi la lecție</a>
+<h1>Jocuri cu pronume</h1>
+<nav aria-label="Alege jocul">
+<button type="button" data-game="numar">Numărul pronumelui</button>
+<button type="button" data-game="gen">Genul pronumelui</button>
+</nav>
+<h2 id="title"></h2>
+<p id="instructions"></p>
+<form id="game"></form>
+<p id="result" role="status"></p>
+<ol id="corrections"></ol>
+<button id="restart" type="button" hidden>Joacă din nou</button>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const form=get("game"),result=get("result"),corrections=get("corrections");
+const params=new URLSearchParams(location.search);
+if(params.has("clasa")&&params.has("lectie")){
+  const q=new URLSearchParams({clasa:params.get("clasa"),materie:"Română",lectie:params.get("lectie")});
+  get("back").href="../index.html?"+q+"#learningPath";
+}
+const number=[
+ ["În «Eu citesc», pronumele este la singular.","Adevărat"],
+ ["În «Noi citim», pronumele este la singular.","Fals","«Noi» este la plural."],
+ ["În «Ei desenează», pronumele este la plural.","Adevărat"],
+ ["În «Tu explici», pronumele este la plural.","Fals","«Tu» este la singular."],
+ ["În «Ea ascultă», pronumele este la singular.","Adevărat"],
+ ["În «Voi ascultați», pronumele este la singular.","Fals","«Voi» este la plural."],
+ ["În «Ele se joacă», pronumele este la plural.","Adevărat"],
+ ["În «El răspunde», pronumele este la plural.","Fals","«El» este la singular."]
+];
+const gender=Object.entries({dânsul:"Masculin",el:"Masculin",dânsa:"Feminin",dânsele:"Feminin",ei:"Masculin",ele:"Feminin",dânșii:"Masculin",dumnealui:"Masculin",dumneaei:"Feminin",ea:"Feminin"});
+function shuffled(list){
+  const copy=[...list];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function make(tag,text){
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  return el;
+}
+let active;
+function render(mode){
+  active=mode;
+  const sort=mode==="gen",round=shuffled(sort?gender:number);
+  get("title").textContent=sort?"Sortează pronumele după gen":"Adevărat sau fals";
+  get("instructions").textContent=sort?"Alege grupa fiecărui cartonaș. Vezi răspunsurile după ce le așezi pe toate.":"Decide dacă afirmația despre numărul pronumelui este adevărată sau falsă.";
+  document.querySelectorAll("[data-game]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.game===mode)));
+  form.replaceChildren();corrections.replaceChildren();result.textContent="";get("restart").hidden=true;
+  round.forEach(([question],i)=>{
+    const name="q"+i;
+    if(sort){
+      const label=make("label",question);
+      label.className="sort-row";
+      const select=make("select");select.name=name;select.required=true;
+      select.add(new Option("Alege grupa",""));
+      for(const value of ["Masculin","Feminin"])select.add(new Option(value,value));
+      label.append(select);form.append(label);
+    }else{
+      const group=make("fieldset");
+      group.append(make("legend",(i+1)+". "+question));
+      const choices=make("div");choices.className="choices";
+      for(const value of ["Adevărat","Fals"]){
+        const label=make("label"),input=make("input");
+        input.type="radio";input.name=name;input.value=value;input.required=true;
+        label.append(input,document.createTextNode(" "+value));choices.append(label);
+      }
+      group.append(choices);form.append(group);
+    }
+  });
+  const button=make("button","Verifică răspunsurile");button.type="submit";form.append(button);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const values=new FormData(form);
+    let score=0;
+    round.forEach(([question,answer,explanation],i)=>{
+      if(values.get("q"+i)===answer){score++;return;}
+      corrections.append(make("li",question+" — "+answer+(explanation?" "+explanation:"")));
+    });
+    result.textContent=score+" din "+round.length+" puncte.";
+    form.querySelectorAll("input,select,button").forEach(control=>control.disabled=true);
+    get("restart").hidden=false;
+  };
+}
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>render(b.dataset.game));
+get("restart").onclick=()=>render(active);
+render(params.get("joc")==="gen"?"gen":"numar");
+</script></body></html>
