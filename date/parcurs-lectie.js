@@ -67,3 +67,30 @@
   };
   window.atelierPractice={topics,match};
 })();
+
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    function showWorkshop() {
+      const steam = document.querySelector('#zRes [data-rh="#steam"]');
+      const grid = steam?.parentElement;
+      if (!grid || grid.querySelector("[data-sania-workshop]")) return;
+      const link = document.createElement("a");
+      link.className = "z-rb";
+      link.dataset.saniaWorkshop = "";
+      link.href = "./aplicatii/sania-mosului-steam.html";
+      const icon = document.createElement("span");
+      icon.textContent = "🛷";
+      icon.setAttribute("aria-hidden", "true");
+      const label = document.createElement("small");
+      label.textContent = "Vinerea STEAM · CP și a III-a";
+      link.append(icon, document.createTextNode("Sania Moșului"), label);
+      steam.after(link);
+    }
+    showWorkshop();
+    new MutationObserver(showWorkshop).observe(main, {childList:true,subtree:true});
+  });
+})();
