@@ -1,9 +1,9 @@
 /* Tema Atelierului: verde viu, crem, cartonașe albe rotunjite, iconițe pe pastel. Se aplică pe toate paginile. */
-:root:root{--atelier-forest:#1b4d1e;--atelier-forest-light:#2e7d32;--atelier-action:#2e7d32;--atelier-blue:#2e7d32;--atelier-meadow:#e8f4e2;--atelier-page:#f6f4ee;--atelier-ink:#1d2a1a;--atelier-muted:#55654f;--atelier-line:#d6e6cc;--atelier-outline:#e7e3d8;--atelier-mustard:#fbe7a8;--atelier-text:#1d1f2b;--atelier-radius:24px}
+:root:root{--atelier-forest:#1b4d1e;--atelier-forest-light:#2e7d32;--atelier-action:#2e7d32;--atelier-blue:#2e7d32;--atelier-meadow:#e8f4e2;--atelier-page:#f6f4ee;--atelier-ink:#1d2a1a;--atelier-muted:#55654f;--atelier-line:#d6e6cc;--atelier-outline:#e7e3d8;--atelier-mustard:#fbe7a8;--atelier-text:#1d1f2b;--atelier-radius:24px;--atelier-paper:#fff;--atelier-primary:#6cc063;--atelier-primary-ink:#123d0f;--atelier-primary-line:#3f8f36;--atelier-primary-hover:#5fb556;--atelier-focus:#7a4a12}
 html body{background-color:#f6f4ee}
 /* butoane active: verde deschis, text verde închis */
-.az-b.on,.az-b.pri,.du-tabs .az-b.on{background:#6cc063!important;color:#123d0f!important;border-color:#3f8f36!important}
-.az-b.pri:hover,.az-b.on:hover{background:#5fb556!important}
+.az-b.on,.az-b.pri,.du-tabs .az-b.on{background:var(--atelier-primary)!important;color:var(--atelier-primary-ink)!important;border-color:var(--atelier-primary-line)!important}
+.az-b.pri:hover,.az-b.on:hover{background:var(--atelier-primary-hover)!important}
 /* bara din stânga */
 .zn{background:#f6f4ee!important}.zn-head b{color:#2e7d32!important}
 .zn-a span{background:#e8f4e2!important;color:#2e7d32}.zn-a.on{background:#e3f3db!important}.zn-a.on span{background:#143d14!important;color:#fff}
