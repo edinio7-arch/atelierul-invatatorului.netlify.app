@@ -1,0 +1,15 @@
+@media screen {
+  html body{background:var(--atelier-page)!important}
+  body :is(.sim,.card,.box,.sc,.act,.gi,.ret,.lesson,.picker){background-color:var(--atelier-paper);border-color:var(--atelier-outline)}
+  body :is(.btn.pr,.sbtn.pr,.chip.on,.seg button.on,.seg button[aria-pressed="true"],.tab.on,.az-b.on,nav a.on,.picker button),
+  body #sne-fab button[title]{
+    background:var(--atelier-primary)!important;
+    border-color:var(--atelier-primary-line)!important;
+    color:var(--atelier-primary-ink)!important;
+  }
+  body :is(.btn:not(.pr),.sbtn:not(.pr),.seg button:not(.on):not([aria-pressed="true"])){
+    border-color:var(--atelier-outline);
+  }
+  body :is(.sim-read,.kid-task){background:var(--atelier-meadow);color:var(--atelier-ink)}
+  body input[type=range]{accent-color:var(--atelier-primary)}
+}
