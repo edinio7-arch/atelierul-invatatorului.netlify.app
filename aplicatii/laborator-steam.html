@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorul interactiv · Vinerea STEAM</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="laborator-steam.css">
+<script src="laborator-steam.js" defer></script>
+</head>
+<body>
+<main id="lab">
+<header><a href="vinerea-steam.html#simulari">← Vinerea STEAM</a><button type="button" id="fullscreen">Pe tot ecranul</button></header>
+<h1>Laboratorul interactiv</h1>
+<nav id="units" aria-label="Experimente"></nav>
+<section id="experiment" aria-labelledby="title">
+<h2 id="title"></h2>
+<p id="question"></p>
+<div class="layout">
+<div><canvas id="scene" width="900" height="510" role="img"></canvas><p id="result" aria-live="polite"></p></div>
+<div class="controls" id="controls"></div>
+</div>
+<details id="notebook"><summary>Caiet de investigație</summary>
+<p id="task"></p>
+<label>Ce cred că se va întâmpla?<textarea data-note="predict" rows="2"></textarea></label>
+<label>Ce schimb? Ce păstrez la fel?<textarea data-note="plan" rows="2"></textarea></label>
+<label>Ce am observat?<textarea data-note="observe" rows="2"></textarea></label>
+<label>Ce concluzie trag?<textarea data-note="conclude" rows="2"></textarea></label>
+<p id="saving" role="status"></p><button id="print" type="button">Tipărește observațiile</button>
+</details>
+<details><summary>De ce se întâmplă?</summary><p id="explain"></p></details>
+</section>
+</main>
+</body>
+</html>

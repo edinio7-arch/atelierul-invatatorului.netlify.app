@@ -138,7 +138,7 @@ iframe.app{width:100%;height:80vh;border:1px solid var(--line);border-radius:14p
 <section class="view" hidden="" id="v-planificare"><h2>Planificarea activităților · 36 de săptămâni</h2><div class="card noprint" style="margin:12px 0"><label for="vineri-search"><b>🔎 Caută o activitate de vineri</b></label><input aria-label="Caută activități de vineri" id="vineri-search" placeholder="Scrie: balon, apă, foc, ou, magnet…" style="display:block;width:100%;font:inherit;padding:12px;border:2px solid #b8d9c0;border-radius:12px;margin-top:8px" type="search"/><p aria-live="polite" class="dt" id="vineri-count">Caută după titlu, temă sau fenomen.</p></div><div class="bar noprint"><button class="btn" onclick="printView('planificare')">🖨️ Tipărește</button><span class="dt">Vacanța mobilă e pusă în planificare pe 22–28 februarie 2027. Dacă județul are altă săptămână, mutați activitățile din jurul ei.</span></div><div id="plan"></div></section>
 <section class="view" hidden="" id="v-ghiduri"><h2>Ghidurile profesorului</h2><div class="bar"><span id="gfil"></span><input id="gq" placeholder="🔎 Caută o lecție…" type="search"/></div><div id="glist"></div></section>
 <section class="view" hidden="" id="v-ghid"><div class="guide" id="guide"></div></section>
-<section class="view" hidden="" id="v-simulari"><h2>Simulări: cum funcționează fizica</h2><p class="dt">Fiecare simulare are o provocare. Când o rezolvi, apare 🏆 și explicația științifică.</p><div class="bar"><span id="sfil"></span><input id="sq" placeholder="🔎 Caută o simulare…" type="search"/></div><div class="sgrid" id="sgrid"></div></section>
+<section class="view" hidden="" id="v-simulari"><h2>Simulări: cum funcționează fizica</h2><section aria-label="Laboratorul interactiv" style="margin:1rem 0 1.5rem"><iframe id="steam-lab-frame" title="Laboratorul interactiv de la Vinerea STEAM" data-src="laborator-steam.html?integrat=1" allowfullscreen style="display:block;width:100%;height:900px;border:0;border-radius:20px;background:#edf3ed"></iframe></section><p class="dt">Fiecare simulare are o provocare. Când o rezolvi, apare 🏆 și explicația științifică.</p><div class="bar"><span id="sfil"></span><input id="sq" placeholder="🔎 Caută o simulare…" type="search"/></div><div class="sgrid" id="sgrid"></div></section>
 <section class="view" hidden="" id="v-sim"><div class="bar"><a class="btn" href="#simulari">← Toate simulările</a><span id="simlinks"></span></div><h2 id="simt"></h2><div id="simbox"></div><div class="learning-panel" id="simlearning"></div><details class="why box" id="why"><summary><b>🔬 De ce funcționează?</b></summary><p id="whyt"></p></details></section>
 <section class="view" hidden="" id="v-fizica-mici">
 <h2>🔭 Fizica pe înțelesul copiilor</h2><p class="dt">Șase ateliere noi pentru Vinerea STEAM, adaptate din temele laboratorului de gimnaziu. Schimbă o valoare, observă rezultatul, apoi fă experimentul cu materiale simple.</p>
@@ -1122,7 +1122,21 @@ function show(h){
   if(!['acasa','planificare','ghiduri','ghid','simulari','sim','experimente','fizica-mici','fizica-comun'].includes(v)) v='acasa';
   document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='ghid'&&a.dataset.v==='ghiduri')||(v==='sim'&&a.dataset.v==='simulari')));
-  if(v==='ghid') openGuide(arg); if(v==='sim') openSim(arg); if(v==='simulari') renderSims(); 
+  if(v==='ghid') openGuide(arg); if(v==='sim') openSim(arg); if(v==='simulari') {
+    renderSims();
+    const frame=document.getElementById('steam-lab-frame');
+    if(!frame.getAttribute('src')){
+      frame.addEventListener('load',()=>{
+        const doc=frame.contentDocument;
+        const lab=doc?.getElementById('lab');
+        if(!lab)return;
+        const fit=()=>{frame.style.height=Math.ceil(lab.getBoundingClientRect().height+2)+'px';};
+        if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(lab);
+        fit();
+      });
+      frame.src=frame.dataset.src;
+    }
+  } 
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>show(location.hash));

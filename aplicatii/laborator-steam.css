@@ -1,0 +1,25 @@
+:root{color:#193931;background:#edf3ed;font:17px/1.45 Nunito,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}main{max-width:1220px;margin:auto;padding:clamp(12px,3vw,34px);background:#edf3ed}
+header,nav,.buttons{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+a{color:#245d49;font-weight:800}h1{font-size:clamp(1.7rem,5vw,3rem);margin:.45em 0}
+h2{font-size:clamp(1.4rem,4vw,2.1rem);margin:0}#question{margin:.4em 0 1em;color:#36594e}
+nav{margin-bottom:1rem}button{min-height:44px;background:white;color:#193931;border:1px solid #a7c3af;border-radius:12px;padding:.45rem .8rem;font:800 1rem Nunito,system-ui;cursor:pointer}
+button[aria-pressed=true],button.primary{color:white;background:#225c48;border-color:#225c48}
+:focus-visible{outline:3px solid #a2590c;outline-offset:3px}
+#experiment{background:#fff;border-radius:24px;padding:clamp(14px,3vw,28px)}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem}
+canvas{display:block;width:100%;height:auto;background:#143f43;border-radius:18px}
+#result{padding:.65rem .8rem;border-left:4px solid #a8752b;background:#fbf4df;margin:.6rem 0 0}
+.controls{align-self:start;background:#f0f6f0;padding:1rem;border-radius:16px;display:grid;gap:.8rem}label{display:block;font-weight:800}
+input[type=range],select,textarea{width:100%;accent-color:#225c48}input[type=range]{height:38px;margin:0}
+select,textarea{color:inherit;background:white;border:1px solid #84a294;border-radius:9px;padding:.5rem;font:inherit}
+details{margin-top:1rem;border:1px solid #d5e4d8;border-radius:13px;padding:.75rem}
+summary{font-weight:800;cursor:pointer}textarea{display:block;font-weight:500;margin:.25rem 0 .7rem}
+#saving:empty{display:none}.sort-card{font-size:1.55rem;font-weight:800;line-height:1.2}
+@media(max-width:720px){.layout{grid-template-columns:1fr}nav button{font-size:.87rem}}
+@media print{header,nav,canvas,#controls,#print,#saving{display:none}main,#experiment{padding:0;background:white}textarea{border:0;resize:none}}
+main:fullscreen{width:100%;height:100%;max-width:none;overflow:auto}
+
+body.integrat header>a{display:none}
+body.integrat header{justify-content:flex-end}
