@@ -752,8 +752,9 @@ body main > .hero h1, body > #organTop .ah-brand span, body > #organTop .ah-bran
   <p id="lpContext" class="lp-sub">Alege materia și găsești lecția de predat, jocul și fișa în același loc.</p>
   <div id="lpModes" class="lp-steps" role="group" aria-label="Tipul de material">
     <button class="lp-step" type="button" data-lp-mode="predare" aria-pressed="true">Lecții de predat</button>
-    <button class="lp-step" type="button" data-lp-mode="jocuri" aria-pressed="false">Jocuri pentru elevi</button>
-    <button class="lp-step" type="button" data-lp-mode="fise" aria-pressed="false">Generator de fișe</button>
+    <button class="lp-step" type="button" data-lp-mode="video" aria-pressed="false">Video</button>
+    <button class="lp-step" type="button" data-lp-mode="jocuri" aria-pressed="false">Jocuri</button>
+    <button class="lp-step" type="button" data-lp-mode="fise" aria-pressed="false">Fișe</button>
   </div>
   <nav id="lpSteps" class="lp-steps" aria-label="Parcursul lecției"></nav>
   <div id="lpContent"></div>
@@ -783,7 +784,7 @@ body main > .hero h1, body > #organTop .ah-brand span, body > #organTop .ah-bran
     <h1 id="directoryPrintTitle">Fișe și evaluări</h1>
     <div class="directory-grid">
 <a class="directory-card" href="?mod=fise#learningPath"><strong>Generator de fișe</strong><span>Alege clasa, materia și lecția.</span></a>
-<a class="directory-card" href="./aplicatii/evaluari-printabile.html"><strong>Evaluări printabile</strong><span>Găsește evaluările pentru tipărire.</span></a>
+<a class="directory-card" href="./aplicatii/evaluare-sumativa.html"><strong>Evaluare sumativă</strong><span>De la test și descriptori la feedback individual.</span></a><a class="directory-card" href="./aplicatii/evaluari-printabile.html"><strong>Evaluări printabile</strong><span>Găsește evaluările pentru tipărire.</span></a>
 <a class="directory-card" href="./aplicatii/evaluari-pe-module.html"><strong>Evaluări pe module</strong><span>Găsește evaluări și bareme pe module.</span></a>
 </div>
   </section>
@@ -1003,6 +1004,7 @@ b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secț
 
 <script>(function () {
   const entries = [
+    {"id": "verb-observam", "grades": ["III", "IV"], "subject": "Română", "lesson": "Verbul", "aliases": ["Verbul – recunoaștere", "Verbul. Recunoaștere"], "title": "Ce se colorează? · Descoperim verbul", "steps": [["Pornim de la text", "Aleg din manual un fragment scurt. Îl citim o dată pentru sens și spunem ce se întâmplă."], ["Observăm o singură categorie", "Recitim. Colorez doar verbele din două enunțuri. Copiii spun ce observă, iar eu introduc treptat exemple de acțiune, stare și existență."], ["Testăm ipoteza", "Schimbăm același enunț: «Copilul aleargă» devine «Copiii aleargă»; apoi «Copilul a alergat». Observăm ce forme se schimbă în exemple potrivite și ce indică fiecare verb."], ["Verificăm fără culori", "Dau un enunț nou, fără marcaje. Elevul găsește verbul și explică ce exprimă în acel context."]], "links": [{"label": "Verifică verbul · joc", "href": "./aplicatii/trusa-practica.html?resursa=verb"}]},
     {"id": "zecele", "grades": ["I"], "subject": "Matematică", "lesson": "Adunarea cu trecere peste ordin (0–20)", "title": "Facem mai întâi zece", "steps": [["Pregătesc două cadre de zece", "Așez 7 boabe în primul cadru și 6 paste în al doilea. Copiii numără obiectele și văd că în primul cadru sunt trei căsuțe goale."], ["Copilul completează zecea", "Întreb „Câte paste mutăm lângă cele 7 boabe ca să umplem cadrul?”. Copilul mută pe rând 3 paste și arată cele 3 rămase. Întreb „S-a schimbat numărul total al obiectelor?”"], ["Desenez ce s-a întâmplat", "Reprezint aceleași cadre pe tablă. Elevii arată care trei paste s-au mutat și care trei au rămas. Citim desenul „zece și încă trei”."], ["Scriem calculul", "Desfacem al doilea termen: 6 = 3 + 3. Scriem 7 + 6 = 7 + 3 + 3 = 10 + 3 = 13."], ["Verific dacă elevul poate repeta procedeul", "La 8 + 5, elevul arată întâi câte unități mută ca să completeze zecea și apoi câte îi rămân."]], "links": [{"href": "./aplicatii/adunare-trecere.html", "label": "Demonstrația interactivă"}, {"href": "./aplicatii/materiale/adunare-pasul-1.jpg", "label": "Planșa 1 · 7 boabe și 6 paste"}, {"href": "./aplicatii/materiale/adunare-pasul-2.jpg", "label": "Planșa 2 · Completăm zecea"}, {"href": "./aplicatii/materiale/adunare-plansa-goala.jpg", "label": "Planșa goală"}], "aliases": ["Adunarea cu trecere peste ordin", "Adunarea cu trecere peste ordin în concentrul 0–20"]},
     {"id": "săgeți", "grades": ["I"], "subject": "Matematică", "lesson": "Scăderea cu trecere peste ordin", "title": "57 − 8, cu bețișoare și săgeți", "steps": [["Pornim de la bețișoare", "Arăți 5 mănunchiuri de zece și 7 unități. „De unde luăm 8 unități dacă avem doar 7 desfăcute?” Un copil desface un mănunchi și arată zecile rămase."], ["Scriem pe tablă", "Marchezi zecea desfăcută cu semnul tău, bățul vertical și zero mic. Săgeata coboară către 8 pentru scădere și urcă de la 8 către 7 pentru adunare. La zeci notăm 5 − 1 = 4, iar la unități 10 − 8 + 7 = 9."], ["Verificare", "Elevul arată cele 4 zeci și 9 unități, apoi verifică prin 49 + 8 = 57."]], "links": [{"href": "./aplicatii/scadere-trecere.html", "label": "Deschide planșa și exercițiul"}]},
     {"id": "balanță", "grades": ["I"], "subject": "Matematică", "lesson": "Aflarea termenului necunoscut", "title": "Ce lipsește din balanță?", "steps": [["Pornim de la talere", "În demonstrația digitală, un taler are 12 jetoane și celălalt 5. „Câte jetoane punem pe talerul mai ușor ca să se echilibreze?” Un elev face încercările."], ["Scriem după ce vedem echilibrul", "Notăm 5 + □ = 12. Copiii arată care este totalul și care este partea cunoscută. Aflăm partea lipsă prin 12 − 5 = 7 și verificăm 5 + 7 = 12."]], "links": [{"href": "./aplicatii/termen-necunoscut.html", "label": "Deschide balanța pentru tablă"}]},
@@ -1054,7 +1056,77 @@ b.append(icon,el('b',t),el('small',n?n+' resurse disponibile':'Explorează secț
   window.atelierTeaching = { entries, forLesson };
 })();
 
-</script><script src="date/parcurs-lectie.js"></script><script id="atelier-parcurs-script">
+</script><script>(function () {
+  "use strict";
+  const topics = [
+    {
+      id:"romane", subject:"Matematică", grades:["III","IV"], lesson:"Numere romane", aliases:["Cifre romane","Scrierea numerelor cu cifre romane"],
+      title:"Etichetele muzeului",
+      steps:[["Pornim de la obiecte","Pregătești etichete numerotate I, V și X. Elevii le așază pe un șir de cartonașe și compară VI cu IV."],["Construim regula","Cu cartonașe mobile, copiii formează VI, IV, XI și IX. Explică de ce mutarea lui I schimbă valoarea."],["Verificăm","Un elev scrie 14 cu cifre romane, apoi justifică fiecare grup. Un coleg verifică dacă rezultatul este XIV."]],
+      questions:[
+        ["Ce număr arată IV?","4","6","9"],["Care scriere reprezintă 9?","IX","XI","VI"],
+        ["În XIV, cât valorează grupul IV?","4","6","14"],["Care scriere reprezintă 16?","XVI","XIV","XI"],
+        ["Ce număr arată XIX?","19","21","16"],["Care scriere reprezintă 12?","XII","IIX","XIV"]
+      ]
+    },
+    {
+      id:"aria", subject:"Matematică", grades:["IV"], lesson:"Aria", aliases:["Aria dreptunghiului","Aria pătratului","Aria unei suprafețe","Aria pătratului și a dreptunghiului"],
+      title:"Acoperim podeaua cu pătrate",
+      steps:[["Pornim de la o podea desenată","Pe caroiaj, elevii acoperă un dreptunghi cu pătrate de 1 cm², fără goluri sau suprapuneri."],["De la numărare la înmulțire","Numără pătratele dintr-un rând și apoi rândurile. Notează calculul și compară două dreptunghiuri cu aceeași arie."],["Verificăm","Cere o explicație pentru cm² și un desen cu aria de 12 cm². Elevii arată în desen unde se văd cei doi factori."]],
+      questions:[
+        ["Ce unitate folosești pentru aria unui desen mic?","cm²","cm","cm³"],["Un dreptunghi are 3 rânduri a câte 4 pătrate de 1 cm². Ce arie are?","12 cm²","7 cm²","14 cm²"],
+        ["Care dreptunghi are aceeași arie ca unul de 2 × 6 cm?","3 × 4 cm","2 × 5 cm","3 × 5 cm"],["Un pătrat are latura de 5 cm. Ce arie are?","25 cm²","20 cm²","10 cm²"],
+        ["Un dreptunghi are aria de 24 cm² și o latură de 6 cm. Cât are cealaltă?","4 cm","18 cm","30 cm"],["Ce se întâmplă cu aria dacă dublezi o latură și păstrezi cealaltă?","Se dublează","Se înjumătățește","Rămâne la fel"]
+      ]
+    },
+    {
+      id:"volumul", subject:"Matematică", grades:["IV"], lesson:"Volumul", aliases:["Volumul cubului","Volumul paralelipipedului","Volumul cubului și al paralelipipedului"],
+      title:"Umplem cutia cu cuburi",
+      steps:[["Construim un strat","Elevii construiesc cu cuburi-unitate un strat cu 3 rânduri a câte 2 cuburi."],["Adăugăm straturi identice","Repetă construcția în înălțime. Verbalizează numărul de cuburi dintr-un strat și numărul straturilor."],["Verificăm","Ascunde construcția și cere colegilor să afle dintr-un desen câte cuburi are, inclusiv cele care nu se văd."]],
+      questions:[
+        ["Ce măsoară cuburile cu muchia de 1 cm?","Volumul în cm³","Aria în cm²","Lungimea în cm"],["Un strat are 6 cuburi. Câte cuburi sunt în 3 straturi identice?","18","9","12"],
+        ["O cutie are 3 × 2 × 4 cuburi-unitate. Câte cuburi încap?","24","9","14"],["Un cub are câte 2 cuburi-unitate pe fiecare muchie. Câte cuburi conține?","8","6","4"],
+        ["O cutie are 20 de cuburi în 4 straturi egale. Câte cuburi sunt într-un strat?","5","4","16"],["Ce se întâmplă cu volumul dacă dublezi numărul de straturi identice?","Se dublează","Rămâne la fel","Se înjumătățește"]
+      ]
+    },
+    {
+      id:"factori", subject:"Matematică", grades:["II","III"], lesson:"Sensul factorilor", aliases:["Sensul factorilor în înmulțire","Înmulțirea ca adunare repetată"],
+      title:"Aceleași 12 obiecte, două povești",
+      steps:[["Jucăm prima poveste","Distribuie 12 jetoane în 3 cutii, câte 4. Elevii arată numărul de cutii și câte jetoane are fiecare cutie."],["Schimbăm rolurile factorilor","Refolosește 12 jetoane în 4 cutii, câte 3. Notează adunările 4 + 4 + 4 și 3 + 3 + 3 + 3. Scrie înmulțirile și explică rolul fiecărui factor în convenția folosită la clasă."],["Verificăm","Elevii inventează două probleme cu același produs și grupe diferite. Un coleg reprezintă fiecare problemă înainte de a calcula."]],
+      questions:[
+        ["Trei pungi conțin câte 4 mere. Ce adunare descrie situația?","4 + 4 + 4","3 + 3 + 3 + 3","3 + 4"],["Ce arată numărul 4 în «trei pungi cu câte 4 mere»?","Merele dintr-o pungă","Numărul pungilor","Toate merele"],
+        ["Ce rămâne egal dacă schimbi între ele numărul grupelor și mărimea grupei?","Totalul","Numărul grupelor","Mărimea grupei"],["Patru echipe au câte 2 copii. Ce adunare descrie situația?","2 + 2 + 2 + 2","4 + 4","4 + 2"],
+        ["Ce arată numărul 5 în «5 cutii cu câte 3 creioane»?","Numărul de cutii","Creioanele dintr-o cutie","Totalul creioanelor"],["Două grupe au câte 6 elevi. Câți elevi sunt în total?","12","8","6"]
+      ]
+    },
+    {
+      id:"substantiv", subject:"Română", grades:["III","IV"], lesson:"Substantivul", aliases:["Predarea substantivului","Substantivul – recunoaștere"],
+      questions:[
+        ["Care cuvânt denumește un obiect?","creion","scrie","albastru"],["Care cuvânt denumește o ființă?","pisică","doarme","mică"],
+        ["În «Un nor alb trece», care este substantivul?","nor","alb","trece"],["În «Mara citește», care cuvânt este substantiv propriu?","Mara","citește","Niciunul"],
+        ["Care cuvânt denumește un fenomen al naturii?","ploaie","plouă","umed"],["În «Copiii cântă», ce număr are substantivul?","plural","singular","nu are număr"]
+      ]
+    },
+    {
+      id:"adjectiv", subject:"Română", grades:["III","IV"], lesson:"Adjectivul", aliases:["Adjectivul – recunoaștere","Adjectivul. Recunoaștere"],
+      questions:[
+        ["În «frunză galbenă», care cuvânt arată o însușire?","galbenă","frunză","niciunul"],["Ce cuvânt se potrivește cu «copii»?","veseli","vesel","veselă"],
+        ["În «Cerul senin se vede», care cuvânt este adjectiv?","senin","cerul","vede"],["Ce formă completează «o floare …»?","frumoasă","frumos","frumoși"],
+        ["În «Am citit o poveste captivantă», cum este povestea?","captivantă","citit","am"],["Care pereche conține un substantiv urmat de un adjectiv?","carte nouă","noi citim","citește repede"]
+      ]
+    }
+  ];
+  const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const match = (grade, subject, lesson) => {
+    const key=normalize(lesson);
+    return key && topics.find(t=>t.grades.includes(grade)&&t.subject===subject&&
+      [t.lesson,...t.aliases].some(alias=>normalize(alias)===key));
+  };
+  window.atelierPractice={topics,match};
+})();
+
+</script><script id="atelier-parcurs-script">
 (function(){
  const grades=[["CP","Clasa pregătitoare","#e6f4ed","#287158"],["I","Clasa I","#e8f0fd","#386b9e"],["II","Clasa a II-a","#f3eafd","#77539d"],["III","Clasa a III-a","#fff0de","#a66a2e"],["IV","Clasa a IV-a","#fce9ec","#a34c67"]];
  const subjects=[
@@ -1265,7 +1337,8 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
 
  function allowedSubjects(forGrade) {
    return subjects.filter(([id]) =>
-     !["Educație civică", "Istorie", "Geografie"].includes(id) || ["III", "IV"].includes(forGrade)
+     !["Religie", "Educație fizică"].includes(id) &&
+     (!["Educație civică", "Istorie", "Geografie"].includes(id) || ["III", "IV"].includes(forGrade))
    );
  }
 
@@ -1423,6 +1496,21 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
  function lessonMaterials(pool) {
    const plan = window.atelierMatchObjective?.(grade,subject,lesson);
    const practice = window.atelierPractice.match(grade, subject, lesson);
+   const cpNumbers = grade === "CP" && subject === "Matematică" &&
+     ["numerele naturale de la 0 la 20", "numerele naturale in concentrul 0 20"]
+       .includes(normalized(lesson).replace(/[^\p{L}\p{N}]+/gu, " ").trim());
+   const pronouns = ["III","IV"].includes(grade) && subject === "Română" && /pronume/i.test(lesson);
+   function lessonSection(title, note) {
+     const section = create("section", null, "lp-objectives");
+     section.append(create("h3", title));
+     if (note) section.append(create("p", note, "lp-sub"));
+     root.append(section);
+     return section;
+   }
+   function pronounGames(parent) {
+     action(parent, "Numărul pronumelui · Adevărat sau fals", "./aplicatii/jocuri-pronume.html?joc=numar");
+     action(parent, "Genul pronumelui · Sortează", "./aplicatii/jocuri-pronume.html?joc=gen");
+   }
    const longDivision = ["III","IV"].includes(grade) && subject === "Matematică" &&
      (lesson === "Cazuri speciale de împărțire" ||
        (/împărțirea.+(?:o cifră|o singură cifră)/i.test(lesson) && !/număr de două cifre$/i.test(lesson)));
@@ -1474,6 +1562,7 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      }
    }
    if (mode === "jocuri") {
+     if (pronouns) pronounGames(actions);
      if (longDivision) action(actions,"Cheamă liftul · exercițiu interactiv","./aplicatii/liftul-impartirii.html");
      for (const game of window.atelierGamesForLesson?.(grade,subject,lesson) || []) {
        action(actions, game.title + (game.type !== "Joc în Atelier" ? " ↗" : ""),game.url);
@@ -1497,6 +1586,21 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    if (mode === "predare") {
      const teaching = create("section", null, "lp-objectives lesson-teaching");
      const methods = window.atelierTeaching.forLesson(grade, subject, lesson).filter(entry => entry.steps.length);
+     if (cpNumbers) methods.unshift({
+       title:"Cutiile U și Z – bețișoarele care zboară spre zece", links:[],
+       steps:[
+         ["Pregătesc materialele","Două cutii, U pentru unități și Z pentru zeci, bețișoare și elastice."],
+         ["Formez prima zece","Pun bețișoarele pe rând în U până la 9. La 10 arăt cele zece degete, le leg cu elasticul și mut mănunchiul în Z. Cutia U rămâne goală."],
+         ["Bețișoarele zboară spre zece","Un bețișor zboară spre zece: «Unu se duce spre zece. Unsprezece!» Bețișorul rămâne în U. Două bețișoare zboară spre aceeași zece și obținem doisprezece. Continuăm până la 19."],
+         ["Se văd două zeci","Când în U se strâng din nou zece bețișoare, le leg și mut mănunchiul în Z. Se văd două zeci, iar U este din nou goală. Citim și scriem 20."],
+         ["Anticipez ce urmează","Mai vine un băț în U. Avem două zeci și o unitate: 21."]
+       ]
+     });
+     lessonSection("Conținutul orei", cpNumbers ? "Formarea, citirea și scrierea numerelor de la 10 la 20." : lesson);
+     const curriculum = lessonSection("Încadrarea în programă", cpNumbers
+       ? "Numerele naturale 0–31 · Matematică și explorarea mediului, clasa pregătitoare."
+       : plan ? null : "Competența specifică nu este încă asociată acestei lecții în Atelier.");
+     if (plan) curriculum.append(objectivePanel(plan));
      teaching.append(create("h3", "Cum predau eu"));
      const linkedTools = new Set([...actions.querySelectorAll("a")].map(link => link.getAttribute("href")));
      for (const method of methods) {
@@ -1521,7 +1625,18 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
      }
      if (actions.children.length) teaching.append(actions);
      if (!methods.length && !matchingModels.length && !plan?.steps?.length) {
-       teaching.append(create("p", "Pentru această lecție nu este documentată încă o tehnică de predare a Atelierului.", "lp-sub"));
+       const proposal = create("details",null,"directory-fold");
+       proposal.open = true;
+       proposal.append(create("summary","Propunere de lucru · " + lesson));
+       const steps = create("ol",null,"lp-teaching-sequence");
+       const moves = subject === "Matematică"
+         ? ["Modelează o situație cu obiecte, apoi reprezint-o prin desen.","Cere elevilor să explice legătura dintre reprezentare și calcul.","Schimbă datele și cere o verificare prin desen sau operația inversă."]
+         : subject === "Română"
+         ? ["Înainte de lectură, cere o predicție pornind de la titlu sau imagine.","La prima lectură, verifică înțelegerea globală. La lectura repetată, caută indicii pentru tema lecției.","Cere aplicarea într-un enunț nou, apoi o justificare cu un indiciu din text."]
+         : ["Pornește de la un obiect, o imagine sau o situație din tema orei.","Modelează prima sarcină și lasă elevii să încerce pe un exemplu apropiat.","Cere fiecărui elev să arate ce a făcut și să explice o alegere."];
+       for (const move of moves) steps.append(create("li",move));
+       proposal.append(steps);
+       teaching.append(proposal);
      }
      if (methods.length) {
        const guided = create("div", null, "lp-actions");
@@ -1543,42 +1658,61 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        root.append(proposal);
      }
    } else if (actions.children.length) root.append(actions);
-   if (plan && mode !== "fise") root.append(objectivePanel(plan));
+   if (plan && mode === "jocuri") root.append(objectivePanel(plan));
    if (mode === "predare") {
+     const games = lessonSection("Jocuri", cpNumbers
+       ? "Joc fizic · Mai vine un băț. Un elev pornește de la 9 sau 19. Altul adaugă bățul și explică de ce mută mănunchiul în Z."
+       : null);
+     const gameActions = create("div",null,"lp-actions");
+     games.append(gameActions);
+     if (pronouns) pronounGames(gameActions);
+     if (grade === "CP" && subject === "Matematică" && /adun/.test(normalized(lesson))) {
+       action(gameActions,"Matematica magică","./aplicatii/trusa-practica.html?resursa=magica");
+       action(gameActions,"Tragem de frânghie","./aplicatii/trusa-practica.html?resursa=franghie");
+     }
+     if (subject === "Matematică" && /\b(bani[il]?|moned[a-z]*|bancnot[a-z]*)\b/.test(normalized(lesson))) {
+       action(gameActions,"Banii · imagini reale","./aplicatii/trusa-practica.html?resursa=banii");
+     }
+     if (subject === "Șah") action(gameActions,"Șah pe trei niveluri","./aplicatii/trusa-practica.html?resursa=sah");
+     const open = (parent, label, stage) => action(parent, label, "./aplicatii/parcurs-lectie.html?" +
+       new URLSearchParams({clasa:grade,materie:subject,lectie:lesson,etapa:stage}));
+     if (practice) {
+       open(gameActions,"Joc pentru înțelegere","intelegere");
+       open(gameActions,"Joc de recapitulare","joc-recapitulare");
+     }
+     action(gameActions,"Vezi jocurile asociate lecției","?"+
+       new URLSearchParams({mod:"jocuri",clasa:grade,materie:subject,lectie:lesson})+"#learningPath");
+     const worksheet = lessonSection("Fișa de lucru");
+     const worksheetActions = create("div",null,"lp-actions");
+     worksheet.append(worksheetActions);
+     if (grade === "CP" && subject === "Română" && /litera[^\p{L}]*ă/iu.test(lesson))
+       action(worksheetActions,"Sunetul și litera ă","./aplicatii/trusa-practica.html?resursa=litera");
+     if (subject === "Muzică și mișcare" && /clopoț/i.test(lesson))
+       action(worksheetActions,"Fișa cu clopoței","./aplicatii/trusa-practica.html?resursa=clopotei");
+     action(worksheetActions,"Fișa lecției","./aplicatii/fise-zilnice.html?" +
+       new URLSearchParams({clasa:grade,materie:worksheetSubject(),tema:lesson}));
+     const pending = practice ? null : "Materialul dedicat nu este încă adăugat.";
+     const review = lessonSection("Recapitulare", pending);
+     const assessment = lessonSection("Evaluare", pending);
+     if (practice) {
+       for (const [section,label,stage] of [[review,"Fișă de recapitulare","recapitulare"],
+           [assessment,"Evaluare fără indicii","evaluare"]]) {
+         const links = create("div",null,"lp-actions");
+         open(links,label,stage);
+         section.append(links);
+       }
+     }
      const project = create("div",null,"lp-actions");
      action(project,"Generează proiectul lecției","./aplicatii/generator-proiect-lectie.html?" +
        new URLSearchParams({clasa:grade,materie:subjectForGrade() || worksheetSubject(),lectie:lesson})+"#demers-didactic");
-     action(project,"Fișa lecției","./aplicatii/fise-zilnice.html?" +
-       new URLSearchParams({clasa:grade,materie:worksheetSubject(),tema:lesson}));
-     if ((window.atelierGamesForLesson?.(grade,subject,lesson)||[]).length) {
-       action(project,"Jocurile lecției","?"+new URLSearchParams({mod:"jocuri",clasa:grade,materie:subject,lectie:lesson})+"#learningPath");
-     }
      root.append(project);
-     if (["Matematică","Română"].includes(subject)) {
-       const sequence = create("section",null,"lp-objectives");
-       sequence.append(create("h3","Exersare, recapitulare și evaluare"));
-       const activity = create("div",null,"lp-actions");
-       const open = (label, stage) => action(activity,label,"aplicatii/parcurs-lectie.html?"+
-         new URLSearchParams({clasa:grade,materie:subject,lectie:lesson,etapa:stage}));
-       if (practice) {
-         open("Joc pentru înțelegere","intelegere");
-         open("Joc de recapitulare","joc-recapitulare");
-         open("Fișă de recapitulare","recapitulare");
-         open("Evaluare fără indicii","evaluare");
-       } else {
-         action(activity,"Jocurile lecției","?"+new URLSearchParams({mod:"jocuri",clasa:grade,materie:subject,lectie:lesson})+"#learningPath");
-       }
-       sequence.append(activity);
-       if (!practice) sequence.append(create("p","Recapitularea și evaluarea dedicate acestei lecții urmează să fie adăugate.","lp-sub"));
-       root.append(sequence);
-     }
    }
 
    const game = item => /joc|simulare|interactiv/.test(normalized([item.type, item.group, item.title].join(" ")));
    const worksheet = item => /fisa|printabil|barem/.test(normalized([item.type, item.group, item.title].join(" ")));
    const matched = pool.filter(item => {
      if (!relatedToTopic(item, lesson)) return false;
-     return mode === "jocuri" ? game(item) : mode === "fise" ? worksheet(item) : true;
+     return mode === "jocuri" ? game(item) : mode === "fise" ? worksheet(item) : mode === "video" ? /video|film|animatie|eduboom/.test(normalized([item.type,item.group,item.title,fileUrl(item)].join(" "))) : true;
    });
    const referinta = item => /\b(manual|manuale|auxiliar|auxiliare|culegere|culegeri)\b/.test(
      normalized([item.type,item.group,item.title,...(item.path||"").toString().split("/")].join(" ")));
@@ -1605,7 +1739,8 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
        root.append(fold);
      } else root.append(create("h3",titlu),group);
    }
-   lista("Materiale pentru lecție",matched);
+   lista(mode === "video" ? "Video pentru lecție" : "Materiale pentru lecție",matched);
+   if (mode === "video" && !matched.length) root.append(create("p", "Nu este încă un video asociat acestei lecții.", "lp-sub"));
    if (mode==="predare") lista("Manuale, auxiliare și culegeri pentru această clasă și materie",pool.filter(referinta),true);
    if (!matched.length && mode === "jocuri" && !actions.children.length) {
      root.append(create("p", "Nu este încă un joc asociat acestei lecții.", "lp-sub"));
@@ -1666,9 +1801,9 @@ const gradeThreeMathLessons=["Recapitulare din clasa a II-a","Formarea numerelor
    else draw();
  });
  const route = new URLSearchParams(location.search);
- if (["predare","jocuri","fise"].includes(route.get("mod"))) mode = route.get("mod");
+ if (["predare","video","jocuri","fise"].includes(route.get("mod"))) mode = route.get("mod");
  if (grades.some(([id]) => id === route.get("clasa"))) grade = route.get("clasa");
- if (grade && subjects.some(([id]) => id === route.get("materie"))) subject = route.get("materie");
+ if (grade && allowedSubjects(grade).some(([id]) => id === route.get("materie"))) subject = route.get("materie");
  if (subject && route.get("lectie") === "metoda-grafica" && isGraphLesson(graphTitle)) lesson = graphTitle;
  if (grade === "II" && subject === "Matematică" && route.get("lectie") === "impartirea-prin-distribuire") lesson = sharingTitle;
  if (["III", "IV"].includes(grade) && subject === "Matematică" && route.get("lectie") === "perimetrul") lesson = "Perimetrul";
@@ -2971,7 +3106,7 @@ function progresOra(c,m,d,o){
 }
 function scrieProgres(d,o,actiune){
   const k=progresKey(o.c,o.m), jurnal=st.get(k,{}), id=oraKey(d,o.o);
-  if(actiune)jurnal[id]={actiune,p:o.poz-1,titlu:o.lectieTitlu,salvat:Date.now()};
+  if(actiune)jurnal[id]={actiune,p:o.poz?o.poz-1:null,titlu:o.lectieTitlu,salvat:Date.now()};
   else delete jurnal[id];
   st.set(k,jurnal);
 }
@@ -3022,7 +3157,7 @@ function oreZi(d,c){
     const ed=st.get("atelier.schita.S"+s,{})[c+"|"+zi+"|"+o];
     const {curent,anterior}=progresOra(c,m,d,o);
     const Q=seq(c,m);
-    const p=curent?.p??(anterior?anterior.p+(anterior.actiune==="facut"?1:0):pozAjuns(c,m,d,o)??natPoz(c,m,d,o));
+    const p=curent?.p??(Number.isFinite(anterior?.p)?anterior.p+(anterior.actiune==="facut"?1:0):pozAjuns(c,m,d,o)??natPoz(c,m,d,o));
     const x=p==null?null:Q[p];
     const activ=curent||anterior;
     const pastreaza=curent||(anterior?.actiune!=="facut"?anterior:null);
@@ -3280,7 +3415,7 @@ function rand(o,urm,done){
   const det=o.det||{};
   return '<div class="az-ora'+(urm?" az-urm":"")+(done?" az-done":"")+" az-clasa-"+o.c+'" style="--az-class:'+CUL[o.c]+'"><input type="checkbox" data-k="'+o.c+"|"+o.o+'"'+(done?" checked":"")+' aria-label="Am făcut ora"><div class="az-t"><b>Ora '+(o.o+1)+"</b><small>"+ORE[o.o]+'</small></div><div class="az-body"><span class="az-tag" style="background:'+CUL[o.c]+'">'+o.c+'</span><span class="az-tag az-m">'+esc(o.m)+"</span>"+(urm?'<span class="az-tag az-u">urmează</span>':"")+
     "<strong>"+esc(o.t||"Oră în orar")+"</strong>"+(o.urmare==="recap"?'<small>Lecția păstrată pentru următoarea oră: '+esc(o.lectieTitlu)+'</small>':o.urmare==="continua"?'<small>Reiei lecția la următoarea oră.</small>':o.continua?'<small>Continuare de la ora anterioară.</small>':"")+"<small>"+esc(det.u||"")+(det.n>1?" · ora "+det.k+" din "+det.n:"")+"</small></div>"+
-    (o.t?'<button class="az-b'+(urm?" pri":"")+'" data-open="'+o.c+"|"+o.o+'">'+(urm?"▶ Începe":"Deschide")+"</button>"+(felOra(o.t)[1]==="Predare"?'<button class="az-b az-cp" data-cp="'+o.c+"|"+o.o+'">📘 Cum predau?</button>':"") :"")+(o.poz?'<div class="az-progres"><button class="az-b" data-progres="recap" data-ora="'+o.c+"|"+o.o+'" aria-pressed="'+(o.urmare==="recap")+'">Recapitulăm</button><button class="az-b" data-progres="continua" data-ora="'+o.c+"|"+o.o+'" aria-pressed="'+(o.urmare==="continua")+'">Continuăm</button></div>':"")+"</div>";
+    (o.t?'<button class="az-b'+(urm?" pri":"")+'" data-open="'+o.c+"|"+o.o+'">'+(urm?"▶ Începe":"Deschide")+"</button>"+(felOra(o.t)[1]==="Predare"?'<button class="az-b az-cp" data-cp="'+o.c+"|"+o.o+'">📘 Cum predau?</button>':"") :"")+(o.lectieTitlu?'<div class="az-progres"><button class="az-b" data-progres="recap" data-ora="'+o.c+"|"+o.o+'" aria-pressed="'+(o.urmare==="recap")+'">Recapitulăm</button><button class="az-b" data-progres="continua" data-ora="'+o.c+"|"+o.o+'" aria-pressed="'+(o.urmare==="continua")+'">Continuăm</button></div>':"")+"</div>";
 }
 function simultan(all,clase,urm,done){
   const card=o=>rand(o,urm===o,!!done[o.c+"|"+o.o]);
@@ -3290,8 +3425,12 @@ function simultan(all,clase,urm,done){
     const pereche=clase.map(c=>all.find(o=>o.c===c&&o.o===slot));
     const activ=pereche.filter(o=>o?.t&&!/religie|engleză/i.test(o.m));
     const comun=activ.length===2&&perecheSim(...activ)?.[2]==="comun";
-    const ordine=[...activ].sort((a,b)=>Number(felOra(b.t)[1]==="Predare")-Number(felOra(a.t)[1]==="Predare"));
+    const first=st.get("atelier.azi.sim.prima."+key(zi)+"."+slot,"");
+    const ordine=[...activ].sort((a,b)=>first
+      ? Number(b.c===first)-Number(a.c===first)
+      : Number(felOra(b.t)[1]==="Predare")-Number(felOra(a.t)[1]==="Predare"));
     return '<section class="az-sim-ora"><h3>Ora '+(slot+1)+' · '+ORE[slot]+'–'+ORE_F[slot]+'</h3>'+
+      (!comun&&ordine.length>1?'<button type="button" class="az-b" data-sim-slot="'+slot+'" data-sim-first="'+ordine[1].c+'">Încep cu '+esc(NUME[ordine[1].c])+'</button>':"")+
       '<div class="az-sim-cols" style="--az-cols:'+clase.length+'">'+pereche.map((o,i)=>{
         const c=clase[i];
         let h='<div class="az-sim-col az-clasa-'+c+'" style="--az-class:'+CUL[c]+'">';
@@ -3322,8 +3461,10 @@ function draw(){
   const nf=all.filter(o=>done[o.c+"|"+o.o]).length;
   let h='<div class="az-head"><h2>'+(eAzi?"Orele de azi":"Orele din "+ZI[zi.getDay()])+'</h2><span class="az-cnt">'+nf+" din "+all.length+' făcute</span></div>';
   h+='<div class="az-nav"><button class="az-b" data-d="-1" aria-label="Ziua anterioară">‹</button><input type="date" id="azDate" value="'+k+'"><button class="az-b" data-d="1" aria-label="Ziua următoare">›</button>'+(eAzi?"":'<button class="az-b" data-d="0">Azi</button>')+'<button class="az-b az-aj" data-aj>📍 Unde am ajuns?</button><button class="az-b" data-ag>📅 Agenda mea</button><span class="az-sp"></span>'+
-    (CLS.mele().length>1?[["sim","Ziua simultană"]]:[]).concat(CLS.mele().map(c=>[c,NUME[c]])).map(([a,b])=>'<button class="az-b'+(vedere===a?" on":"")+'" data-v="'+a+'">'+b+"</button>").join("")+'<select class="az-b az-alta" data-valta aria-label="Altă clasă"><option value="">Altă clasă…</option>'+CLS.TOATE.filter(c=>!CLS.mele().includes(c)).map(c=>'<option value="'+c+'"'+(vedere===c?" selected":"")+">"+NUME[c]+"</option>").join("")+"</select></div>";
+    (CLS.mele().length>1?[["sim","Simultan"]]:[]).concat(CLS.mele().map(c=>[c,c==="CP"?"CP":c])).map(([a,b])=>'<button class="az-b'+(vedere===a?" on":"")+'" data-v="'+a+'">'+b+"</button>").join("")+'<select class="az-b az-alta" data-valta aria-label="Altă clasă"><option value="">Altă clasă…</option>'+CLS.TOATE.filter(c=>!CLS.mele().includes(c)).map(c=>'<option value="'+c+'"'+(vedere===c?" selected":"")+">"+NUME[c]+"</option>").join("")+"</select></div>";
   h+='<p class="az-date">'+ZI[zi.getDay()][0].toUpperCase()+ZI[zi.getDay()].slice(1)+", "+zi.getDate()+" "+LUNA[zi.getMonth()]+" "+zi.getFullYear()+"</p>";
+  if(k==="2027-01-08")h+='<p class="az-note"><a href="./aplicatii/trusa-practica.html?resursa=pip">Completează planurile de intervenție personalizate</a></p>';
+  if(k==="2026-12-14")h+='<p class="az-note"><a href="./aplicatii/trusa-practica.html?resursa=colorat">Pentru marți · tipărește colorarea cu piese de șah</a></p>';
   if(eAzi){const t=String(acum.getHours()).padStart(2,"0")+":"+String(acum.getMinutes()).padStart(2,"0");
     h+='<div class="az-now"><b>'+t+"</b> "+(v?"Acum e "+esc(v[0].toLowerCase())+".":!all.length?"Azi nu ai ore în orar.":urm&&min<17*60?"Urmează: ora "+(urm.o+1)+", "+esc(urm.m)+".":"Programul de azi s-a încheiat.")+"</div>"}
   h+=window.atelierMemento?.(zi)||"";
@@ -3346,16 +3487,21 @@ function draw(){
   box.querySelector("[data-ag]").onclick=()=>window.atelierAgenda?.(new Date(zi));
   box.querySelector("[data-aj]").onclick=undeAmAjuns;
   window.atelierPovesteCard?.();
+  box.querySelectorAll("[data-sim-slot]").forEach(b=>b.onclick=()=>{
+    st.set("atelier.azi.sim.prima."+k+"."+b.dataset.simSlot,b.dataset.simFirst);
+    draw();
+    box.querySelector('[data-sim-slot="'+b.dataset.simSlot+'"]')?.focus();
+  });
   box.querySelector("#azDate").onchange=e=>{if(e.target.value){zi=iso(e.target.value);draw();drawMaine()}};
   box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{vedere=b.dataset.v;st.set("atelier.azi.vedere",vedere);draw();drawMaine();window.atelierRedrawHello?.();window.atelierMarcheazaClasa?.()});
   box.querySelector("[data-valta]")?.addEventListener("change",e=>{if(!e.target.value)return;vedere=e.target.value;st.set("atelier.azi.vedere",vedere);draw();drawMaine();window.atelierRedrawHello?.();window.atelierMarcheazaClasa?.()});
   const ora=id=>all.find(o=>o.c+"|"+o.o===id);
   function actualizeaza(o,actiune){
     const d=st.get("atelier.azi.facut."+k,{}), id=o.c+"|"+o.o;
-    if(actiune)d[id]=true;
+    if(actiune==="facut")d[id]=true;
     else delete d[id];
     st.set("atelier.azi.facut."+k,d);
-    if(o.poz)scrieProgres(zi,o,actiune);
+    scrieProgres(zi,o,actiune);
     draw();drawMaine();window.atelierRedrawAgenda?.();
   }
   box.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>actualizeaza(ora(c.dataset.k),c.checked?"facut":null));
@@ -3607,7 +3753,9 @@ function oficiale(d){
   const s=weekOf(d);if(P.speciale[s]&&key(iso(P.saptamani[s-1][0]))===k)o.push("✨ Începe "+P.speciale[s].n);
   return o;
 }
-const FIX={}, REP=[];
+/* Întâlniri fixe din calendarul lui Edi: apar pe orice dispozitiv. */
+/* Copiate din „Sarcinile mele” pe 10.12.2026 (sarcinile nebifate, cu termen). */
+const FIX={"2026-11-22": [{"tip": "altceva", "ora": "", "text": "Folosesc voucherul de 100 lei de la OMV", "fix": 1}, {"tip": "trimis", "ora": "", "text": "Trimit audio de 1–3 min despre cum afectează războiul din Ucraina România", "fix": 1}], "2026-11-25": [{"tip": "altceva", "ora": "", "text": "TFR · Plan de unitate: adun datele (SEL EduStart, Jurnal, literație, numerație)", "fix": 1}], "2026-11-30": [{"tip": "altceva", "ora": "", "text": "🔥 Acordurile GDPR semnate cu părinții", "fix": 1}, {"tip": "altceva", "ora": "", "text": "TFR · Plan de unitate: tabelul pe zile (simultan + dovadă de învățare)", "fix": 1}], "2026-12-10": [{"tip": "trimis", "ora": "", "text": "TFR · Trimit Planul de Dezvoltare a Literației (PDL)", "fix": 1}, {"tip": "intalnire", "ora": "17:00", "text": "Check-in 1:1 (Teach for Romania), 17:00–17:45, pe Zoom", "fix": 1}], "2026-12-11": [{"tip": "intalnire", "ora": "16:00", "text": "🔥 Gala șahului, București", "fix": 1}], "2026-12-12": [{"tip": "trimis", "ora": "", "text": "TFR · Planul de dezvoltare a literației pentru un elev", "fix": 1}], "2026-12-13": [{"tip": "altceva", "ora": "", "text": "TFR · Mento M2, M3, M4 + Jurnal: viziune, implementare, autoreglare", "fix": 1}, {"tip": "altceva", "ora": "", "text": "Educație prin Șah: Cursa lecțiilor (30.11–13.12, până la 23:59)", "fix": 1}], "2026-12-14": [{"tip": "intalnire", "ora": "17:30", "text": "Formarea G13 Cultura reușitei: Apartenența, 17:30–19:30, pe Zoom", "fix": 1}], "2027-01-03": [{"tip": "altceva", "ora": "", "text": "Educație prin Șah: Perioada magică a tacticii (21.12–3.01)", "fix": 1}], "2027-01-21": [{"tip": "intalnire", "ora": "17:00", "text": "Formarea de literație: Decodarea și corespondența fonem-grafem, 17:00–18:30, pe Zoom", "fix": 1}], "2027-01-24": [{"tip": "altceva", "ora": "", "text": "Educație prin Șah: Lupta cu roboții (11–24.01)", "fix": 1}], "2027-02-09": [{"tip": "intalnire", "ora": "17:00", "text": "Formarea de literație: Dezvoltarea vocabularului, 17:00–18:30, pe Zoom", "fix": 1}], "2027-02-21": [{"tip": "altceva", "ora": "", "text": "Educație prin Șah: Șahul în culori (număr pe 21.02)", "fix": 1}, {"tip": "altceva", "ora": "", "text": "Educație prin Șah: partidele rapide (1–21.02)", "fix": 1}], "2027-03-11": [{"tip": "intalnire", "ora": "17:00", "text": "Formarea de literație: Dezvoltarea comprehensiunii, 17:00–18:30, pe Zoom", "fix": 1}], "2027-03-31": [{"tip": "altceva", "ora": "", "text": "Educație prin Șah: șah prin corespondență (martie)", "fix": 1}], "2027-04-06": [{"tip": "intalnire", "ora": "17:00", "text": "Formarea de literație: Comprehensiunea și mesajul scris, 17:00–18:30, pe Zoom", "fix": 1}], "2027-04-25": [{"tip": "altceva", "ora": "", "text": "Educație prin Șah: Șahul și arta (număr pe 25.04)", "fix": 1}], "2027-05-11": [{"tip": "intalnire", "ora": "17:00", "text": "Formarea de literație: Evaluarea finală a literației la primar, 17:00–18:30", "fix": 1}], "2027-05-14": [{"tip": "intalnire", "ora": "10:00", "text": "Educație prin Șah: turneele online ChessKid (14 și 15 mai)", "fix": 1}], "2027-05-30": [{"tip": "trimis", "ora": "", "text": "Educație prin Șah: centralizez evaluările pe module", "fix": 1}]},REP=[{"de": "2026-12-11", "zile": [1, 5], "tip": "intalnire", "ora": "14:00", "text": "Meditații cu Tudor", "fix": 1}, {"de": "2026-12-14", "zile": [1], "tip": "intalnire", "ora": "18:00", "text": "Meditații cu voluntarii străini", "fix": 1}];
 const fixe=k=>{const d=new Date(k+"T12:00:00");return (FIX[k]||[]).concat(REP.filter(r=>k>=r.de&&r.zile.includes(d.getDay())))};
 const toate=k=>fixe(k).concat(eveniment(k)).sort((a,b)=>(a.ora||"99").localeCompare(b.ora||"99"));
 const lnk=e=>e&&e.link&&/^https:\/\//i.test(e.link)?' <a class="ag-in" href="'+esc(e.link)+'" target="_blank" rel="noopener">🔗 Intră</a>':"";
@@ -3690,7 +3838,11 @@ function rec(){return {cl:st.get(K("rec.cl"),RCL),co:st.get(K("rec.co"),RCO)}}
 function tStele(){
   const E=elevi(),S=stele(),borcan=st.get(K("borcan"),0),R=rec(),comp=st.get(K("comp"),0),minus=typeof comp==="string";
   if(!E.length)return '<p class="az-note">Adaugă întâi elevii, la fila „Elevii”.</p>';
-  return '<div class="cl-jar"><span>🫙</span><div><b>Borcanul clasei: '+borcan+' ⭐</b><small>Fiecare stea dată unui copil intră și în borcan. Din borcan, toată clasa „cumpără” recompensele mari; stelele copiilor rămân ale lor.</small></div></div>'+
+  const total=E.reduce((sum,name)=>sum+(Number(S[name])||0),0);
+  const target=R.cl.slice().sort((a,b)=>a[2]-b[2]).find(reward=>reward[2]>borcan);
+  return '<p class="az-note"><b>Totalul elevilor: '+total+' ⭐</b>'+
+    (target?' · Mai trebuie '+(target[2]-borcan)+' ⭐ pentru „'+esc(target[1])+'”.':'')+'</p>'+
+    '<div class="cl-jar"><span>🫙</span><div><b>Borcanul clasei: '+borcan+' ⭐</b><small>Fiecare stea dată unui copil intră și în borcan. Din borcan, toată clasa „cumpără” recompensele mari; stelele copiilor rămân ale lor.</small></div></div>'+
     '<p class="az-note">➕ Pentru ce dai steaua:</p><div class="az-act">'+COMP.map((c,i)=>'<button class="az-b'+(comp===i?" on":"")+'" data-comp="'+i+'">'+c[0]+" "+c[1]+"</button>").join("")+'</div>'+
     '<p class="az-note">➖ Pentru ce scazi stele (alege, apoi atinge copilul):</p><div class="az-act">'+MINUS.map((c,i)=>'<button class="az-b cl-minus'+(comp==="m"+i?" on":"")+'" data-comp="m'+i+'">'+c[0]+" "+c[1]+" <b>−"+c[2]+"</b></button>").join("")+'</div>'+
     (minus?'<p class="cl-mmsg">Acum scazi: <b>'+esc(MINUS[+comp.slice(1)][1])+' (−'+MINUS[+comp.slice(1)][2]+' ⭐)</b>. Stelele copilului pot ajunge și sub zero. Borcanul clasei nu scade.</p>':"")+
@@ -4042,6 +4194,8 @@ body[data-zona="clasa"] .cl-zamb{min-height:calc(100vh - 160px)}
 .cf-go{min-height:44px;border:0;border-radius:12px;background:#1d7c45;color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
 .cf-msg{min-height:1.3em;color:#1d7c45;font-weight:600;margin:10px 0 4px}
 .cf-see summary{cursor:pointer;color:#4b5563;font-weight:600}
+
+body[data-vedere="lectii"] #zRes,body[data-vedere="lectii"] main>.hero,body[data-vedere="lectii"] #home{display:none!important}
 </style><script>/* Organizarea pe zone: meniul lateral (Azi, Dulap, Lecții și resurse, Colț de joacă, Pentru tablă, De printat). */
 (function(){
 "use strict";
@@ -4077,9 +4231,17 @@ const TABLA=()=>hub("🖥️ Pentru tablă","Tot ce proiectezi pe tablă sau pe 
   ["🎵","Orchestra clasei","Ritm, clopoței, acompaniament",SITE+"aplicatii/atelier-muzica.html"],
   ["🔬","Vinerea STEAM","Experimentul săptămânii",SITE+"aplicatii/vinerea-steam.html"]]);
 const PRINTAT=()=>hub("🖨️ De printat","Fișele și materialele de tipărit pentru clasă. Se deschid pe site-ul tău, unde tipărirea funcționează.",[
+  ["📌","Profil de competențe","Obiective și autoevaluare",SITE+"aplicatii/trusa-practica.html?resursa=profil"],
+  ["📋","Plan de intervenție personalizat","Șablon pentru completare individuală",SITE+"aplicatii/trusa-practica.html?resursa=pip"],
+  ["♟️","Colorăm piesele de șah","Fișă de colorat",SITE+"aplicatii/trusa-practica.html?resursa=colorat"],
+  ["🔤","Sunetul și litera ă","Fișă de literație",SITE+"aplicatii/trusa-practica.html?resursa=litera"],
+  ["🔔","Fișa cu clopoței","Ritm și muzică",SITE+"aplicatii/trusa-practica.html?resursa=clopotei"],
+  ["📐","Metoda grafică · Sumă și raport","Desenează segmentele, apoi calculează",SITE+"aplicatii/fise-zilnice.html?clasa=III&materie=Matematic%C4%83&tema=Metoda+grafic%C4%83+%E2%80%93+sum%C4%83+%C8%99i+raport"],
+  ["♞","Educație prin șah","Fișe pe trei niveluri",SITE+"aplicatii/trusa-practica.html?resursa=sah"],
   ["🗓️","Planul săptămânii","Pe zile și ore, din planificare",SITE+"aplicatii/schita-saptamanii.html"],
   ["📄","Fișe diferențiate","Trei niveluri, pe lecție",SITE+"aplicatii/fise-zilnice.html"],
   ["✏️","Atelierul literelor","Fișă A4 pentru fiecare literă",SITE+"aplicatii/atelierul-literelor.html"],
+  ["✅","Evaluare sumativă","Test, descriptori, centralizare și feedback",SITE+"aplicatii/evaluare-sumativa.html"],
   ["📝","Evaluări de tipărit","Cu bareme",SITE+"aplicatii/evaluari-printabile.html"],
   ["📦","Evaluări pe module","Recapitulări și evaluări",SITE+"aplicatii/evaluari-pe-module.html"],
   ["🧰","Trusa lecției","Fișa de predare, consolidare, evaluare",SITE+"aplicatii/trusa-lectiei.html"],
@@ -4220,9 +4382,10 @@ function resurse(){
   if(!box){box=document.createElement("section");box.id="zRes";box.className="z-res";main.prepend(box)}
   const I=[["🗄️","Ale mele","#dulap",""],["🗓️","Săptămâna","#sapt",""],["🧭","Lecții","?mod=predare","lectii"],["🎮","Jocuri","?sectiune=jocuri","jocuri"],["📄","Fișe","?sectiune=fise","fise"],["📚","Biblioteca","?sectiune=biblioteca","biblioteca"],["⚗️","STEAM","#steam",""],["📖","Povești","#povesti",""],["🌿","Colț de joacă","#joaca",""],["🖥️","Pentru tablă","#tabla",""],["🖨️","De printat","#printat",""],["✨","Ce creăm azi?","#asistent",""],["📖","Literație","https://drive.google.com/drive/folders/1DcbovZotsObxdDEyaZ1sZ_HxD03JkGgU",""]];
   box.innerHTML='<h1 class="z-h">📚 Resurse</h1><p class="az-sub">Caută sau alege: lecții, jocuri, fișe, povești și STEAM, pentru fiecare clasă.</p><div class="z-rg">'+I.map(([e,t,h,k])=>/^https:/.test(h)?'<a class="z-rb" href="'+h+'" target="_blank" rel="noopener"><span>'+e+"</span>"+t+"<small>în Drive-ul tău</small></a>":'<button class="z-rb" data-rh="'+h+'" data-rk="'+k+'"><span>'+e+"</span>"+t+"</button>").join("")+"</div>";
+  {const st=box.querySelector('[data-rh="#steam"]');if(st&&!box.querySelector("[data-sania]")){const sleigh=document.createElement("a");sleigh.className="z-rb";sleigh.dataset.sania="";sleigh.href="./aplicatii/sania-mosului-steam.html";sleigh.textContent="🛷 Sania Moșului · Vinerea STEAM";st.after(sleigh);const lab=document.createElement("a");lab.className="z-rb";lab.href="./aplicatii/laborator-steam.html";lab.textContent="🔬 Laboratorul STEAM · Simulări";sleigh.after(lab)}}
   box.querySelectorAll("[data-rh]").forEach(b=>b.onclick=()=>{const h=b.dataset.rh;
     if(b.dataset.rk==="jocuri"){jocuriPeClase(box);return}
-    if(h==="#steam"){try{openGroup("STEAM")}catch(e){}return}
+    if(h==="#steam"){window.atelierNav?.("./aplicatii/vinerea-steam.html#simulari");return}
     if(h.startsWith("#")){const F={"#sapt":()=>{location.hash="sapt";zona("sapt")},"#dulap":()=>{location.hash="dulap";zona("dulap")},"#povesti":()=>document.querySelector("#povBox [data-bib]")?.click(),"#joaca":()=>{location.hash="joaca"},"#tabla":TABLA,"#printat":PRINTAT,"#asistent":()=>window.atelierCreator?.()};F[h]?.();return}
     window.atelierNav?.("./"+h)});
 }
@@ -4261,9 +4424,11 @@ function joaca(){
 
 /* ---------- comutarea zonelor ---------- */
 function zona(z){
+  if(z!=="atelier")delete document.body.dataset.vedere;
+  if(z!=="atelier"){if(document.body.dataset.directory&&document.body.dataset.directory!=="acasa")document.body.dataset.directory="acasa";document.body.classList.remove("ac-ascuns")}
   if(z==="tabla"){TABLA();return}if(z==="printat"){PRINTAT();return}if(z==="parinti"){PARINTI();return}document.querySelector(".zn")?.classList.remove("open");
   document.body.dataset.zona=z;
-  const zonaActiva=z==="atelier"&&(new URLSearchParams(location.search).has("mod")||
+  const zonaActiva=z==="atelier"&&document.body.dataset.vedere==="lectii"?"lectii":z==="atelier"&&(new URLSearchParams(location.search).has("mod")||
     new URLSearchParams(location.search).has("clasa"))?"lectii":z;
   document.querySelectorAll(".zn-a").forEach(a=>{
     const activ=a.dataset.z===zonaActiva;
@@ -4285,14 +4450,35 @@ function mount(){
   const zs=nav.querySelector("[data-zsel]"),marcheaza=()=>{const M=CLS.mele();zs.innerHTML=(M.length>1?'<option value="sim">'+esc(CLS.simTitlu())+"</option>":"")+'<optgroup label="Clasele mele">'+M.map(c=>'<option value="'+c+'">'+NUME[c]+"</option>").join("")+'</optgroup><optgroup label="Alte clase">'+CLS.TOATE.filter(c=>!M.includes(c)).map(c=>'<option value="'+c+'">'+NUME[c]+"</option>").join("")+"</optgroup>";zs.value=st.get("atelier.azi.vedere","sim");if(!zs.value)zs.value=M.length>1?"sim":M[0]};marcheaza();window.atelierMarcheazaClasa=marcheaza;
   zs.onchange=()=>{const v=zs.value;window.atelierSetVedere?.(v);if(v!=="sim"){window.atelierSetClasa?.(v);if(document.body.dataset.zona==="clasa")window.atelierClasa?.()}window.atelierRedrawHello?.()};
   document.body.append(nav);document.body.classList.add("zn-on");
-  const burger=document.createElement("button");burger.className="zn-burger";burger.setAttribute("aria-label","Meniu");burger.textContent="☰";burger.onclick=()=>nav.classList.add("open");document.body.append(burger);
-  nav.querySelector("[data-zx]").onclick=()=>nav.classList.remove("open");
+  const mobile=matchMedia("(max-width:1060px)");
+  const close=nav.querySelector("[data-zx]");
+  const shade=document.createElement("button");
+  shade.type="button";shade.className="zn-shade";shade.tabIndex=-1;shade.setAttribute("aria-label","Închide meniul");
+  const burger=document.createElement("button");
+  burger.type="button";burger.className="zn-burger";burger.setAttribute("aria-controls","zNav");burger.textContent="☰ Meniu";
+  function menu(open,focus=false){
+    open=mobile.matches&&open;
+    nav.classList.toggle("open",open);
+    nav.inert=mobile.matches&&!open;
+    shade.hidden=!open;
+    burger.setAttribute("aria-expanded",String(open));
+    if(focus)(open?close:burger).focus();
+  }
+  burger.onclick=()=>menu(!nav.classList.contains("open"),true);
+  close.onclick=shade.onclick=()=>menu(false,true);
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open"))menu(false,true);});
+  mobile.addEventListener("change",()=>menu(false));
+  new MutationObserver(()=>{if(!nav.classList.contains("open")&&burger.getAttribute("aria-expanded")==="true")menu(false);}).observe(nav,{attributes:true,attributeFilter:["class"]});
+  document.body.append(shade,burger);
+  menu(false);
   nav.addEventListener("click",e=>{
     const a=e.target.closest("[data-z]");if(!a)return;
-    nav.classList.remove("open");
+    menu(false,true);
+    if(a.dataset.z==="lectii"){e.preventDefault();if(location.hash!=="#lectii")history.pushState(null,"",location.pathname+location.search+"#lectii");dispatchEvent(new HashChangeEvent("hashchange"));return}
     if(["azi","atelier","clasa"].includes(a.dataset.z)){
       e.preventDefault();
-      history.pushState(null,"",location.pathname+"#"+a.dataset.z);
+      delete document.body.dataset.vedere;document.body.classList.remove("ac-ascuns");
+      history.pushState(null,"",location.pathname+location.search+"#"+a.dataset.z);
       document.body.dataset.directory="acasa";
       zona(a.dataset.z);
     }
@@ -4320,19 +4506,21 @@ function mount(){
   const home=document.createElement("div");home.className="z-home";
   const HT=[["📅","Orele de azi","#oreleazi"],["🖥️","Pentru tablă","#tabla"],["🖨️","De printat","#printat"],["🎮","Jocurile mele","#jocuri"],
     ["🗓️","Săptămâna mea","#sapt"],["📒","Planificare","#planificare"],["📆","Agenda mea","#agenda"],["🧑‍🏫","Metodele mele","#planuri"],
-    ["📚","Povești","#povesti"],["✨","Asistent","#asistent"],["🌿","Relax","#joaca"]];
+    ["📋","Sarcinile mele","https://claude.ai/artifact/7pgPKiBQ168hmcXAEnzZCi"],["📚","Povești","#povesti"],["✨","Asistent","#asistent"],["🌿","Relax","#joaca"]];
   home.innerHTML='<a class="z-big" href="#clasa"><span>☺</span><b>Clasa Zâmbăreților<small>stele · prezență · recompense</small></b></a><div class="z-tiles z-ht">'+
     HT.map(([e,t,h])=>'<a class="z-tile" href="'+h+'"'+(/^https/.test(h)?' target="_blank" rel="noopener"':"")+"><span>"+e+"</span>"+t+"</a>").join("")+"</div>";
   caut.after(home);
+  const credit=document.createElement("p");credit.className="az-note";credit.textContent="© Eduard Plăvițu";home.after(credit);
   const route=()=>{const h=location.hash.slice(1);
     if(h==="agenda"){window.atelierAgenda?.();return}
     {const SEC={fise:"sectiune=fise",jocuri:"sectiune=jocuri",biblioteca:"sectiune=biblioteca",instrumente:"sectiune=instrumente",lectii:"mod=predare"};
      if(h==="jocuri"){try{history.replaceState(null,"","#atelier")}catch(e){}zona("atelier");setTimeout(()=>document.querySelector('#zRes [data-rk="jocuri"]')?.click(),60);return}
-     if(SEC[h]){const go=n=>{if(window.atelierAplicaQ){try{history.replaceState(null,"","#atelier")}catch(e){}zona("atelier");window.atelierAplicaQ("?"+SEC[h],h==="lectii"?"#learningPath":"")}else if(n<40)setTimeout(()=>go(n+1),50)};go(0);return}}
+     if(SEC[h]){const go=n=>{if(window.atelierAplicaQ){if(h!=="lectii"){try{history.replaceState(null,"","#atelier")}catch(e){}}if(h==="lectii")document.body.dataset.vedere="lectii";else delete document.body.dataset.vedere;zona("atelier");if(h==="lectii")setTimeout(()=>scrollTo(0,0),120);window.atelierAplicaQ("?"+SEC[h],h==="lectii"?"#learningPath":"")}else if(n<40)setTimeout(()=>go(n+1),50)};go(0);return}}
     if(h==="povesti"){document.querySelector("#povBox [data-bib]")?.click();return}
     if(h==="ces"){window.atelierCES?.();return}if(h==="asistent"){window.atelierCreator?.();return}
+    if(h==="atelier"){delete document.body.dataset.vedere;document.body.classList.remove("ac-ascuns")}
     if(ZONE.some(z=>z[0]===h)||["sapt","dulap"].includes(h)||ALTE.includes(h))return zona(h);
-    if(!h)return zona(["clasa","mod","sectiune"].some(k=>new URLSearchParams(location.search).has(k))?"atelier":"azi");
+    if(!h)return zona(new URLSearchParams(location.search).toString()?"atelier":"azi");
     if(document.getElementById(h)&&!$("acTopWrap")?.contains(document.getElementById(h)))zona("atelier");
   };
   addEventListener("hashchange",route);route();
@@ -4349,7 +4537,7 @@ const SITE_ABS="https://edinio7-arch.github.io/"+"atelierul-invatatorului.netlif
 const ROOT=new URL("./",document.baseURI).href;
 const EXT=/\.(pdf|zip|docx?|pptx?)$/i;
 const ov=document.createElement("div");ov.id="apOv";ov.hidden=true;
-ov.innerHTML='<div class="ap-bar"><button class="az-b" data-ap-back>‹ Înapoi</button><b data-ap-t>Se deschide…</b><button class="az-b" data-ap-x>✕ Închide</button></div><iframe data-ap-f title="Aplicație din Atelier"></iframe>';
+ov.innerHTML='<div class="ap-bar"><button class="az-b" data-ap-back>‹ Înapoi</button><b data-ap-t>Se deschide…</b><button class="az-b" data-ap-x>✕ Închide</button></div><iframe data-ap-f title="Aplicație din Atelier" allowfullscreen></iframe>';
 document.body.append(ov);
 const fr=ov.querySelector("[data-ap-f]"),tit=ov.querySelector("[data-ap-t]");
 let pas=0;
@@ -4516,6 +4704,13 @@ html,body{overflow-x:clip!important}
    ["Atelierul de educație civică","III IV","Educație civică","Comportamente civice","./aplicatii/atelier-civica.html","Situații din viața clasei și a comunității.",["civic","drept","respons","comunit","curaj","valor"]],
    ["Atelierul de istorie","IV","Istorie","Istorie","./aplicatii/atelier-istorie.html","Timpul istoric, personalități, evenimente.",["istor"]],
    ["Atelierul de geografie","IV","Geografie","Geografie","./aplicatii/atelier-geografie.html","Orizontul local, harta, România.",["geograf","harta","relief"]],
+   ["Imagini rapide · Cadre de zece","CP I","Matematică","Compuneri și adunări","./aplicatii/trusa-practica.html?resursa=imagini","Recunoaște cantitatea și completează până la zece.",["adun","numar","compun"]],
+   ["Detectivii verbului","III IV","Română","Verbul","./aplicatii/trusa-practica.html?resursa=verb","Recunoaște verbul în context și explică.",["verbul"]],
+   ["Matematica magică","CP","Matematică","Adunare până la 10","./aplicatii/trusa-practica.html?resursa=magica","Numără cele două grupe și explică.",["adun"]],
+   ["Tragem de frânghie","CP","Matematică","Adunare în echipă","./aplicatii/trusa-practica.html?resursa=franghie","Două echipe, fără cronometru.",["adun"]],
+   ["Banii · imagini reale","CP I II","Matematică","Bani","./aplicatii/trusa-practica.html?resursa=banii","Recunoaște valorile și plătește exact.",["bani","banul","monede","bancnote"]],
+   ["Banii · imagini reale","III IV","Matematică","Bani","./aplicatii/trusa-practica.html?resursa=banii&grupa=mare","Compune o sumă în lei și bani.",["bani","monede","bancnote"]],
+   ["Educație prin șah · 3 niveluri","CP I II III IV","Șah","Coordonate și mutări","./aplicatii/trusa-practica.html?resursa=sah","Exersare și fișă de tipărit.",["sah","mutar","piese"]],
    /* pentru orice materie */
    ["Provocarea lecției · joc pe echipe","CP I II III IV","*","Joc pe echipe","./aplicatii/provocarea-lectiei.html","Întrebări care se descoperă pe rând, pe echipe.",[]],
    ["Ludoteca Atelierului","CP I II III IV","*","Idei de jocuri pentru clasă","./aplicatii/ludoteca.html","Jocuri de mișcare, de atenție și de cooperare.",[]]
@@ -4534,4 +4729,15 @@ html,body{overflow-x:clip!important}
     return [...out,...general.filter(g=>!out.includes(g))];
   };
 })();
-</script></body></html>
+</script><style>
+.zn-shade{display:none}
+@media(max-width:1060px){
+  body.zn-on{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+  .zn{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+  .zn-burger{width:auto;height:46px;min-width:84px;font:800 16px system-ui;padding:0 12px;border-radius:22px;left:max(12px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom))}
+  .zn-shade:not([hidden]){display:block;position:fixed;inset:0;z-index:285;border:0;border-radius:0;background:#16382760}
+  .ap-on .zn-burger{display:none!important}
+  .az-sim-cols{grid-template-columns:1fr!important}
+  .az-sim-col{min-width:0;overflow-wrap:anywhere}
+}
+</style></body></html>

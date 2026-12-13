@@ -104,7 +104,7 @@ iframe.app{width:100%;height:80vh;border:1px solid var(--line);border-radius:14p
 <script src="visual-legacy-map.js" defer></script>
 <script src="visual-assets.js" defer></script>
 <link rel="stylesheet" href="../fireworks.css"><script defer src="../fireworks.js"></script>
-<style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#294c40;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5a7765;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#32785d;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style><link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script></head>
+<style>.atelier19-cover{height:135px;max-width:1240px;margin:15px auto 17px;display:flex;align-items:stretch;overflow:hidden;border:1px solid #e0e4d6;background:#f2f4e9;border-radius:18px;color:#1b4d1e;font:15px/1.35 system-ui,sans-serif}.atelier19-cover img{width:245px;max-width:40%;height:100%;object-fit:cover}.atelier19-cover div{padding:16px 21px;align-self:center}.atelier19-cover small{display:block;text-transform:uppercase;letter-spacing:1px;color:#5b6b55;font-size:11px;font-weight:700}.atelier19-cover strong{display:block;font:700 22px/1.2 Georgia,serif;margin:7px 0}.atelier19-cover a{font:650 12px system-ui,sans-serif;color:#43a047;text-decoration:underline}@media(max-width:600px){.atelier19-cover{height:102px;margin:10px 0}.atelier19-cover img{width:128px;max-width:40%}.atelier19-cover div{padding:10px}.atelier19-cover strong{font-size:17px}}@media print{.atelier19-cover{display:none!important}}</style><link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script></head>
 <body>
 <header><div class="hwrap">
 <a class="logo" href="#acasa">🔬 Vinerea STEAM<small>planificare · ghiduri · simulări</small></a>
@@ -138,7 +138,31 @@ iframe.app{width:100%;height:80vh;border:1px solid var(--line);border-radius:14p
 <section class="view" hidden="" id="v-planificare"><h2>Planificarea activităților · 36 de săptămâni</h2><div class="card noprint" style="margin:12px 0"><label for="vineri-search"><b>🔎 Caută o activitate de vineri</b></label><input aria-label="Caută activități de vineri" id="vineri-search" placeholder="Scrie: balon, apă, foc, ou, magnet…" style="display:block;width:100%;font:inherit;padding:12px;border:2px solid #b8d9c0;border-radius:12px;margin-top:8px" type="search"/><p aria-live="polite" class="dt" id="vineri-count">Caută după titlu, temă sau fenomen.</p></div><div class="bar noprint"><button class="btn" onclick="printView('planificare')">🖨️ Tipărește</button><span class="dt">Vacanța mobilă e pusă în planificare pe 22–28 februarie 2027. Dacă județul are altă săptămână, mutați activitățile din jurul ei.</span></div><div id="plan"></div></section>
 <section class="view" hidden="" id="v-ghiduri"><h2>Ghidurile profesorului</h2><div class="bar"><span id="gfil"></span><input id="gq" placeholder="🔎 Caută o lecție…" type="search"/></div><div id="glist"></div></section>
 <section class="view" hidden="" id="v-ghid"><div class="guide" id="guide"></div></section>
-<section class="view" hidden="" id="v-simulari"><h2>Simulări: cum funcționează fizica</h2><section aria-label="Laboratorul interactiv" style="margin:1rem 0 1.5rem"><iframe id="steam-lab-frame" title="Laboratorul interactiv de la Vinerea STEAM" data-src="laborator-steam.html?integrat=1" allowfullscreen style="display:block;width:100%;height:900px;border:0;border-radius:20px;background:#edf3ed"></iframe></section><p class="dt">Fiecare simulare are o provocare. Când o rezolvi, apare 🏆 și explicația științifică.</p><div class="bar"><span id="sfil"></span><input id="sq" placeholder="🔎 Caută o simulare…" type="search"/></div><div class="sgrid" id="sgrid"></div></section>
+<section class="view" hidden="" id="v-simulari"><h2>Simulări: cum funcționează fizica</h2><p><a class="btn pr" href="trusa-practica.html?resursa=pod">Podul din spaghete și bezele</a></p><script src="laborator-steam.js"></script><div id="steam-lab-host"></div><template id="steam-lab-template">
+<link rel="stylesheet" href="laborator-steam.css">
+<main id="lab" class="integrat">
+<header><a href="vinerea-steam.html#simulari">← Vinerea STEAM</a><button type="button" id="fullscreen">Pe tot ecranul</button></header>
+<h1>Laboratorul interactiv</h1>
+<nav id="units" aria-label="Experimente"></nav>
+<section id="experiment" aria-labelledby="title">
+<h2 id="title"></h2>
+<p id="question"></p>
+<div class="layout">
+<div><canvas id="scene" width="900" height="510" role="img"></canvas><p id="result" aria-live="polite"></p></div>
+<div class="controls" id="controls"></div>
+</div>
+<details id="notebook"><summary>Caiet de investigație</summary>
+<p id="task"></p>
+<label>Ce cred că se va întâmpla?<textarea data-note="predict" rows="2"></textarea></label>
+<label>Ce schimb? Ce păstrez la fel?<textarea data-note="plan" rows="2"></textarea></label>
+<label>Ce am observat?<textarea data-note="observe" rows="2"></textarea></label>
+<label>Ce concluzie trag?<textarea data-note="conclude" rows="2"></textarea></label>
+<p id="saving" role="status"></p><button id="print" type="button">Tipărește observațiile</button>
+</details>
+<details><summary>De ce se întâmplă?</summary><p id="explain"></p></details>
+</section>
+</main>
+</template><p class="dt">Fiecare simulare are o provocare. Când o rezolvi, apare 🏆 și explicația științifică.</p><div class="bar"><span id="sfil"></span><input id="sq" placeholder="🔎 Caută o simulare…" type="search"/></div><div class="sgrid" id="sgrid"></div></section>
 <section class="view" hidden="" id="v-sim"><div class="bar"><a class="btn" href="#simulari">← Toate simulările</a><span id="simlinks"></span></div><h2 id="simt"></h2><div id="simbox"></div><div class="learning-panel" id="simlearning"></div><details class="why box" id="why"><summary><b>🔬 De ce funcționează?</b></summary><p id="whyt"></p></details></section>
 <section class="view" hidden="" id="v-fizica-mici">
 <h2>🔭 Fizica pe înțelesul copiilor</h2><p class="dt">Șase ateliere noi pentru Vinerea STEAM, adaptate din temele laboratorului de gimnaziu. Schimbă o valoare, observă rezultatul, apoi fă experimentul cu materiale simple.</p>
@@ -756,7 +780,7 @@ SIM.colors=(el,p)=>{
   const A=mk(el,{goal:'Amestecă câte două culori primare și obține toate cele trei culori secundare.'});
   let pick=[],made=new Set(),res=null;
   [['r','🔴 roșu'],['y','🟡 galben'],['b','🔵 albastru']].forEach(([k,n])=>A.btn(n,()=>{ pick.push(k); if(pick.length===2){ const key=[...pick].sort((a,b)=>'ryb'.indexOf(a)-'ryb'.indexOf(b)).join(''); res=MIX[key]||null; if(res) made.add(res[1]); pick=[]; beep(500,.1) } }));
-  A.loop(()=>{ A.clear('#fffdf7'); A.rr(120,60,400,240,120,'#fff','#e5e7eb');
+  A.loop(()=>{ A.clear('#fbfaf6'); A.rr(120,60,400,240,120,'#fff','#e5e7eb');
     pick.forEach((k,i)=>A.circ(260+i*60,180,36,P[k])); if(res&&!pick.length) A.circ(320,180,70,res[0]);
     A.read((res&&!pick.length?'Ai obținut <b>'+res[1]+'</b>. ':'Alege a doua culoare. ')+'Culori secundare găsite: <b>'+[...made].join(', ')+'</b>');
     if(made.size===3) A.win('Roșu, galben și albastru sunt culori primare. Amestecate două câte două dau portocaliu, verde și violet.') });
@@ -767,7 +791,7 @@ SIM.mirror=(el,p)=>{
   A.sel('Culoarea',['roz','albastru','galben','verde'],i=>col=['#ec4899','#3b82f6','#eab308','#22c55e'][i]);
   A.btn('↺ Foaie nouă',()=>pts=[]);
   A.drag(q=>{ if(q.x<318) pts.push({x:q.x,y:q.y,c:col}); },q=>{ if(q.x<318) pts.push({x:q.x,y:q.y,c:col}) });
-  A.loop(()=>{ A.clear('#fffdf7'); A.c.beginPath(); A.c.ellipse(230,180,110,130,0,0,Math.PI*2); A.c.ellipse(410,180,110,130,0,0,Math.PI*2); A.c.fillStyle='#fff'; A.c.fill(); A.c.strokeStyle='#e5e7eb'; A.c.stroke();
+  A.loop(()=>{ A.clear('#fbfaf6'); A.c.beginPath(); A.c.ellipse(230,180,110,130,0,0,Math.PI*2); A.c.ellipse(410,180,110,130,0,0,Math.PI*2); A.c.fillStyle='#fff'; A.c.fill(); A.c.strokeStyle='#e5e7eb'; A.c.stroke();
     A.line(320,30,320,330,'#94a3b8',2,[6,6]); A.rr(312,90,16,180,8,'#57534e');
     pts.forEach(q=>{ A.circ(q.x,q.y,9,q.c); A.circ(640-q.x,q.y,9,q.c) });
     A.read('Puncte pictate: <b>'+pts.length+'</b>. Linia din mijloc este <b>axa de simetrie</b>.');
@@ -784,7 +808,7 @@ SIM.tangram=(el,p)=>{
   const pts=pc=>SH[pc.k].map(([x,y])=>{ const a=pc.r*Math.PI/2, c=Math.cos(a), sn=Math.sin(a); return [pc.x+x*c-y*sn, pc.y+x*sn+y*c] });
   const inside=(q,poly)=>{ let o=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j]; if(((yi>q.y)!==(yj>q.y))&&(q.x<(xj-xi)*(q.y-yi)/(yj-yi)+xi)) o=!o } return o };
   A.drag(q=>{ hold=[...P].reverse().find(pc=>inside(q,pts(pc))); if(!hold) return false; const now=performance.now(); if(now-lastTap<350){ hold.r=(hold.r+1)%4 } lastTap=now; off={x:q.x-hold.x,y:q.y-hold.y} },q=>{ hold.x=Math.round((q.x-off.x)/20)*20; hold.y=Math.round((q.y-off.y)/20)*20 },()=>{hold=null});
-  A.loop(()=>{ A.clear('#fffdf7'); A.poly(CH[ci].target,'#d1d5db','#9ca3af');
+  A.loop(()=>{ A.clear('#fbfaf6'); A.poly(CH[ci].target,'#d1d5db','#9ca3af');
     P.forEach((pc,i)=>A.poly(pts(pc),['#f97316cc','#3b82f6cc'][i],'#1f2937',2));
     let inT=0,cov=0,out=0; for(let x=0;x<640;x+=8) for(let y=0;y<360;y+=8){ const q={x:x+4,y:y+4}, t=inside(q,CH[ci].target), pc=P.some(z=>inside(q,pts(z))); if(t){inT++; if(pc) cov++} else if(pc) out++ }
     const f=inT?cov/inT:0; A.read('Acoperit: <b>'+Math.round(f*100)+'%</b>. Rotește o piesă atingând-o de două ori repede.');
@@ -841,7 +865,7 @@ SIM.sound=(el,p)=>{ // p.mode 'guitar'|'bottles'|'phone'
     let lv=[20,60,40,80,10], played=-1, pt=0;
     lv.forEach((v,i)=>A.slider('Sticla '+(i+1),0,90,5,v,x=>x+'%',x=>lv[i]=x));
     A.cv.addEventListener('pointerdown',e=>{ const q=A.pt(e); const i=Math.floor((q.x-70)/100); if(i>=0&&i<5){ played=i; pt=0; beep(900-lv[i]*6,.35,'triangle') } });
-    A.loop(dt=>{ pt+=dt; A.clear('#fffdf7'); lv.forEach((v,i)=>{ const x=80+i*100, sh=played===i&&pt<.4?Math.sin(pt*80)*2:0; A.rr(x+sh,100,70,220,[20,20,10,10],'rgba(255,255,255,.4)','#64748b',3); A.rr(x+3+sh,317-v*2.1,64,v*2.1,[0,0,8,8],['#ef4444','#f97316','#eab308','#22c55e','#3b82f6'][i]+'aa') });
+    A.loop(dt=>{ pt+=dt; A.clear('#fbfaf6'); lv.forEach((v,i)=>{ const x=80+i*100, sh=played===i&&pt<.4?Math.sin(pt*80)*2:0; A.rr(x+sh,100,70,220,[20,20,10,10],'rgba(255,255,255,.4)','#64748b',3); A.rr(x+3+sh,317-v*2.1,64,v*2.1,[0,0,8,8],['#ef4444','#f97316','#eab308','#22c55e','#3b82f6'][i]+'aa') });
       const desc=lv.every((v,i)=>!i||lv[i-1]>v); A.read('Atinge o sticlă ca s-o lovești. Mai multă apă = vibrează mai încet = sunet mai <b>gros</b>.');
       if(desc) A.win('Când lovim sticla, vibrează sticla împreună cu apa. Cu cât e mai multă apă, cu atât vibrația e mai lentă și sunetul mai gros.') }); return }
   if(m==='phone'){
@@ -949,7 +973,7 @@ SIM.circuit=(el,p)=>{
   let g1=false,g2=false,pol=false,press=false;
   A.btn('🔌 Conectează firul 1',()=>g1=!g1); A.btn('🔌 Conectează firul 2',()=>g2=!g2); A.btn('🔄 Întoarce LED-ul',()=>pol=!pol);
   const sw=A.btn('👆 Apasă butonul (ține apăsat)',()=>{},'pr'); sw.onpointerdown=()=>press=true; sw.onpointerup=sw.onpointerleave=()=>press=false;
-  A.loop(()=>{ A.clear('#fffdf7'); A.rr(80,60,480,240,16,'#fde7f3','#f472b6',2);
+  A.loop(()=>{ A.clear('#fbfaf6'); A.rr(80,60,480,240,16,'#fde7f3','#f472b6',2);
     const on=g1&&g2&&pol&&press; const col=on?'#f59e0b':'#94a3b8';
     A.rr(120,150,70,60,8,'#334155'); A.txt('+  −',155,180,14,'#fff');
     A.line(190,165,300,100,g1?col:'#cbd5e1',4,g1?[]:[6,6]); A.line(300,100,420,100,col,4);
@@ -1029,7 +1053,7 @@ SIM.dice=(el,p)=>{
   let H=[0,0,0,0,0,0],last=1;
   const roll=n=>{ for(let i=0;i<n;i++){ last=1+Math.floor(Math.random()*6); H[last-1]++ } beep(600,.04) };
   A.btn('🎲 ×1',()=>roll(1)); A.btn('🎲 ×10',()=>roll(10)); A.btn('🎲 ×100',()=>roll(100),'pr'); A.btn('↺',()=>H=[0,0,0,0,0,0]);
-  A.loop(()=>{ A.clear('#fffdf7'); const N=H.reduce((a,b)=>a+b,0), mx=Math.max(1,...H);
+  A.loop(()=>{ A.clear('#fbfaf6'); const N=H.reduce((a,b)=>a+b,0), mx=Math.max(1,...H);
     H.forEach((h,i)=>{ const x=110+i*80, hh=h/mx*200; A.rr(x,290-hh,50,hh,6,['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'][i]); A.txt(i+1,x+25,310,16); A.txt(h,x+25,280-hh,12) });
     A.rr(30,30,60,60,10,'#fff','#334155'); A.txt(last,60,60,28);
     A.read('Aruncări: <b>'+N+'</b>. '+(N<30?'Cu puține aruncări, unele numere ies mult mai des.':'Cu multe aruncări, coloanele devin tot mai apropiate: fiecare număr are aceeași șansă.'));
@@ -1098,7 +1122,7 @@ SIM.museum=(el,p)=>{
   A.cv.addEventListener('pointerdown',e=>{ const q=A.pt(e); const li=Math.floor((q.y-20)/56);
     if(q.x<300&&li>=0&&li<PAIRS.length&&!done.has(L[li])) sel=L[li];
     else if(q.x>340&&li>=0&&li<PAIRS.length&&sel!==null){ if(R[li]===sel){ done.add(sel); beep(800,.1) } else beep(200,.1); sel=null } });
-  A.loop(()=>{ A.clear('#fffdf7');
+  A.loop(()=>{ A.clear('#fbfaf6');
     PAIRS.forEach((pr,k)=>{ const i=L[k], j=R[k];
       A.rr(10,20+k*56,290,48,8,done.has(i)?'#dcfce7':sel===i?'#fef3c7':'#fff','#cbd5e1'); A.txt(pr[0].slice(0,38),155,44+k*56,12);
       A.rr(340,20+k*56,290,48,8,done.has(j)?'#dcfce7':'#fff','#cbd5e1'); A.txt(PAIRS[j][1].slice(0,40),485,44+k*56,12) });
@@ -1122,19 +1146,13 @@ function show(h){
   if(!['acasa','planificare','ghiduri','ghid','simulari','sim','experimente','fizica-mici','fizica-comun'].includes(v)) v='acasa';
   document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='ghid'&&a.dataset.v==='ghiduri')||(v==='sim'&&a.dataset.v==='simulari')));
-  if(v==='ghid') openGuide(arg); if(v==='sim') openSim(arg); if(v==='simulari') {
+  if(v==='ghid') openGuide(arg); if(v==='sim') openSim(arg); if(v==='simulari'){
     renderSims();
-    const frame=document.getElementById('steam-lab-frame');
-    if(!frame.getAttribute('src')){
-      frame.addEventListener('load',()=>{
-        const doc=frame.contentDocument;
-        const lab=doc?.getElementById('lab');
-        if(!lab)return;
-        const fit=()=>{frame.style.height=Math.ceil(lab.getBoundingClientRect().height+2)+'px';};
-        if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(lab);
-        fit();
-      });
-      frame.src=frame.dataset.src;
+    const host=document.getElementById("steam-lab-host");
+    if(!host.shadowRoot) {
+      const lab=host.attachShadow({mode:"open"});
+      lab.append(document.getElementById("steam-lab-template").content.cloneNode(true));
+      window.atelierMountSteam(lab,true);
     }
   } 
   window.scrollTo(0,0);
@@ -1288,5 +1306,5 @@ SNE.init({app:'steam',set:'sti3',manual:true,titlu:'Vinerea STEAM',disciplina:'�
 nota:'Vinerea STEAM se desfășoară în tot ciclul primar. Ca reper se folosesc standardele de Științe ale naturii de la clasa a III-a. Fiecare experiment urmează pașii micului om de știință, care corespund etapelor demersului investigativ din standarde: 🔮 Predicție și 🗂️ Plan = CS 2.1; 🔢 Pași = CS 2.2; 👀 Observăm = CS 2.3; 💡 Concluzie = CS 2.4; ❓ Întrebări și 🌍 Viața reală = CS 2.5 și 3.2. Nivelul se stabilește prin observație, în raport.',
 acts:[],obs:['2.1','2.2','2.3','2.4','2.5','3.1','3.2'],ctx(){return null;}});
 </script>
-</body>
+<link rel="stylesheet" href="../tema-verde.css"></body>
 </html>

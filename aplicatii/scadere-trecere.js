@@ -93,13 +93,17 @@
     'Verifică prin adunare: rezultatul plus '+q.b+' trebuie să dea '+q.a+'.']];
   return '💡 '+H[i][Math.min(n,3)-1];
  }
+ function practiceKeypad(){
+  const keys=['1','2','3','4','5','6','7','8','9','0','Șterge','Verifică'];
+  return '<form id="practice-answer"><label for="practice-number">Scrie rezultatul</label><input id="practice-number" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required autocomplete="off"><div class="practice-keypad">'+keys.map(key=>key==='Verifică'?'<button type="submit">Verifică</button>':'<button type="button" class="secondary" data-digit="'+key+'">'+key+'</button>').join('')+'</div></form>';
+ }
  function showPractice(){
-  const w=$('practice-work');if(practice.index>=practice.items.length){w.innerHTML='<p class="practice-complete">Ai parcurs cele cinci operații.</p><p>Poți continua cu Exit ticket sau poți exersa din nou.</p><button type="button" data-practice-restart>Exersez din nou</button>';return;}
+  const w=$('practice-work');if(practice.index>=practice.items.length){w.innerHTML='<p class="practice-complete">Rezolvate: '+practice.items.length+' din '+practice.items.length+'</p><p>Poți continua cu Exit ticket sau poți exersa din nou.</p><button type="button" data-practice-restart>Exersez din nou</button>';return;}
   const q=practice.items[practice.index],i=practice.part;
   const expected=[q.complement,q.leftUnits,q.leftTens,q.result][i];
   const prompts=['Din cele 10 unități noi scădem '+q.removeUnits+'. Câte rămân?','Reunim unitățile: '+q.complement+' + '+q.units+' = ?','Calculăm zecile: '+tensExpression(q)+' = ?','Ce număr formează '+q.leftTens+' zeci și '+q.leftUnits+' unități?'];
   practice.expected=expected;practice.locked=false;practice.attempts=0;
-  w.innerHTML='<p class="eyebrow">Operația '+(practice.index+1)+' din 5 · Pasul '+(i+1)+' din 4</p><div class="equation">'+q.a+' − '+q.b+' = ?</div><h3>'+prompts[i]+'</h3>'+columnModel(q,i+1,true)+board(q,i===0?1:i===1?2:3)+optionHTML(M.choices(expected,i===3?100:19))+'<p id="practice-feedback" class="feedback" role="status"></p><button type="button" id="practice-next" hidden>Continuă</button>';
+  w.innerHTML='<p class="eyebrow">Rezolvate: '+practice.index+' / '+practice.items.length+' · Operația '+(practice.index+1)+' · Pasul '+(i+1)+' din 4</p><div class="equation">'+q.a+' − '+q.b+' = ?</div><h3>'+prompts[i]+'</h3>'+columnModel(q,i+1,true)+board(q,i===0?1:i===1?2:3)+practiceKeypad()+'<p id="practice-feedback" class="feedback" role="status"></p><button type="button" id="practice-next" hidden>Continuă</button>';
  }
  function history(){try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');return Array.isArray(a)?a.filter(r=>r&&typeof r.name==='string'&&Number.isInteger(r.score)&&r.score>=0&&r.score<=5).slice(-60):[];}catch(e){return [];}}
  function renderHistory(){const rows=history().slice(-10).reverse();$('exam-history').innerHTML=rows.length?'<h3>Ultimele rezultate de pe acest dispozitiv</h3><div class="table-wrap"><table><thead><tr><th>Elev</th><th>Punctaj</th><th>Data</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.score+' / 5</td><td>'+esc(new Date(r.at).toLocaleDateString('ro-RO'))+'</td></tr>').join('')+'</tbody></table></div>':'';}
@@ -117,10 +121,51 @@
  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
  $('demo-next').addEventListener('click',()=>{step=Math.min(4,step+1);showDemo();});$('demo-prev').addEventListener('click',()=>{step=Math.max(0,step-1);showDemo();});$('demo-reset').addEventListener('click',()=>{step=0;showDemo();});
  $('demo-form').addEventListener('submit',e=>{e.preventDefault();try{const next=chosenSubtraction($('operand-a').valueAsNumber,$('operand-b').valueAsNumber);p=next;step=0;$('operand-error').textContent='';showDemo();$('demo-board').querySelector('svg').scrollIntoView({block:'center'});}catch(err){$('operand-error').textContent=err.message;}});
- $('practice-work').addEventListener('click',e=>{
-  const a=e.target.closest('[data-answer]');if(a&&!practice.locked){const value=Number(a.dataset.answer);practice.attempts++;if(value===practice.expected){practice.locked=true;a.classList.add('correct');$('practice-feedback').textContent='Corect. Continuăm cu pasul următor.';$('practice-next').hidden=false;document.querySelectorAll('#practice-work [data-answer]').forEach(b=>b.disabled=true);}else{a.classList.add('wrong');a.disabled=true;$('practice-feedback').textContent=stepHint(practice.items[practice.index],practice.part,practice.attempts);}return;}
-  if(e.target.closest('#practice-next')&&practice.locked){practice.part++;if(practice.part===4){globalThis.EPS_levelFireworks?.();practice.part=0;practice.index++;}showPractice();}
+ const practiceWork=$('practice-work');
+ practiceWork.addEventListener('submit',e=>{
+  if(e.target.id!=='practice-answer')return;
+  e.preventDefault();
+  if(practice.locked)return;
+  const input=$('practice-number');
+  const feedback=$('practice-feedback');
+  practice.attempts++;
+  if(Number(input.value)!==practice.expected){
+   feedback.textContent=stepHint(practice.items[practice.index],practice.part,practice.attempts);
+   input.select();
+   return;
+  }
+  practice.locked=true;
+  feedback.textContent='Corect!';
+  feedback.classList.add('practice-correct');
+  for(const field of e.target.elements)field.disabled=true;
+  $('practice-next').hidden=false;
+  $('practice-next').focus();
+ });
+ practiceWork.addEventListener('click',e=>{
+  const digit=e.target.closest('[data-digit]');
+  if(digit&&!practice.locked){
+   const input=$('practice-number'), key=digit.dataset.digit;
+   input.value=key==='Șterge'?input.value.slice(0,-1):(input.value+key).slice(0,3);
+   return;
+  }
+  if(e.target.closest('#practice-next')&&practice.locked){
+   practice.part++;
+   if(practice.part===4){globalThis.EPS_levelFireworks?.();practice.part=0;practice.index++;}
+   showPractice();
+   $('practice-number')?.focus();
+  }
   if(e.target.closest('[data-practice-restart]'))startPractice();
+ });
+ const customPractice=$('practice-custom');
+ customPractice?.addEventListener('submit',e=>{
+  e.preventDefault();
+  try{
+   const q=M.explain($('custom-a').valueAsNumber,$('custom-b').valueAsNumber);
+   $('practice-custom-error').textContent='';
+   practice={items:[q],index:0,part:0,locked:false,attempts:0};
+   showPractice();
+   $('practice-number')?.focus();
+  }catch(error){$('practice-custom-error').textContent=error.message;}
  });
  $('exam-start').addEventListener('click',()=>{if(exam&&!exam.finished)return;student=$('student-name').value.trim()||'Elev';exam=M.createExam(M.shuffle(M.pool()).slice(0,5));savedExam=false;$('exam-setup').hidden=true;$('exam-work').hidden=false;guard();showExam();});
  $('exam-work').addEventListener('click',e=>{
