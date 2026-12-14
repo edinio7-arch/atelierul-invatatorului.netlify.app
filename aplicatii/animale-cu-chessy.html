@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cine vine, cine pleacă? · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../tema-verde.css">
+<style>
+@font-face{font-family:Andika;src:url("../andika-latin-400-normal.woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:var(--atelier-ink);font:clamp(17px,2.1vw,22px)/1.45 Andika,system-ui,sans-serif}
+main{width:min(880px,100%);margin:auto;padding:16px}
+a{color:var(--atelier-forest)}
+header,.controls,.answers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:16px 0}
+header img{width:64px;height:64px;object-fit:contain}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.15;margin:0}
+article{background:var(--atelier-paper);border:1px solid var(--atelier-outline);border-radius:var(--atelier-radius);padding:clamp(12px,3vw,26px)}
+.controls{justify-content:space-between}
+.settings{display:flex;gap:10px 16px;flex-wrap:wrap}
+label{display:grid;gap:4px;font-size:.88em;font-weight:700}
+button,select{font:inherit;color:inherit;background:white;border:1.5px solid var(--atelier-primary-line);border-radius:14px;padding:8px 14px;min-height:44px}
+button{cursor:pointer;font-weight:700}
+button.primary{background:var(--atelier-primary);color:var(--atelier-primary-ink)}
+button.primary:hover{background:var(--atelier-primary-hover)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--atelier-focus);outline-offset:3px}
+#scene{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-content:center;min-height:150px;padding:10px;border-radius:20px;overflow:hidden;background:var(--habitat,var(--atelier-meadow))}
+#scene span{font-size:clamp(17px,5vw,39px);text-align:center;line-height:1.45}
+#scene .arrive{animation:arrive .65s both}
+#scene .leave{animation:leave .65s both}
+@keyframes arrive{from{transform:translate(130%, -80%);opacity:0}}
+@keyframes leave{to{transform:translate(160%, -80%);opacity:0}}
+@media(prefers-reduced-motion:reduce){#scene span{animation:none!important}}
+#prompt{margin:14px 0 8px;font-weight:700}
+#feedback{min-height:1.5em;margin:10px 0}
+#choices button{min-width:58px;font-size:1.15em}
+[hidden]{display:none!important}
+</style>
+<script defer src="animale-cu-chessy.js"></script>
+</head>
+<body>
+<main>
+<a href="../index.html">← Atelier</a>
+<header><img src="../chessy.png" alt=""><h1>Cine vine, cine pleacă?</h1></header>
+<article>
+<div class="controls">
+<div class="settings">
+<label>Clasa<select id="level"><option value="10">CP · până la 10</option><option value="20">Clasa I · până la 20</option></select></label>
+<label>Animale<select id="animal"><option value="bird">🐦 Păsări</option><option value="rabbit">🐇 Iepurași</option><option value="fish">🐟 Pești</option><option value="butterfly">🦋 Fluturi</option><option value="frog">🐸 Broscuțe</option></select></label>
+</div>
+<output id="score">Rezolvate · 0</output>
+</div>
+<p id="story" aria-live="polite"></p>
+<div id="scene" aria-hidden="true"></div>
+<p id="prompt" tabindex="-1"></p>
+<div id="choices" class="answers"></div>
+<p id="feedback" role="status"></p>
+<div class="answers">
+<button class="primary" id="play">Pornește scena</button>
+<button id="next" hidden>Runda următoare</button>
+</div>
+</article>
+</main>
+</body>
+</html>
