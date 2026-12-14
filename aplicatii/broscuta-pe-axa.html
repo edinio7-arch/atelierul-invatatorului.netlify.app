@@ -43,6 +43,12 @@ button.no{background:var(--bad);animation:shake .3s}
 .hint{font-size:.95rem;opacity:.8;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+.c .fr{position:relative;z-index:2}
+.unit-hop{position:absolute;z-index:1;left:50%;top:20px;width:100%;height:18px;pointer-events:none;overflow:visible}
+.unit-hop path{fill:none;stroke:#27774e;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.c.jump-origin b{outline:2px solid #27774e;outline-offset:2px;border-radius:8px}
+@media(max-width:560px){.axis .c{flex-basis:max(40px,calc(100% / 7))}.axis .c b{font-size:clamp(20px,5.4vw,27px)}}
 </style>
 <link rel="stylesheet" href="../atelier-cadru.css?v=1"><script src="../atelier-cadru.js?v=1" defer data-active=""></script></head>
 <body class="atelier-resource">
@@ -55,7 +61,7 @@ button.no{background:var(--bad);animation:shake .3s}
 <p class="msg" id="msg" role="status">Aruncă zarul!</p>
 <div class="row" id="act"><button class="go" id="roll">🎲 Aruncă zarul</button></div>
 <p id="feedback" aria-live="polite"></p>
-<details><summary>Cum citesc axa?</summary><p>De la un număr la următorul este o unitate. Când broscuța sare de la 5 la 8, numărăm intervalele 5 → 6, 6 → 7 și 7 → 8. A sărit 3 unități.</p><p>Pentru 8, vecinul imediat mai mic este 7, predecesorul. Vecinul imediat mai mare este 9, succesorul.</p></details><p class="hint">Numerele albastre sunt impare. Nu te grăbi, mai încearcă dacă greșești.</p>
+<details><summary>Cum citesc axa?</summary><p>De la un număr la următorul este o unitate. Când broscuța sare de la 5 la 8, numărăm intervalele 5 → 6, 6 → 7 și 7 → 8. A sărit 3 unități. Fiecare acoladă de pe axă arată un interval de o unitate.</p><p>Pentru 8, vecinul imediat mai mic este 7, predecesorul. Vecinul imediat mai mare este 9, succesorul.</p></details><p class="hint">Numerele albastre sunt impare. Nu te grăbi, mai încearcă dacă greșești.</p>
 </div>
 <footer>Joc adaptat pentru Atelier după „Broscuța pe axă”, din colecția clasei pregătitoare.</footer>
 </main>
@@ -70,11 +76,14 @@ function draw(hop){
     var d=document.createElement("div");
     d.className="c"+(i%2?" odd":"")+(i===pos?" on":"")+(i===pos&&hop?" hop":"");
     d.innerHTML='<i class="fr">'+(i===pos?"🐸":"")+"</i><b>"+i+'</b><u class="tk"></u><span>'+E[i]+"</span>";
+    if(i===previousPos&&pos>previousPos)d.classList.add("jump-origin");
+    if(i>=previousPos&&i<pos)d.insertAdjacentHTML("beforeend",'<svg class="unit-hop" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20 Q50 -14 98 20"/></svg>');
     axis.appendChild(d);
   }
   axis.scrollLeft=sl;
-  var cur=axis.children[pos];
-  axis.scrollTo({left:cur.offsetLeft-axis.clientWidth/2+30,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  var cur=axis.children[pos], origin=axis.children[Math.min(previousPos,pos)];
+  var middle=(origin.offsetLeft+origin.offsetWidth/2+cur.offsetLeft+cur.offsetWidth/2)/2;
+  axis.scrollTo({left:middle-axis.clientWidth/2,behavior:hop||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   $("score").textContent="⭐ "+stars;
 }
 function rnd(n){return Math.floor(Math.random()*n)}
@@ -111,7 +120,7 @@ function check(b,n){
   if(pos>=MAX){
     msg.textContent="Bravo! Broscuța a ajuns la "+MAX+"! 🎉";
     act.innerHTML='<button class="go" id="again">Joacă din nou</button>';
-    $("again").onclick=function(){pos=0;stars=0;busy=false;draw(false);start()};
+    $("again").onclick=function(){pos=0;previousPos=0;stars=0;busy=false;draw(false);start()};
     return;
   }
   msg.textContent="Corect! Bravo! ⭐";
@@ -127,10 +136,18 @@ function roll(){
   var n=1+rnd(Math.min(MAX-pos,MAX<=10?3:6));
   act.innerHTML='<span class="die">🎲 '+n+'</span>';
   msg.textContent="Zarul arată "+n+". Broscuța sare!";
-  roundTimer=setTimeout(function(){previousPos=pos;pos=Math.min(MAX,pos+n);draw(true);roundTimer=setTimeout(question,500)},450);
+  previousPos=pos;
+  var destination=pos+n;
+  draw(false);
+  function hopOneUnit(){
+    pos++;
+    draw(true);
+    roundTimer=setTimeout(pos<destination?hopOneUnit:question,240);
+  }
+  roundTimer=setTimeout(hopOneUnit,320);
 }
 function setMax(m){
-  clearTimeout(roundTimer);MAX=m;pos=0;stars=0;busy=false;
+  clearTimeout(roundTimer);MAX=m;pos=0;previousPos=0;stars=0;busy=false;
   axis.setAttribute("aria-label","Axa numerelor de la 0 la "+m);
   var bs=$("rng").children;
   for(var i=0;i<bs.length;i++){var selected=bs[i].dataset.m==m;bs[i].className=selected?"sel":"";bs[i].setAttribute("aria-pressed",String(selected));}
