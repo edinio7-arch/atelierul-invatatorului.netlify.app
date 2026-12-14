@@ -45,8 +45,8 @@ button.no{background:var(--bad);animation:shake .3s}
 
 
 .c .fr{position:relative;z-index:2}
-.unit-hop{position:absolute;z-index:1;left:50%;top:20px;width:100%;height:18px;pointer-events:none;overflow:visible}
-.unit-hop path{fill:none;stroke:#27774e;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.unit-hop{position:absolute;z-index:1;left:50%;top:9px;width:100%;height:24px;pointer-events:none;overflow:visible}
+.unit-hop path{fill:none;stroke:#3184ad;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .c.jump-origin b{outline:2px solid #27774e;outline-offset:2px;border-radius:8px}
 @media(max-width:560px){.axis .c{flex-basis:max(40px,calc(100% / 7))}.axis .c b{font-size:clamp(20px,5.4vw,27px)}}
 </style>
@@ -61,7 +61,7 @@ button.no{background:var(--bad);animation:shake .3s}
 <p class="msg" id="msg" role="status">Aruncă zarul!</p>
 <div class="row" id="act"><button class="go" id="roll">🎲 Aruncă zarul</button></div>
 <p id="feedback" aria-live="polite"></p>
-<details><summary>Cum citesc axa?</summary><p>De la un număr la următorul este o unitate. Când broscuța sare de la 5 la 8, numărăm intervalele 5 → 6, 6 → 7 și 7 → 8. A sărit 3 unități. Fiecare acoladă de pe axă arată un interval de o unitate.</p><p>Pentru 8, vecinul imediat mai mic este 7, predecesorul. Vecinul imediat mai mare este 9, succesorul.</p></details><p class="hint">Numerele albastre sunt impare. Nu te grăbi, mai încearcă dacă greșești.</p>
+<details><summary>Cum citesc axa?</summary><p>De la un număr la următorul este o unitate. Când broscuța sare de la 5 la 8, numărăm intervalele 5 → 6, 6 → 7 și 7 → 8. A sărit 3 unități. Fiecare arc de pe axă arată un interval de o unitate.</p><p>Pentru 8, vecinul imediat mai mic este 7, predecesorul. Vecinul imediat mai mare este 9, succesorul.</p></details><p class="hint">Numerele albastre sunt impare. Nu te grăbi, mai încearcă dacă greșești.</p>
 </div>
 <footer>Joc adaptat pentru Atelier după „Broscuța pe axă”, din colecția clasei pregătitoare.</footer>
 </main>
@@ -77,7 +77,7 @@ function draw(hop){
     d.className="c"+(i%2?" odd":"")+(i===pos?" on":"")+(i===pos&&hop?" hop":"");
     d.innerHTML='<i class="fr">'+(i===pos?"🐸":"")+"</i><b>"+i+'</b><u class="tk"></u><span>'+E[i]+"</span>";
     if(i===previousPos&&pos>previousPos)d.classList.add("jump-origin");
-    if(i>=previousPos&&i<pos)d.insertAdjacentHTML("beforeend",'<svg class="unit-hop" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20 Q50 -14 98 20"/></svg>');
+    if(i>=previousPos&&i<pos)d.insertAdjacentHTML("beforeend",'<svg class="unit-hop" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 Q50 -15 100 21"/></svg>');
     axis.appendChild(d);
   }
   axis.scrollLeft=sl;
@@ -93,38 +93,51 @@ function options(a){
   while(s.length<3&&g++<50){var x=a+rnd(7)-3;if(x>=0&&x<=MAX&&s.indexOf(x)<0)s.push(x)}
   return shuffle(s);
 }
-function question(){
-  var p=pos,startPos=previousPos,t=[],q;
-  t.push(function(){return{t:"Pe ce număr a ajuns broscuța?",a:p,o:options(p)}});
-  if(p>startPos){
-    t.push(function(){return{t:"Broscuța a pornit de la "+startPos+" și a ajuns la "+p+". Câte unități a sărit?",a:p-startPos,o:options(p-startPos)}});
-    t.push(function(){return{t:"A sărit "+((p-startPos)===1?"o unitate":(p-startPos)+" unități")+" și a ajuns la "+p+". De la ce număr a pornit?",a:startPos,o:options(startPos)}});
-    t.push(function(){return{t:"A pornit de la "+startPos+" și a sărit "+((p-startPos)===1?"o unitate":(p-startPos)+" unități")+" înainte. La ce număr a ajuns?",a:p,o:options(p)}});
-  }
-  if(p<MAX)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mare":"succesorul")+" al lui "+p+"?",a:p+1,o:options(p+1)}});
-  if(p>0)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mic":"predecesorul")+" al lui "+p+"?",a:p-1,o:options(p-1)}});
-  if(p>0&&p<MAX)t.push(function(){return{t:"Ce număr vine între "+(p-1)+" și "+(p+1)+"?",a:p,o:options(p)}});
-  t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mare?",a:Math.max(p,o),o:shuffle([p,o])}});
-  t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mic?",a:Math.min(p,o),o:shuffle([p,o])}});
-  q=t[rnd(t.length)]();
-  ans=q.a;$("feedback").textContent="";msg.textContent=q.t;act.innerHTML="";
-  q.o.forEach(function(n){
-    var b=document.createElement("button");b.textContent=n;
-    b.onclick=function(){check(b,n)};act.appendChild(b);
+function question(neighbor){
+  var p=pos, startPos=previousPos, distance=p-startPos;
+  var larger=p<MAX&&(p===0||rnd(2)===0);
+  var term=larger?"vecinul mai mare (succesorul)":"vecinul mai mic (predecesorul)";
+  ans=neighbor?p+(larger?1:-1):distance;
+  $("feedback").textContent="";
+  msg.textContent=neighbor
+    ?"Care este "+term+" lui "+p+"?"
+    :"Broscuța a sărit de la "+startPos+" și a ajuns la "+p+". Câte unități a sărit broscuța?";
+  act.replaceChildren();
+  options(ans).forEach(function(n){
+    var button=document.createElement("button");button.textContent=n;
+    button.onclick=function(){check(button,n,neighbor)};act.appendChild(button);
   });
 }
-function check(b,n){
+function check(button,n,neighbor){
   if(busy)return;
-  if(n!==ans){b.className="no";$("feedback").textContent="Mai încearcă!";setTimeout(function(){b.className=""},350);return}
-  busy=true;$("feedback").textContent="";b.className="ok";stars++;draw(false);
-  if(pos>=MAX){
-    msg.textContent="Bravo! Broscuța a ajuns la "+MAX+"! 🎉";
-    act.innerHTML='<button class="go" id="again">Joacă din nou</button>';
-    $("again").onclick=function(){pos=0;previousPos=0;stars=0;busy=false;draw(false);start()};
+  if(n!==ans){
+    button.className="no";
+    $("feedback").textContent=neighbor?"Privește numărul de lângă broscuță, pe partea potrivită.":"Numără arcurile, câte unul pentru fiecare interval.";
+    setTimeout(function(){button.className=""},350);
     return;
   }
-  msg.textContent="Corect! Bravo! ⭐";
-  roundTimer=setTimeout(function(){busy=false;start()},750);
+  busy=true;
+  stars++;
+  draw(false);
+  $("feedback").textContent="";
+  msg.textContent=neighbor?"Corect! "+pos+" și "+ans+" sunt vecini."
+    :"Corect! Broscuța a sărit "+(ans===1?"o unitate":ans+" unități")+".";
+  act.replaceChildren();
+  var next=document.createElement("button");
+  next.className="go";
+  next.textContent=pos===MAX?"Joacă din nou":"Aruncă din nou zarul";
+  next.onclick=function(){
+    if(pos===MAX){pos=0;previousPos=0;stars=0;draw(false)}
+    busy=false;roll();
+  };
+  act.appendChild(next);
+  if(!neighbor){
+    var adjacent=document.createElement("button");
+    adjacent.textContent="Exersează vecinii";
+    adjacent.onclick=function(){busy=false;question(true)};
+    act.appendChild(adjacent);
+  }
+  next.focus();
 }
 function start(){
   $("feedback").textContent="";
@@ -135,7 +148,7 @@ function start(){
 function roll(){
   var n=1+rnd(Math.min(MAX-pos,MAX<=10?3:6));
   act.innerHTML='<span class="die">🎲 '+n+'</span>';
-  msg.textContent="Zarul arată "+n+". Broscuța sare!";
+  msg.textContent="Broscuța sare pe axă!";
   previousPos=pos;
   var destination=pos+n;
   draw(false);
