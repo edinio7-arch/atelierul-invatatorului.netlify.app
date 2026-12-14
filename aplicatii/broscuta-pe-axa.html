@@ -48,7 +48,7 @@ button.no{background:var(--bad);animation:shake .3s}
 <body class="atelier-resource">
 <header class="atelier-header"><nav aria-label="Navigare"><a href="../index.html"><span class="atelier-mark">✦</span> Atelierul Învățătorului</a><a href="../jocuri-din-drive.html?grade=CP&amp;subject=Matematic%C4%83">Jocuri și resurse</a></nav></header>
 <main>
-<section class="atelier-cover"><div class="top"><h1>Broscuța pe axă</h1><div class="score" id="score" aria-label="Puncte">⭐ 0</div></div><p>Numără, găsește vecinii și compară numere pe axă.</p></section>
+<section class="atelier-cover"><div class="top"><h1>Broscuța pe axă</h1><div class="score" id="score" aria-label="Puncte">⭐ 0</div></div><p>Numără unitățile sărite, găsește vecinii și compară numere pe axă.</p></section>
 <div class="row rng" id="rng" role="group" aria-label="Alege axa"></div>
 <div class="axis" id="axis" role="group" aria-label="Axa numerelor" tabindex="0"></div>
 <div class="panel atelier-panel">
@@ -61,7 +61,7 @@ button.no{background:var(--bad);animation:shake .3s}
 </main>
 <script>
 var E=["🐝","🐞","🪱","🚗","🛸","🦋","🧍","🎈","🐄","👸","🐀","🐛","🧹","☁️","🫏","🐕","⚽","🍦","🦒","🦈","🐈","🧚","🐑","🦔","🦆","🐖","🐙","☀️","🦖","🌈","🐁","🚜"];
-var pos=0,stars=0,ans=0,busy=false,MAX=10,roundTimer;
+var pos=0,previousPos=0,stars=0,ans=0,busy=false,MAX=10,roundTimer;
 var $=function(i){return document.getElementById(i)};
 var axis=$("axis"),msg=$("msg"),act=$("act");
 function draw(hop){
@@ -85,10 +85,15 @@ function options(a){
   return shuffle(s);
 }
 function question(){
-  var p=pos,t=[],q;
+  var p=pos,startPos=previousPos,t=[],q;
   t.push(function(){return{t:"Pe ce număr a ajuns broscuța?",a:p,o:options(p)}});
-  if(p<MAX)t.push(function(){return{t:"Care este vecinul din dreapta al lui "+p+"?",a:p+1,o:options(p+1)}});
-  if(p>0)t.push(function(){return{t:"Care este vecinul din stânga al lui "+p+"?",a:p-1,o:options(p-1)}});
+  if(p>startPos){
+    t.push(function(){return{t:"Broscuța a pornit de la "+startPos+" și a ajuns la "+p+". Câte unități a sărit?",a:p-startPos,o:options(p-startPos)}});
+    t.push(function(){return{t:"A sărit "+(p-startPos)+" unități și a ajuns la "+p+". De la ce număr a pornit?",a:startPos,o:options(startPos)}});
+    t.push(function(){return{t:"A pornit de la "+startPos+" și a sărit "+(p-startPos)+" unități înainte. La ce număr a ajuns?",a:p,o:options(p)}});
+  }
+  if(p<MAX)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mare":"succesorul")+" al lui "+p+"?",a:p+1,o:options(p+1)}});
+  if(p>0)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mic":"predecesorul")+" al lui "+p+"?",a:p-1,o:options(p-1)}});
   if(p>0&&p<MAX)t.push(function(){return{t:"Ce număr vine între "+(p-1)+" și "+(p+1)+"?",a:p,o:options(p)}});
   t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mare?",a:Math.max(p,o),o:shuffle([p,o])}});
   t.push(function(){var o=p;while(o===p)o=rnd(MAX+1);return{t:"Care număr este mai mic?",a:Math.min(p,o),o:shuffle([p,o])}});
@@ -122,7 +127,7 @@ function roll(){
   var n=1+rnd(MAX<=10?3:6);
   act.innerHTML='<span class="die">🎲 '+n+'</span>';
   msg.textContent="Zarul arată "+n+". Broscuța sare!";
-  roundTimer=setTimeout(function(){pos=Math.min(MAX,pos+n);draw(true);roundTimer=setTimeout(question,500)},450);
+  roundTimer=setTimeout(function(){previousPos=pos;pos=Math.min(MAX,pos+n);draw(true);roundTimer=setTimeout(question,500)},450);
 }
 function setMax(m){
   clearTimeout(roundTimer);MAX=m;pos=0;stars=0;busy=false;
