@@ -461,4 +461,9 @@ modal(head(esc(s.name))+`<div class="profile"><div class="avatar">${avatar(s)}</
 <p class="notice" style="margin:12px 0 6px">De ce? (opțional: alege, apoi apasă +1/+2 sau −1/−2)</p><div class="qwhy">${QPLUS.map(x=>`<button class="qwp" onclick="qPick(this)">${x}</button>`).join('')}${QMIN.map(x=>`<button class="qwm" onclick="qPick(this)">${x}</button>`).join('')}</div>
 <div class="toolbar" style="margin-top:14px"><button class="small" onclick="undoLast()">↶ Anulează ultima</button><button class="small" onclick="openStudentFull('${id}')">Mai multe (cartonașe, istoric, avatar)…</button></div>`)}
 function qPick(b){let on=!b.classList.contains('on');document.querySelectorAll('.qwhy button').forEach(x=>x.classList.remove('on'));if(on){b.classList.add('on');qLabel=b.textContent}else qLabel=null}
+</script><script>
+if (location.hash === "#intalnire") {
+  document.title = "Întâlnirea de dimineață · Atelierul Învățătorului";
+  openMorning();
+}
 </script><link rel="stylesheet" href="../tema-verde.css"></body></html>
