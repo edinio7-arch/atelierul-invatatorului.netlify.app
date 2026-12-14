@@ -31,3 +31,22 @@ document.addEventListener("DOMContentLoaded", () => {
     return applicable ? [method, ...matches] : matches;
   };
 }, { once:true });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const games = window.atelierDriveGames || (window.atelierDriveGames = []);
+  const entries = [
+    ["matematica","Matematică","Cine vine, cine pleacă?",["CP","I"],["adun","scad"]],
+    ["romana","Română","Verbul în propoziție",["III","IV"],["verb"]],
+    ["dezvoltare","Dezvoltare personală","Indiciile unei emoții",["CP","I","II"],["emot"]],
+    ["avap","AVAP","Umbra schimbă desenul",["CP","I","II"],["culo","lumina","umbra"]],
+    ["istorie","Istorie","Ce ne spune o fotografie?",["IV"],["surs","izvoar","fotograf"]],
+    ["stiinte","Științe","Apa și materialele",["III","IV"],["apa","material"]],
+    ["geografie","Geografie","Găsesc drumul pe hartă",["IV"],["harta","orient"]],
+    ["steam","STEAM","Un pod din hârtie",["CP","I","II"],[]]
+  ];
+  for (const [key,subject,title,grades,lessons] of entries) {
+    const url = "./aplicatii/jocuri-in-4-pasi.html?materie=" + key;
+    if (games.some(game => game.url === url)) continue;
+    games.push({ title:title+" · Joc în 4 pași", grades, subject, topic:"Predicție și verificare", type:"Joc interactiv", url, description:"Prezic, verific, creez un exemplu și explic.", lessons });
+  }
+}, { once:true });
