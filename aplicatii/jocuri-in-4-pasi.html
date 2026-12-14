@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;color:var(--atelier-ink,#1d2a1a);font:clamp(17px,2.4vw,23px)/1.5 Andika,system-ui,sans-serif}
-main{width:min(920px,100%);margin:auto;padding:16px}
+main{width:min(1200px,100%);margin:auto;padding:16px}
 h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15}a{color:#1b4d1e}
 article{background:white;border:1px solid #d6e6cc;border-radius:20px;padding:clamp(14px,4vw,30px);margin-top:12px}
 button,select{font:inherit;color:inherit;min-height:44px;padding:6px 12px;border:1px solid #6b8865;border-radius:12px;background:white}
@@ -17,23 +17,59 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
 .primary{background:var(--atelier-primary,#a9df9f);font-weight:bold}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 #feedback{min-height:1.5em}summary{cursor:pointer}select{max-width:100%}
+
+.game-header{position:sticky;top:0;z-index:2;background:var(--atelier-page,#f6f4ee);padding:6px 0 8px}
+.game-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:8px}
+.game-heading h1{margin:.25rem 0}.game-heading details{position:relative}
+.game-heading summary{padding:7px 12px;border:1px solid #6b8865;border-radius:12px;background:white;font-weight:700}
+#teacher{position:absolute;right:0;top:100%;width:min(370px,85vw);margin:4px 0;padding:14px;background:white;border:1px solid #8caf96;border-radius:12px;box-shadow:0 6px 20px #25442520}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:10px 0 0}
+#steps li{border:1px solid #aec5a7;border-radius:12px;padding:7px 5px;text-align:center;background:white;font-weight:700;font-size:clamp(12px,1.8vw,18px);overflow-wrap:anywhere}
+#steps li.done{background:#e4eedf}
+#steps li[aria-current="step"]{background:var(--atelier-primary,#a9df9f);border:2px solid #285e32;color:#163a19}
+.game-columns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.game-columns article{min-width:0}.game-columns h2{margin-top:0}
+#example{min-height:180px;background:#edf5e8;border-radius:16px;padding:12px;display:grid;align-content:center;gap:10px}
+.scene-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center}
+.scene-token{display:inline-block;font-size:clamp(20px,4.2vw,42px);line-height:1.35}
+.scene-label{display:block;text-align:center;font-size:.92em;margin:0}
+.scene-line{background:#fff;border-radius:12px;padding:8px;text-align:center;margin:0}
+.bridge-sample{flex:1 0 100px;background:white;border-radius:12px;padding:8px;font-size:.83em}
+.bridge-deck{height:30px;margin:6px auto;width:90%;display:block;border-bottom:5px solid #3c6745}
+.bridge-deck.fold{border-bottom:0;background:#3c6745;clip-path:polygon(0 95%,12.5% 10%,25% 80%,37.5% 10%,50% 80%,62.5% 10%,75% 80%,87.5% 10%,100% 95%,100% 100%,87.5% 35%,75% 100%,62.5% 35%,50% 100%,37.5% 35%,25% 100%,12.5% 35%,0 100%)}
+.branch{border-bottom:5px solid #8b6343;padding-bottom:5px}
+.scene-token.leaves{animation:birds-leave .8s ease-in both}
+@keyframes birds-leave{to{opacity:.22;transform:translate(12px,-12px)}}
+@media(prefers-reduced-motion:reduce){.scene-token.leaves{animation:none;opacity:.22}}
+@media(max-width:660px){main{padding:10px}.game-columns{grid-template-columns:minmax(0,1fr);gap:0}#example{min-height:105px}#steps li{padding:5px 2px}.game-heading h1{font-size:27px}}
 </style>
 </head>
 <body>
 <main>
 <a href="../index.html#atelier">← Atelier</a>
-<h1>Jocuri în 4 pași</h1>
-<label for="subject">Alege materia</label>
-<select id="subject"></select>
-<article>
-<h2 id="lesson"></h2>
-<p id="step" tabindex="-1"></p>
-<p id="task"></p>
-<div id="choices" class="row"></div>
-<p id="feedback" role="status"></p>
-<div class="row"><button id="next" type="button" class="primary">Pasul următor</button><button id="again" type="button">Reia jocul</button></div>
-<details><summary>Cum predau?</summary><p id="teacher"></p></details>
-</article>
+<div class="game-header">
+  <div class="game-heading">
+    <h1>Jocuri în 4 pași</h1>
+    <details><summary>Cum predau?</summary><p id="teacher"></p></details>
+  </div>
+  <label for="subject">Alege materia</label>
+  <select id="subject"></select>
+  <ol id="steps" aria-label="Cei patru pași"></ol>
+</div>
+<div class="game-columns">
+  <article aria-labelledby="example-title">
+    <h2 id="example-title">Privește exemplul</h2>
+    <div id="example"></div>
+  </article>
+  <article aria-labelledby="lesson">
+    <h2 id="lesson"></h2>
+    <p id="step" tabindex="-1"></p>
+    <p id="task"></p>
+    <div id="choices" class="row"></div>
+    <p id="feedback" role="status"></p>
+    <div class="row"><button id="next" type="button" class="primary">Pasul următor</button><button id="again" type="button">Reia jocul</button></div>
+  </article>
+</div>
 </main>
 <script>
 "use strict";
@@ -41,7 +77,7 @@ const games = {
  matematica:["Matematică","Cine vine, cine pleacă?",
   "Pe creangă sunt 5 păsări. Două pleacă. Vor fi mai multe sau mai puține?",
   ["Mai multe","Mai puține"],1,
-  "Deschide animația sau mută 2 din cele 5 jetoane. Au plecat din grup, deci scădem. Rămân 3 păsări.",
+  "Privește cum pleacă două păsări. Poți verifica și cu jetoane. Au plecat din grup, deci scădem. Rămân 3 păsări.",
   "Cu jetoane, construiește două întâmplări care se termină cu 4 păsări: una în care vin, alta în care pleacă.",
   "În poiană sunt 3 iepurași. Mai vin 2. Ce calcul scrii?",
   ["3 − 2 = 1","3 + 2 = 5"],1,"Au venit în grup, așa că adunăm. Arată pe jetoane."],
@@ -102,8 +138,62 @@ let stage = 0;
 for (const [key, game] of Object.entries(games)) $("subject").add(new Option(game[0],key));
 const selected = new URLSearchParams(location.search).get("materie");
 if (Object.hasOwn(games,selected)) $("subject").value = selected;
+const examples = {
+  romana:[["Pisica sare peste un gard."],["Pisica sare.","Pisica doarme."],["Vântul suflă.","Vântul …"],["Copiii citesc o poveste."]],
+  dezvoltare:[["🎨 Un desen primit","Mara rămâne cu ochii mari."],["👀 Observ ce face","💬 Întreb cum se simte"],["Un personaj tace.","Două explicații posibile"],["Un coleg tace după joc."]],
+  avap:[["☀️ Lumina se vede din stânga","🌳 Copacul"],["Partea luminată · ton deschis","Umbra · ton mai închis"],["☀️ → 🌳","🌳 ← ☀️"],["🌳 ← ☀️ Lumina s-a mutat"]],
+  istorie:[["🏫 Școala","Copiii sunt în curte."],["📷 Fotografia","🗒️ Legenda sau mărturia"],["Ce văd?","Ce rămâne de aflat?"],["📷 Fața fotografiei","🗒️ Verso sau document asociat"]],
+  stiinte:[["💧 Șervețel","💧 Folie"],["Șervețel · apa pătrunde","Folie · picătura rămâne la suprafață"],["Materialul 1","Materialul 2"],["💧 Proba 1","💧 Proba 2"]],
+  geografie:[["↑ Nord","□ Biblioteca","□ Școala"],["↑ N","← V · E →","↓ S"],["□ Școala","□ Parcul","□ Biblioteca"],["↑ Nord","Școala □　 □ Parcul"]]
+};
+function item(tag,text,css) {
+  const node=document.createElement(tag);
+  node.textContent=text;
+  if(css) node.className=css;
+  return node;
+}
+function drawExample(key) {
+  const example=$("example");
+  example.replaceChildren();
+  const index=Math.min(stage,3);
+  if (key==="matematica") {
+    const row=item("div","","scene-row "+(index<2?"branch":""));
+    const visual=index<2?["🐦","🐦","🐦","🐦","🐦"]:index===2?["🐦","🐦","🐦","🐦"]:["🐇","🐇","🐇","→","🐇","🐇"];
+    visual.forEach((icon,i)=>row.append(item("span",icon,"scene-token"+(index===1&&i>=3?" leaves":""))));
+    const label=["5 păsări la început","2 păsări pleacă, 3 rămân","Ținta: 4 păsări","3 iepurași și încă 2 care vin"][index];
+    row.setAttribute("aria-hidden","true");
+    example.append(row,item("p",label,"scene-label"));
+    return;
+  }
+  if (key==="steam") {
+    const row=item("div","","scene-row");
+    for (const [label,fold] of [["Foaie plată",false],["Foaie în armonică",true]]) {
+      const bridge=item("div",label,"bridge-sample");
+      const deck=item("span","","bridge-deck"+(fold?" fold":""));
+      deck.setAttribute("aria-hidden","true");
+      bridge.append(deck,item("span","📚　　📚"));
+      row.append(bridge);
+    }
+    const label=["Două forme, aceeași hârtie","Adaugă monede una câte una","Schițează o a treia formă","Compară distanța dintre sprijiniri"][index];
+    example.append(row,item("p",label,"scene-label"));
+    return;
+  }
+  for(const line of examples[key][index]) example.append(item("p",line,"scene-line"));
+}
+function drawSteps() {
+  const bar=$("steps");
+  bar.replaceChildren();
+  steps.forEach((name,index)=>{
+    const step=item("li",`${index+1}. ${name}`,index<stage?"done":"");
+    if(index===stage) step.setAttribute("aria-current","step");
+    bar.append(step);
+  });
+}
 function render() {
-  const g = games[$("subject").value];
+  const key = $("subject").value;
+  const g = games[key];
+  drawSteps();
+  drawExample(key);
   $("lesson").textContent = g[1];
   $("step").textContent = stage === 4 ? "Ai parcurs toți pașii" : `Pasul ${stage + 1} din 4 · ${steps[stage]}`;
   $("task").textContent = [g[2],g[5],g[6],g[7],"Ce întrebare te-a ajutat să verifici ce credeai?"][stage];
