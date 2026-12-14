@@ -89,8 +89,8 @@ function question(){
   t.push(function(){return{t:"Pe ce număr a ajuns broscuța?",a:p,o:options(p)}});
   if(p>startPos){
     t.push(function(){return{t:"Broscuța a pornit de la "+startPos+" și a ajuns la "+p+". Câte unități a sărit?",a:p-startPos,o:options(p-startPos)}});
-    t.push(function(){return{t:"A sărit "+(p-startPos)+" unități și a ajuns la "+p+". De la ce număr a pornit?",a:startPos,o:options(startPos)}});
-    t.push(function(){return{t:"A pornit de la "+startPos+" și a sărit "+(p-startPos)+" unități înainte. La ce număr a ajuns?",a:p,o:options(p)}});
+    t.push(function(){return{t:"A sărit "+((p-startPos)===1?"o unitate":(p-startPos)+" unități")+" și a ajuns la "+p+". De la ce număr a pornit?",a:startPos,o:options(startPos)}});
+    t.push(function(){return{t:"A pornit de la "+startPos+" și a sărit "+((p-startPos)===1?"o unitate":(p-startPos)+" unități")+" înainte. La ce număr a ajuns?",a:p,o:options(p)}});
   }
   if(p<MAX)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mare":"succesorul")+" al lui "+p+"?",a:p+1,o:options(p+1)}});
   if(p>0)t.push(function(){return{t:"Care este "+(Math.random()<.5?"vecinul mai mic":"predecesorul")+" al lui "+p+"?",a:p-1,o:options(p-1)}});
@@ -124,7 +124,7 @@ function start(){
   $("roll").onclick=roll;
 }
 function roll(){
-  var n=1+rnd(MAX<=10?3:6);
+  var n=1+rnd(Math.min(MAX-pos,MAX<=10?3:6));
   act.innerHTML='<span class="die">🎲 '+n+'</span>';
   msg.textContent="Zarul arată "+n+". Broscuța sare!";
   roundTimer=setTimeout(function(){previousPos=pos;pos=Math.min(MAX,pos+n);draw(true);roundTimer=setTimeout(question,500)},450);
