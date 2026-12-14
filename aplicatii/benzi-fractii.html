@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benzi de fracții · Atelierul Învățătorului</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../tema-verde.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--atelier-page);color:var(--atelier-ink);font:clamp(17px,2.4vw,23px)/1.5 Andika,system-ui,sans-serif}
+main{width:min(860px,100%);margin:auto;padding:16px}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15}
+a{color:var(--atelier-forest)}
+article{background:var(--atelier-paper);border:1px solid var(--atelier-outline);border-radius:var(--atelier-radius);padding:clamp(14px,4vw,30px)}
+.strip{display:grid;grid-template-columns:repeat(var(--parts),minmax(0,1fr));border:2px solid var(--atelier-forest);border-radius:12px;overflow:hidden}
+.strip button{font:inherit;font-weight:700;color:var(--atelier-forest);background:white;min-height:60px;border:0;border-right:1px solid var(--atelier-forest);cursor:pointer}
+.strip button:last-child{border-right:0}
+.strip button[aria-pressed="true"]{background:var(--atelier-primary);color:var(--atelier-primary-ink)}
+.strip button:focus-visible{outline:3px solid var(--atelier-focus);outline-offset:-4px}
+.bar{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.bar button{font:inherit;min-height:44px;padding:7px 12px;border:1px solid var(--atelier-primary-line);border-radius:12px;cursor:pointer;background:white;color:var(--atelier-forest)}
+.bar button.primary{background:var(--atelier-primary);color:var(--atelier-primary-ink)}
+#feedback{min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<a href="../resurse-pentru-predare.html#fractii">← Resurse pentru predare</a>
+<h1>Jumătăți și sferturi</h1>
+<article>
+<p>Ambele benzi au aceeași lungime. Colorează o jumătate, apoi colorează la fel de mult pe banda cu sferturi.</p>
+<h2>Jumătăți</h2>
+<div class="strip" id="halves" role="group" aria-label="Banda cu jumătăți" style="--parts:2"></div>
+<h2>Sferturi</h2>
+<div class="strip" id="quarters" role="group" aria-label="Banda cu sferturi" style="--parts:4"></div>
+<div class="bar"><button id="check" class="primary" type="button">Verifică</button><button id="reset" type="button">Șterge culorile</button></div>
+<p id="feedback" role="status"></p>
+</article>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function fillStrip(id,parts) {
+  for (let i=0;i<parts;i++) {
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent="1/"+parts;
+    button.setAttribute("aria-label",(parts===2?"Jumătatea ":"Sfertul ")+(i+1));
+    button.setAttribute("aria-pressed","false");
+    button.onclick=()=>{
+      button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
+      $("feedback").textContent="";
+    };
+    $(id).append(button);
+  }
+}
+fillStrip("halves",2);
+fillStrip("quarters",4);
+const marked=id=>$(id).querySelectorAll('[aria-pressed="true"]').length;
+$("check").onclick=()=>{
+  const halves=marked("halves"),quarters=marked("quarters");
+  $("feedback").textContent=halves!==1?"Colorează exact o jumătate."
+    :quarters===2?"Corect. Două sferturi acoperă tot atât din întreg cât o jumătate. 2/4 = 1/2."
+    :"Compară cât ai colorat pe cele două benzi. Mai încearcă.";
+};
+$("reset").onclick=()=>{
+  document.querySelectorAll(".strip button").forEach(button=>button.setAttribute("aria-pressed","false"));
+  $("feedback").textContent="";
+};
+</script>
+</body>
+</html>
