@@ -14,3 +14,20 @@ PL.clase=Object.assign(PL.clase||{},{"IV": [{"m": "LLR", "u": "Unitatea 1 · Pov
   style.textContent = '#zRes .z-rg > a[data-sania], #zRes .z-rg > a[href="./aplicatii/laborator-steam.html"] { display: none !important; }';
   document.head.append(style);
 }
+
+/* Tehnica de predare din lecțiile CP apare și în parcursul din Azi. */
+document.addEventListener("DOMContentLoaded", () => {
+  const teaching = window.atelierTeaching;
+  if (!teaching || teaching.entries.some(entry => entry.id === "au-venit-au-plecat")) return;
+  const method = {"id":"au-venit-au-plecat","grades":["CP"],"subject":"Matematică","lesson":"Adunarea și scăderea numerelor de la 0 la 10","aliases":["Aleg între adunare și scădere","Adunarea și scăderea","Probleme simple de adunare sau scădere"],"title":"Au venit → + · Au plecat → −","steps":[["Numărăm grupul de la început","Pun trei păsări pe creangă. Copiii le numără și spun câte sunt înainte de mișcare."],["Pornesc animația și mă opresc","Întreb «Au venit sau au plecat din grup? Ce semn alegi?». Copiii răspund și explică ce s-a schimbat înainte să vadă calculul."],["Verificăm și scriem","Mai vin două păsări. Numărăm cinci și scriem 3 + 2 = 5. Din grupul de cinci pleacă două. Numărăm ce rămâne și scriem 5 − 2 = 3."],["Copiii explică singuri","În joc, fiecare alege semnul înainte de rezultat. La final arăt o scenă nouă și cer explicația: «Au venit în grup, adun» sau «Au plecat din grup, scad»."]],"links":[{"label":"Deschide jocul Cine vine, cine pleacă?","href":"./aplicatii/animale-cu-chessy.html?clasa=CP"}]};
+  teaching.entries.push(method);
+  const original = teaching.forLesson;
+  teaching.forLesson = (grade, subject, title) => {
+    const matches = original(grade, subject, title);
+    if (grade !== "CP" || subject !== "Matematică" || matches.includes(method)) return matches;
+    const topic = String(title || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    if (/evaluare|test|recapitulare/.test(topic)) return matches;
+    const applicable = /adun|scad/.test(topic) || /probleme.{0,45}(o operatie|suport intuitiv)/.test(topic);
+    return applicable ? [method, ...matches] : matches;
+  };
+}, { once:true });
