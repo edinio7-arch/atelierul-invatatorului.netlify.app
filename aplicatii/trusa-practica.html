@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trusa practică · Atelier</title>
+<html data-atelier-paleta="comuna" lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trusa practică · Atelier</title>
 <link rel="stylesheet" href="../vendor/fonts.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf5ed;color:#173c2b;font:17px/1.5 Nunito,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--atelier-page,#f6f4ee);color:var(--atelier-ink,#1d2a1a);font:17px/1.5 Andika,system-ui,sans-serif}
 main{width:min(100%,880px);margin:auto;padding:clamp(12px,4vw,36px)}a{color:#17563b}
-article{background:white;border:1px solid #cfe0d1;border-radius:20px;padding:clamp(14px,4vw,26px)}
-button,select{min-height:44px;font:inherit;color:#15462d;background:#f1f8f1;border:1px solid #81a892;border-radius:10px;padding:6px 12px;cursor:pointer}
+article{background:var(--atelier-paper,#fff);border:1px solid var(--atelier-outline,#e7e3d8);border-radius:var(--atelier-radius,24px);padding:clamp(14px,4vw,26px)}
+button,select{min-height:44px;font:inherit;color:var(--atelier-primary-ink,#123d0f);background:var(--atelier-meadow,#e8f4e2);border:1px solid var(--atelier-primary-line,#3f8f36);border-radius:10px;padding:6px 12px;cursor:pointer}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #9a5d19;outline-offset:3px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin:.7rem 0}.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.money figure{margin:0;background:#f4f8ef;padding:8px;text-align:center;border-radius:10px}
 .money img{width:100%;height:90px;object-fit:contain}.large{font-size:clamp(1.4rem,8vw,2.4rem);font-weight:800}.board{display:grid;grid-template-columns:repeat(8,1fr);max-width:390px;border:2px solid #416050;aspect-ratio:1}.board button{min-width:0;min-height:0;border:0;border-radius:0;padding:0;font:clamp(15px,4vw,30px) system-ui}.board .dark{background:#a7baa9}.board .selected{outline:3px solid #975713;outline-offset:-3px}
 .track{height:28px;background:#d6ead8;border-radius:20px;position:relative;overflow:hidden}.track span{position:absolute;background:#216947;top:0;bottom:0;width:5%;border-radius:100%}.feedback{min-height:2em;font-weight:800}.space{min-height:32px;border-bottom:1px solid #607669}.color{max-width:410px;border:1px solid;display:block;margin:auto;width:100%}footer{margin-top:16px}.ten-frame{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:380px;margin:12px 0}.ten-frame[hidden]{display:none}.ten-frame span{min-height:44px;border:1px solid #6b9479;text-align:center;font-size:27px;color:#206142}
+h1,h2,h3{font-family:"Baloo 2",Andika,system-ui,sans-serif;line-height:1.15} article p.large{margin:.65em 0} .controls button{min-width:55px;font-weight:700}
 @media print{body{background:white;color:#111}nav,button,footer{display:none!important}main,article{padding:0;border:0}.space{min-height:27px}.color{max-width:14cm}details{display:none}}
-</style><script src="trusa-practica.js" defer></script></head>
+</style><script src="trusa-practica.js" defer></script><link rel="stylesheet" href="../tema-verde.css?v=paleta1"><link rel="stylesheet" href="../atelier-paleta-comuna.css"></head>
 <body><main><nav><a href="../index.html#atelier">← Atelier</a></nav><h1 id="title"></h1><article id="body"></article><footer>© Eduard Plăvițu</footer></main></body></html>
