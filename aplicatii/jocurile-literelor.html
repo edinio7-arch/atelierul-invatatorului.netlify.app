@@ -58,6 +58,11 @@ main{max-width:980px;margin:0 auto;padding:14px 16px 40px}
 .sp{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--l);background:#fff;cursor:pointer;font-size:16px}
 .card .sp{position:absolute;top:6px;left:6px;width:28px;height:28px;font-size:13px}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.card .e{font-size:48px}}
+.poz-exemplu{max-width:320px;margin:auto;cursor:default}
+.poz-optiuni{justify-content:center}
+.poz-optiuni .btn{min-height:44px}
+.poz-optiuni .bine{border-color:var(--v);background:#e3f6dc;color:var(--vd)}
+.poz-optiuni .rau{border-color:var(--r);background:#fdeee8}
 </style>
 </head>
 <body>
@@ -321,6 +326,41 @@ function jocAude(){const l=L,da=amesteca(cuSunet(l)),nu=amesteca(faraSunet(l));i
     zona.querySelector("[data-gata]").onclick=()=>{let ok=true;zona.querySelectorAll(".card").forEach(c=>{const x=set[+c.dataset.j],a=areSunet(x.w,l),s=ales.has(+c.dataset.j);c.classList.remove("on");
         if(a&&s){c.classList.add("bine");c.insertAdjacentHTML("beforeend",'<span class="ok">✅</span>')}else if(a!==s){ok=false;c.classList.add("rau");c.querySelector(".w").textContent=x.w}});
       if(!ok){zona.querySelector(".sub").textContent="Mai ascultă o dată imaginile roșii și încearcă din nou.";setTimeout(()=>{gata(false);zona.querySelectorAll(".card.rau").forEach(c=>c.classList.remove("rau"))},900)}else gata(true)}})}
+/* Poziția se verifică pe cuvinte cu o singură apariție a sunetului. */
+const POZITII=["La început","În interior","La final"];
+function exemplePozitie(l){
+  const sunetCautat=sunet(l);
+  return cuSunet(l).flatMap(x=>{
+    const suneteCuvant=sunete(x.w);
+    const index=suneteCuvant.indexOf(sunetCautat);
+    // Evităm exemplele în care i final poate fi șoptit sau marcă de palatalizare.
+    if(suneteCuvant.length<2||index!==suneteCuvant.lastIndexOf(sunetCautat)||(l==="i"&&x.w.endsWith("i")))return [];
+    return [{...x,pozitie:index===0?0:index===suneteCuvant.length-1?2:1}];
+  });
+}
+function jocPozitie(){
+  const l=L,P=amesteca(exemplePozitie(l));
+  const reprezentanti=POZITII.map((_,j)=>P.find(x=>x.pozitie===j)).filter(Boolean);
+  const R=amesteca(reprezentanti.concat(P.filter(x=>!reprezentanti.includes(x)).slice(0,6-reprezentanti.length)));
+  serie(R,(x,i,n,bune,gata)=>{
+    cadru("📍 Unde în cuvânt se aude „"+l+"”?",
+      "Ascultă cuvântul. Spune unde se aude sunetul, apoi alege.",
+      '<div class="card poz-exemplu">'+sp(x.w)+'<div class="e">'+x.e+'</div>'+
+      (arata.checked?'<div class="w">'+esc(x.w)+'</div>':'')+
+      '</div><div class="ctl poz-optiuni">'+POZITII.map((p,j)=>'<button class="btn" data-poz="'+j+'">'+p+'</button>').join("")+
+      '</div><p class="note" role="status" data-feedback></p>',i,n,bune);
+    const butoane=zona.querySelectorAll("[data-poz]");
+    const feedback=zona.querySelector("[data-feedback]");
+    butoane.forEach(b=>b.onclick=()=>{
+      const ok=Number(b.dataset.poz)===x.pozitie;
+      butoane.forEach(a=>a.classList.remove("bine","rau"));
+      b.classList.add(ok?"bine":"rau");
+      feedback.textContent=ok?"Corect! În „"+x.w+"”, sunetul „"+l+"” se aude "+POZITII[x.pozitie].toLowerCase()+".":"Mai ascultă cuvântul și încearcă din nou.";
+      if(ok)butoane.forEach(a=>a.disabled=true);
+      gata(ok);
+    });
+  });
+}
 /* 2. Câte silabe? */
 function jocSilabe(){const l=L,P=amesteca(cuSunet(l)).slice(0,4).concat(amesteca(W.filter(x=>!cuSunet(l).includes(x))).slice(0,2));const R=amesteca(P).slice(0,6);
   serie(R,(x,i,n,bune,gata)=>{cadru("👏 Câte silabe are cuvântul?","Spune cuvântul și bate din palme la fiecare silabă.",'<div class="mare">'+sp(x.w)+'<div class="e">'+x.e+'</div><div class="w">'+(arata.checked?esc(x.w):"")+'</div></div><div class="opt">'+[1,2,3,4].map(k=>'<button class="ob" data-k="'+k+'">'+"●".repeat(k)+" "+k+"</button>").join("")+"</div>",i,n,bune);
@@ -358,6 +398,7 @@ function jocLipsa(){const l=L,C=amesteca(W.filter(x=>areLitera(x.w,l)&&x.w.lengt
     cadru("✏️ Ce literă lipsește?","Spune cuvântul și alege litera care lipsește.",'<div class="mare">'+sp(x.w)+'<div class="e">'+x.e+'</div></div><div class="cuv">'+esc(ar)+'</div><div class="opt">'+opt.map(y=>'<button class="ob" data-y="'+y+'">'+y+"</button>").join("")+"</div>",i,n,bune);
     zona.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{const ok=b.dataset.y===l;b.classList.add(ok?"bine":"rau");if(ok)zona.querySelector(".cuv").textContent=x.w;else setTimeout(()=>b.classList.remove("rau"),600);gata(ok)})})}
 const JOCURI=[["🔊","Unde se aude sunetul?","Colorăm imaginile",jocAude,()=>cuSunet(L).length>=3],
+ ["📍","Poziția sunetului","La început, în interior sau la final",jocPozitie,()=>exemplePozitie(L).length>0],
  ["👏","Câte silabe?","Bate din palme",jocSilabe,()=>true],
  ["🎯","În ce silabă?","Silaba cu sunetul",jocSilaba,()=>cuSunet(L).filter(x=>x.s.length>=2).length>=3],
  ["🔤","Litera mare, litera mică","Găsește litera",jocMare,()=>true],
