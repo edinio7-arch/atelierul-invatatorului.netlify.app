@@ -74,6 +74,21 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
 <script>
 "use strict";
 const games = {
+ citire_cp:["Română · CP","Să învățăm să citim cu Chessy",
+  "Privește cele două silabe. Ce cuvânt se aude când le unești?",
+  ["MAMA","AM"],0,
+  "Arată fiecare silabă cu degetul și citește-o rar. Apropie cartonașele și citește cuvântul dintr-o singură rostire.",
+  "Cu literele A și M, formează silabele MA și AM. Spune ce literă se aude prima în fiecare.",
+  "Așază literele în ordinea A, M. Ce citești?",
+  ["MA","AM"],1,"Începi cu A și continui cu M. Citești AM."],
+ numere_cp:["Matematică · CP","Aventura numerelor cu Chessy",
+  "Chessy are 7 jetoane. Pune 3 în grupa din stânga. Câte crezi că rămân pentru grupa din dreapta?",
+  ["3","4","5"],1,
+  "Separă cele șapte jetoane cu o bară, apoi numără fiecare grupă: 3 și 4. Apropie grupele și verifică totalul.",
+  "Păstrează cele 7 jetoane. Mută bara ca să găsești două alte descompuneri. Spune câte jetoane sunt de fiecare parte.",
+  "Chessy vrea din nou 7. A pus 2 jetoane în stânga. Câte trebuie să pună în dreapta?",
+  ["4","5","6"],1,"2 și 5 fac 7. Poți verifica numărând toate jetoanele."],
+
  matematica:["Matematică","Cine vine, cine pleacă?",
   "Pe creangă sunt 5 păsări. Două pleacă. Vor fi mai multe sau mai puține?",
   ["Mai multe","Mai puține"],1,
@@ -138,6 +153,13 @@ let stage = 0;
 for (const [key, game] of Object.entries(games)) $("subject").add(new Option(game[0],key));
 const selected = new URLSearchParams(location.search).get("materie");
 if (Object.hasOwn(games,selected)) $("subject").value = selected;
+const sourceGame = { citire_cp:"toboganul-silabelor.html", numere_cp:"aventura-numerelor.html" }[selected];
+if(sourceGame){
+  const back=document.querySelector("main > a");
+  back.href=sourceGame;
+  back.textContent="← Înapoi la jocul cu Chessy";
+}
+
 const examples = {
   romana:[["Pisica sare peste un gard."],["Pisica sare.","Pisica doarme."],["Vântul suflă.","Vântul …"],["Copiii citesc o poveste."]],
   dezvoltare:[["🎨 Un desen primit","Mara rămâne cu ochii mari."],["👀 Observ ce face","💬 Întreb cum se simte"],["Un personaj tace.","Două explicații posibile"],["Un coleg tace după joc."]],
@@ -156,6 +178,21 @@ function drawExample(key) {
   const example=$("example");
   example.replaceChildren();
   const index=Math.min(stage,3);
+  if (key==="citire_cp") {
+    const models=[["MA","MA"],["MA","MA","→","MAMA"],["M","A"],["A","M"]];
+    const row=item("div","","scene-row");
+    for(const text of models[index]) row.append(item("strong",text,"scene-line scene-token"));
+    example.append(row,item("p",["Două silabe","Citim și apoi unim","Formează două silabe","Citește de la stânga la dreapta"][index],"scene-label"));
+    return;
+  }
+  if (key==="numere_cp") {
+    const row=item("div","","scene-row");
+    const groups=[[7],[3,4],[7],[2,0]][index];
+    for(const n of groups) row.append(item("strong",n ? "●".repeat(n) : "?", "scene-line scene-token"));
+    row.setAttribute("aria-label",["7 jetoane","3 jetoane și 4 jetoane","7 jetoane în total","2 jetoane și o grupă de completat"][index]);
+    example.append(row,item("p",["Întregul: 7 jetoane","Două grupe, același total","Mută bara fără să schimbi totalul","Completează grupa din dreapta"][index],"scene-label"));
+    return;
+  }
   if (key==="matematica") {
     const row=item("div","","scene-row "+(index<2?"branch":""));
     const visual=index<2?["🐦","🐦","🐦","🐦","🐦"]:index===2?["🐦","🐦","🐦","🐦"]:["🐇","🐇","🐇","→","🐇","🐇"];
