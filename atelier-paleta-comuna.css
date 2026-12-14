@@ -1,0 +1,27 @@
+/* Elemente de interfață în paleta comună. Ilustrațiile și marcajele didactice își păstrează culorile. */
+@media screen {
+  html[data-atelier-paleta] body {
+    background: var(--atelier-page) !important;
+  }
+  html[data-atelier-paleta] :is(main, #workspace, #diferentiere-literatie) :is(.panel, .card, .sheet, .group, .work-card, .atelier-panel, .dif-paper, .resource-card, .lp-box),
+  html[data-atelier-paleta] :is(#workspace, #diferentiere-output .dif-paper) {
+    background-color: var(--atelier-paper);
+    border-color: var(--atelier-outline);
+  }
+  html[data-atelier-paleta] :is(button.primary, button.pri, button[aria-pressed="true"], a.primary, .az-b.on, .btn.pr, button.on, .atelier-button.primary, .tab.active, .tab[aria-selected="true"]):not(:is(.correct, .wrong, .pos, .neg, .choice, .opt, .cell, .square, [data-answer], [data-color], [data-z], [data-grade], [disabled])) {
+    background: var(--atelier-primary) !important;
+    border-color: var(--atelier-primary-line) !important;
+    color: var(--atelier-primary-ink) !important;
+  }
+  html[data-atelier-paleta] :is(button.primary, button.pri, button[aria-pressed="true"], a.primary, .az-b.on, .btn.pr, button.on, .atelier-button.primary, .tab.active, .tab[aria-selected="true"]):not(:is(.correct, .wrong, .pos, .neg, .choice, .opt, .cell, .square, [data-answer], [data-color], [data-z], [data-grade], [disabled])):hover {
+    background: var(--atelier-primary-hover) !important;
+  }
+  html[data-atelier-paleta] :is(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: var(--atelier-focus);
+  }
+  /* Păstrăm peisajul de iarnă în interiorul jocului, pe fundalul comun al Atelierului. */
+  html[data-atelier-paleta="sania"] body > main {
+    background: linear-gradient(#08163a,#163a70 65%,#31619c);
+    min-height: 100dvh;
+  }
+}
