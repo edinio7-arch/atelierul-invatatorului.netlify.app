@@ -7,7 +7,10 @@
 .tip-i,.blank{height:72px}
 .sheet[data-space=short] .tip-i,.sheet[data-space=short] .blank{height:36px}
 .sheet[data-space=large] .tip-i,.sheet[data-space=large] .blank{height:108px}
-.tip-i-grid{display:block;width:100%;height:100%}
+.tip-i-grid,.large-squares svg{display:block;width:100%;height:100%}
+.large-squares{height:76px;margin-top:8px}
+.sheet[data-space=short] .large-squares{height:38px}
+.sheet[data-space=large] .large-squares{height:114px}
 
 </style><link rel="stylesheet" href="../atelier-theme.css">
 <link rel="stylesheet" href="diferentiere-literatie.css?v=paleta1"><script defer src="diferentiere-literatie.js"></script><link rel="stylesheet" href="../atelier-cadru.css?v=2"><script src="../atelier-cadru.js?v=2" defer data-active="fise"></script></head><body class="atelier-framing atelier-fise-unificate"><header><a href="../index.html">← Atelierul Învățătorului</a></header><main><div class="atelier19-cover no-print"><img src="../img/atelier/worksheets.svg" alt=""><div><small>Atelierul Învățătorului</small><strong>Fișe pentru lecția de astăzi</strong><a href="../index.html">← Toate resursele</a></div></div><section class="intro"><div class="kicker">Fișe de lucru · CP–IV</div><h1>Generator de fișe</h1><p>Alege clasa, materia și lecția. Poți adapta exercițiile înainte să tipărești fișa.</p></section><div class="layout"><aside class="panel no-print"><h2>Pregătește fișa</h2><label for="grade">Clasa</label><select id="grade"><option>CP</option><option>I</option><option>II</option><option>III</option><option>IV</option></select><label for="subject">Materia</label><select id="subject"><option>Matematică</option><option>Limba română</option></select><label for="topic">Lecția</label><select id="topic"></select>
@@ -36,6 +39,7 @@
 <div id="worksheetSettings"><label for="paper">Liniatură</label>
 <select id="paper">
     <option value="auto">Automată</option>
+    <option value="large-squares">Caiet cu pătrate mari</option>
     <option value="tip-i">Caiet tip I</option>
     <option value="lines">Dictando</option>
     <option value="squares">Pătrățele de matematică</option>
@@ -598,12 +602,30 @@ function generate() {
     render();
 }
 
+let largeSquareGridId = 0;
+function largeSquareGrid() {
+    const grid = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const id = 'atelier-large-squares-' + ++largeSquareGridId;
+    grid.setAttribute('aria-hidden','true');
+    grid.setAttribute('focusable','false');
+    grid.innerHTML = '<defs><pattern id="' + id + '" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M.5 38V.5H38" fill="none" stroke="#8da99c" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')" stroke="#8da99c"/>';
+    return grid;
+}
+
 function render() {
     const topic = $('topic').value;
     const math = $('subject').value === 'Matematică';
-    const selectedPaper = $('paper').value;
-    const earlyReading = $('subject').value === 'Limba română' && ['CP','I'].includes($('grade').value);
-    const paper = selectedPaper === 'auto' ? (math ? 'squares' : earlyReading ? 'tip-i' : 'lines') : selectedPaper;
+    const grade = $('grade').value;
+    const paperPicker = $('paper');
+    const prep = grade === 'CP';
+    const tipI = paperPicker.querySelector('[value="tip-i"]');
+    tipI.disabled = prep;
+    tipI.hidden = prep;
+    if (prep && paperPicker.value === 'tip-i') paperPicker.value = 'auto';
+    const selectedPaper = paperPicker.value;
+    const earlyReading = $('subject').value === 'Limba română' && grade === 'I';
+    const paper = selectedPaper !== 'auto' ? selectedPaper
+        : prep ? 'large-squares' : math ? 'squares' : earlyReading ? 'tip-i' : 'lines';
     $('meta').textContent = 'Clasa ' + $('grade').value + ' · ' + $('subject').value;
     const headingPrefix = {test:'Evaluare · ',review:'Recapitulare · '}[$('mode').value] || '';
     $('title').textContent = topic === custom ? ($('customTitle').value.trim() || 'Fișă de lucru')
@@ -636,8 +658,10 @@ function render() {
         statement.className = 'question' + (topic.startsWith('Numărăm') && question[1].includes('●') ? ' dots' : '');
         statement.textContent = question[1];
         const space = document.createElement('div');
-        space.className = paper;
-        if (paper === 'tip-i') space.append(window.ATELIER_TIP_I());
+        const oralOrDrawing = prep && selectedPaper === 'auto' && /răspunde oral sau prin desen/i.test(question[0]);
+        space.className = oralOrDrawing ? 'blank' : paper;
+        if (space.className === 'tip-i') space.append(window.ATELIER_TIP_I());
+        if (space.className === 'large-squares' && kind === 'regular') space.append(largeSquareGrid());
         task.append(prompt,statement);
         if (currentFrames[index]) task.append(tenFrames(currentFrames[index]));
         if (kind === 'regular') task.append(space);
